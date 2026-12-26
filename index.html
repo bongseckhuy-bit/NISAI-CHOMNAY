@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Siemreap&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
   <style>
     :root {
       --bg: #0b1120;
@@ -140,51 +141,81 @@
       </div>
     </header>
 
-    <!-- MANUAL DEPOSIT / BUDGET PANEL -->
+    <!-- MANUAL / AUTO-SCAN DEPOSIT PANEL -->
     <section id="budgetPanel" class="card hidden no-print" style="margin-bottom: 12px; border-color: var(--success);">
       <div class="row between" style="margin-bottom: 10px;">
-        <h3 style="font-size: 15px;">💵 ដាក់ប្រាក់ចូល / កំណត់ថវិកាដើមខែ (Manual &amp; Cloud Sync)</h3>
+        <div>
+          <h3 style="font-size: 15px;">💵 ដាក់ប្រាក់ចូល / ថវិកាបន្ថែម (Auto-Scan ស្លីប ឬ វាយដៃ — បូកបន្ថែមបានច្រើនដង!)</h3>
+          <div class="muted">បើមានរូបស្លីបធនាគារ គ្រាន់តែ <strong>Ctrl+V</strong> ឬជ្រើសរូប — ប្រព័ន្ធនឹង Scan ឈ្មោះអ្នកផ្ញើ អ្នកទទួល ថ្ងៃខែ និងទឹកប្រាក់ស្វ័យប្រវត្តិ! បើគ្មានស្លីប អាចវាយដៃគ្រប់ប្រអប់។</div>
+        </div>
         <button type="button" class="btn-sm" id="closeBudgetBtn">✕ បិទ</button>
       </div>
-      <div class="grid-3" style="margin-bottom: 10px;">
+
+      <div id="depSlipZone" class="drop-zone" style="margin-bottom: 10px; border-color: var(--success);">
+        <input id="depSlipInput" type="file" accept="image/*" class="hidden" />
+        <div id="depSlipHint" class="muted">📷 ចុចទីនេះជ្រើសរូបស្លីប ABA / ACLEDA ឬចុច <strong>Ctrl+V</strong> ផាសរូប → <strong>Auto-Scan ព័ត៌មានស្វ័យប្រវត្តិ + រក្សាទុកលើ Google Drive!</strong></div>
+        <div id="depScanStatus" class="hidden" style="margin-top:6px; font-size:12px; font-weight:600; color:var(--primary);"></div>
+        <img id="depSlipPreview" class="hidden" style="max-height: 150px; border-radius: 8px; margin-top: 8px;" />
+        <div><button type="button" id="clearDepSlipBtn" class="btn-sm hidden" style="margin-top:6px; color:var(--danger);">✕ ដករូបចេញ (វាយដៃ)</button></div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom: 10px;">
         <div>
           <label class="muted">ប្រភេទដាក់ប្រាក់</label>
           <select id="budgetMode" style="width:100%; margin-top:4px;">
-            <option value="topup">➕ បន្ថែមប្រាក់ចូល (បង្កើតវិក្កយបត្រទទួល DEP)</option>
+            <option value="topup">➕ បន្ថែមប្រាក់ចូល (បូកថែមរហូត · មិនលុបអាចាស់)</option>
             <option value="set">🎯 កំណត់សមតុល្យដើមខែ (Starting Balance)</option>
           </select>
         </div>
         <div>
-          <label class="muted">ចំនួនទឹកប្រាក់ (USD)</label>
-          <input id="budgetAmount" type="number" step="0.01" placeholder="ឧ. 2000" style="width:100%; margin-top:4px;" />
+          <label class="muted">ចំនួនទឹកប្រាក់ (USD) *</label>
+          <input id="budgetAmount" type="number" step="0.01" placeholder="ឧ. 2000" style="width:100%; margin-top:4px; font-weight:700;" />
         </div>
         <div>
-          <label class="muted">ទទួលពី (Funder / អ្នកដាក់)</label>
-          <input id="budgetSender" type="text" placeholder="ឧ. SAMANN TY ឬ ម្ចាស់ហាង" style="width:100%; margin-top:4px;" />
+          <label class="muted">ធនាគារ / វិធីដាក់ប្រាក់</label>
+          <select id="budgetBank" style="width:100%; margin-top:4px;">
+            <option value="ABA Bank">ABA Bank</option>
+            <option value="ACLEDA Bank">ACLEDA Bank</option>
+            <option value="Cash (សាច់ប្រាក់)">Cash (សាច់ប្រាក់)</option>
+            <option value="Wing / KHQR">Wing / KHQR</option>
+          </select>
+        </div>
+        <div>
+          <label class="muted">កាលបរិច្ឆេទ &amp; ម៉ោងស្លីប</label>
+          <input id="budgetDate" type="text" placeholder="YYYY-MM-DD HH:mm (ស្វ័យប្រវត្តិ)" style="width:100%; margin-top:4px;" />
         </div>
       </div>
-      <div class="grid-2" style="margin-bottom: 10px;">
+
+      <div class="grid-4" style="margin-bottom: 10px;">
         <div>
-          <label class="muted">លេខយោង ABA/ACLEDA (បើមាន)</label>
+          <label class="muted">អ្នកផ្ញើ / ទទួលពី (Sender)</label>
+          <input id="budgetSender" type="text" placeholder="ឧ. SAMANN TY ឬ ម្ចាស់ហាង" style="width:100%; margin-top:4px;" />
+        </div>
+        <div>
+          <label class="muted">អ្នកទទួល / ចូលគណនី (Recipient)</label>
+          <input id="budgetRecipient" type="text" placeholder="VOEURN SEAKHUY (089 404 204)" style="width:100%; margin-top:4px;" />
+        </div>
+        <div>
+          <label class="muted">លេខយោង ABA/ACLEDA (Ref / Trx ID)</label>
           <input id="budgetRef" type="text" placeholder="ឧ. 67593367816" style="width:100%; margin-top:4px;" />
         </div>
         <div>
-          <label class="muted">បរិយាយ / Remark</label>
+          <label class="muted">បរិយាយ / Remark ក្នុងស្លីប</label>
           <input id="budgetNote" type="text" placeholder="ឧ. ថវិកាដើមខែធ្នូ" style="width:100%; margin-top:4px;" />
         </div>
       </div>
-      <div id="depSlipZone" class="drop-zone" style="margin-bottom: 10px;">
-        <input id="depSlipInput" type="file" accept="image/*" class="hidden" />
-        <div id="depSlipHint" class="muted">📋 ចុចទីនេះដើម្បីជ្រើសរូប ABA / ACLEDA ឬចុច <strong>Ctrl+V</strong> ផាសរូប (រក្សាទុកស្វ័យប្រវត្តិលើ Google Drive!)</div>
-        <img id="depSlipPreview" class="hidden" style="max-height: 140px; border-radius: 8px; margin-top: 8px;" />
-      </div>
+
       <div class="row between">
         <div class="row">
+          <button type="button" class="btn-sm" data-set-pool="150">$150</button>
           <button type="button" class="btn-sm" data-set-pool="500">$500</button>
           <button type="button" class="btn-sm" data-set-pool="1000">$1,000</button>
           <button type="button" class="btn-sm" data-set-pool="2000">$2,000</button>
+          <label class="row muted" style="gap:5px; cursor:pointer; margin-left:6px;">
+            <input id="keepDepositOpen" type="checkbox" checked /> បើកទុកដើម្បីបញ្ចូលច្រើនដង
+          </label>
         </div>
-        <button type="button" class="btn-success" id="saveBudgetBtn">💾 រក្សាទុកចូល Google Sheet</button>
+        <button type="button" class="btn-success" id="saveBudgetBtn">💾 បញ្ចូលប្រាក់ &amp; Sync Google Sheet + Telegram</button>
       </div>
     </section>
 
@@ -278,14 +309,21 @@
           </div>
         </div>
 
-        <div style="margin-bottom: 10px;">
-          <label class="muted">បរិយាយស្តង់ដារ (សម្រាប់របាយការណ៍ចុងខែ)</label>
-          <input id="posNote" type="text" placeholder="ឧ. ទិញទឹកសុទ្ធ Hi-Tech ១០ កេស" style="width:100%; margin-top:4px;" />
+        <div class="grid-2" style="margin-bottom: 10px;">
+          <div>
+            <label class="muted">បរិយាយស្តង់ដារ (សម្រាប់របាយការណ៍ចុងខែ)</label>
+            <input id="posNote" type="text" placeholder="ឧ. ទិញទឹកសុទ្ធ Hi-Tech ១០ កេស" style="width:100%; margin-top:4px;" />
+          </div>
+          <div>
+            <label class="muted">កាលបរិច្ឆេទ &amp; ម៉ោងស្លីប</label>
+            <input id="posDate" type="text" placeholder="YYYY-MM-DD HH:mm (ស្វ័យប្រវត្តិ)" style="width:100%; margin-top:4px;" />
+          </div>
         </div>
 
         <div id="slipDropZone" class="drop-zone" style="margin-bottom: 12px;">
           <input id="posSlipInput" type="file" accept="image/*" class="hidden" />
-          <div id="slipDropHint" class="muted">📋 ចុចទីនេះរួច <strong>Ctrl+V</strong> ដើម្បីផាសរូបវិក្កយបត្រភ្លាមៗ (Upload ទៅ Google Drive ស្វ័យប្រវត្តិ!)</div>
+          <div id="slipDropHint" class="muted">📋 ចុចទីនេះរួច <strong>Ctrl+V</strong> ដើម្បីផាសរូបវិក្កយបត្រ → <strong>Auto-Scan OCR + Upload Google Drive!</strong></div>
+          <div id="expScanStatus" class="hidden" style="margin-top:6px; font-size:12px; font-weight:600; color:var(--primary);"></div>
           <img id="slipPreviewImg" class="hidden" style="max-height: 160px; border-radius: 8px; margin-top: 8px;" />
           <div><button type="button" id="clearSlipBtn" class="btn-sm hidden" style="margin-top:6px; color:var(--danger);">✕ ដករូបចេញ</button></div>
         </div>
@@ -628,14 +666,14 @@
           t.voucherNo || '', t.timestamp || '', t.source || 'Cloud POS',
           t.fromName || t.sender || '', t.recipientName || '', t.bankName || 'ABA Bank',
           t.bankRemark || '', t.categoryLabel || getCatLabel(t.category), t.note || '',
-          -amt, -Math.round(amt * rate), pool, run, t.abaRef || ''
+          -amt, -Math.round(amt * rate), pool, run, t.abaRef || '', t.slipUrl || ''
         ];
       });
       const topupRows = deposits.map(tp => {
         const u = Math.abs(Number(tp.amountUsd) || 0);
         return [
           tp.receiptNo || tp.id || '', tp.timestamp || '', tp.sender || 'ម្ចាស់អាជីវកម្ម (Manual)',
-          tp.bankName || 'ABA Bank', tp.abaRef || '', u, Math.round(u * rate), tp.note || ''
+          tp.bankName || 'ABA Bank', tp.abaRef || '', u, Math.round(u * rate), tp.note || '', tp.slipUrl || ''
         ];
       });
       await cloudPost({ action: 'sync_all', startingBalance: Number(startingBalance) || 0, rows: expRows, topups: topupRows });
@@ -1000,7 +1038,150 @@
     document.querySelectorAll('[data-amt]').forEach(b => b.addEventListener('click', () => { document.getElementById('posAmount').value = b.dataset.amt; updatePosPreview(); }));
     document.getElementById('searchInput').addEventListener('input', () => { if (appState) renderLedger(appState.summary, appState.transactions); });
 
-    // Image paste / upload (Expense & Deposit)
+    // Smart In-Browser ABA / ACLEDA Slip OCR Auto-Scanner (Tesseract.js)
+    function parseSlipDateToIso(rawText) {
+      const months = { jan:'01', feb:'02', mar:'03', apr:'04', may:'05', jun:'06', jul:'07', aug:'08', sep:'09', oct:'10', nov:'11', dec:'12' };
+      // e.g. Dec 26, 2026 08:55 PM or Dec 26, 2026 | 6:39PM
+      let m = rawText.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{1,2}),?\s+(20\d{2})\s*(?:\||at)?\s*(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+      if (m) {
+        const mo = months[m[1].toLowerCase().slice(0,3)];
+        const dd = String(m[2]).padStart(2,'0');
+        let hh = parseInt(m[4], 10);
+        const mm = m[5];
+        const ap = (m[6] || '').toUpperCase();
+        if (ap === 'PM' && hh < 12) hh += 12;
+        if (ap === 'AM' && hh === 12) hh = 0;
+        return `${m[3]}-${mo}-${dd} ${String(hh).padStart(2,'0')}:${mm}`;
+      }
+      // e.g. 26/12/2026 20:55 or 2026-12-26 21:39
+      m = rawText.match(/\b(20\d{2})[-\/](\d{1,2})[-\/](\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?/);
+      if (m) return `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')} ${m[4] ? String(m[4]).padStart(2,'0')+':'+m[5] : '00:00'}`;
+      m = rawText.match(/\b(\d{1,2})[-\/](\d{1,2})[-\/](20\d{2})(?:\s+(\d{1,2}):(\d{2}))?/);
+      if (m) return `${m[3]}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')} ${m[4] ? String(m[4]).padStart(2,'0')+':'+m[5] : '00:00'}`;
+      return '';
+    }
+
+    function parseBankSlipText(text) {
+      const rate = Number((appState && appState.config && appState.config.exchangeRate) || 4000);
+      const lines = String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const full = lines.join('\n');
+      const res = { amountUsd: 0, bankName: 'ABA Bank', fromName: '', recipientName: '', abaRef: '', bankRemark: '', timestamp: '' };
+
+      if (/acleda|bakong/i.test(full)) res.bankName = 'ACLEDA Bank';
+      else if (/wing/i.test(full)) res.bankName = 'Wing / KHQR';
+      else if (/aba/i.test(full)) res.bankName = 'ABA Bank';
+
+      // Amount (USD first, then KHR converted)
+      let mAmt = full.match(/(?:original\s*amount[^0-9\n]{0,12}|[-+]\s*|\$\s*)([\d,]+\.\d{2})\s*(?:usd|\$)/i)
+        || full.match(/[-+]?\s*([\d,]+\.\d{2})\s*USD/i)
+        || full.match(/\$\s*([\d,]+(?:\.\d{1,2})?)/);
+      if (mAmt) {
+        res.amountUsd = parseFloat(mAmt[1].replace(/,/g, '')) || 0;
+      } else {
+        const mKhr = full.match(/[-+]?\s*([\d,]{4,})(?:\.\d{2})?\s*(?:khr|riel|៛)/i);
+        if (mKhr) {
+          const khr = parseFloat(mKhr[1].replace(/,/g, '')) || 0;
+          if (khr >= 100) res.amountUsd = Number((khr / rate).toFixed(2));
+        }
+      }
+
+      // Date & Time
+      res.timestamp = parseSlipDateToIso(full);
+
+      // Reference / Trx ID
+      const mRef = full.match(/(?:Trx\.?\s*ID|Transaction\s*ID)[:\s#]*(\d{8,16})/i)
+        || full.match(/(?:Reference\s*#?|Ref\.?\s*#?)[:\s]*([A-Z0-9]{8,24})/i)
+        || full.match(/\b(100FT[A-Z0-9]{8,16})\b/i)
+        || full.match(/\b(\d{10,13})\b/);
+      if (mRef) res.abaRef = mRef[1].trim();
+
+      // Explicit labeled From / To / Remark
+      for (let i = 0; i < lines.length; i++) {
+        const l = lines[i];
+        const nextL = lines[i + 1] || '';
+        if (!res.fromName && /from\s*account|sender/i.test(l)) {
+          res.fromName = l.replace(/.*(?:from\s*account|sender)[:\s]*/i, '').trim() || nextL;
+        }
+        if (!res.recipientName && /(?:to\s*account|transfer\s*to|beneficiary|recipient)/i.test(l)) {
+          res.recipientName = l.replace(/.*(?:to\s*account|transfer\s*to|beneficiary|recipient)[:\s]*/i, '').trim() || nextL;
+        }
+        if (!res.bankRemark && /\b(?:remark|note|memo)\b/i.test(l)) {
+          res.bankRemark = l.replace(/.*(?:remark|note|memo)[:\s]*/i, '').trim();
+        }
+      }
+
+      // Fallback for Chinese/2-column ABA slips (uppercase English names + 9-digit account numbers)
+      const accLines = [];
+      for (const l of lines) {
+        if (/(\d{3}\s+\d{3}\s+\d{3})/.test(l) || /^[A-Z][A-Z\s]{3,28}$/.test(l)) {
+          if (!/^(ABA|BANK|USD|KHR|COMPLETED|SUCCESS|ORIGINAL|TRANSFER|PAYMENT|RECEIPT|AMOUNT|DATE|TIME|TOTAL|KHQR|FREE|FEE)$/i.test(l)) {
+            accLines.push(l);
+          }
+        }
+      }
+      const ownerMatch = lines.find(l => /VOEURN|SEAKHUY|089\s*404\s*204|089404204/i.test(l));
+      const funderMatch = lines.find(l => /SAMANN|TYSAMANN|NISAI\s*BOUTIQUE|018\s*154\s*434/i.test(l));
+      if (!res.fromName && funderMatch) res.fromName = funderMatch;
+      if (!res.recipientName && ownerMatch) res.recipientName = ownerMatch;
+      if (!res.fromName && accLines.length >= 1) res.fromName = accLines[0];
+      if (!res.recipientName && accLines.length >= 2) res.recipientName = accLines[1];
+
+      return res;
+    }
+
+    async function runBrowserOcrScan(base64Img, isDep) {
+      const statusEl = document.getElementById(isDep ? 'depScanStatus' : 'expScanStatus');
+      statusEl.classList.remove('hidden');
+      statusEl.style.color = 'var(--primary)';
+      if (typeof Tesseract === 'undefined') {
+        statusEl.textContent = '⚠️ កំពុងផ្ទុកម៉ាស៊ីន Scan — សូមវាយបញ្ចូលដោយដៃ ឬរង់ចាំមួយភ្លែត';
+        return;
+      }
+      try {
+        statusEl.textContent = '🔍 កំពុង Scan ស្លីបធនាគារ (ABA / ACLEDA)... 0%';
+        const out = await Tesseract.recognize(base64Img, 'eng', {
+          logger: m => {
+            if (m.status === 'recognizing text') {
+              statusEl.textContent = `🔍 កំពុង Scan ព័ត៌មានស្លីប (អ្នកផ្ញើ, អ្នកទទួល, ថ្ងៃខែ, ទឹកប្រាក់)... ${Math.round((m.progress || 0) * 100)}%`;
+            }
+          }
+        });
+        const parsed = parseBankSlipText((out && out.data && out.data.text) || '');
+        if (isDep) {
+          if (parsed.amountUsd > 0) document.getElementById('budgetAmount').value = parsed.amountUsd;
+          if (parsed.bankName) document.getElementById('budgetBank').value = parsed.bankName;
+          if (parsed.fromName) document.getElementById('budgetSender').value = parsed.fromName;
+          if (parsed.recipientName) document.getElementById('budgetRecipient').value = parsed.recipientName;
+          if (parsed.timestamp) document.getElementById('budgetDate').value = parsed.timestamp;
+          if (parsed.abaRef) document.getElementById('budgetRef').value = parsed.abaRef;
+          if (parsed.bankRemark) document.getElementById('budgetNote').value = parsed.bankRemark;
+          const ownerKeys = String((appState && appState.config && appState.config.ownerAccountNames) || 'VOEURN SEAKHUY,089 404 204').toLowerCase().split(',');
+          const recLow = String(parsed.recipientName || '').toLowerCase();
+          const isOwnerRec = ownerKeys.some(k => k.trim() && recLow.includes(k.trim()));
+          statusEl.style.color = 'var(--success)';
+          statusEl.textContent = parsed.amountUsd > 0
+            ? `✅ Scan ជោគជ័យ៖ +$${parsed.amountUsd.toFixed(2)} · ពី ${parsed.fromName || '-'} → ${parsed.recipientName || '-'} ${isOwnerRec ? '(✅ ត្រូវគណនីម្ចាស់!)' : ''} — សូមពិនិត្យរួចចុចបញ្ចូល`
+            : '✅ បានភ្ជាប់រូបស្លីប (Scan មិនឃើញលេខលុយច្បាស់ — សូមវាយបំពេញដោយដៃ)';
+        } else {
+          if (parsed.amountUsd > 0) { document.getElementById('posAmount').value = parsed.amountUsd; updatePosPreview(); }
+          if (parsed.bankName) document.getElementById('posBank').value = parsed.bankName;
+          if (parsed.fromName) document.getElementById('posFrom').value = parsed.fromName;
+          if (parsed.recipientName) document.getElementById('posRecipient').value = parsed.recipientName;
+          if (parsed.timestamp) document.getElementById('posDate').value = parsed.timestamp;
+          if (parsed.abaRef) document.getElementById('posAbaRef').value = parsed.abaRef;
+          if (parsed.bankRemark) document.getElementById('posBankRemark').value = parsed.bankRemark;
+          statusEl.style.color = 'var(--success)';
+          statusEl.textContent = parsed.amountUsd > 0
+            ? `✅ Scan ជោគជ័យ៖ -$${parsed.amountUsd.toFixed(2)} · ${parsed.fromName || '-'} → ${parsed.recipientName || '-'} — សូមពិនិត្យរួចចុចកត់ត្រា`
+            : '✅ បានភ្ជាប់រូបស្លីប (សូមវាយបំពេញទឹកប្រាក់ដោយដៃ)';
+        }
+      } catch (err) {
+        statusEl.style.color = 'var(--warning)';
+        statusEl.textContent = '⚠️ មិនអាច Scan អូតូបាន — សូមវាយបំពេញព័ត៌មានដោយដៃ (រូបនៅតែ Upload ទៅ Drive ធម្មតា)';
+      }
+    }
+
+    // Image paste / upload (Expense & Deposit) + Auto-Scan OCR
     function loadImgFile(file, isDep) {
       if (!file || !file.type.startsWith('image/')) return;
       const r = new FileReader();
@@ -1009,13 +1190,16 @@
           pendingDepSlipBase64 = ev.target.result;
           const img = document.getElementById('depSlipPreview');
           img.src = pendingDepSlipBase64; img.classList.remove('hidden');
-          document.getElementById('depSlipHint').textContent = '✅ បានភ្ជាប់រូបវិក្កយបត្រ (នឹង Upload ទៅ Google Drive)';
+          document.getElementById('depSlipHint').textContent = '✅ បានភ្ជាប់រូបស្លីបដាក់ប្រាក់ (កំពុង Scan ព័ត៌មាន...)';
+          document.getElementById('clearDepSlipBtn').classList.remove('hidden');
+          runBrowserOcrScan(pendingDepSlipBase64, true);
         } else {
           pendingSlipBase64 = ev.target.result;
           const img = document.getElementById('slipPreviewImg');
           img.src = pendingSlipBase64; img.classList.remove('hidden');
-          document.getElementById('slipDropHint').textContent = '✅ បានផាស/ភ្ជាប់រូបវិក្កយបត្រ (នឹង Upload ទៅ Google Drive)';
+          document.getElementById('slipDropHint').textContent = '✅ បានភ្ជាប់រូបស្លីបចំណាយ (កំពុង Scan ព័ត៌មាន...)';
           document.getElementById('clearSlipBtn').classList.remove('hidden');
+          runBrowserOcrScan(pendingSlipBase64, false);
         }
       };
       r.readAsDataURL(file);
@@ -1024,12 +1208,22 @@
     document.getElementById('posSlipInput').addEventListener('change', e => loadImgFile(e.target.files[0], false));
     document.getElementById('clearSlipBtn').addEventListener('click', e => {
       e.stopPropagation(); pendingSlipBase64 = '';
+      document.getElementById('posSlipInput').value = '';
       document.getElementById('slipPreviewImg').classList.add('hidden');
+      document.getElementById('expScanStatus').classList.add('hidden');
       document.getElementById('clearSlipBtn').classList.add('hidden');
-      document.getElementById('slipDropHint').innerHTML = '📋 ចុចទីនេះរួច <strong>Ctrl+V</strong> ដើម្បីផាសរូបវិក្កយបត្រភ្លាមៗ';
+      document.getElementById('slipDropHint').innerHTML = '📋 ចុចទីនេះរួច <strong>Ctrl+V</strong> ដើម្បីផាសរូបវិក្កយបត្រ → <strong>Auto-Scan OCR + Upload Google Drive!</strong>';
     });
     document.getElementById('depSlipZone').addEventListener('click', () => document.getElementById('depSlipInput').click());
     document.getElementById('depSlipInput').addEventListener('change', e => loadImgFile(e.target.files[0], true));
+    document.getElementById('clearDepSlipBtn').addEventListener('click', e => {
+      e.stopPropagation(); pendingDepSlipBase64 = '';
+      document.getElementById('depSlipInput').value = '';
+      document.getElementById('depSlipPreview').classList.add('hidden');
+      document.getElementById('depScanStatus').classList.add('hidden');
+      document.getElementById('clearDepSlipBtn').classList.add('hidden');
+      document.getElementById('depSlipHint').innerHTML = '📷 ចុចទីនេះជ្រើសរូបស្លីប ABA / ACLEDA ឬចុច <strong>Ctrl+V</strong> ផាសរូប → <strong>Auto-Scan ព័ត៌មានស្វ័យប្រវត្តិ + រក្សាទុកលើ Google Drive!</strong>';
+    });
     document.addEventListener('paste', e => {
       const items = (e.clipboardData || e.originalEvent?.clipboardData)?.items || [];
       const isDepOpen = !document.getElementById('budgetPanel').classList.contains('hidden');
@@ -1053,61 +1247,75 @@
         bankRemark: document.getElementById('posBankRemark').value.trim(),
         abaRef: document.getElementById('posAbaRef').value.trim(),
         note: document.getElementById('posNote').value.trim(),
+        timestamp: document.getElementById('posDate').value.trim() || undefined,
         slipBase64: pendingSlipBase64
       });
       btn.disabled = false; btn.textContent = '✅ កត់ត្រាចំណាយ & Sync ទៅ Google Sheet';
       if (d.ok) {
-        ['posAmount','posRecipient','posBankRemark','posAbaRef','posNote'].forEach(id => document.getElementById(id).value = '');
+        ['posAmount','posRecipient','posBankRemark','posAbaRef','posNote','posDate'].forEach(id => document.getElementById(id).value = '');
         pendingSlipBase64 = '';
+        document.getElementById('posSlipInput').value = '';
         document.getElementById('slipPreviewImg').classList.add('hidden');
+        document.getElementById('expScanStatus').classList.add('hidden');
         document.getElementById('clearSlipBtn').classList.add('hidden');
         showToast(`✅ បានកត់ត្រា ${d.voucherNo} ទៅ Google Sheet រួចរាល់!`);
       } else if (d.error) showToast('❌ ' + d.error);
     });
 
-    // Submit Deposit / Budget (Full Google Sheet Col F + Cloud Persistence + Telegram Receipt!)
+    // Submit Deposit / Budget (Cumulative Multi-Deposit: NEVER Overwrites Previous Deposits!)
     document.getElementById('saveBudgetBtn').addEventListener('click', async () => {
       const amountUsd = parseFloat(document.getElementById('budgetAmount').value);
       if (isNaN(amountUsd) || amountUsd <= 0) { document.getElementById('budgetAmount').focus(); return; }
       const btn = document.getElementById('saveBudgetBtn');
       btn.disabled = true; btn.textContent = '⏳ កំពុងបញ្ចូលប្រាក់ & ផ្ញើ Telegram...';
       try {
+        // Always fetch the latest Cloud state FIRST so multiple deposits NEVER overwrite each other!
+        await cloudGetState();
         const mode = document.getElementById('budgetMode').value;
         const sender = document.getElementById('budgetSender').value.trim() || 'ម្ចាស់អាជីវកម្ម (Manual)';
+        const recipient = document.getElementById('budgetRecipient').value.trim() || 'VOEURN SEAKHUY (089 404 204)';
+        const bankName = document.getElementById('budgetBank').value || 'ABA Bank';
         const abaRef = document.getElementById('budgetRef').value.trim();
         const note = document.getElementById('budgetNote').value.trim() || (mode === 'set' ? 'កំណត់ថវិកាដើមខែ' : 'ដាក់ថវិកាបន្ថែម');
+        const customDate = document.getElementById('budgetDate').value.trim();
         const curDeps = JSON.parse(JSON.stringify((appState && appState.topups) || []));
         const curStart = Number((appState && appState.summary && appState.summary.startingBalance) || 0);
 
         if (mode === 'set') {
-          await cloudPost({ action: 'addDeposit', mode: 'set', amountUsd, sender, abaRef, note });
+          await cloudPost({ action: 'addDeposit', mode: 'set', amountUsd, sender, bankName, abaRef, note });
           await syncDepositsToSheetAndCloud(curDeps, amountUsd, false);
         } else {
           // 1. Trigger Apps Script addDeposit (uploads Drive slip + sends Telegram Deposit Receipt!)
           const d = await cloudPost({
-            action: 'addDeposit', mode: 'topup', amountUsd, sender, abaRef, note, slipBase64: pendingDepSlipBase64
+            action: 'addDeposit', mode: 'topup', amountUsd, sender, bankName, abaRef, note, slipBase64: pendingDepSlipBase64
           });
-          // 2. Build clean receipt entry & sync exact Col F/G to Google Sheet + Cloud monthMeta!
+          // 2. Append to existing deposits (cumulative: $150 + $2,000 + $3,000...) & sync 9 cols A..I to Google Sheet!
           const ym = selectedMonth.replace('-', '');
           let maxSeq = 0;
           const re = new RegExp('^DEP-' + ym + '-(\\d+)$');
           curDeps.forEach(x => { const m = String(x.receiptNo || x.id || '').match(re); if (m) maxSeq = Math.max(maxSeq, Number(m[1]) || 0); });
           const receiptNo = 'DEP-' + ym + '-' + String(maxSeq + 1).padStart(3, '0');
           const now = new Date();
-          const ts = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+          const ts = customDate || `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
           curDeps.push({
             id: receiptNo, receiptNo, timestamp: ts, monthKey: selectedMonth,
-            sender, bankName: 'ABA Bank', abaRef, note, amountUsd, slipUrl: (d && d.slipUrl) || ''
+            sender, recipient, bankName, abaRef, note, amountUsd, slipUrl: (d && d.slipUrl) || ''
           });
           await syncDepositsToSheetAndCloud(curDeps, curStart, false);
         }
         pendingDepSlipBase64 = '';
-        ['budgetAmount','budgetSender','budgetRef','budgetNote'].forEach(id => document.getElementById(id).value = '');
+        ['budgetAmount','budgetSender','budgetRecipient','budgetRef','budgetNote','budgetDate'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('depSlipInput').value = '';
         document.getElementById('depSlipPreview').classList.add('hidden');
-        document.getElementById('budgetPanel').classList.add('hidden');
-        showToast(`✅ បានបញ្ចូល +$${amountUsd.toFixed(2)} ទៅ Google Sheet & ផ្ញើរបាយការណ៍ចូល Telegram ជោគជ័យ!`);
+        document.getElementById('depScanStatus').classList.add('hidden');
+        document.getElementById('clearDepSlipBtn').classList.add('hidden');
+        document.getElementById('depSlipHint').innerHTML = '📷 ចុចទីនេះជ្រើសរូបស្លីប ABA / ACLEDA ឬចុច <strong>Ctrl+V</strong> ផាសរូប → <strong>Auto-Scan ព័ត៌មានស្វ័យប្រវត្តិ + រក្សាទុកលើ Google Drive!</strong>';
+        if (!document.getElementById('keepDepositOpen').checked) {
+          document.getElementById('budgetPanel').classList.add('hidden');
+        }
+        showToast(`✅ បានបូកបន្ថែម +$${amountUsd.toFixed(2)} (សរុប ${curDeps.length} សន្លឹក) ទៅ Google Sheet & ផ្ញើ Telegram ជោគជ័យ!`);
       } finally {
-        btn.disabled = false; btn.textContent = '💾 រក្សាទុកចូល Google Sheet';
+        btn.disabled = false; btn.textContent = '💾 បញ្ចូលប្រាក់ & Sync Google Sheet + Telegram';
       }
     });
 
