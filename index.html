@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ផ្ទះសំណាក់ និស្ស័យប៊ូទិក — Cloud POS (GitHub + Google Sheets)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Siemreap&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: rgba(20, 30, 52, 0.94);
+      --surface-2: rgba(15, 23, 42, 0.88);
+      --border: rgba(212, 175, 55, 0.28);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #d4af37;
+      --primary-fg: #0b1120;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --app-font: 'Khmer OS Siemreap', 'Siemreap', 'Kantumruy Pro', system-ui, sans-serif;
+    }
+    body.theme-emerald {
+      --bg: #052e2b; --surface: rgba(6, 78, 59, 0.9); --surface-2: rgba(4, 47, 46, 0.88);
+      --border: rgba(52, 211, 153, 0.3); --text: #ecfdf5; --muted: #a7f3d0; --primary: #10b981; --primary-fg: #022c22;
+    }
+    body.theme-ivory {
+      --bg: #f8f6f0; --surface: rgba(255, 255, 255, 0.96); --surface-2: rgba(248, 250, 252, 0.95);
+      --border: #e5dfd3; --text: #1c1917; --muted: #78716c; --primary: #b45309; --primary-fg: #ffffff;
+    }
+    body.theme-midnight {
+      --bg: #0f172a; --surface: rgba(30, 41, 59, 0.94); --surface-2: rgba(22, 32, 51, 0.92);
+      --border: #334155; --text: #f8fafc; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+    }
+    body.theme-rosewood {
+      --bg: #1f0e16; --surface: rgba(56, 20, 36, 0.92); --surface-2: rgba(38, 13, 24, 0.9);
+      --border: rgba(244, 114, 182, 0.3); --text: #fdf2f8; --muted: #fbcfe8; --primary: #e11d48; --primary-fg: #ffffff;
+    }
+    * { box-sizing: border-box; font-family: var(--app-font) !important; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-size: 13px; line-height: 1.55; min-height: 100vh; }
+    .container { max-width: 1260px; margin: 0 auto; padding: 14px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: 0 8px 28px rgba(0,0,0,0.18); }
+    .subcard { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 12px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .between { justify-content: space-between; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .grid-4 { grid-template-columns: 1fr; } .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    h1, h2, h3 { margin: 0; font-weight: 600; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .num { font-variant-numeric: tabular-nums; }
+    .kpi-val { font-size: 22px; font-weight: 700; margin-top: 4px; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; border: 1px solid var(--border); background: var(--surface-2); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    button, input, select { font-size: 13px; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 7px 11px; outline: none; }
+    input:focus, select:focus { border-color: var(--primary); }
+    button { cursor: pointer; transition: opacity .15s; }
+    button:hover { opacity: .88; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: var(--primary-fg); border-color: transparent; font-weight: 600; }
+    .btn-danger { background: var(--danger); color: #fff; border-color: transparent; font-weight: 600; }
+    .btn-success { background: var(--success); color: #fff; border-color: transparent; font-weight: 600; }
+    .btn-sm { padding: 4px 9px; font-size: 12px; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin: 14px 0; }
+    .tab-btn { white-space: nowrap; background: var(--surface); color: var(--muted); }
+    .tab-btn.active { background: var(--primary); color: var(--primary-fg); border-color: transparent; font-weight: 600; }
+    .hidden { display: none !important; }
+    .cat-btn { display: flex; align-items: center; gap: 8px; text-align: left; padding: 8px 10px; border-radius: 10px; font-size: 12px; background: var(--surface-2); border: 1px solid var(--border); }
+    .cat-btn.active { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+    .progress { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 8px; border: 1px solid var(--border); }
+    .progress > div { height: 100%; transition: width .3s ease; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 9px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 500; font-size: 12px; white-space: nowrap; }
+    .text-right { text-align: right; }
+    .drop-zone { border: 1.5px dashed var(--border); border-radius: 10px; padding: 12px; text-align: center; cursor: pointer; background: var(--surface-2); }
+    .drop-zone:hover { border-color: var(--primary); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.72); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 99; overflow-y: auto; }
+    .modal { max-width: 600px; width: 100%; max-height: 92vh; overflow-y: auto; }
+    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 120; background: var(--surface); border: 1px solid var(--primary); padding: 10px 16px; border-radius: 10px; font-size: 13px; box-shadow: 0 10px 25px rgba(0,0,0,.38); }
+    .voucher-sheet { background: #fff; color: #0f172a; border-radius: 10px; padding: 20px; border: 1px solid #cbd5e1; }
+    .voucher-sheet th, .voucher-sheet td { border-bottom: 1px solid #e2e8f0; color: #0f172a; }
+    .sig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; text-align: center; font-size: 12px; }
+    .sig-line { border-top: 1px dashed #64748b; margin-top: 42px; padding-top: 6px; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .card, .subcard { border: 1px solid #ccc !important; background: #fff !important; color: #000 !important; box-shadow: none !important; }
+      .modal-backdrop { position: static; background: #fff; padding: 0; }
+      .modal { max-width: 100%; max-height: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- CLOUD SETUP BANNER (Shown until connected) -->
+    <div id="cloudSetupCard" class="card no-print" style="margin-bottom: 12px; border-color: var(--primary);">
+      <div class="row between" style="margin-bottom: 8px;">
+        <div>
+          <h2 style="font-size: 16px;">☁️ ភ្ជាប់ Google Sheets Apps Script Cloud (ដំណើរការ ២៤/៧)</h2>
+          <div class="muted">បិទភ្ជាប់ Web App URL ពី Google Sheet → Extensions → Apps Script → Deploy → Web app (Anyone)</div>
+        </div>
+        <a href="https://docs.google.com/spreadsheets/d/1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c/edit" target="_blank" style="text-decoration:none;">
+          <button type="button" class="btn-sm">📊 បើក Google Sheet</button>
+        </a>
+      </div>
+      <div class="row">
+        <input id="cloudApiInput" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" style="flex:1; min-width: 260px;" />
+        <button id="connectCloudBtn" type="button" class="btn-primary">☁️ ភ្ជាប់ Cloud POS</button>
+      </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="card row between no-print" style="margin-bottom: 12px;">
+      <div>
+        <div class="row" style="gap: 8px;">
+          <h1 style="font-size: 20px;" id="bizTitle">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h1>
+          <span class="badge" id="monthStatusBadge"><span class="dot" style="background: var(--success);"></span><span>🟢 បញ្ជីកំពុងបើក</span></span>
+          <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
+        </div>
+        <div class="muted" style="margin-top: 4px;">
+          Cloud POS Edition · Google Sheets Database + Google Drive Slips · 24/7 គ្រប់ទីកន្លែង
+        </div>
+      </div>
+
+      <div class="row" style="gap: 6px;">
+        <select id="monthSelect"></select>
+        <a id="openSheetBtn" href="https://docs.google.com/spreadsheets/d/1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c/edit" target="_blank" style="text-decoration:none;"><button type="button" class="btn-sm">📊 Google Sheet</button></a>
+        <button type="button" class="btn-sm" id="syncNowBtn">🔄 Sync</button>
+        <button type="button" class="btn-sm" id="curToggleBtn">USD ($)</button>
+        <button type="button" class="btn-sm" id="themeBtn">🎨 Theme</button>
+        <button type="button" class="btn-sm btn-primary" id="openBudgetBtn">+ ដាក់ថវិកា</button>
+        <button type="button" class="btn-sm" id="resetZeroBtn" style="color: var(--danger);">🔄 Reset $0</button>
+      </div>
+    </header>
+
+    <!-- MANUAL DEPOSIT / BUDGET PANEL -->
+    <section id="budgetPanel" class="card hidden no-print" style="margin-bottom: 12px; border-color: var(--success);">
+      <div class="row between" style="margin-bottom: 10px;">
+        <h3 style="font-size: 15px;">💵 ដាក់ប្រាក់ចូល / កំណត់ថវិកាដើមខែ (Manual &amp; Cloud Sync)</h3>
+        <button type="button" class="btn-sm" id="closeBudgetBtn">✕ បិទ</button>
+      </div>
+      <div class="grid-3" style="margin-bottom: 10px;">
+        <div>
+          <label class="muted">ប្រភេទដាក់ប្រាក់</label>
+          <select id="budgetMode" style="width:100%; margin-top:4px;">
+            <option value="topup">➕ បន្ថែមប្រាក់ចូល (បង្កើតវិក្កយបត្រទទួល DEP)</option>
+            <option value="set">🎯 កំណត់សមតុល្យដើមខែ (Starting Balance)</option>
+          </select>
+        </div>
+        <div>
+          <label class="muted">ចំនួនទឹកប្រាក់ (USD)</label>
+          <input id="budgetAmount" type="number" step="0.01" placeholder="ឧ. 2000" style="width:100%; margin-top:4px;" />
+        </div>
+        <div>
+          <label class="muted">ទទួលពី (Funder / អ្នកដាក់)</label>
+          <input id="budgetSender" type="text" placeholder="ឧ. SAMANN TY ឬ ម្ចាស់ហាង" style="width:100%; margin-top:4px;" />
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom: 10px;">
+        <div>
+          <label class="muted">លេខយោង ABA/ACLEDA (បើមាន)</label>
+          <input id="budgetRef" type="text" placeholder="ឧ. 67593367816" style="width:100%; margin-top:4px;" />
+        </div>
+        <div>
+          <label class="muted">បរិយាយ / Remark</label>
+          <input id="budgetNote" type="text" placeholder="ឧ. ថវិកាដើមខែធ្នូ" style="width:100%; margin-top:4px;" />
+        </div>
+      </div>
+      <div id="depSlipZone" class="drop-zone" style="margin-bottom: 10px;">
+        <input id="depSlipInput" type="file" accept="image/*" class="hidden" />
+        <div id="depSlipHint" class="muted">📋 ចុចទីនេះដើម្បីជ្រើសរូប ABA / ACLEDA ឬចុច <strong>Ctrl+V</strong> ផាសរូប (រក្សាទុកស្វ័យប្រវត្តិលើ Google Drive!)</div>
+        <img id="depSlipPreview" class="hidden" style="max-height: 140px; border-radius: 8px; margin-top: 8px;" />
+      </div>
+      <div class="row between">
+        <div class="row">
+          <button type="button" class="btn-sm" data-set-pool="500">$500</button>
+          <button type="button" class="btn-sm" data-set-pool="1000">$1,000</button>
+          <button type="button" class="btn-sm" data-set-pool="2000">$2,000</button>
+        </div>
+        <button type="button" class="btn-success" id="saveBudgetBtn">💾 រក្សាទុកចូល Google Sheet</button>
+      </div>
+    </section>
+
+    <!-- 4 KPI CARDS -->
+    <section class="grid-4 no-print" style="margin-bottom: 12px;">
+      <div class="card">
+        <div class="muted">ថវិកាសរុបប្រចាំខែ (Pool)</div>
+        <div class="kpi-val num" id="kpiPool">$0.00</div>
+        <div class="muted" id="kpiPoolSub">ដើមខែ $0.00 + ដាក់ចូល $0.00</div>
+      </div>
+      <div class="card">
+        <div class="muted">ចំណាយសរុបខែនេះ</div>
+        <div class="kpi-val num" style="color: var(--danger);" id="kpiSpent">$0.00</div>
+        <div class="muted" id="kpiSpentSub">0 វិក្កយបត្រ · 0% នៃថវិកា</div>
+      </div>
+      <div class="card">
+        <div class="row between"><span class="muted">សមតុល្យនៅសល់</span><span id="kpiStatus" class="muted" style="font-weight:600;">សុវត្ថិភាព</span></div>
+        <div class="kpi-val num" style="color: var(--success);" id="kpiRemain">$0.00</div>
+        <div class="progress"><div id="kpiRemainBar" style="width:100%; background:var(--success);"></div></div>
+      </div>
+      <div class="card">
+        <div class="row between"><span class="muted">ព្យាករណ៍ចុងខែ</span><span class="muted" id="kpiDays">ថ្ងៃទី 1/31</span></div>
+        <div class="kpi-val num" id="kpiForecast">$0.00</div>
+        <div class="muted" id="kpiBurn">មធ្យម $0.00/ថ្ងៃ</div>
+      </div>
+    </section>
+
+    <!-- TABS -->
+    <nav class="tabs no-print">
+      <button type="button" class="tab-btn active" data-tab="pos">🧾 កត់ត្រាចំណាយ (Cloud POS)</button>
+      <button type="button" class="tab-btn" data-tab="ledger">📑 បញ្ជីចំណូល-ចំណាយ &amp; វិក្កយបត្រ</button>
+      <button type="button" class="tab-btn" data-tab="statement">🖨️ របាយការណ៍បិទបញ្ជីប្រចាំខែ (A4)</button>
+      <button type="button" class="tab-btn" data-tab="settings">⚙️ ការកំណត់ Cloud &amp; Theme</button>
+    </nav>
+
+    <!-- TAB 1: CLOUD POS ENTRY -->
+    <section id="tab-pos" class="tab-panel grid-2 no-print">
+      <div class="card">
+        <div class="row between" style="margin-bottom: 10px;">
+          <h2 style="font-size: 16px;">🧾 កត់ត្រាចំណាយថ្មី (Sync ទៅ Google Sheet ភ្លាមៗ)</h2>
+          <span class="muted">នៅសល់ក្រោយកាត់៖ <strong id="posAfter" class="num">$0.00</strong></span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 10px;">
+          <div>
+            <label class="muted">ចំនួនទឹកប្រាក់ចំណាយ (USD) *</label>
+            <input id="posAmount" type="number" step="0.01" placeholder="ឧ. 15.50" style="width:100%; margin-top:4px; font-size:16px; font-weight:700;" />
+            <div class="muted" id="posKhrHint" style="margin-top:3px;">≈ 0 ៛</div>
+          </div>
+          <div>
+            <label class="muted">ធនាគារ / វិធីទូទាត់</label>
+            <select id="posBank" style="width:100%; margin-top:4px;">
+              <option value="ABA Bank">ABA Bank</option>
+              <option value="ACLEDA Bank">ACLEDA Bank</option>
+              <option value="Cash (សាច់ប្រាក់)">Cash (សាច់ប្រាក់)</option>
+              <option value="Wing / KHQR">Wing / KHQR</option>
+            </select>
+            <div class="row" style="margin-top:6px; gap:4px;">
+              <button type="button" class="btn-sm" data-amt="5">$5</button>
+              <button type="button" class="btn-sm" data-amt="10">$10</button>
+              <button type="button" class="btn-sm" data-amt="20">$20</button>
+              <button type="button" class="btn-sm" data-amt="50">$50</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <label class="muted">ប្រភេទចំណាយ (១០ ប្រភេទស្តង់ដារផ្ទះសំណាក់)</label>
+          <div id="catGrid" class="grid-3" style="margin-top: 6px;"></div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 10px;">
+          <div>
+            <label class="muted">អ្នកផ្ញើ / អ្នកចំណាយ (Sender)</label>
+            <input id="posFrom" type="text" placeholder="ឧ. VOEURN SEAKHUY" style="width:100%; margin-top:4px;" />
+          </div>
+          <div>
+            <label class="muted">ផ្ញើទៅឈ្មោះ (Recipient)</label>
+            <input id="posRecipient" type="text" placeholder="ឧ. ហាងលក់សម្ភារៈ" style="width:100%; margin-top:4px;" />
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 10px;">
+          <div>
+            <label class="muted">Remark ក្នុងស្លីបធនាគារ</label>
+            <input id="posBankRemark" type="text" placeholder="ឧ. ទិញសាប៊ូបន្ទប់" style="width:100%; margin-top:4px;" />
+          </div>
+          <div>
+            <label class="muted">លេខយោង ABA / ACLEDA Ref</label>
+            <input id="posAbaRef" type="text" placeholder="ឧ. 67593367816" style="width:100%; margin-top:4px;" />
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <label class="muted">បរិយាយស្តង់ដារ (សម្រាប់របាយការណ៍ចុងខែ)</label>
+          <input id="posNote" type="text" placeholder="ឧ. ទិញទឹកសុទ្ធ Hi-Tech ១០ កេស" style="width:100%; margin-top:4px;" />
+        </div>
+
+        <div id="slipDropZone" class="drop-zone" style="margin-bottom: 12px;">
+          <input id="posSlipInput" type="file" accept="image/*" class="hidden" />
+          <div id="slipDropHint" class="muted">📋 ចុចទីនេះរួច <strong>Ctrl+V</strong> ដើម្បីផាសរូបវិក្កយបត្រភ្លាមៗ (Upload ទៅ Google Drive ស្វ័យប្រវត្តិ!)</div>
+          <img id="slipPreviewImg" class="hidden" style="max-height: 160px; border-radius: 8px; margin-top: 8px;" />
+          <div><button type="button" id="clearSlipBtn" class="btn-sm hidden" style="margin-top:6px; color:var(--danger);">✕ ដករូបចេញ</button></div>
+        </div>
+
+        <button type="button" id="posSubmitBtn" class="btn-primary" style="width:100%; padding: 11px; font-size: 14px;">✅ កត់ត្រាចំណាយ &amp; Sync ទៅ Google Sheet</button>
+      </div>
+
+      <div class="card">
+        <div class="row between" style="margin-bottom: 12px;">
+          <h2 style="font-size: 16px;">📊 សង្ខេបចំណាយតាមប្រភេទ</h2>
+          <strong class="num" id="catTotalText">$0.00</strong>
+        </div>
+        <div id="catBars" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LEDGER -->
+    <section id="tab-ledger" class="tab-panel hidden no-print" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="card">
+        <div class="row between" style="margin-bottom: 10px;">
+          <h2 style="font-size: 16px;">💵 តារាងវិក្កយបត្រទទួលប្រាក់ចូល (Deposits / Top-Ups)</h2>
+          <span class="badge" id="depositTotalBadge">+$0.00 (0 សន្លឹក)</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>លេខវិក្កយបត្រ</th><th>កាលបរិច្ឆេទ</th><th>ទទួលពី</th><th>ធនាគារ &amp; Ref</th><th>បរិយាយ</th><th class="text-right">ទឹកប្រាក់ចូល</th><th class="text-right">សកម្មភាព</th></tr>
+            </thead>
+            <tbody id="depositsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row between" style="margin-bottom: 10px;">
+          <h2 style="font-size: 16px;">📑 បញ្ជីវិក្កយបត្រចំណាយលម្អិត</h2>
+          <div class="row">
+            <input id="searchInput" type="text" placeholder="🔍 ស្វែងរកវិក្កយបត្រ / ឈ្មោះ / Remark..." style="min-width:220px;" />
+            <button type="button" class="btn-sm" id="exportCsvBtn">⬇️ Export CSV</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>លេខវិក្កយបត្រ</th><th>កាលបរិច្ឆេទ</th><th>អ្នកផ្ញើ → អ្នកទទួល</th><th>ធនាគារ &amp; Remark</th><th>ប្រភេទ &amp; បរិយាយ</th><th class="text-right">ចំណាយ</th><th class="text-right">សល់</th><th class="text-right">សកម្មភាព</th></tr>
+            </thead>
+            <tbody id="ledgerTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MONTH-END CLOSING STATEMENT -->
+    <section id="tab-statement" class="tab-panel hidden">
+      <div class="card no-print" style="margin-bottom: 12px;">
+        <div class="row between">
+          <div class="row" id="closeControls">
+            <input id="closeByInput" type="text" placeholder="អ្នកអនុម័ត (ឧ. VOEURN SEAKHUY)" value="VOEURN SEAKHUY" />
+            <input id="closeNoteInput" type="text" placeholder="កំណត់ចំណាំបិទបញ្ជី..." />
+            <button type="button" class="btn-danger" id="closeMonthBtn">🔒 បិទបញ្ជីប្រចាំខែ</button>
+          </div>
+          <button type="button" class="btn-success hidden" id="reopenMonthBtn">🔓 បើកបញ្ជីខែនេះឡើងវិញ</button>
+          <button type="button" class="btn-primary" onclick="window.print()">🖨️ បោះពុម្ពរបាយការណ៍ (A4)</button>
+        </div>
+      </div>
+      <div id="printableStatement" class="voucher-sheet"></div>
+    </section>
+
+    <!-- TAB 4: CLOUD SETTINGS & THEME -->
+    <section id="tab-settings" class="tab-panel hidden grid-2 no-print">
+      <div class="card">
+        <h2 style="font-size: 16px; margin-bottom: 12px;">☁️ ការកំណត់ Google Cloud &amp; Telegram</h2>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <label class="muted">Google Apps Script Web App URL</label>
+            <input id="cfgCloudUrl" type="url" style="width:100%; margin-top:4px;" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="muted">ឈ្មោះអាជីវកម្ម</label>
+              <input id="cfgBizName" type="text" style="width:100%; margin-top:4px;" />
+            </div>
+            <div>
+              <label class="muted">អត្រាប្ដូរប្រាក់ (៛ / $)</label>
+              <input id="cfgRate" type="number" style="width:100%; margin-top:4px;" value="4000" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="muted">Telegram Group Chat ID</label>
+              <input id="cfgChatId" type="text" style="width:100%; margin-top:4px;" value="-1002818404012" />
+            </div>
+            <div>
+              <label class="muted">Telegram Bot Token (ទុកក្នុង Apps Script សុវត្ថិភាព)</label>
+              <input id="cfgBotToken" type="password" style="width:100%; margin-top:4px;" placeholder="វាយថ្មីបើចង់ប្ដូរ" />
+            </div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn-primary" id="saveSettingsBtn">💾 រក្សាទុកការកំណត់ Cloud</button>
+            <button type="button" class="btn-sm" id="testTgBtn">📨 សាកល្បងផ្ញើ Telegram ពី Cloud</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size: 16px; margin-bottom: 12px;">🎨 រចនាប័ទ្ម Boutique Theme &amp; ប្រភេទចំណាយ</h2>
+        <div class="row" style="margin-bottom: 12px;">
+          <button type="button" class="btn-sm" data-theme-pick="royal_gold" data-accent="#d4af37">👑 Royal Gold</button>
+          <button type="button" class="btn-sm" data-theme-pick="emerald" data-accent="#10b981">🌿 Emerald</button>
+          <button type="button" class="btn-sm" data-theme-pick="ivory" data-accent="#b45309">🏛️ Ivory</button>
+          <button type="button" class="btn-sm" data-theme-pick="midnight" data-accent="#3b82f6">🌌 Midnight</button>
+          <button type="button" class="btn-sm" data-theme-pick="rosewood" data-accent="#e11d48">🌹 Rosewood</button>
+        </div>
+        <div class="grid-2" style="margin-bottom: 14px;">
+          <div>
+            <label class="muted">ហ្វុនអក្សរ (Font)</label>
+            <select id="cfgFontPref" style="width:100%; margin-top:4px;">
+              <option value="Khmer OS Siemreap">Khmer OS Siemreap (ស្តង់ដារ)</option>
+              <option value="Kantumruy Pro">Kantumruy Pro (ដូច Google Sheet)</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted">ពណ៌ប៊ូតុង (Accent)</label>
+            <input id="cfgAccentColor" type="color" value="#d4af37" style="width:100%; height:36px; margin-top:4px;" />
+          </div>
+        </div>
+        <div class="subcard">
+          <div class="muted" style="margin-bottom:6px;">➕ បន្ថែមប្រភេទចំណាយផ្ទាល់ខ្លួន</div>
+          <div class="row">
+            <input id="newCatInput" type="text" placeholder="ឧ. ថ្លៃបង់ពន្ធ / សន្តិសុខ" style="flex:1;" />
+            <button type="button" class="btn-primary btn-sm" id="addCatBtn">+ បន្ថែម</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- EDIT MODAL -->
+  <div id="editModal" class="modal-backdrop hidden no-print">
+    <div class="card modal">
+      <div class="row between" style="margin-bottom: 10px;">
+        <h3>✏️ កែសម្រួលវិក្កយបត្រ <span id="editVoucherTitle"></span></h3>
+        <button type="button" class="btn-sm" id="closeEditBtn">✕</button>
+      </div>
+      <input type="hidden" id="editId" />
+      <div class="grid-2" style="margin-bottom: 8px;">
+        <div><label class="muted">ចំណាយ (USD)</label><input id="editAmt" type="number" step="0.01" style="width:100%; margin-top:4px;" /></div>
+        <div><label class="muted">ប្រភេទចំណាយ</label><select id="editCat" style="width:100%; margin-top:4px;"></select></div>
+      </div>
+      <div class="grid-2" style="margin-bottom: 8px;">
+        <div><label class="muted">អ្នកផ្ញើ</label><input id="editFrom" type="text" style="width:100%; margin-top:4px;" /></div>
+        <div><label class="muted">អ្នកទទួល</label><input id="editTo" type="text" style="width:100%; margin-top:4px;" /></div>
+      </div>
+      <div class="grid-2" style="margin-bottom: 8px;">
+        <div><label class="muted">ធនាគារ</label><input id="editBank" type="text" style="width:100%; margin-top:4px;" /></div>
+        <div><label class="muted">Remark ធនាគារ</label><input id="editBankRemark" type="text" style="width:100%; margin-top:4px;" /></div>
+      </div>
+      <div style="margin-bottom: 12px;"><label class="muted">បរិយាយស្តង់ដារ</label><input id="editNote" type="text" style="width:100%; margin-top:4px;" /></div>
+      <button type="button" class="btn-primary" id="saveEditBtn" style="width:100%;">💾 រក្សាទុកការកែសម្រួល</button>
+    </div>
+  </div>
+
+  <!-- VOUCHER PRINT MODAL -->
+  <div id="voucherModal" class="modal-backdrop hidden">
+    <div class="card modal">
+      <div class="row between no-print" style="margin-bottom: 10px;">
+        <h3>🧾 វិក្កយបត្រផ្លូវការ</h3>
+        <div class="row">
+          <button type="button" class="btn-primary btn-sm" onclick="window.print()">🖨️ បោះពុម្ព</button>
+          <button type="button" class="btn-sm" id="closeVoucherBtn">✕ បិទ</button>
+        </div>
+      </div>
+      <div id="voucherModalContent" class="voucher-sheet"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // ប្រសិនបើដាក់លើ GitHub Pages អ្នកអាចបិទភ្ជាប់ Web App URL ត្រង់នេះដើម្បីឱ្យបុគ្គលិកបើកភ្លាមភ្ជាប់ភ្លាម!
+    const DEFAULT_CLOUD_API_URL = '';
+
+    const CAT_COLORS = {
+      food_kitchen: '#38bdf8', drinks_minibar: '#06b6d4', room_cleaning: '#a78bfa',
+      laundry: '#818cf8', delivery: '#fbbf24', maintenance: '#fb7185',
+      utilities_it: '#f97316', staff_payroll: '#34d399', marketing_print: '#ec4899', furniture_other: '#94a3b8'
+    };
+
+    const urlParamApi = new URLSearchParams(location.search).get('api') || '';
+    let cloudApiUrl = urlParamApi || localStorage.getItem('nissay_cloud_api_url') || DEFAULT_CLOUD_API_URL;
+    if (urlParamApi) localStorage.setItem('nissay_cloud_api_url', urlParamApi);
+
+    let appState = null;
+    let selectedMonth = new Date().toISOString().slice(0, 7);
+    let selectedCategory = 'food_kitchen';
+    let currency = 'USD';
+    let pendingSlipBase64 = '';
+    let pendingDepSlipBase64 = '';
+
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const fmtUsd = n => '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtKhr = n => Math.round(Number(n || 0) * ((appState && appState.config.exchangeRate) || 4000)).toLocaleString('en-US') + ' ៛';
+    const fmt = n => currency === 'USD' ? fmtUsd(n) : fmtKhr(n);
+    const getCatLabel = id => (appState && appState.categories.find(c => c.id === id)?.label) || id;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => t.classList.add('hidden'), 3600);
+    }
+
+    function setCloudStatus(ok, text) {
+      document.getElementById('cloudDot').style.background = ok ? 'var(--success)' : 'var(--warning)';
+      document.getElementById('cloudStatusText').textContent = text;
+    }
+
+    async function cloudGetState() {
+      if (!cloudApiUrl) {
+        document.getElementById('cloudSetupCard').classList.remove('hidden');
+        setCloudStatus(false, 'មិនទាន់ដាក់ Apps Script URL');
+        return;
+      }
+      try {
+        setCloudStatus(true, 'កំពុង Sync ពី Google Sheet...');
+        const res = await fetch(`${cloudApiUrl}?action=state&month=${encodeURIComponent(selectedMonth)}`);
+        const d = await res.json();
+        if (!d.ok) throw new Error(d.error || 'Sync failed');
+        appState = d;
+        document.getElementById('cloudSetupCard').classList.add('hidden');
+        setCloudStatus(true, 'Cloud Synced (Google Sheet)');
+        renderAll();
+      } catch (err) {
+        setCloudStatus(false, 'មិនអាចភ្ជាប់ Cloud បាន');
+        showToast('❌ មិនអាចភ្ជាប់ Apps Script៖ ' + err.message);
+      }
+    }
+
+    async function cloudPost(payload) {
+      if (!cloudApiUrl) { showToast('សូមដាក់ Apps Script Web App URL ជាមុនសិន!'); return { ok: false }; }
+      try {
+        setCloudStatus(true, 'កំពុងរក្សាទុកលើ Cloud...');
+        // text/plain avoids CORS preflight OPTIONS in Google Apps Script Web Apps
+        const res = await fetch(cloudApiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ monthKey: selectedMonth, ...payload })
+        });
+        const d = await res.json();
+        if (d.ok && d.state) {
+          appState = d.state;
+          renderAll();
+        }
+        setCloudStatus(true, 'Cloud Synced (Google Sheet)');
+        return d;
+      } catch (err) {
+        setCloudStatus(false, 'មានបញ្ហាការតភ្ជាប់');
+        showToast('❌ កំហុស Cloud៖ ' + err.message);
+        return { ok: false, error: err.message };
+      }
+    }
+
+    function applyTheme(cfg) {
+      const preset = cfg.themePreset || 'royal_gold';
+      document.body.classList.remove('theme-emerald', 'theme-ivory', 'theme-midnight', 'theme-rosewood');
+      if (preset !== 'royal_gold') document.body.classList.add('theme-' + preset);
+      if (cfg.accentColor) document.documentElement.style.setProperty('--primary', cfg.accentColor);
+      const fontName = cfg.fontPreference || 'Khmer OS Siemreap';
+      const stack = fontName === 'Kantumruy Pro'
+        ? "'Kantumruy Pro', 'Khmer OS Siemreap', sans-serif"
+        : "'Khmer OS Siemreap', 'Siemreap', 'Kantumruy Pro', sans-serif";
+      document.documentElement.style.setProperty('--app-font', stack);
+      document.getElementById('cfgAccentColor').value = cfg.accentColor || '#d4af37';
+      document.getElementById('cfgFontPref').value = fontName;
+    }
+
+    function renderAll() {
+      if (!appState) return;
+      const { config, summary, transactions, topups, months } = appState;
+      applyTheme(config);
+
+      document.getElementById('bizTitle').textContent = config.businessName;
+      if (config.spreadsheetUrl) document.getElementById('openSheetBtn').href = config.spreadsheetUrl;
+
+      const ms = document.getElementById('monthSelect');
+      ms.innerHTML = months.map(m => `<option value="${m}" ${m === selectedMonth ? 'selected' : ''}>ខែ ${m}</option>`).join('');
+
+      const isClosed = summary.status === 'closed';
+      document.getElementById('monthStatusBadge').innerHTML = isClosed
+        ? `<span class="dot" style="background:var(--danger);"></span><span>🔒 បានបិទបញ្ជី</span>`
+        : `<span class="dot" style="background:var(--success);"></span><span>🟢 បញ្ជីកំពុងបើក</span>`;
+
+      document.getElementById('kpiPool').textContent = fmt(summary.totalPool);
+      document.getElementById('kpiPoolSub').textContent = `ដើមខែ ${fmt(summary.startingBalance)} + ដាក់ចូល ${fmt(summary.topupsTotal)}`;
+      document.getElementById('kpiSpent').textContent = '-' + fmt(summary.totalSpent);
+      const pctSpent = summary.totalPool > 0 ? Math.round((summary.totalSpent / summary.totalPool) * 100) : 0;
+      document.getElementById('kpiSpentSub').textContent = `${summary.txCount} វិក្កយបត្រ · ${pctSpent}% នៃថវិកា`;
+
+      const remainEl = document.getElementById('kpiRemain');
+      const bar = document.getElementById('kpiRemainBar');
+      const stEl = document.getElementById('kpiStatus');
+      remainEl.textContent = fmt(summary.remaining);
+      const pctRem = summary.totalPool > 0 ? Math.max(0, Math.min(100, (summary.remaining / summary.totalPool) * 100)) : 100;
+      if (summary.remaining < 0) {
+        remainEl.style.color = 'var(--danger)'; bar.style.background = 'var(--danger)'; bar.style.width = '100%';
+        stEl.textContent = 'លើសថវិកា!'; stEl.style.color = 'var(--danger)';
+      } else if (summary.lowAlert) {
+        remainEl.style.color = 'var(--warning)'; bar.style.background = 'var(--warning)'; bar.style.width = Math.max(5, pctRem) + '%';
+        stEl.textContent = 'សមតុល្យទាប'; stEl.style.color = 'var(--warning)';
+      } else {
+        remainEl.style.color = 'var(--success)'; bar.style.background = 'var(--success)'; bar.style.width = pctRem + '%';
+        stEl.textContent = 'សុវត្ថិភាព'; stEl.style.color = 'var(--success)';
+      }
+
+      document.getElementById('kpiDays').textContent = `ថ្ងៃទី ${summary.elapsedDays}/${summary.daysInMonth}`;
+      document.getElementById('kpiForecast').textContent = fmt(summary.projectedEnd);
+      document.getElementById('kpiBurn').textContent = `មធ្យម ${fmt(summary.dailyBurn)}/ថ្ងៃ · ទ្រាំបាន ~${summary.runwayDays} ថ្ងៃ`;
+
+      document.getElementById('closeControls').classList.toggle('hidden', isClosed);
+      document.getElementById('reopenMonthBtn').classList.toggle('hidden', !isClosed);
+
+      document.getElementById('cfgCloudUrl').value = cloudApiUrl;
+      document.getElementById('cfgBizName').value = config.businessName || '';
+      document.getElementById('cfgRate').value = config.exchangeRate || 4000;
+      document.getElementById('cfgChatId').value = config.chatId || '';
+
+      renderCategoryGrid();
+      updatePosPreview();
+      renderCatBars(summary, transactions);
+      renderDeposits(topups || []);
+      renderLedger(summary, transactions || []);
+      renderStatement(config, summary, transactions || [], topups || []);
+    }
+
+    function renderCategoryGrid() {
+      const grid = document.getElementById('catGrid');
+      grid.innerHTML = appState.categories.map(c => `
+        <button type="button" class="cat-btn ${c.id === selectedCategory ? 'active' : ''}" data-cat="${c.id}">
+          <span class="dot" style="background:${CAT_COLORS[c.id] || '#94a3b8'};"></span>
+          <span>${esc(c.label)}</span>
+        </button>`).join('');
+      grid.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => {
+        selectedCategory = b.dataset.cat; renderCategoryGrid();
+      }));
+    }
+
+    function updatePosPreview() {
+      if (!appState) return;
+      const amt = parseFloat(document.getElementById('posAmount').value) || 0;
+      document.getElementById('posKhrHint').textContent = '≈ ' + fmtKhr(amt);
+      const after = appState.summary.remaining - amt;
+      const el = document.getElementById('posAfter');
+      el.textContent = fmt(after);
+      el.style.color = after < 0 ? 'var(--danger)' : 'var(--success)';
+    }
+
+    function renderCatBars(summary, transactions) {
+      document.getElementById('catTotalText').textContent = fmt(summary.totalSpent);
+      const totals = appState.categories.map(c => ({
+        ...c, sum: transactions.filter(t => t.category === c.id).reduce((a, b) => a + Number(b.amountUsd), 0)
+      })).sort((a, b) => b.sum - a.sum);
+      document.getElementById('catBars').innerHTML = totals.map(c => {
+        const pct = summary.totalSpent > 0 ? (c.sum / summary.totalSpent) * 100 : 0;
+        return `<div><div class="row between" style="font-size:12px; margin-bottom:3px;"><span>${esc(c.label)}</span><span class="muted num">${fmt(c.sum)} (${pct.toFixed(0)}%)</span></div><div class="progress" style="margin-top:0;"><div style="width:${pct}%; background:${CAT_COLORS[c.id] || '#94a3b8'};"></div></div></div>`;
+      }).join('');
+    }
+
+    function renderDeposits(topups) {
+      const total = topups.reduce((s, x) => s + Number(x.amountUsd || 0), 0);
+      document.getElementById('depositTotalBadge').textContent = `+${fmt(total)} (${topups.length} សន្លឹក)`;
+      const tbody = document.getElementById('depositsTbody');
+      if (!topups.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="muted" style="text-align:center; padding:16px;">មិនទាន់មានប្រាក់ដាក់ចូលបន្ថែមទេ</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = [...topups].reverse().map(tp => `
+        <tr>
+          <td><strong>${esc(tp.receiptNo)}</strong></td>
+          <td class="muted">${esc(tp.timestamp)}</td>
+          <td><strong>${esc(tp.sender || '-')}</strong></td>
+          <td>${esc(tp.bankName)}${tp.abaRef ? `<div class="muted">Ref: ${esc(tp.abaRef)}</div>` : ''}</td>
+          <td>${esc(tp.note || '-')}${tp.slipUrl ? `<div><a href="${esc(tp.slipUrl)}" target="_blank" style="color:var(--primary);">📎 មើលរូប Slip (Drive)</a></div>` : ''}</td>
+          <td class="text-right num" style="color:var(--success); font-weight:700;">+${fmt(tp.amountUsd)}</td>
+          <td class="text-right">
+            <button type="button" class="btn-sm" data-dep-print="${esc(tp.id)}">🧾</button>
+            <button type="button" class="btn-sm" data-dep-del="${esc(tp.id)}" style="color:var(--danger);">🗑️</button>
+          </td>
+        </tr>`).join('');
+
+      tbody.querySelectorAll('[data-dep-print]').forEach(btn => btn.addEventListener('click', () => {
+        const tp = topups.find(x => x.id === btn.dataset.depPrint);
+        if (!tp) return;
+        document.getElementById('voucherModalContent').innerHTML = `
+          <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:12px;">
+            <div style="font-size:18px; font-weight:700;">${esc(appState.config.businessName)}</div>
+            <div style="font-size:14px; font-weight:600; color:#16a34a;">វិក្កយបត្រទទួលប្រាក់ផ្លូវការ (OFFICIAL DEPOSIT RECEIPT)</div>
+            <div style="font-size:12px; color:#475569;">លេខ៖ <strong>${esc(tp.receiptNo)}</strong> · កាលបរិច្ឆេទ៖ ${esc(tp.timestamp)}</div>
+          </div>
+          <table>
+            <tr><td style="width:38%; color:#475569;">ទទួលប្រាក់ពី</td><td><strong>${esc(tp.sender || '-')}</strong></td></tr>
+            <tr><td style="color:#475569;">ចូលគណនីម្ចាស់</td><td><strong>VOEURN SEAKHUY (089 404 204)</strong></td></tr>
+            <tr><td style="color:#475569;">ធនាគារ &amp; Ref</td><td>${esc(tp.bankName)} ${tp.abaRef ? '(' + esc(tp.abaRef) + ')' : ''}</td></tr>
+            <tr><td style="color:#475569;">បរិយាយ</td><td>${esc(tp.note || '-')}</td></tr>
+            <tr><td style="color:#475569;">ចំនួនទឹកប្រាក់ទទួល</td><td style="font-size:16px; font-weight:700; color:#16a34a;">+${fmtUsd(tp.amountUsd)} (${fmtKhr(tp.amountUsd)})</td></tr>
+          </table>
+          <div class="sig-grid">
+            <div><div>អ្នកប្រគល់ប្រាក់</div><div class="sig-line">${esc(tp.sender || 'ហត្ថលេខា')}</div></div>
+            <div><div>គណនេយ្យករ</div><div class="sig-line">ហត្ថលេខា</div></div>
+            <div><div>អ្នកទទួលប្រាក់</div><div class="sig-line">VOEURN SEAKHUY</div></div>
+          </div>`;
+        document.getElementById('voucherModal').classList.remove('hidden');
+      }));
+
+      tbody.querySelectorAll('[data-dep-del]').forEach(btn => btn.addEventListener('click', async () => {
+        if (!confirm('តើអ្នកពិតជាចង់លុបវិក្កយបត្រទទួលប្រាក់នេះមែនទេ?')) return;
+        const d = await cloudPost({ action: 'deleteDeposit', id: btn.dataset.depDel });
+        if (d.ok) showToast('✅ បានលុបវិក្កយបត្រទទួលប្រាក់រួចរាល់!');
+      }));
+    }
+
+    function renderLedger(summary, transactions) {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase();
+      let run = summary.totalPool;
+      const rows = transactions.map(t => { run -= Number(t.amountUsd); return { ...t, balAfter: run }; }).reverse().filter(t => {
+        if (!q) return true;
+        return `${t.voucherNo} ${t.note} ${t.fromName} ${t.recipientName} ${t.bankRemark} ${t.categoryLabel}`.toLowerCase().includes(q);
+      });
+
+      const tbody = document.getElementById('ledgerTbody');
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="muted" style="text-align:center; padding:22px;">មិនទាន់មានវិក្កយបត្រចំណាយទេ</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(t => `
+        <tr>
+          <td><strong>${esc(t.voucherNo)}</strong><div class="muted">${esc(t.source)}</div></td>
+          <td class="muted">${esc(t.timestamp)}</td>
+          <td><strong>${esc(t.fromName || '-')}</strong>${t.recipientName ? `<div class="muted">→ ${esc(t.recipientName)}</div>` : ''}</td>
+          <td>${esc(t.bankName)}${t.bankRemark ? `<div class="muted">💬 ${esc(t.bankRemark)}</div>` : ''}${t.abaRef ? `<div class="muted">Ref: ${esc(t.abaRef)}</div>` : ''}</td>
+          <td>
+            <div><span class="dot" style="background:${CAT_COLORS[t.category] || '#94a3b8'}; margin-right:5px;"></span><span class="muted">${esc(t.categoryLabel || getCatLabel(t.category))}</span></div>
+            <div>${esc(t.note)}</div>
+            ${t.slipUrl ? `<div><a href="${esc(t.slipUrl)}" target="_blank" style="color:var(--primary);">📎 មើលរូប Slip (Drive)</a></div>` : ''}
+          </td>
+          <td class="text-right num" style="color:var(--danger); font-weight:700;">-${fmt(t.amountUsd)}</td>
+          <td class="text-right num">${fmt(t.balAfter)}</td>
+          <td class="text-right" style="white-space:nowrap;">
+            <button type="button" class="btn-sm" data-voucher="${esc(t.id)}">🧾</button>
+            <button type="button" class="btn-sm" data-edit="${esc(t.id)}">✏️</button>
+            <button type="button" class="btn-sm" data-del="${esc(t.id)}" style="color:var(--danger);">🗑️</button>
+          </td>
+        </tr>`).join('');
+
+      tbody.querySelectorAll('[data-voucher]').forEach(btn => btn.addEventListener('click', () => {
+        const tx = rows.find(x => x.id === btn.dataset.voucher);
+        if (!tx) return;
+        document.getElementById('voucherModalContent').innerHTML = `
+          <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:12px;">
+            <div style="font-size:18px; font-weight:700;">${esc(appState.config.businessName)}</div>
+            <div style="font-size:14px; font-weight:600;">ប័ណ្ណចំណាយផ្លូវការ (OFFICIAL EXPENSE VOUCHER)</div>
+            <div style="font-size:12px; color:#475569;">លេខ៖ <strong>${esc(tx.voucherNo)}</strong> · កាលបរិច្ឆេទ៖ ${esc(tx.timestamp)}</div>
+          </div>
+          <table>
+            <tr><td style="width:38%; color:#475569;">ប្រភេទចំណាយ</td><td><strong>${esc(tx.categoryLabel || getCatLabel(tx.category))}</strong></td></tr>
+            <tr><td style="color:#475569;">បរិយាយស្តង់ដារ</td><td><strong>${esc(tx.note)}</strong></td></tr>
+            <tr><td style="color:#475569;">អ្នកផ្ញើ / អ្នកចំណាយ</td><td>${esc(tx.fromName || '-')}</td></tr>
+            <tr><td style="color:#475569;">ផ្ញើទៅឈ្មោះ</td><td>${esc(tx.recipientName || '-')}</td></tr>
+            <tr><td style="color:#475569;">ធនាគារ &amp; លេខយោង</td><td>${esc(tx.bankName)} ${tx.abaRef ? '(' + esc(tx.abaRef) + ')' : ''}</td></tr>
+            <tr><td style="color:#475569;">Remark ធនាគារ</td><td>${esc(tx.bankRemark || '-')}</td></tr>
+            <tr><td style="color:#475569;">ចំនួនទឹកប្រាក់ដកចំណាយ</td><td style="font-size:16px; font-weight:700; color:#dc2626;">-${fmtUsd(tx.amountUsd)} (${fmtKhr(tx.amountUsd)})</td></tr>
+            <tr><td style="color:#475569;">សមតុល្យសល់ក្រោយកាត់</td><td style="font-weight:700; color:#16a34a;">${fmtUsd(tx.balAfter)} (${fmtKhr(tx.balAfter)})</td></tr>
+          </table>
+          <div class="sig-grid">
+            <div><div>អ្នកចំណាយ</div><div class="sig-line">${esc(tx.fromName || 'ហត្ថលេខា')}</div></div>
+            <div><div>គណនេយ្យករ</div><div class="sig-line">ហត្ថលេខា</div></div>
+            <div><div>អនុម័តដោយ (ថៅកែ)</div><div class="sig-line">VOEURN SEAKHUY</div></div>
+          </div>`;
+        document.getElementById('voucherModal').classList.remove('hidden');
+      }));
+
+      tbody.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', () => {
+        const tx = transactions.find(x => x.id === btn.dataset.edit);
+        if (!tx) return;
+        document.getElementById('editId').value = tx.id;
+        document.getElementById('editVoucherTitle').textContent = tx.voucherNo;
+        document.getElementById('editAmt').value = tx.amountUsd;
+        document.getElementById('editFrom').value = tx.fromName || '';
+        document.getElementById('editTo').value = tx.recipientName || '';
+        document.getElementById('editBank').value = tx.bankName || '';
+        document.getElementById('editBankRemark').value = tx.bankRemark || '';
+        document.getElementById('editNote').value = tx.note || '';
+        document.getElementById('editCat').innerHTML = appState.categories.map(c => `<option value="${c.id}" ${c.id === tx.category ? 'selected' : ''}>${esc(c.label)}</option>`).join('');
+        document.getElementById('editModal').classList.remove('hidden');
+      }));
+
+      tbody.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', async () => {
+        if (!confirm('តើអ្នកពិតជាចង់លុបវិក្កយបត្រនេះចេញពី Google Sheet មែនទេ?')) return;
+        const d = await cloudPost({ action: 'deleteExpense', id: btn.dataset.del });
+        if (d.ok) showToast('✅ បានលុបវិក្កយបត្រ និងផ្ញើដំណឹងទៅ Telegram!');
+      }));
+    }
+
+    function renderStatement(config, summary, transactions, topups) {
+      let run = summary.totalPool;
+      const rows = transactions.map(t => { run -= Number(t.amountUsd); return { ...t, balAfter: run }; });
+      const catSums = appState.categories.map(c => ({
+        label: c.label,
+        total: transactions.filter(t => t.category === c.id).reduce((s, t) => s + Number(t.amountUsd), 0)
+      })).filter(x => x.total > 0);
+
+      document.getElementById('printableStatement').innerHTML = `
+        <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:12px; margin-bottom:14px;">
+          <div style="font-size:20px; font-weight:700;">${esc(config.businessName)}</div>
+          <div style="font-size:15px; font-weight:600;">របាយការណ៍បិទបញ្ជីចំណូល-ចំណាយប្រចាំខែ ${esc(summary.monthKey)}</div>
+          <div style="font-size:12px; color:#475569;">គណនីម្ចាស់៖ <strong>VOEURN SEAKHUY (ABA 089 404 204)</strong> · ស្ថានភាព៖ <strong>${summary.status === 'closed' ? `🔒 បានបិទបញ្ជី (${esc(summary.closedAt)})` : '🟢 កំពុងដំណើរការ'}</strong></div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px;">
+          <div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px;"><div style="font-size:11px; color:#475569;">ថវិកាសរុប</div><div style="font-size:16px; font-weight:700;">${fmtUsd(summary.totalPool)}</div></div>
+          <div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px;"><div style="font-size:11px; color:#475569;">ចំណាយសរុប</div><div style="font-size:16px; font-weight:700; color:#dc2626;">-${fmtUsd(summary.totalSpent)}</div></div>
+          <div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px;"><div style="font-size:11px; color:#475569;">សមតុល្យសុទ្ធ</div><div style="font-size:16px; font-weight:700; color:#16a34a;">${fmtUsd(summary.remaining)}</div></div>
+          <div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px;"><div style="font-size:11px; color:#475569;">ឯកសារសរុប</div><div style="font-size:16px; font-weight:700;">${topups.length} ទទួល · ${summary.txCount} ចំណាយ</div></div>
+        </div>
+        <h3 style="font-size:13px; margin-bottom:6px;">១. សង្ខេបចំណាយតាមប្រភេទ</h3>
+        <table style="margin-bottom:14px;"><thead><tr><th>ប្រភេទចំណាយ</th><th class="text-right">USD</th><th class="text-right">KHR</th></tr></thead><tbody>
+          ${catSums.length ? catSums.map(c => `<tr><td>${esc(c.label)}</td><td class="text-right num">${fmtUsd(c.total)}</td><td class="text-right num">${fmtKhr(c.total)}</td></tr>`).join('') : '<tr><td colspan="3" style="text-align:center;">គ្មានចំណាយ</td></tr>'}
+        </tbody></table>
+        <h3 style="font-size:13px; margin-bottom:6px;">២. វិក្កយបត្រទទួលប្រាក់ចូល</h3>
+        <table style="margin-bottom:14px;"><thead><tr><th>លេខ</th><th>កាលបរិច្ឆេទ</th><th>ទទួលពី</th><th>បរិយាយ</th><th class="text-right">ទឹកប្រាក់ចូល</th></tr></thead><tbody>
+          ${topups.length ? topups.map(tp => `<tr><td>${esc(tp.receiptNo)}</td><td>${esc(tp.timestamp)}</td><td>${esc(tp.sender)}</td><td>${esc(tp.note)}</td><td class="text-right num" style="color:#16a34a; font-weight:700;">+${fmtUsd(tp.amountUsd)}</td></tr>`).join('') : '<tr><td colspan="5" style="text-align:center;">គ្មានប្រាក់ដាក់ចូលបន្ថែម</td></tr>'}
+        </tbody></table>
+        <h3 style="font-size:13px; margin-bottom:6px;">៣. វិក្កយបត្រចំណាយលម្អិត</h3>
+        <table><thead><tr><th>លេខ</th><th>កាលបរិច្ឆេទ</th><th>អ្នកផ្ញើ → អ្នកទទួល</th><th>បរិយាយ</th><th class="text-right">ចំណាយ</th><th class="text-right">សល់</th></tr></thead><tbody>
+          ${rows.length ? rows.map(t => `<tr><td>${esc(t.voucherNo)}</td><td>${esc(t.timestamp)}</td><td>${esc(t.fromName)}${t.recipientName ? ' → ' + esc(t.recipientName) : ''}</td><td>${esc(t.note)}</td><td class="text-right num">-${fmtUsd(t.amountUsd)}</td><td class="text-right num">${fmtUsd(t.balAfter)}</td></tr>`).join('') : '<tr><td colspan="6" style="text-align:center;">គ្មានប្រតិបត្តិការ</td></tr>'}
+        </tbody></table>
+        <div class="sig-grid">
+          <div><div>អ្នករៀបចំបញ្ជី</div><div class="sig-line">ហត្ថលេខា &amp; កាលបរិច្ឆេទ</div></div>
+          <div><div>អ្នកត្រួតពិនិត្យ</div><div class="sig-line">ហត្ថលេខា &amp; កាលបរិច្ឆេទ</div></div>
+          <div><div>អនុម័តបិទបញ្ជី</div><div class="sig-line">${esc(summary.closedBy || 'VOEURN SEAKHUY')}</div></div>
+        </div>`;
+    }
+
+    // Event bindings
+    document.getElementById('connectCloudBtn').addEventListener('click', () => {
+      const u = document.getElementById('cloudApiInput').value.trim();
+      if (!u.startsWith('https://script.google.com/')) { showToast('សូមបញ្ចូល Web App URL ដែលចាប់ផ្ដើមដោយ https://script.google.com/'); return; }
+      cloudApiUrl = u;
+      localStorage.setItem('nissay_cloud_api_url', u);
+      cloudGetState();
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+    }));
+
+    document.getElementById('monthSelect').addEventListener('change', e => { selectedMonth = e.target.value; cloudGetState(); });
+    document.getElementById('syncNowBtn').addEventListener('click', () => cloudGetState());
+    document.getElementById('curToggleBtn').addEventListener('click', () => {
+      currency = currency === 'USD' ? 'KHR' : 'USD';
+      document.getElementById('curToggleBtn').textContent = currency === 'USD' ? 'USD ($)' : 'KHR (៛)';
+      renderAll();
+    });
+    document.getElementById('openBudgetBtn').addEventListener('click', () => document.getElementById('budgetPanel').classList.toggle('hidden'));
+    document.getElementById('closeBudgetBtn').addEventListener('click', () => document.getElementById('budgetPanel').classList.add('hidden'));
+    document.querySelectorAll('[data-set-pool]').forEach(b => b.addEventListener('click', () => document.getElementById('budgetAmount').value = b.dataset.setPool));
+    document.getElementById('posAmount').addEventListener('input', updatePosPreview);
+    document.querySelectorAll('[data-amt]').forEach(b => b.addEventListener('click', () => { document.getElementById('posAmount').value = b.dataset.amt; updatePosPreview(); }));
+    document.getElementById('searchInput').addEventListener('input', () => { if (appState) renderLedger(appState.summary, appState.transactions); });
+
+    // Image paste / upload (Expense & Deposit)
+    function loadImgFile(file, isDep) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        if (isDep) {
+          pendingDepSlipBase64 = ev.target.result;
+          const img = document.getElementById('depSlipPreview');
+          img.src = pendingDepSlipBase64; img.classList.remove('hidden');
+          document.getElementById('depSlipHint').textContent = '✅ បានភ្ជាប់រូបវិក្កយបត្រ (នឹង Upload ទៅ Google Drive)';
+        } else {
+          pendingSlipBase64 = ev.target.result;
+          const img = document.getElementById('slipPreviewImg');
+          img.src = pendingSlipBase64; img.classList.remove('hidden');
+          document.getElementById('slipDropHint').textContent = '✅ បានផាស/ភ្ជាប់រូបវិក្កយបត្រ (នឹង Upload ទៅ Google Drive)';
+          document.getElementById('clearSlipBtn').classList.remove('hidden');
+        }
+      };
+      r.readAsDataURL(file);
+    }
+    document.getElementById('slipDropZone').addEventListener('click', () => document.getElementById('posSlipInput').click());
+    document.getElementById('posSlipInput').addEventListener('change', e => loadImgFile(e.target.files[0], false));
+    document.getElementById('clearSlipBtn').addEventListener('click', e => {
+      e.stopPropagation(); pendingSlipBase64 = '';
+      document.getElementById('slipPreviewImg').classList.add('hidden');
+      document.getElementById('clearSlipBtn').classList.add('hidden');
+      document.getElementById('slipDropHint').innerHTML = '📋 ចុចទីនេះរួច <strong>Ctrl+V</strong> ដើម្បីផាសរូបវិក្កយបត្រភ្លាមៗ';
+    });
+    document.getElementById('depSlipZone').addEventListener('click', () => document.getElementById('depSlipInput').click());
+    document.getElementById('depSlipInput').addEventListener('change', e => loadImgFile(e.target.files[0], true));
+    document.addEventListener('paste', e => {
+      const items = (e.clipboardData || e.originalEvent?.clipboardData)?.items || [];
+      const isDepOpen = !document.getElementById('budgetPanel').classList.contains('hidden');
+      for (const it of items) {
+        if (it.type && it.type.startsWith('image/')) { loadImgFile(it.getAsFile(), isDepOpen); break; }
+      }
+    });
+
+    // Submit Expense
+    document.getElementById('posSubmitBtn').addEventListener('click', async () => {
+      const amountUsd = parseFloat(document.getElementById('posAmount').value);
+      if (!amountUsd || amountUsd <= 0) { document.getElementById('posAmount').focus(); return; }
+      const btn = document.getElementById('posSubmitBtn');
+      btn.disabled = true; btn.textContent = '⏳ កំពុងបញ្ជូនទៅ Google Sheet...';
+      const d = await cloudPost({
+        action: 'addExpense',
+        amountUsd, category: selectedCategory,
+        bankName: document.getElementById('posBank').value,
+        fromName: document.getElementById('posFrom').value.trim() || 'POS Admin',
+        recipientName: document.getElementById('posRecipient').value.trim(),
+        bankRemark: document.getElementById('posBankRemark').value.trim(),
+        abaRef: document.getElementById('posAbaRef').value.trim(),
+        note: document.getElementById('posNote').value.trim(),
+        slipBase64: pendingSlipBase64
+      });
+      btn.disabled = false; btn.textContent = '✅ កត់ត្រាចំណាយ & Sync ទៅ Google Sheet';
+      if (d.ok) {
+        ['posAmount','posRecipient','posBankRemark','posAbaRef','posNote'].forEach(id => document.getElementById(id).value = '');
+        pendingSlipBase64 = '';
+        document.getElementById('slipPreviewImg').classList.add('hidden');
+        document.getElementById('clearSlipBtn').classList.add('hidden');
+        showToast(`✅ បានកត់ត្រា ${d.voucherNo} ទៅ Google Sheet រួចរាល់!`);
+      } else if (d.error) showToast('❌ ' + d.error);
+    });
+
+    // Submit Deposit / Budget
+    document.getElementById('saveBudgetBtn').addEventListener('click', async () => {
+      const amountUsd = parseFloat(document.getElementById('budgetAmount').value);
+      if (isNaN(amountUsd) || amountUsd < 0) return;
+      const d = await cloudPost({
+        action: 'addDeposit',
+        mode: document.getElementById('budgetMode').value,
+        amountUsd,
+        sender: document.getElementById('budgetSender').value.trim(),
+        abaRef: document.getElementById('budgetRef').value.trim(),
+        note: document.getElementById('budgetNote').value.trim(),
+        slipBase64: pendingDepSlipBase64
+      });
+      if (d.ok) {
+        pendingDepSlipBase64 = '';
+        document.getElementById('depSlipPreview').classList.add('hidden');
+        document.getElementById('budgetPanel').classList.add('hidden');
+        showToast('✅ បានដាក់ថវិកាចូល Google Sheet រួចរាល់!');
+      }
+    });
+
+    // Reset $0
+    document.getElementById('resetZeroBtn').addEventListener('click', async () => {
+      if (!confirm(`តើអ្នកពិតជាចង់ Reset បញ្ជីខែ ${selectedMonth} ក្នុង Google Sheet ទៅ $0.00 មែនទេ?`)) return;
+      const d = await cloudPost({ action: 'resetMonth' });
+      if (d.ok) showToast('🔄 បាន Reset បញ្ជីទៅ $0.00 រួចរាល់!');
+    });
+
+    // Edit Modal
+    document.getElementById('closeEditBtn').addEventListener('click', () => document.getElementById('editModal').classList.add('hidden'));
+    document.getElementById('saveEditBtn').addEventListener('click', async () => {
+      const d = await cloudPost({
+        action: 'editExpense',
+        id: document.getElementById('editId').value,
+        amountUsd: parseFloat(document.getElementById('editAmt').value),
+        category: document.getElementById('editCat').value,
+        fromName: document.getElementById('editFrom').value.trim(),
+        recipientName: document.getElementById('editTo').value.trim(),
+        bankName: document.getElementById('editBank').value.trim(),
+        bankRemark: document.getElementById('editBankRemark').value.trim(),
+        note: document.getElementById('editNote').value.trim()
+      });
+      if (d.ok) { document.getElementById('editModal').classList.add('hidden'); showToast('✅ បានកែសម្រួលលើ Google Sheet រួចរាល់!'); }
+    });
+
+    // Voucher Modal
+    document.getElementById('closeVoucherBtn').addEventListener('click', () => document.getElementById('voucherModal').classList.add('hidden'));
+
+    // Close / Reopen Month
+    document.getElementById('closeMonthBtn').addEventListener('click', async () => {
+      if (!confirm(`បិទបញ្ជីប្រចាំខែ ${selectedMonth}?`)) return;
+      const d = await cloudPost({ action: 'closeMonth', closedBy: document.getElementById('closeByInput').value.trim(), closingNote: document.getElementById('closeNoteInput').value.trim() });
+      if (d.ok) showToast('🔒 បានបិទបញ្ជីប្រចាំខែរួចរាល់!');
+    });
+    document.getElementById('reopenMonthBtn').addEventListener('click', async () => {
+      const d = await cloudPost({ action: 'reopenMonth' });
+      if (d.ok) showToast('🔓 បានបើកបញ្ជីឡើងវិញ!');
+    });
+
+    // Settings & Theme
+    const THEMES = [
+      { id:'royal_gold', accent:'#d4af37' }, { id:'emerald', accent:'#10b981' },
+      { id:'ivory', accent:'#b45309' }, { id:'midnight', accent:'#3b82f6' }, { id:'rosewood', accent:'#e11d48' }
+    ];
+    document.getElementById('themeBtn').addEventListener('click', async () => {
+      const cur = (appState && appState.config.themePreset) || 'royal_gold';
+      const next = THEMES[(THEMES.findIndex(x => x.id === cur) + 1) % THEMES.length];
+      await cloudPost({ action: 'saveConfig', themePreset: next.id, accentColor: next.accent });
+      showToast('🎨 ប្ដូរ Theme ទៅ ' + next.id);
+    });
+    document.querySelectorAll('[data-theme-pick]').forEach(btn => btn.addEventListener('click', async () => {
+      await cloudPost({ action: 'saveConfig', themePreset: btn.dataset.themePick, accentColor: btn.dataset.accent });
+      showToast('🎨 បានប្ដូរ Theme រួចរាល់!');
+    }));
+    document.getElementById('cfgFontPref').addEventListener('change', async e => {
+      await cloudPost({ action: 'saveConfig', fontPreference: e.target.value });
+    });
+    document.getElementById('cfgAccentColor').addEventListener('change', async e => {
+      await cloudPost({ action: 'saveConfig', accentColor: e.target.value });
+    });
+    document.getElementById('saveSettingsBtn').addEventListener('click', async () => {
+      const u = document.getElementById('cfgCloudUrl').value.trim();
+      if (u && u !== cloudApiUrl) { cloudApiUrl = u; localStorage.setItem('nissay_cloud_api_url', u); }
+      const d = await cloudPost({
+        action: 'saveConfig',
+        businessName: document.getElementById('cfgBizName').value.trim(),
+        exchangeRate: Number(document.getElementById('cfgRate').value) || 4000,
+        chatId: document.getElementById('cfgChatId').value.trim(),
+        botToken: document.getElementById('cfgBotToken').value.trim()
+      });
+      if (d.ok) { document.getElementById('cfgBotToken').value = ''; showToast('💾 បានរក្សាទុកការកំណត់ Cloud!'); }
+    });
+    document.getElementById('testTgBtn').addEventListener('click', async () => {
+      const d = await cloudPost({ action: 'testTelegram' });
+      showToast(d.ok ? '✅ បានផ្ញើសារតេស្តពី Cloud ចូលគ្រុប Telegram!' : ('❌ ' + (d.error || 'បរាជ័យ')));
+    });
+    document.getElementById('addCatBtn').addEventListener('click', async () => {
+      const label = document.getElementById('newCatInput').value.trim();
+      if (!label) return;
+      const d = await cloudPost({ action: 'addCategory', label });
+      if (d.ok) { document.getElementById('newCatInput').value = ''; showToast('✅ បានបន្ថែមប្រភេទចំណាយថ្មី!'); }
+    });
+
+    // Export CSV
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      if (!appState) return;
+      const hdr = ['VoucherNo','Date','Source','Sender','Recipient','Bank','BankRemark','Category','Note','USD','KHR','Ref','SlipURL'];
+      const lines = [hdr.join(',')].concat(appState.transactions.map(t =>
+        [t.voucherNo, t.timestamp, t.source, t.fromName, t.recipientName, t.bankName, t.bankRemark, t.categoryLabel, t.note, -t.amountUsd, -t.amountKhr, t.abaRef, t.slipUrl]
+          .map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')
+      ));
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Nissay_Boutique_${selectedMonth}.csv`;
+      a.click();
+    });
+
+    // Boot
+    if (cloudApiUrl) {
+      document.getElementById('cloudApiInput').value = cloudApiUrl;
+      cloudGetState();
+      setInterval(() => { if (!document.hidden && cloudApiUrl) cloudGetState(); }, 20000);
+    }
+  </script>
+</body>
+</html>
