@@ -1040,24 +1040,45 @@
 
     // Smart In-Browser ABA / ACLEDA Slip OCR Auto-Scanner (Tesseract.js)
     function parseSlipDateToIso(rawText) {
+      const s = String(rawText || '').replace(/[|•·]/g, ' ').replace(/\s+/g, ' ');
       const months = { jan:'01', feb:'02', mar:'03', apr:'04', may:'05', jun:'06', jul:'07', aug:'08', sep:'09', oct:'10', nov:'11', dec:'12' };
-      // e.g. Dec 26, 2026 08:55 PM or Dec 26, 2026 | 6:39PM
-      let m = rawText.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{1,2}),?\s+(20\d{2})\s*(?:\||at)?\s*(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+      const normTime = (hhStr, mmStr, apStr) => {
+        if (!hhStr || !mmStr) return '00:00';
+        let hh = parseInt(hhStr, 10);
+        const ap = (apStr || '').toUpperCase();
+        if (ap === 'PM' && hh < 12) hh += 12;
+        if (ap === 'AM' && hh === 12) hh = 0;
+        return `${String(hh).padStart(2,'0')}:${String(mmStr).padStart(2,'0')}`;
+      };
+      // 1. Month DD, YYYY [HH:MM AM/PM] — handles OCR spaces/dots/commas like "Dec 22 , 2026 02 : 11 PM" or "Dec22, 2026"
+      let m = s.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[\s\.\-]*(\d{1,2})[\s,\.]*(20\d{2})(?:[\s,\-at]*(\d{1,2})\s*[:;\.]\s*(\d{2})\s*(AM|PM)?)?/i);
       if (m) {
         const mo = months[m[1].toLowerCase().slice(0,3)];
         const dd = String(m[2]).padStart(2,'0');
-        let hh = parseInt(m[4], 10);
-        const mm = m[5];
-        const ap = (m[6] || '').toUpperCase();
-        if (ap === 'PM' && hh < 12) hh += 12;
-        if (ap === 'AM' && hh === 12) hh = 0;
-        return `${m[3]}-${mo}-${dd} ${String(hh).padStart(2,'0')}:${mm}`;
+        return `${m[3]}-${mo}-${dd} ${normTime(m[4], m[5], m[6])}`;
       }
-      // e.g. 26/12/2026 20:55 or 2026-12-26 21:39
-      m = rawText.match(/\b(20\d{2})[-\/](\d{1,2})[-\/](\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?/);
-      if (m) return `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')} ${m[4] ? String(m[4]).padStart(2,'0')+':'+m[5] : '00:00'}`;
-      m = rawText.match(/\b(\d{1,2})[-\/](\d{1,2})[-\/](20\d{2})(?:\s+(\d{1,2}):(\d{2}))?/);
-      if (m) return `${m[3]}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')} ${m[4] ? String(m[4]).padStart(2,'0')+':'+m[5] : '00:00'}`;
+      // 2. DD Month YYYY [HH:MM AM/PM]
+      m = s.match(/\b(\d{1,2})[\s\.\-]*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[\s,\.\-]*(20\d{2})(?:[\s,\-at]*(\d{1,2})\s*[:;\.]\s*(\d{2})\s*(AM|PM)?)?/i);
+      if (m) {
+        const mo = months[m[2].toLowerCase().slice(0,3)];
+        const dd = String(m[1]).padStart(2,'0');
+        return `${m[3]}-${mo}-${dd} ${normTime(m[4], m[5], m[6])}`;
+      }
+      // 3. Chinese date: 2026年12月22日 14:11
+      m = s.match(/(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日?(?:\s*(\d{1,2})\s*[:：]\s*(\d{2})\s*(AM|PM)?)?/i);
+      if (m) {
+        return `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')} ${normTime(m[4], m[5], m[6])}`;
+      }
+      // 4. YYYY-MM-DD or YYYY/MM/DD [HH:MM]
+      m = s.match(/\b(20\d{2})[-\/\.](\d{1,2})[-\/\.](\d{1,2})(?:[\s,]+(\d{1,2})\s*[:;\.]\s*(\d{2})\s*(AM|PM)?)?/i);
+      if (m) {
+        return `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')} ${normTime(m[4], m[5], m[6])}`;
+      }
+      // 5. DD/MM/YYYY or DD-MM-YYYY [HH:MM]
+      m = s.match(/\b(\d{1,2})[-\/\.](\d{1,2})[-\/\.](20\d{2})(?:[\s,]+(\d{1,2})\s*[:;\.]\s*(\d{2})\s*(AM|PM)?)?/i);
+      if (m) {
+        return `${m[3]}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')} ${normTime(m[4], m[5], m[6])}`;
+      }
       return '';
     }
 
@@ -1159,10 +1180,14 @@
         const val = r.right || '';
 
         if (/from\s*account|sender|发\s*款\s*账\s*户|付\s*款\s*账\s*户|គណនីផ្ញើ/i.test(r.left)) {
-          res.fromName = val || stripLabel(r.text, /.*(?:from\s*account|sender|发\s*款\s*账\s*户|付\s*款\s*账\s*户|គណនីផ្ញើ)/i);
+          const vFrom = val || stripLabel(r.text, /.*(?:from\s*account|sender|发\s*款\s*账\s*户|付\s*款\s*账\s*户|គណនីផ្ញើ)/i);
+          if (!res.fromName) res.fromName = vFrom;
+          else if (vFrom && !res.fromName.toLowerCase().includes(vFrom.toLowerCase())) res.fromName = `${res.fromName} ${vFrom}`;
           lastField = 'fromName';
         } else if (/to\s*account|transfer\s*to|beneficiary|recipient|收\s*款\s*账\s*户|收\s*款\s*人|គណនីទទួល|ផ្ញើទៅ/i.test(r.left)) {
-          res.recipientName = val || stripLabel(r.text, /.*(?:to\s*account|transfer\s*to|beneficiary|recipient|收\s*款\s*账\s*户|收\s*款\s*人|គណនីទទួល|ផ្ញើទៅ)/i);
+          const vTo = val || stripLabel(r.text, /.*(?:to\s*account|transfer\s*to|beneficiary|recipient|收\s*款\s*账\s*户|收\s*款\s*人|គណនីទទួល|ផ្ញើទៅ)/i);
+          if (!res.recipientName) res.recipientName = vTo;
+          else if (vTo && !res.recipientName.toLowerCase().includes(vTo.toLowerCase())) res.recipientName = `${res.recipientName} ${vTo}`;
           lastField = 'recipientName';
         } else if (/remark|note|memo|备\s*注|កំណត់ចំណាំ|បរិយាយ/i.test(r.left)) {
           res.bankRemark = val || stripLabel(r.text, /.*(?:remark|note|memo|备\s*注|កំណត់ចំណាំ|បរិយាយ)/i);
@@ -1262,7 +1287,7 @@
           const isOwnerRec = ownerKeys.some(k => k.trim() && recLow.includes(k.trim()));
           statusEl.style.color = 'var(--success)';
           statusEl.textContent = parsed.amountUsd > 0
-            ? `✅ Scan ឈ្មោះពេញ & Remark ជោគជ័យ៖ +$${parsed.amountUsd.toFixed(2)} · ពី ${parsed.fromName || '-'} → ${parsed.recipientName || '-'} ${parsed.bankRemark ? '· Remark: ' + parsed.bankRemark : ''} ${isOwnerRec ? '(✅ ត្រូវគណនីម្ចាស់!)' : ''}`
+            ? `✅ Scan ជោគជ័យ៖ +$${parsed.amountUsd.toFixed(2)} · 📅 ${parsed.timestamp || 'កាលបរិច្ឆេទបច្ចុប្បន្ន'} · ពី ${parsed.fromName || '-'} → ${parsed.recipientName || '-'} ${parsed.bankRemark ? '· Remark: ' + parsed.bankRemark : ''} ${isOwnerRec ? '(✅ ត្រូវគណនីម្ចាស់!)' : ''}`
             : '✅ បានភ្ជាប់រូបស្លីប (សូមពិនិត្យ ឬវាយបំពេញទឹកប្រាក់ដោយដៃ)';
         } else {
           if (parsed.amountUsd > 0) { document.getElementById('posAmount').value = parsed.amountUsd; updatePosPreview(); }
@@ -1279,7 +1304,7 @@
           if (autoCat) { selectedCategory = autoCat; renderCategoryGrid(); }
           statusEl.style.color = 'var(--success)';
           statusEl.textContent = parsed.amountUsd > 0
-            ? `✅ Scan ឈ្មោះពេញ & Remark ជោគជ័យ៖ -$${parsed.amountUsd.toFixed(2)} · ${parsed.fromName || '-'} → ${parsed.recipientName || '-'} ${parsed.bankRemark ? '· Remark: ' + parsed.bankRemark : ''}`
+            ? `✅ Scan ជោគជ័យ៖ -$${parsed.amountUsd.toFixed(2)} · 📅 ${parsed.timestamp || 'កាលបរិច្ឆេទបច្ចុប្បន្ន'} · ${parsed.fromName || '-'} → ${parsed.recipientName || '-'} ${parsed.bankRemark ? '· Remark: ' + parsed.bankRemark : ''}`
             : '✅ បានភ្ជាប់រូបស្លីប (សូមវាយបំពេញទឹកប្រាក់ដោយដៃ)';
         }
       } catch (err) {
