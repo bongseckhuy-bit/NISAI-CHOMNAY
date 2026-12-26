@@ -42,14 +42,14 @@ var EXPENSE_HEADERS = [
 ];
 
 var DEPOSIT_HEADERS = [
-  'លេខវិក្កយបត្រទទួល',
+  'លេខវិក្កយបត្រទទួលប្រាក់',
   'កាលបរិច្ឆេទ',
-  'ខែ',
   'ទទួលពី (Funder)',
   'ធនាគារ',
-  'លេខយោង (Ref)',
-  'បរិយាយ / Remark',
-  'ទឹកប្រាក់ចូល (USD)',
+  'លេខយោង ABA/AC',
+  'ទឹកប្រាក់ (USD)',
+  'ទឹកប្រាក់ (KHR)',
+  'កំណត់ចំណាំ / Remark',
   'រូបវិក្កយបត្រ (Drive)'
 ];
 
@@ -206,7 +206,8 @@ function getOrCreateDepositSheet_() {
     hdr.setFontFamily(FONT_NAME).setFontSize(10).setFontWeight('bold')
        .setBackground('#065f46').setFontColor('#ffffff').setHorizontalAlignment('center');
     sheet.setFrozenRows(1);
-    sheet.getRange('H:H').setNumberFormat('$#,##0.00');
+    sheet.getRange('F:F').setNumberFormat('$#,##0.00');
+    sheet.getRange('G:G').setNumberFormat('#,##0" ៛"');
   } else if (sheet.getLastColumn() < DEPOSIT_HEADERS.length) {
     sheet.getRange(1, 9).setValue(DEPOSIT_HEADERS[8])
       .setFontFamily(FONT_NAME).setFontSize(10).setFontWeight('bold')
@@ -287,20 +288,28 @@ function readMonthDeposits_(monthKey) {
   var vals = sheet.getRange(2, 1, lastRow - 1, cols).getValues();
   for (var i = 0; i < vals.length; i++) {
     var r = vals[i];
-    if (!r[0] && !r[7]) continue;
-    var rMonth = String(r[2] || '').trim() || String(r[1] || '').slice(0, 7);
+    if (!r[0] && !r[5] && !r[7]) continue;
+    var tsStr = formatCellDate_(r[1]);
+    var rMonth = tsStr.slice(0, 7);
+    if (!/^\d{4}-\d{2}$/.test(rMonth)) {
+      var vm = String(r[0] || '').match(/^DEP-(\d{4})(\d{2})-/);
+      if (vm) rMonth = vm[1] + '-' + vm[2];
+    }
     if (monthKey && rMonth && rMonth !== monthKey) continue;
+    // Support exact 9-col schema (Col F = USD) plus legacy shifted rows (Col H = USD)
+    var usdVal = Number(r[5]);
+    var isLegacy = (isNaN(usdVal) || usdVal === 0) && !isNaN(Number(r[7])) && Number(r[7]) > 0;
     list.push({
       rowIndex: i + 2,
       id: String(r[0] || ('DEP-' + (i + 1))),
       receiptNo: String(r[0] || ''),
-      timestamp: formatCellDate_(r[1]),
+      timestamp: tsStr,
       monthKey: rMonth || monthKey,
-      sender: String(r[3] || ''),
-      bankName: String(r[4] || 'ABA Bank'),
-      abaRef: String(r[5] || ''),
-      note: String(r[6] || ''),
-      amountUsd: Math.abs(Number(r[7]) || 0),
+      sender: isLegacy ? String(r[3] || '') : String(r[2] || ''),
+      bankName: isLegacy ? String(r[4] || 'ABA Bank') : String(r[3] || 'ABA Bank'),
+      abaRef: isLegacy ? String(r[5] || '') : String(r[4] || ''),
+      amountUsd: Math.abs(isLegacy ? Number(r[7]) : (usdVal || 0)),
+      note: isLegacy ? String(r[6] || '') : String(r[7] || ''),
       slipUrl: cols >= 9 ? String(r[8] || '') : ''
     });
   }
@@ -661,24 +670,37 @@ function doPost(e) {
       if (mode === 'set') {
         setStartingBalance_(monthKey, amtD);
         recalcMonthRunningBalances_(monthKey);
-        return jsonOut_({ ok: true, state: buildState_(monthKey) });
+        var stSet = buildState_(monthKey);
+        if (cfg.chatId) {
+          sendTelegramMsg_(cfg.chatId,
+            '💰 <b>[Cloud POS] កំណត់ថវិកាដើមខែថ្មី (' + monthKey + ')</b>\n' +
+            '• ថវិកាដើមខែ៖ <b>$' + amtD.toFixed(2) + '</b> (' + Math.round(amtD * Number(cfg.exchangeRate || 4000)).toLocaleString() + ' ៛)\n' +
+            '• ថវិកាសរុបខែនេះ៖ <b>$' + stSet.summary.totalPool.toFixed(2) + '</b>\n' +
+            '• សមតុល្យសល់បច្ចុប្បន្ន៖ <b>$' + stSet.summary.remaining.toFixed(2) + '</b>' +
+            (data.note ? '\n• កំណត់ចំណាំ៖ ' + data.note : '')
+          );
+        }
+        return jsonOut_({ ok: true, state: stSet });
       }
       var existingDeps = readMonthDeposits_(monthKey);
       var receiptNo = nextVoucherNo_('DEP', monthKey, existingDeps, 'receiptNo');
       var depSlipUrl = data.slipBase64 ? saveSlipToDrive_(data.slipBase64, receiptNo) : '';
       var depSheetA = getOrCreateDepositSheet_();
       var depTs = getNowStr_();
+      var depKhr = Math.round(amtD * Number(cfg.exchangeRate || 4000));
       depSheetA.appendRow([
-        receiptNo, depTs, monthKey,
+        receiptNo, depTs,
         data.sender || 'ម្ចាស់អាជីវកម្ម (Manual)',
         data.bankName || 'ABA Bank',
         data.abaRef || '',
+        amtD, depKhr,
         data.note || 'ដាក់ថវិកាបន្ថែម',
-        amtD, depSlipUrl
+        depSlipUrl
       ]);
       var dlr = depSheetA.getLastRow();
       depSheetA.getRange(dlr, 1, 1, DEPOSIT_HEADERS.length).setFontFamily(FONT_NAME).setFontSize(10);
-      depSheetA.getRange(dlr, 8).setNumberFormat('$#,##0.00');
+      depSheetA.getRange(dlr, 6).setNumberFormat('$#,##0.00');
+      depSheetA.getRange(dlr, 7).setNumberFormat('#,##0" ៛"');
       recalcMonthRunningBalances_(monthKey);
       var stDep = buildState_(monthKey);
       if (cfg.chatId) {
@@ -686,9 +708,11 @@ function doPost(e) {
           '✅ <b>វិក្កយបត្រទទួលប្រាក់ផ្លូវការ (OFFICIAL DEPOSIT RECEIPT)</b>\n' +
           '• លេខវិក្កយបត្រ៖ <b>' + receiptNo + '</b>\n' +
           '• ទទួលពី៖ ' + (data.sender || 'Manual') + '\n' +
-          '• ចំនួនទឹកប្រាក់ចូល៖ <b>+$' + amtD.toFixed(2) + '</b>\n' +
+          '• បរិយាយ៖ ' + (data.note || 'ដាក់ថវិកាបន្ថែម') + '\n' +
+          '• ចំនួនទឹកប្រាក់ចូល៖ <b>+$' + amtD.toFixed(2) + '</b> (' + depKhr.toLocaleString() + ' ៛)\n' +
           '• ថវិកាសរុបខែនេះ៖ $' + stDep.summary.totalPool.toFixed(2) + '\n' +
-          '• សមតុល្យសល់ថ្មី៖ <b>$' + stDep.summary.remaining.toFixed(2) + '</b>'
+          '• សមតុល្យសល់ថ្មី៖ <b>$' + stDep.summary.remaining.toFixed(2) + '</b>' +
+          (depSlipUrl ? '\n• 📎 <a href="' + depSlipUrl + '">មើលរូបវិក្កយបត្រ</a>' : '')
         );
       }
       return jsonOut_({ ok: true, receiptNo: receiptNo, slipUrl: depSlipUrl, state: stDep });
@@ -855,8 +879,10 @@ function handleTelegramUpdate_(update) {
       var depNote = String(mDep[2] || '').trim() || 'ដាក់ថវិកាបន្ថែមតាម Telegram';
       var depNo = nextVoucherNo_('DEP', monthKey, readMonthDeposits_(monthKey), 'receiptNo');
       var ds = getOrCreateDepositSheet_();
-      ds.appendRow([depNo, getNowStr_(), monthKey, depSender, 'ABA Bank', '', depNote, depUsd, '']);
+      ds.appendRow([depNo, getNowStr_(), depSender, 'ABA Bank', '', depUsd, Math.round(depUsd * Number(cfg.exchangeRate || 4000)), depNote, '']);
       ds.getRange(ds.getLastRow(), 1, 1, DEPOSIT_HEADERS.length).setFontFamily(FONT_NAME).setFontSize(10);
+      ds.getRange(ds.getLastRow(), 6).setNumberFormat('$#,##0.00');
+      ds.getRange(ds.getLastRow(), 7).setNumberFormat('#,##0" ៛"');
       recalcMonthRunningBalances_(monthKey);
       var stD = buildState_(monthKey);
       sendTelegramMsg_(chatId,

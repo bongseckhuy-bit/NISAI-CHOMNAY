@@ -56,6 +56,8 @@
     .kpi-val { font-size: 22px; font-weight: 700; margin-top: 4px; }
     .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; border: 1px solid var(--border); background: var(--surface-2); }
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot.spinning { width: 11px; height: 11px; border: 2px solid var(--border); border-top-color: var(--primary); background: transparent !important; animation: spin .75s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
     button, input, select { font-size: 13px; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 7px 11px; outline: none; }
     input:focus, select:focus { border-color: var(--primary); }
     button { cursor: pointer; transition: opacity .15s; }
@@ -555,9 +557,89 @@
       window._t = setTimeout(() => t.classList.add('hidden'), 3600);
     }
 
-    function setCloudStatus(ok, text) {
-      document.getElementById('cloudDot').style.background = ok ? 'var(--success)' : 'var(--warning)';
-      document.getElementById('cloudStatusText').textContent = text;
+    function setCloudStatus(mode, text) {
+      const dot = document.getElementById('cloudDot');
+      dot.classList.remove('spinning');
+      if (mode === 'loading') {
+        dot.classList.add('spinning');
+        document.getElementById('cloudStatusText').textContent = text || 'កំពុង Sync...';
+      } else if (mode === true || mode === 'ok') {
+        dot.style.background = 'var(--success)';
+        document.getElementById('cloudStatusText').textContent = text || '✅ Cloud Synced (Google Sheet)';
+      } else {
+        dot.style.background = 'var(--warning)';
+        document.getElementById('cloudStatusText').textContent = text || 'រង់ចាំភ្ជាប់ Cloud';
+      }
+    }
+
+    function normalizeState(raw) {
+      if (!raw || !raw.ok) return raw;
+      const mk = raw.monthKey || selectedMonth;
+      const cfg = raw.config || {};
+      const meta = (cfg.monthMeta && cfg.monthMeta[mk]) || {};
+      const deposits = Array.isArray(meta.deposits) ? meta.deposits : (raw.topups || []);
+      const txs = raw.transactions || [];
+      const startBal = typeof meta.startingBalance === 'number' ? meta.startingBalance : Number((raw.summary && raw.summary.startingBalance) || 0);
+      const topupsTotal = Number(deposits.reduce((s, d) => s + Math.abs(Number(d.amountUsd) || 0), 0).toFixed(2));
+      const totalPool = Number((startBal + topupsTotal).toFixed(2));
+      const totalSpent = Number(txs.reduce((s, t) => s + Math.abs(Number(t.amountUsd) || 0), 0).toFixed(2));
+      const remaining = Number((totalPool - totalSpent).toFixed(2));
+      const daysInMonth = (raw.summary && raw.summary.daysInMonth) || 31;
+      const elapsedDays = (raw.summary && raw.summary.elapsedDays) || 1;
+      const dailyBurn = elapsedDays > 0 ? Number((totalSpent / elapsedDays).toFixed(2)) : 0;
+      const projectedEnd = Number((totalPool - dailyBurn * daysInMonth).toFixed(2));
+      const runwayDays = dailyBurn > 0 ? Math.max(0, Math.floor(remaining / dailyBurn)) : 99;
+      const pctRemain = totalPool > 0 ? (remaining / totalPool) * 100 : 100;
+      return {
+        ...raw,
+        topups: deposits,
+        summary: {
+          ...(raw.summary || {}),
+          monthKey: mk,
+          startingBalance: startBal,
+          topupsTotal,
+          totalPool,
+          totalSpent,
+          remaining,
+          txCount: txs.length,
+          dailyBurn,
+          projectedEnd,
+          runwayDays,
+          lowAlert: totalPool > 0 && remaining >= 0 && pctRemain <= Number(cfg.lowBalancePct || 20)
+        }
+      };
+    }
+
+    async function syncDepositsToSheetAndCloud(deposits, startingBalance, clearExpenses = false) {
+      const rate = Number((appState && appState.config && appState.config.exchangeRate) || 4000);
+      const curMetaAll = JSON.parse(JSON.stringify((appState && appState.config && appState.config.monthMeta) || {}));
+      const curM = curMetaAll[selectedMonth] || {};
+      curMetaAll[selectedMonth] = { ...curM, startingBalance: Number(startingBalance) || 0, deposits };
+      await cloudPost({ action: 'saveConfig', monthMeta: curMetaAll });
+
+      const topupsTotal = deposits.reduce((s, d) => s + Math.abs(Number(d.amountUsd) || 0), 0);
+      const pool = Number((Number(startingBalance || 0) + topupsTotal).toFixed(2));
+      const txs = clearExpenses ? [] : ((appState && appState.transactions) || []);
+      let run = pool;
+      const expRows = txs.map(t => {
+        const amt = Math.abs(Number(t.amountUsd) || 0);
+        run = Number((run - amt).toFixed(2));
+        return [
+          t.voucherNo || '', t.timestamp || '', t.source || 'Cloud POS',
+          t.fromName || t.sender || '', t.recipientName || '', t.bankName || 'ABA Bank',
+          t.bankRemark || '', t.categoryLabel || getCatLabel(t.category), t.note || '',
+          -amt, -Math.round(amt * rate), pool, run, t.abaRef || ''
+        ];
+      });
+      const topupRows = deposits.map(tp => {
+        const u = Math.abs(Number(tp.amountUsd) || 0);
+        return [
+          tp.receiptNo || tp.id || '', tp.timestamp || '', tp.sender || 'ម្ចាស់អាជីវកម្ម (Manual)',
+          tp.bankName || 'ABA Bank', tp.abaRef || '', u, Math.round(u * rate), tp.note || ''
+        ];
+      });
+      await cloudPost({ action: 'sync_all', startingBalance: Number(startingBalance) || 0, rows: expRows, topups: topupRows });
+      await cloudGetState();
     }
 
     async function cloudGetState() {
@@ -567,13 +649,13 @@
         return;
       }
       try {
-        setCloudStatus(true, 'កំពុង Sync ពី Google Sheet...');
+        setCloudStatus('loading', 'កំពុង Sync ពី Google Sheet...');
         const res = await fetch(`${cloudApiUrl}?action=state&month=${encodeURIComponent(selectedMonth)}`);
         const d = await res.json();
         if (!d.ok) throw new Error(d.error || 'Sync failed');
-        appState = d;
+        appState = normalizeState(d);
         document.getElementById('cloudSetupCard').classList.add('hidden');
-        setCloudStatus(true, 'Cloud Synced (Google Sheet)');
+        setCloudStatus('ok', '✅ Cloud Synced (Google Sheet)');
         renderAll();
       } catch (err) {
         setCloudStatus(false, 'មិនអាចភ្ជាប់ Cloud បាន');
@@ -584,7 +666,7 @@
     async function cloudPost(payload) {
       if (!cloudApiUrl) { showToast('សូមដាក់ Apps Script Web App URL ជាមុនសិន!'); return { ok: false }; }
       try {
-        setCloudStatus(true, 'កំពុងរក្សាទុកលើ Cloud...');
+        setCloudStatus('loading', 'កំពុងរក្សាទុកលើ Cloud...');
         // text/plain avoids CORS preflight OPTIONS in Google Apps Script Web Apps
         const res = await fetch(cloudApiUrl, {
           method: 'POST',
@@ -593,10 +675,10 @@
         });
         const d = await res.json();
         if (d.ok && d.state) {
-          appState = d.state;
+          appState = normalizeState(d.state);
           renderAll();
         }
-        setCloudStatus(true, 'Cloud Synced (Google Sheet)');
+        setCloudStatus('ok', '✅ Cloud Synced (Google Sheet)');
         return d;
       } catch (err) {
         setCloudStatus(false, 'មានបញ្ហាការតភ្ជាប់');
@@ -758,8 +840,10 @@
 
       tbody.querySelectorAll('[data-dep-del]').forEach(btn => btn.addEventListener('click', () => {
         requireAdminPin('🔒 បញ្ចូល Admin PIN (1111) ដើម្បីលុបវិក្កយបត្រទទួលប្រាក់នេះ៖', async () => {
-          const d = await cloudPost({ action: 'deleteDeposit', id: btn.dataset.depDel });
-          if (d.ok) showToast('✅ បានលុបវិក្កយបត្រទទួលប្រាក់រួចរាល់!');
+          const curDeps = ((appState && appState.topups) || []).filter(x => x.id !== btn.dataset.depDel && x.receiptNo !== btn.dataset.depDel);
+          const startBal = Number((appState && appState.summary && appState.summary.startingBalance) || 0);
+          await syncDepositsToSheetAndCloud(curDeps, startBal, false);
+          showToast('✅ បានលុបវិក្កយបត្រទទួលប្រាក់ចេញពី Cloud & Google Sheet រួចរាល់!');
         });
       }));
     }
@@ -981,32 +1065,58 @@
       } else if (d.error) showToast('❌ ' + d.error);
     });
 
-    // Submit Deposit / Budget
+    // Submit Deposit / Budget (Full Google Sheet Col F + Cloud Persistence + Telegram Receipt!)
     document.getElementById('saveBudgetBtn').addEventListener('click', async () => {
       const amountUsd = parseFloat(document.getElementById('budgetAmount').value);
-      if (isNaN(amountUsd) || amountUsd < 0) return;
-      const d = await cloudPost({
-        action: 'addDeposit',
-        mode: document.getElementById('budgetMode').value,
-        amountUsd,
-        sender: document.getElementById('budgetSender').value.trim(),
-        abaRef: document.getElementById('budgetRef').value.trim(),
-        note: document.getElementById('budgetNote').value.trim(),
-        slipBase64: pendingDepSlipBase64
-      });
-      if (d.ok) {
+      if (isNaN(amountUsd) || amountUsd <= 0) { document.getElementById('budgetAmount').focus(); return; }
+      const btn = document.getElementById('saveBudgetBtn');
+      btn.disabled = true; btn.textContent = '⏳ កំពុងបញ្ចូលប្រាក់ & ផ្ញើ Telegram...';
+      try {
+        const mode = document.getElementById('budgetMode').value;
+        const sender = document.getElementById('budgetSender').value.trim() || 'ម្ចាស់អាជីវកម្ម (Manual)';
+        const abaRef = document.getElementById('budgetRef').value.trim();
+        const note = document.getElementById('budgetNote').value.trim() || (mode === 'set' ? 'កំណត់ថវិកាដើមខែ' : 'ដាក់ថវិកាបន្ថែម');
+        const curDeps = JSON.parse(JSON.stringify((appState && appState.topups) || []));
+        const curStart = Number((appState && appState.summary && appState.summary.startingBalance) || 0);
+
+        if (mode === 'set') {
+          await cloudPost({ action: 'addDeposit', mode: 'set', amountUsd, sender, abaRef, note });
+          await syncDepositsToSheetAndCloud(curDeps, amountUsd, false);
+        } else {
+          // 1. Trigger Apps Script addDeposit (uploads Drive slip + sends Telegram Deposit Receipt!)
+          const d = await cloudPost({
+            action: 'addDeposit', mode: 'topup', amountUsd, sender, abaRef, note, slipBase64: pendingDepSlipBase64
+          });
+          // 2. Build clean receipt entry & sync exact Col F/G to Google Sheet + Cloud monthMeta!
+          const ym = selectedMonth.replace('-', '');
+          let maxSeq = 0;
+          const re = new RegExp('^DEP-' + ym + '-(\\d+)$');
+          curDeps.forEach(x => { const m = String(x.receiptNo || x.id || '').match(re); if (m) maxSeq = Math.max(maxSeq, Number(m[1]) || 0); });
+          const receiptNo = 'DEP-' + ym + '-' + String(maxSeq + 1).padStart(3, '0');
+          const now = new Date();
+          const ts = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+          curDeps.push({
+            id: receiptNo, receiptNo, timestamp: ts, monthKey: selectedMonth,
+            sender, bankName: 'ABA Bank', abaRef, note, amountUsd, slipUrl: (d && d.slipUrl) || ''
+          });
+          await syncDepositsToSheetAndCloud(curDeps, curStart, false);
+        }
         pendingDepSlipBase64 = '';
+        ['budgetAmount','budgetSender','budgetRef','budgetNote'].forEach(id => document.getElementById(id).value = '');
         document.getElementById('depSlipPreview').classList.add('hidden');
         document.getElementById('budgetPanel').classList.add('hidden');
-        showToast('✅ បានដាក់ថវិកាចូល Google Sheet រួចរាល់!');
+        showToast(`✅ បានបញ្ចូល +$${amountUsd.toFixed(2)} ទៅ Google Sheet & ផ្ញើរបាយការណ៍ចូល Telegram ជោគជ័យ!`);
+      } finally {
+        btn.disabled = false; btn.textContent = '💾 រក្សាទុកចូល Google Sheet';
       }
     });
 
     // Reset All ($0.00) — Admin PIN Protected (Default 1111)
     function triggerAdminResetAll() {
       requireAdminPin(`🔄 បញ្ចូល Admin PIN (1111) ដើម្បី Reset All បញ្ជីខែ ${selectedMonth} ទៅ $0.00 (លុបទិន្នន័យតេស្តទាំងអស់ ហើយចាប់ផ្ដើមថ្មី)៖`, async () => {
-        const d = await cloudPost({ action: 'resetMonth' });
-        if (d.ok) showToast('🔄 បាន Reset All ប្រព័ន្ធទៅ $0.00 ជោគជ័យ!');
+        await cloudPost({ action: 'resetMonth' });
+        await syncDepositsToSheetAndCloud([], 0, true);
+        showToast('🔄 បាន Reset All ប្រព័ន្ធទៅ $0.00 ជោគជ័យ!');
       });
     }
     document.getElementById('resetZeroBtn').addEventListener('click', triggerAdminResetAll);
