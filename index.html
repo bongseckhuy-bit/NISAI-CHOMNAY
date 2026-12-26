@@ -997,9 +997,9 @@
         <table style="margin-bottom:14px;"><thead><tr><th>លេខ</th><th>កាលបរិច្ឆេទ</th><th>ទទួលពី</th><th>បរិយាយ</th><th class="text-right">ទឹកប្រាក់ចូល</th></tr></thead><tbody>
           ${topups.length ? topups.map(tp => `<tr><td>${esc(tp.receiptNo)}</td><td>${esc(tp.timestamp)}</td><td>${esc(tp.sender)}</td><td>${esc(tp.note)}</td><td class="text-right num" style="color:#16a34a; font-weight:700;">+${fmtUsd(tp.amountUsd)}</td></tr>`).join('') : '<tr><td colspan="5" style="text-align:center;">គ្មានប្រាក់ដាក់ចូលបន្ថែម</td></tr>'}
         </tbody></table>
-        <h3 style="font-size:13px; margin-bottom:6px;">៣. វិក្កយបត្រចំណាយលម្អិត</h3>
-        <table><thead><tr><th>លេខ</th><th>កាលបរិច្ឆេទ</th><th>អ្នកផ្ញើ → អ្នកទទួល</th><th>បរិយាយ</th><th class="text-right">ចំណាយ</th><th class="text-right">សល់</th></tr></thead><tbody>
-          ${rows.length ? rows.map(t => `<tr><td>${esc(t.voucherNo)}</td><td>${esc(t.timestamp)}</td><td>${esc(t.fromName)}${t.recipientName ? ' → ' + esc(t.recipientName) : ''}</td><td>${esc(t.note)}</td><td class="text-right num">-${fmtUsd(t.amountUsd)}</td><td class="text-right num">${fmtUsd(t.balAfter)}</td></tr>`).join('') : '<tr><td colspan="6" style="text-align:center;">គ្មានប្រតិបត្តិការ</td></tr>'}
+        <h3 style="font-size:13px; margin-bottom:6px;">៣. វិក្កយបត្រចំណាយលម្អិត (មានប្រភេទចំណាយ Category)</h3>
+        <table><thead><tr><th>លេខ</th><th>កាលបរិច្ឆេទ</th><th>ប្រភេទចំណាយ (Category)</th><th>អ្នកផ្ញើ → អ្នកទទួល</th><th>បរិយាយ</th><th class="text-right">ចំណាយ</th><th class="text-right">សល់</th></tr></thead><tbody>
+          ${rows.length ? rows.map(t => `<tr><td>${esc(t.voucherNo)}</td><td>${esc(t.timestamp)}</td><td><strong>${esc(t.categoryLabel || getCatLabel(t.category))}</strong></td><td>${esc(t.fromName)}${t.recipientName ? ' → ' + esc(t.recipientName) : ''}</td><td>${esc(t.note)}</td><td class="text-right num">-${fmtUsd(t.amountUsd)}</td><td class="text-right num">${fmtUsd(t.balAfter)}</td></tr>`).join('') : '<tr><td colspan="7" style="text-align:center;">គ្មានប្រតិបត្តិការ</td></tr>'}
         </tbody></table>
         <div class="sig-grid">
           <div><div>អ្នករៀបចំបញ្ជី</div><div class="sig-line">ហត្ថលេខា &amp; កាលបរិច្ឆេទ</div></div>
