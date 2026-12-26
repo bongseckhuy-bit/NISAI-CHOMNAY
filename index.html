@@ -1061,9 +1061,71 @@
       return '';
     }
 
-    function parseBankSlipText(text) {
+    function normalizeFullLegalName(raw, isRecipient) {
+      let s = String(raw || '').replace(/^[:|\-\s]+/, '').replace(/\s+/g, ' ').trim();
+      if (!s) return '';
+      if (/089\s*404\s*204|089404204|seakhuy|voeurn/i.test(s)) return 'VOEURN SEAKHUY (089 404 204)';
+      if (/018\s*154\s*434|018154434|samann|tysamann/i.test(s)) return 'SAMANN TY (018 154 434)';
+      if (/500\s*110\s*991|sokret/i.test(s)) return 'MET SOKRET (500 110 991)';
+      if (/010\s*384\s*418|sok\s*malin/i.test(s)) return 'SOK MALIN (010 384 418)';
+      return s;
+    }
+
+    function autoPickCategoryFromText(text) {
+      const s = String(text || '').toLowerCase();
+      if (/បោក|អ៊ុត|laundry|cj\s*laundry/.test(s)) return 'laundry';
+      if (/ទឹកសុទ្ធ|hi-?tech|omachi|ភេសជ្ជ|កូកា|sting|ស្រា|បៀ|កាហ្វេ|okamoto|ស្រោម|001|មី/.test(s)) return 'drinks_minibar';
+      if (/ត្រី|សាច់|បន្លែ|ម្ហូប|ផ្សារ|អង្ករ|ប្រេងឆា|គ្រឿងទេស|ហ្គាស|ផ្ទះបាយ|ពងទា|ពងមាន់|ទឹកត្រី/.test(s)) return 'food_kitchen';
+      if (/សាប៊ូ|ក្រដាស|ថ្នាំដុសធ្មេញ|ច្រាស|ក្រាស|អនាម័យ|សំអាត|សម្អាត|ទឹកលាង|កន្សែង|ភួយ|ស្រោមពូក|បន្ទប់/.test(s)) return 'room_cleaning';
+      if (/ដឹក|delivery|grab|passapp|សាំង|ប្រេង|tl\s*express|virak|j&t|ដឹកជញ្ជូន/.test(s)) return 'delivery';
+      if (/ជាង|ជួសជុល|ម៉ាស៊ីនត្រជាក់|ម៉ាស៊ីន|ទុយោ|ក្បាលរ៉ូប៊ីណេ|អំពូល|ខ្សែភ្លើង|សោរ|ទ្វារ|mep|sokret|ac/.test(s)) return 'maintenance';
+      if (/ទឹកភ្លើង|អគ្គិសនី|edc|ppwsa|wifi|wi-fi|អ៊ីនធឺណិត|internet|metfone|smart|cellcard|camera|កាមេរ៉ា|it/.test(s)) return 'utilities_it';
+      if (/ប្រាក់ខែ|បើកលុយ|ខ្ចី|salary|payroll|បុគ្គលិក|ot|ថែមម៉ោង/.test(s)) return 'staff_payroll';
+      if (/tiktok|facebook|boost|promote|ផ្សព្វផ្សាយ|ទីផ្សារ|បោះពុម្ព|print|កាត|card|ប័ណ្ណ|ស្លាក/.test(s)) return 'marketing_print';
+      return '';
+    }
+
+    function buildVisualRowsFromOcrData(data) {
+      const words = (data && Array.isArray(data.words)) ? data.words.filter(w => w && w.text && w.text.trim() && w.bbox) : [];
+      if (!words.length) {
+        return String((data && data.text) || '').split(/\r?\n/).map(t => ({ text: t.trim(), left: t.trim(), right: '', minX: 0 })).filter(r => r.text);
+      }
+      const heights = words.map(w => Math.max(8, (w.bbox.y1 || 0) - (w.bbox.y0 || 0))).sort((a, b) => a - b);
+      const medH = heights[Math.floor(heights.length / 2)] || 18;
+      const maxX = Math.max(...words.map(w => w.bbox.x1 || 0), 400);
+      const tol = Math.max(12, medH * 0.85);
+
+      const sorted = [...words].sort((a, b) => ((a.bbox.y0 + a.bbox.y1) / 2) - ((b.bbox.y0 + b.bbox.y1) / 2));
+      const rows = [];
+      for (const w of sorted) {
+        const yc = (w.bbox.y0 + w.bbox.y1) / 2;
+        let grp = rows.find(r => Math.abs(r.yc - yc) <= tol);
+        if (!grp) { grp = { yc, words: [] }; rows.push(grp); }
+        grp.words.push(w);
+      }
+
+      return rows.map(r => {
+        r.words.sort((a, b) => a.bbox.x0 - b.bbox.x0);
+        // Find largest horizontal gap to split 2-column ABA/ACLEDA label vs value
+        let splitIdx = -1, maxGap = 0;
+        for (let i = 0; i < r.words.length - 1; i++) {
+          const gap = r.words[i + 1].bbox.x0 - r.words[i].bbox.x1;
+          if (gap > maxGap) { maxGap = gap; splitIdx = i; }
+        }
+        const fullText = r.words.map(w => w.text.trim()).join(' ').replace(/\s+/g, ' ').trim();
+        let left = fullText, right = '';
+        if (splitIdx >= 0 && maxGap > Math.max(24, maxX * 0.06)) {
+          left = r.words.slice(0, splitIdx + 1).map(w => w.text.trim()).join(' ').trim();
+          right = r.words.slice(splitIdx + 1).map(w => w.text.trim()).join(' ').trim();
+        }
+        return { text: fullText, left, right, minX: r.words[0].bbox.x0, maxX };
+      }).filter(r => r.text);
+    }
+
+    function parseBankSlipData(ocrData) {
       const rate = Number((appState && appState.config && appState.config.exchangeRate) || 4000);
-      const lines = String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const vRows = buildVisualRowsFromOcrData(ocrData);
+      const lines = vRows.map(r => r.text);
       const full = lines.join('\n');
       const res = { amountUsd: 0, bankName: 'ABA Bank', fromName: '', recipientName: '', abaRef: '', bankRemark: '', timestamp: '' };
 
@@ -1072,7 +1134,7 @@
       else if (/aba/i.test(full)) res.bankName = 'ABA Bank';
 
       // Amount (USD first, then KHR converted)
-      let mAmt = full.match(/(?:original\s*amount[^0-9\n]{0,12}|[-+]\s*|\$\s*)([\d,]+\.\d{2})\s*(?:usd|\$)/i)
+      let mAmt = full.match(/(?:original\s*amount|原始金额)[^0-9\n]{0,16}([\d,]+\.\d{2})\s*(?:usd|\$)?/i)
         || full.match(/[-+]?\s*([\d,]+\.\d{2})\s*USD/i)
         || full.match(/\$\s*([\d,]+(?:\.\d{1,2})?)/);
       if (mAmt) {
@@ -1088,44 +1150,73 @@
       // Date & Time
       res.timestamp = parseSlipDateToIso(full);
 
-      // Reference / Trx ID
-      const mRef = full.match(/(?:Trx\.?\s*ID|Transaction\s*ID)[:\s#]*(\d{8,16})/i)
-        || full.match(/(?:Reference\s*#?|Ref\.?\s*#?)[:\s]*([A-Z0-9]{8,24})/i)
-        || full.match(/\b(100FT[A-Z0-9]{8,16})\b/i)
-        || full.match(/\b(\d{10,13})\b/);
-      if (mRef) res.abaRef = mRef[1].trim();
+      // Parse 2-column visual rows (English + Chinese + Khmer labels) with multi-line continuation!
+      let lastField = '';
+      const stripLabel = (str, re) => str.replace(re, '').replace(/^[:：\s\-]+/, '').trim();
+      for (let i = 0; i < vRows.length; i++) {
+        const r = vRows[i];
+        const lLow = r.left.toLowerCase();
+        const val = r.right || '';
 
-      // Explicit labeled From / To / Remark
-      for (let i = 0; i < lines.length; i++) {
-        const l = lines[i];
-        const nextL = lines[i + 1] || '';
-        if (!res.fromName && /from\s*account|sender/i.test(l)) {
-          res.fromName = l.replace(/.*(?:from\s*account|sender)[:\s]*/i, '').trim() || nextL;
-        }
-        if (!res.recipientName && /(?:to\s*account|transfer\s*to|beneficiary|recipient)/i.test(l)) {
-          res.recipientName = l.replace(/.*(?:to\s*account|transfer\s*to|beneficiary|recipient)[:\s]*/i, '').trim() || nextL;
-        }
-        if (!res.bankRemark && /\b(?:remark|note|memo)\b/i.test(l)) {
-          res.bankRemark = l.replace(/.*(?:remark|note|memo)[:\s]*/i, '').trim();
-        }
-      }
-
-      // Fallback for Chinese/2-column ABA slips (uppercase English names + 9-digit account numbers)
-      const accLines = [];
-      for (const l of lines) {
-        if (/(\d{3}\s+\d{3}\s+\d{3})/.test(l) || /^[A-Z][A-Z\s]{3,28}$/.test(l)) {
-          if (!/^(ABA|BANK|USD|KHR|COMPLETED|SUCCESS|ORIGINAL|TRANSFER|PAYMENT|RECEIPT|AMOUNT|DATE|TIME|TOTAL|KHQR|FREE|FEE)$/i.test(l)) {
-            accLines.push(l);
+        if (/from\s*account|sender|发\s*款\s*账\s*户|付\s*款\s*账\s*户|គណនីផ្ញើ/i.test(r.left)) {
+          res.fromName = val || stripLabel(r.text, /.*(?:from\s*account|sender|发\s*款\s*账\s*户|付\s*款\s*账\s*户|គណនីផ្ញើ)/i);
+          lastField = 'fromName';
+        } else if (/to\s*account|transfer\s*to|beneficiary|recipient|收\s*款\s*账\s*户|收\s*款\s*人|គណនីទទួល|ផ្ញើទៅ/i.test(r.left)) {
+          res.recipientName = val || stripLabel(r.text, /.*(?:to\s*account|transfer\s*to|beneficiary|recipient|收\s*款\s*账\s*户|收\s*款\s*人|គណនីទទួល|ផ្ញើទៅ)/i);
+          lastField = 'recipientName';
+        } else if (/remark|note|memo|备\s*注|កំណត់ចំណាំ|បរិយាយ/i.test(r.left)) {
+          res.bankRemark = val || stripLabel(r.text, /.*(?:remark|note|memo|备\s*注|កំណត់ចំណាំ|បរិយាយ)/i);
+          lastField = 'bankRemark';
+        } else if (/trx\.?\s*id|transaction\s*id|交\s*易\s*id|reference|ref\.?\s*#|参\s*考\s*号|លេខកូដបាគង/i.test(r.left)) {
+          const refVal = val || stripLabel(r.text, /.*(?:trx\.?\s*id|transaction\s*id|交\s*易\s*id|reference\s*#?|ref\.?\s*#?|参\s*考\s*号|លេខកូដបាគង)/i);
+          if (refVal && (!res.abaRef || /^100FT/i.test(refVal) || /^\d{9,15}$/.test(refVal))) res.abaRef = refVal.replace(/\s+/g, '');
+          lastField = 'abaRef';
+        } else if (/transaction\s*date|交\s*易\s*日\s*期|កាលបរិច្ឆេទ|date/i.test(r.left)) {
+          const dIso = parseSlipDateToIso(val || r.text);
+          if (dIso) res.timestamp = dIso;
+          lastField = 'timestamp';
+        } else if (/original\s*amount|fee|charge|金\s*额|手\s*续\s*费|status|completed/i.test(r.left)) {
+          lastField = '';
+        } else if (lastField && (lastField === 'fromName' || lastField === 'recipientName' || lastField === 'bankRemark')) {
+          // Multi-line wrapped value on the right column (e.g. second line of full name or account number or remark!)
+          if (r.minX > r.maxX * 0.30 && !/^(completed|success|free|0\.00)/i.test(r.text)) {
+            res[lastField] = (res[lastField] ? res[lastField] + ' ' : '') + r.text;
+          } else {
+            lastField = '';
           }
         }
       }
-      const ownerMatch = lines.find(l => /VOEURN|SEAKHUY|089\s*404\s*204|089404204/i.test(l));
-      const funderMatch = lines.find(l => /SAMANN|TYSAMANN|NISAI\s*BOUTIQUE|018\s*154\s*434/i.test(l));
-      if (!res.fromName && funderMatch) res.fromName = funderMatch;
-      if (!res.recipientName && ownerMatch) res.recipientName = ownerMatch;
+
+      // Fallback Reference / Trx ID
+      if (!res.abaRef) {
+        const mRef = full.match(/(?:Trx\.?\s*ID|Transaction\s*ID|交\s*易\s*id)[:：\s#]*(\d{8,16})/i)
+          || full.match(/\b(100FT[A-Z0-9]{8,16})\b/i)
+          || full.match(/\b(\d{10,13})\b/);
+        if (mRef) res.abaRef = mRef[1].trim();
+      }
+
+      // Fallback Remark regex on full text
+      if (!res.bankRemark) {
+        const mRem = full.match(/(?:Remark|备\s*注|កំណត់ចំណាំ)[:：\s]+([^\n]+)/i);
+        if (mRem) res.bankRemark = mRem[1].trim();
+      }
+
+      // Fallback Full Name detection when labels were missed
+      const accLines = lines.filter(l =>
+        (/(\d{3}\s+\d{3}\s+\d{3})/.test(l) || /^[A-Z][A-Z\s\.]{4,36}$/.test(l)) &&
+        !/^(ABA|BANK|USD|KHR|COMPLETED|SUCCESS|ORIGINAL|TRANSFER|PAYMENT|RECEIPT|AMOUNT|DATE|TIME|TOTAL|KHQR|FREE|FEE|TRANSACTION)$/i.test(l)
+      );
+      const ownerLine = lines.find(l => /VOEURN|SEAKHUY|089\s*404\s*204|089404204/i.test(l));
+      const funderLine = lines.find(l => /SAMANN|TYSAMANN|NISAI\s*BOUTIQUE|018\s*154\s*434/i.test(l));
+      if (!res.fromName && funderLine) res.fromName = funderLine;
+      if (!res.recipientName && ownerLine) res.recipientName = ownerLine;
       if (!res.fromName && accLines.length >= 1) res.fromName = accLines[0];
       if (!res.recipientName && accLines.length >= 2) res.recipientName = accLines[1];
 
+      // Expand to Full Legal Names (never shortened!)
+      res.fromName = normalizeFullLegalName(res.fromName, false);
+      res.recipientName = normalizeFullLegalName(res.recipientName, true);
+      res.bankRemark = String(res.bankRemark || '').replace(/\s+/g, ' ').trim();
       return res;
     }
 
@@ -1138,15 +1229,26 @@
         return;
       }
       try {
-        statusEl.textContent = '🔍 កំពុង Scan ស្លីបធនាគារ (ABA / ACLEDA)... 0%';
-        const out = await Tesseract.recognize(base64Img, 'eng', {
-          logger: m => {
-            if (m.status === 'recognizing text') {
-              statusEl.textContent = `🔍 កំពុង Scan ព័ត៌មានស្លីប (អ្នកផ្ញើ, អ្នកទទួល, ថ្ងៃខែ, ទឹកប្រាក់)... ${Math.round((m.progress || 0) * 100)}%`;
+        statusEl.textContent = '🔍 កំពុងផ្ទុកម៉ាស៊ីន Scan (អង់គ្លេស + ខ្មែរ + ចិន)...';
+        let out;
+        try {
+          out = await Tesseract.recognize(base64Img, 'eng+khm+chi_sim', {
+            logger: m => {
+              if (m.status === 'recognizing text') {
+                statusEl.textContent = `🔍 កំពុង Scan ឈ្មោះពេញ, អ្នកទទួល, ថ្ងៃខែ និង Remark... ${Math.round((m.progress || 0) * 100)}%`;
+              }
             }
-          }
-        });
-        const parsed = parseBankSlipText((out && out.data && out.data.text) || '');
+          });
+        } catch {
+          out = await Tesseract.recognize(base64Img, 'eng', {
+            logger: m => {
+              if (m.status === 'recognizing text') {
+                statusEl.textContent = `🔍 កំពុង Scan ស្លីបធនាគារ... ${Math.round((m.progress || 0) * 100)}%`;
+              }
+            }
+          });
+        }
+        const parsed = parseBankSlipData((out && out.data) || {});
         if (isDep) {
           if (parsed.amountUsd > 0) document.getElementById('budgetAmount').value = parsed.amountUsd;
           if (parsed.bankName) document.getElementById('budgetBank').value = parsed.bankName;
@@ -1160,8 +1262,8 @@
           const isOwnerRec = ownerKeys.some(k => k.trim() && recLow.includes(k.trim()));
           statusEl.style.color = 'var(--success)';
           statusEl.textContent = parsed.amountUsd > 0
-            ? `✅ Scan ជោគជ័យ៖ +$${parsed.amountUsd.toFixed(2)} · ពី ${parsed.fromName || '-'} → ${parsed.recipientName || '-'} ${isOwnerRec ? '(✅ ត្រូវគណនីម្ចាស់!)' : ''} — សូមពិនិត្យរួចចុចបញ្ចូល`
-            : '✅ បានភ្ជាប់រូបស្លីប (Scan មិនឃើញលេខលុយច្បាស់ — សូមវាយបំពេញដោយដៃ)';
+            ? `✅ Scan ឈ្មោះពេញ & Remark ជោគជ័យ៖ +$${parsed.amountUsd.toFixed(2)} · ពី ${parsed.fromName || '-'} → ${parsed.recipientName || '-'} ${parsed.bankRemark ? '· Remark: ' + parsed.bankRemark : ''} ${isOwnerRec ? '(✅ ត្រូវគណនីម្ចាស់!)' : ''}`
+            : '✅ បានភ្ជាប់រូបស្លីប (សូមពិនិត្យ ឬវាយបំពេញទឹកប្រាក់ដោយដៃ)';
         } else {
           if (parsed.amountUsd > 0) { document.getElementById('posAmount').value = parsed.amountUsd; updatePosPreview(); }
           if (parsed.bankName) document.getElementById('posBank').value = parsed.bankName;
@@ -1169,10 +1271,15 @@
           if (parsed.recipientName) document.getElementById('posRecipient').value = parsed.recipientName;
           if (parsed.timestamp) document.getElementById('posDate').value = parsed.timestamp;
           if (parsed.abaRef) document.getElementById('posAbaRef').value = parsed.abaRef;
-          if (parsed.bankRemark) document.getElementById('posBankRemark').value = parsed.bankRemark;
+          if (parsed.bankRemark) {
+            document.getElementById('posBankRemark').value = parsed.bankRemark;
+            if (!document.getElementById('posNote').value.trim()) document.getElementById('posNote').value = parsed.bankRemark;
+          }
+          const autoCat = autoPickCategoryFromText(`${parsed.bankRemark} ${parsed.recipientName}`);
+          if (autoCat) { selectedCategory = autoCat; renderCategoryGrid(); }
           statusEl.style.color = 'var(--success)';
           statusEl.textContent = parsed.amountUsd > 0
-            ? `✅ Scan ជោគជ័យ៖ -$${parsed.amountUsd.toFixed(2)} · ${parsed.fromName || '-'} → ${parsed.recipientName || '-'} — សូមពិនិត្យរួចចុចកត់ត្រា`
+            ? `✅ Scan ឈ្មោះពេញ & Remark ជោគជ័យ៖ -$${parsed.amountUsd.toFixed(2)} · ${parsed.fromName || '-'} → ${parsed.recipientName || '-'} ${parsed.bankRemark ? '· Remark: ' + parsed.bankRemark : ''}`
             : '✅ បានភ្ជាប់រូបស្លីប (សូមវាយបំពេញទឹកប្រាក់ដោយដៃ)';
         }
       } catch (err) {
