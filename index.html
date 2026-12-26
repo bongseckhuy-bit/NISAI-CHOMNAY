@@ -410,12 +410,22 @@
             <input id="cfgAccentColor" type="color" value="#d4af37" style="width:100%; height:36px; margin-top:4px;" />
           </div>
         </div>
-        <div class="subcard">
+        <div class="subcard" style="margin-bottom: 12px;">
           <div class="muted" style="margin-bottom:6px;">➕ បន្ថែមប្រភេទចំណាយផ្ទាល់ខ្លួន</div>
           <div class="row">
             <input id="newCatInput" type="text" placeholder="ឧ. ថ្លៃបង់ពន្ធ / សន្តិសុខ" style="flex:1;" />
             <button type="button" class="btn-primary btn-sm" id="addCatBtn">+ បន្ថែម</button>
           </div>
+        </div>
+        <div class="subcard" style="border-color: var(--danger);">
+          <div style="font-weight:600; margin-bottom:6px;">🔐 សុវត្ថិភាព Admin PIN (៤ ខ្ទង់) &amp; Reset All ($0.00)</div>
+          <div class="muted" style="margin-bottom:8px;">លេខសម្ងាត់ Admin ជាប់ប្រព័ន្ធ (Default៖ <strong>1111</strong>) ប្រើសម្រាប់លុបវិក្កយបត្រ បិទបញ្ជី និង <strong>Reset All ទៅ $0.00</strong> ពេលតេស្តរួច។</div>
+          <div class="row" style="margin-bottom:8px;">
+            <input id="oldPinInput" type="password" maxlength="4" inputmode="numeric" placeholder="PIN ចាស់ (1111)" style="width:130px;" />
+            <input id="newPinInput" type="password" maxlength="4" inputmode="numeric" placeholder="PIN ថ្មី (៤ ខ្ទង់)" style="width:140px;" />
+            <button type="button" class="btn-sm" id="changePinBtn">🔑 ប្ដូរ PIN</button>
+          </div>
+          <button type="button" class="btn-danger btn-sm" id="adminResetAllBtn" style="width:100%;">🔄 Reset All System ទៅ $0.00 (ទាមទារ Admin PIN)</button>
         </div>
       </div>
     </section>
@@ -460,11 +470,59 @@
     </div>
   </div>
 
+  <!-- ADMIN PIN MODAL (4-DIGIT PIN DEFAULT 1111) -->
+  <div id="adminPinModal" class="modal-backdrop hidden no-print">
+    <div class="card modal" style="max-width: 390px;">
+      <div class="row between" style="margin-bottom: 10px;">
+        <h3 style="font-size: 15px;">🔐 ផ្ទៀងផ្ទាត់ Admin PIN (៤ ខ្ទង់)</h3>
+        <button type="button" class="btn-sm" id="closePinBtn">✕</button>
+      </div>
+      <div id="adminPinDesc" class="muted" style="margin-bottom: 10px;">សូមបញ្ចូលលេខកូដ Admin ៤ ខ្ទង់ ដើម្បីបន្ត</div>
+      <input id="adminPinField" type="password" maxlength="4" inputmode="numeric" placeholder="••••" style="width:100%; font-size:22px; text-align:center; letter-spacing:10px; font-weight:700; margin-bottom:8px;" />
+      <div id="adminPinErr" class="muted hidden" style="color: var(--danger); margin-bottom: 8px; text-align:center;">❌ លេខកូដ Admin PIN មិនត្រឹមត្រូវទេ!</div>
+      <div class="row" style="justify-content:flex-end;">
+        <button type="button" class="btn-sm" id="cancelPinBtn">បោះបង់</button>
+        <button type="button" class="btn-primary btn-sm" id="confirmPinBtn">✅ បញ្ជាក់ Admin</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    // ប្រសិនបើដាក់លើ GitHub Pages អ្នកអាចបិទភ្ជាប់ Web App URL ត្រង់នេះដើម្បីឱ្យបុគ្គលិកបើកភ្លាមភ្ជាប់ភ្លាម!
-    const DEFAULT_CLOUD_API_URL = '';
+    // ភ្ជាប់ផ្ទាល់ជាមួយ Google Sheets Apps Script Web App URL (Auto-Connect ២៤/៧)
+    const DEFAULT_CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbzuFdKQaoahU4Vvyf4F8BspK4SkyvJ6UvIDz69OaK5ocst-17L-R_OJWbLRCYaZjscbFg/exec';
+    const DEFAULT_ADMIN_PIN = '1111';
+    function getAdminPin() { return localStorage.getItem('nissay_admin_pin') || DEFAULT_ADMIN_PIN; }
+
+    let pendingPinAction = null;
+    function requireAdminPin(desc, onSuccess) {
+      pendingPinAction = onSuccess;
+      document.getElementById('adminPinDesc').textContent = desc || 'សូមបញ្ចូលលេខកូដ Admin ៤ ខ្ទង់';
+      document.getElementById('adminPinField').value = '';
+      document.getElementById('adminPinErr').classList.add('hidden');
+      document.getElementById('adminPinModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('adminPinField').focus(), 40);
+    }
+    function closeAdminPinModal() {
+      pendingPinAction = null;
+      document.getElementById('adminPinModal').classList.add('hidden');
+    }
+    function submitAdminPin() {
+      const val = (document.getElementById('adminPinField').value || '').trim();
+      if (val !== getAdminPin()) {
+        document.getElementById('adminPinErr').classList.remove('hidden');
+        document.getElementById('adminPinField').select();
+        return;
+      }
+      const fn = pendingPinAction;
+      closeAdminPinModal();
+      if (typeof fn === 'function') fn();
+    }
+    document.getElementById('closePinBtn').addEventListener('click', closeAdminPinModal);
+    document.getElementById('cancelPinBtn').addEventListener('click', closeAdminPinModal);
+    document.getElementById('confirmPinBtn').addEventListener('click', submitAdminPin);
+    document.getElementById('adminPinField').addEventListener('keydown', e => { if (e.key === 'Enter') submitAdminPin(); });
 
     const CAT_COLORS = {
       food_kitchen: '#38bdf8', drinks_minibar: '#06b6d4', room_cleaning: '#a78bfa',
@@ -698,10 +756,11 @@
         document.getElementById('voucherModal').classList.remove('hidden');
       }));
 
-      tbody.querySelectorAll('[data-dep-del]').forEach(btn => btn.addEventListener('click', async () => {
-        if (!confirm('តើអ្នកពិតជាចង់លុបវិក្កយបត្រទទួលប្រាក់នេះមែនទេ?')) return;
-        const d = await cloudPost({ action: 'deleteDeposit', id: btn.dataset.depDel });
-        if (d.ok) showToast('✅ បានលុបវិក្កយបត្រទទួលប្រាក់រួចរាល់!');
+      tbody.querySelectorAll('[data-dep-del]').forEach(btn => btn.addEventListener('click', () => {
+        requireAdminPin('🔒 បញ្ចូល Admin PIN (1111) ដើម្បីលុបវិក្កយបត្រទទួលប្រាក់នេះ៖', async () => {
+          const d = await cloudPost({ action: 'deleteDeposit', id: btn.dataset.depDel });
+          if (d.ok) showToast('✅ បានលុបវិក្កយបត្រទទួលប្រាក់រួចរាល់!');
+        });
       }));
     }
 
@@ -780,10 +839,11 @@
         document.getElementById('editModal').classList.remove('hidden');
       }));
 
-      tbody.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', async () => {
-        if (!confirm('តើអ្នកពិតជាចង់លុបវិក្កយបត្រនេះចេញពី Google Sheet មែនទេ?')) return;
-        const d = await cloudPost({ action: 'deleteExpense', id: btn.dataset.del });
-        if (d.ok) showToast('✅ បានលុបវិក្កយបត្រ និងផ្ញើដំណឹងទៅ Telegram!');
+      tbody.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
+        requireAdminPin('🔒 បញ្ចូល Admin PIN (1111) ដើម្បីលុបវិក្កយបត្រចំណាយនេះចេញពី Google Sheet៖', async () => {
+          const d = await cloudPost({ action: 'deleteExpense', id: btn.dataset.del });
+          if (d.ok) showToast('✅ បានលុបវិក្កយបត្រ និងផ្ញើដំណឹងទៅ Telegram!');
+        });
       }));
     }
 
@@ -942,11 +1002,24 @@
       }
     });
 
-    // Reset $0
-    document.getElementById('resetZeroBtn').addEventListener('click', async () => {
-      if (!confirm(`តើអ្នកពិតជាចង់ Reset បញ្ជីខែ ${selectedMonth} ក្នុង Google Sheet ទៅ $0.00 មែនទេ?`)) return;
-      const d = await cloudPost({ action: 'resetMonth' });
-      if (d.ok) showToast('🔄 បាន Reset បញ្ជីទៅ $0.00 រួចរាល់!');
+    // Reset All ($0.00) — Admin PIN Protected (Default 1111)
+    function triggerAdminResetAll() {
+      requireAdminPin(`🔄 បញ្ចូល Admin PIN (1111) ដើម្បី Reset All បញ្ជីខែ ${selectedMonth} ទៅ $0.00 (លុបទិន្នន័យតេស្តទាំងអស់ ហើយចាប់ផ្ដើមថ្មី)៖`, async () => {
+        const d = await cloudPost({ action: 'resetMonth' });
+        if (d.ok) showToast('🔄 បាន Reset All ប្រព័ន្ធទៅ $0.00 ជោគជ័យ!');
+      });
+    }
+    document.getElementById('resetZeroBtn').addEventListener('click', triggerAdminResetAll);
+    document.getElementById('adminResetAllBtn').addEventListener('click', triggerAdminResetAll);
+    document.getElementById('changePinBtn').addEventListener('click', () => {
+      const oldP = document.getElementById('oldPinInput').value.trim();
+      const newP = document.getElementById('newPinInput').value.trim();
+      if (oldP !== getAdminPin()) { showToast('❌ PIN ចាស់មិនត្រឹមត្រូវទេ!'); return; }
+      if (!/^\d{4}$/.test(newP)) { showToast('❌ PIN ថ្មីត្រូវតែជាលេខ ៤ ខ្ទង់ (ឧ. 1111)'); return; }
+      localStorage.setItem('nissay_admin_pin', newP);
+      document.getElementById('oldPinInput').value = '';
+      document.getElementById('newPinInput').value = '';
+      showToast('🔐 បានប្ដូរលេខកូដ Admin PIN ថ្មីជោគជ័យ!');
     });
 
     // Edit Modal
@@ -969,15 +1042,18 @@
     // Voucher Modal
     document.getElementById('closeVoucherBtn').addEventListener('click', () => document.getElementById('voucherModal').classList.add('hidden'));
 
-    // Close / Reopen Month
-    document.getElementById('closeMonthBtn').addEventListener('click', async () => {
-      if (!confirm(`បិទបញ្ជីប្រចាំខែ ${selectedMonth}?`)) return;
-      const d = await cloudPost({ action: 'closeMonth', closedBy: document.getElementById('closeByInput').value.trim(), closingNote: document.getElementById('closeNoteInput').value.trim() });
-      if (d.ok) showToast('🔒 បានបិទបញ្ជីប្រចាំខែរួចរាល់!');
+    // Close / Reopen Month (Admin PIN Protected)
+    document.getElementById('closeMonthBtn').addEventListener('click', () => {
+      requireAdminPin(`🔒 បញ្ចូល Admin PIN (1111) ដើម្បីបិទបញ្ជីប្រចាំខែ ${selectedMonth}៖`, async () => {
+        const d = await cloudPost({ action: 'closeMonth', closedBy: document.getElementById('closeByInput').value.trim(), closingNote: document.getElementById('closeNoteInput').value.trim() });
+        if (d.ok) showToast('🔒 បានបិទបញ្ជីប្រចាំខែរួចរាល់!');
+      });
     });
-    document.getElementById('reopenMonthBtn').addEventListener('click', async () => {
-      const d = await cloudPost({ action: 'reopenMonth' });
-      if (d.ok) showToast('🔓 បានបើកបញ្ជីឡើងវិញ!');
+    document.getElementById('reopenMonthBtn').addEventListener('click', () => {
+      requireAdminPin(`🔓 បញ្ចូល Admin PIN (1111) ដើម្បីបើកបញ្ជីខែ ${selectedMonth} ឡើងវិញ៖`, async () => {
+        const d = await cloudPost({ action: 'reopenMonth' });
+        if (d.ok) showToast('🔓 បានបើកបញ្ជីឡើងវិញ!');
+      });
     });
 
     // Settings & Theme
