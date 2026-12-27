@@ -321,8 +321,8 @@
         </div>
 
         <div id="slipDropZone" class="drop-zone" style="margin-bottom: 12px;">
-          <input id="posSlipInput" type="file" accept="image/*" class="hidden" />
-          <div id="slipDropHint" class="muted">📋 ចុចទីនេះរួច <strong>Ctrl+V</strong> ដើម្បីផាសរូបវិក្កយបត្រ → <strong>Auto-Scan OCR + Upload Google Drive!</strong></div>
+          <input id="posSlipInput" type="file" accept="image/*" multiple class="hidden" />
+          <div id="slipDropHint" class="muted">📋 ចុចទីនេះជ្រើសរូប (អាចរើសច្រើនសន្លឹកជា Folder បាន — Scan ម្ដងមួយសន្លឹក!) ឬចុច <strong>Ctrl+V</strong> → <strong>Auto-Scan OCR + Google Drive!</strong></div>
           <div id="expScanStatus" class="hidden" style="margin-top:6px; font-size:12px; font-weight:600; color:var(--primary);"></div>
           <img id="slipPreviewImg" class="hidden" style="max-height: 160px; border-radius: 8px; margin-top: 8px;" />
           <div><button type="button" id="clearSlipBtn" class="btn-sm hidden" style="margin-top:6px; color:var(--danger);">✕ ដករូបចេញ</button></div>
@@ -1082,11 +1082,24 @@
       return '';
     }
 
+    function cleanOcrAccountNumber(s) {
+      return String(s || '')
+        .replace(/\b[oO0]{3}(\s+\d{3}\s+\d{3})\b/g, '000$1')
+        .replace(/(\d{3}\s+)[oO0]{3}(\s+\d{3})/g, '$1000$2')
+        .replace(/(\d{3}\s+\d{3}\s+)[oO0]{3}\b/g, '$1000')
+        .replace(/\s+/g, ' ').trim();
+    }
+
     function normalizeFullLegalName(raw, isRecipient) {
-      let s = String(raw || '').replace(/^[:|\-\s]+/, '').replace(/\s+/g, ' ').trim();
+      let s = cleanOcrAccountNumber(String(raw || '').replace(/^[:|\-\s]+/, ''));
       if (!s) return '';
-      if (/089\s*404\s*204|089404204|seakhuy|voeurn/i.test(s)) return 'VOEURN SEAKHUY (089 404 204)';
-      if (/018\s*154\s*434|018154434|samann|tysamann/i.test(s)) return 'SAMANN TY (018 154 434)';
+      if (/nisai\s*boutique.*089\s*404\s*204|089\s*404\s*204|089404204/i.test(s)) {
+        return isRecipient ? 'VOEURN SEAKHUY (089 404 204)' : 'VOEURN SEAKHUY / NISAI BOUTIQUE (089 404 204)';
+      }
+      if (/main\s*\(\s*002\s*408\s*814\s*\)|002\s*408\s*814/i.test(s)) return 'VOEURN SEAKHUY / Main (002 408 814)';
+      if (/seakhuy|voeurn/i.test(s)) return 'VOEURN SEAKHUY (089 404 204)';
+      if (/018\s*154\s*434|018154434/i.test(s)) return 'SAMANN TY (018 154 434)';
+      if (/000\s*339\s*675|000339675/i.test(s)) return 'TY SAMANN (000 339 675)';
       if (/500\s*110\s*991|sokret/i.test(s)) return 'MET SOKRET (500 110 991)';
       if (/010\s*384\s*418|sok\s*malin/i.test(s)) return 'SOK MALIN (010 384 418)';
       return s;
@@ -1171,12 +1184,23 @@
       // Date & Time
       res.timestamp = parseSlipDateToIso(full);
 
+      // Modern ABA Mobile slip: Recipient FULL name is right below "-102.00 USD" / "-9.00 USD"
+      let topRecipientName = '';
+      for (let i = 0; i < lines.length - 1; i++) {
+        if (/-\s*\$?\s*[\d,]+(?:\.\d{1,2})?\s*(?:USD|KHR)\b/i.test(lines[i])) {
+          const nxt = lines[i + 1].trim();
+          if (/^[A-Z][A-Z0-9\s\.\-&]{2,34}$/.test(nxt) && !/^(USD|KHR|ABA|ORIGINAL|FROM|TO\s+ACCOUNT|REFERENCE|TRANSACTION|BANK|COMPLETED)$/i.test(nxt)) {
+            topRecipientName = nxt;
+            break;
+          }
+        }
+      }
+
       // Parse 2-column visual rows (English + Chinese + Khmer labels) with multi-line continuation!
       let lastField = '';
       const stripLabel = (str, re) => str.replace(re, '').replace(/^[:：\s\-]+/, '').trim();
       for (let i = 0; i < vRows.length; i++) {
         const r = vRows[i];
-        const lLow = r.left.toLowerCase();
         const val = r.right || '';
 
         if (/from\s*account|sender|发\s*款\s*账\s*户|付\s*款\s*账\s*户|គណនីផ្ញើ/i.test(r.left)) {
@@ -1193,8 +1217,9 @@
           res.bankRemark = val || stripLabel(r.text, /.*(?:remark|note|memo|备\s*注|កំណត់ចំណាំ|បរិយាយ)/i);
           lastField = 'bankRemark';
         } else if (/trx\.?\s*id|transaction\s*id|交\s*易\s*id|reference|ref\.?\s*#|参\s*考\s*号|លេខកូដបាគង/i.test(r.left)) {
-          const refVal = val || stripLabel(r.text, /.*(?:trx\.?\s*id|transaction\s*id|交\s*易\s*id|reference\s*#?|ref\.?\s*#?|参\s*考\s*号|លេខកូដបាគង)/i);
-          if (refVal && (!res.abaRef || /^100FT/i.test(refVal) || /^\d{9,15}$/.test(refVal))) res.abaRef = refVal.replace(/\s+/g, '');
+          let refVal = (val || stripLabel(r.text, /.*(?:trx\.?\s*id|transaction\s*id|交\s*易\s*id|reference\s*#?|ref\.?\s*#?|参\s*考\s*号|លេខកូដបាគង)/i)).replace(/\s+/g, '');
+          refVal = refVal.replace(/^[1Il][O0]{2}FT/i, '100FT');
+          if (refVal && !/^erence$/i.test(refVal) && (!res.abaRef || /^100FT/i.test(refVal) || /^\d{9,15}$/.test(refVal))) res.abaRef = refVal;
           lastField = 'abaRef';
         } else if (/transaction\s*date|交\s*易\s*日\s*期|កាលបរិច្ឆេទ|date/i.test(r.left)) {
           const dIso = parseSlipDateToIso(val || r.text);
@@ -1203,8 +1228,7 @@
         } else if (/original\s*amount|fee|charge|金\s*额|手\s*续\s*费|status|completed/i.test(r.left)) {
           lastField = '';
         } else if (lastField && (lastField === 'fromName' || lastField === 'recipientName' || lastField === 'bankRemark')) {
-          // Multi-line wrapped value on the right column (e.g. second line of full name or account number or remark!)
-          if (r.minX > r.maxX * 0.30 && !/^(completed|success|free|0\.00)/i.test(r.text)) {
+          if ((r.minX > r.maxX * 0.25 || /^\d{3}\s+\d{3}\)?$/.test(r.text)) && !/^(completed|success|free|0\.00|original|reference|transaction)/i.test(r.text)) {
             res[lastField] = (res[lastField] ? res[lastField] + ' ' : '') + r.text;
           } else {
             lastField = '';
@@ -1212,12 +1236,19 @@
         }
       }
 
-      // Fallback Reference / Trx ID
-      if (!res.abaRef) {
-        const mRef = full.match(/(?:Trx\.?\s*ID|Transaction\s*ID|交\s*易\s*id)[:：\s#]*(\d{8,16})/i)
-          || full.match(/\b(100FT[A-Z0-9]{8,16})\b/i)
+      // Combine topRecipientName (e.g. YIN CHANCHIVA) + To account (e.g. 000 272 985) -> "YIN CHANCHIVA (000 272 985)"
+      if (topRecipientName) {
+        const cleanTo = cleanOcrAccountNumber(res.recipientName);
+        if (!cleanTo) res.recipientName = topRecipientName;
+        else if (!cleanTo.toLowerCase().includes(topRecipientName.toLowerCase())) res.recipientName = `${topRecipientName} (${cleanTo})`;
+      }
+
+      // Fallback Reference / Trx ID (fix IOOFT / 1 OOFT -> 100FT)
+      if (!res.abaRef || /^erence$/i.test(res.abaRef)) {
+        const mRef = full.match(/\b([1Il]\s*[O0]{2}FT[A-Z0-9]{6,18})\b/i)
+          || full.match(/(?:Trx\.?\s*ID|Transaction\s*ID|交\s*易\s*id)[:：\s#]*(\d{8,16})/i)
           || full.match(/\b(\d{10,13})\b/);
-        if (mRef) res.abaRef = mRef[1].trim();
+        res.abaRef = mRef ? mRef[1].replace(/\s+/g, '').replace(/^[1Il][O0]{2}FT/i, '100FT') : '';
       }
 
       // Fallback Remark regex on full text
@@ -1336,15 +1367,37 @@
       };
       r.readAsDataURL(file);
     }
+    let expSlipQueue = [];
+    let expSlipTotal = 0;
+    function loadNextQueuedExpenseSlip() {
+      if (!expSlipQueue.length) return;
+      const nextFile = expSlipQueue.shift();
+      const idx = expSlipTotal - expSlipQueue.length;
+      document.getElementById('slipDropHint').textContent = `📂 កំពុង Scan សន្លឹកទី ${idx} / ${expSlipTotal} (ម្ដងមួយសន្លឹក)...`;
+      loadImgFile(nextFile, false);
+    }
+
     document.getElementById('slipDropZone').addEventListener('click', () => document.getElementById('posSlipInput').click());
-    document.getElementById('posSlipInput').addEventListener('change', e => loadImgFile(e.target.files[0], false));
+    document.getElementById('posSlipInput').addEventListener('change', e => {
+      const files = Array.from(e.target.files || []).filter(f => f && f.type.startsWith('image/'));
+      if (!files.length) return;
+      if (files.length > 1) {
+        expSlipQueue = files.slice(1);
+        expSlipTotal = files.length;
+        showToast(`📂 បានជ្រើស ${files.length} ស្លីប — ប្រព័ន្ធនឹង Scan ម្ដងមួយសន្លឹក!`);
+        document.getElementById('slipDropHint').textContent = `📂 កំពុង Scan សន្លឹកទី 1 / ${expSlipTotal} (ម្ដងមួយសន្លឹក)...`;
+      } else {
+        expSlipQueue = []; expSlipTotal = 0;
+      }
+      loadImgFile(files[0], false);
+    });
     document.getElementById('clearSlipBtn').addEventListener('click', e => {
-      e.stopPropagation(); pendingSlipBase64 = '';
+      e.stopPropagation(); pendingSlipBase64 = ''; expSlipQueue = []; expSlipTotal = 0;
       document.getElementById('posSlipInput').value = '';
       document.getElementById('slipPreviewImg').classList.add('hidden');
       document.getElementById('expScanStatus').classList.add('hidden');
       document.getElementById('clearSlipBtn').classList.add('hidden');
-      document.getElementById('slipDropHint').innerHTML = '📋 ចុចទីនេះរួច <strong>Ctrl+V</strong> ដើម្បីផាសរូបវិក្កយបត្រ → <strong>Auto-Scan OCR + Upload Google Drive!</strong>';
+      document.getElementById('slipDropHint').innerHTML = '📋 ចុចទីនេះជ្រើសរូប (អាចរើសច្រើនសន្លឹកជា Folder បាន — Scan ម្ដងមួយសន្លឹក!) ឬចុច <strong>Ctrl+V</strong> → <strong>Auto-Scan OCR + Google Drive!</strong>';
     });
     document.getElementById('depSlipZone').addEventListener('click', () => document.getElementById('depSlipInput').click());
     document.getElementById('depSlipInput').addEventListener('change', e => loadImgFile(e.target.files[0], true));
@@ -1391,6 +1444,11 @@
         document.getElementById('expScanStatus').classList.add('hidden');
         document.getElementById('clearSlipBtn').classList.add('hidden');
         showToast(`✅ បានកត់ត្រា ${d.voucherNo} ទៅ Google Sheet រួចរាល់!`);
+        if (expSlipQueue.length > 0) {
+          setTimeout(() => loadNextQueuedExpenseSlip(), 350);
+        } else {
+          expSlipTotal = 0;
+        }
       } else if (d.error) showToast('❌ ' + d.error);
     });
 
