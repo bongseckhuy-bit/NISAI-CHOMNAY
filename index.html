@@ -211,7 +211,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#38bdf8; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS · V2.9</div>
+        <div style="font-size:11.5px; color:#38bdf8; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS · V3.0</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -291,27 +291,22 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Edition <strong>v2.9</strong> · ⚡ n8n Interactive Flow · 🔒 Secure PIN · Auto-KHR (÷4,000)
+            Cloud POS Edition <strong>v3.0</strong> · ⚡ n8n Interactive Flow · 🔒 Secure PIN · Auto-KHR (÷4,000)
           </div>
         </div>
       </div>
 
       <div class="row" style="gap: 6px;">
+        <select id="monthSelect"></select>
         <select id="langSelect" title="ជ្រើសរើសភាសា / Language / 語言" style="font-weight:600;">
           <option value="km">🇰🇭 ខ្មែរ</option>
           <option value="en">🇬🇧 English</option>
           <option value="zh">🇨🇳 中文 (普通话)</option>
           <option value="yue">🇭🇰 廣東話 (粵語)</option>
         </select>
-        <span class="badge" id="activeUserBadge" style="border-color: var(--primary); cursor:pointer;" title="ចុចដើម្បីចាក់សោ ឬប្ដូរអ្នកប្រើប្រាស់">👤 Admin · 🔒</span>
-        <select id="monthSelect"></select>
-        <a id="openSheetBtn" href="https://docs.google.com/spreadsheets/d/1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c/edit" target="_blank" style="text-decoration:none;"><button type="button" class="btn-sm">📊 Google Sheet</button></a>
-        <button type="button" class="btn-sm" id="syncNowBtn">🔄 Sync</button>
-        <button type="button" class="btn-sm" id="quickBackupBtn" title="ទាញយកឯកសារ Backup JSON">💾 Backup</button>
-        <button type="button" class="btn-sm" id="curToggleBtn">USD ($)</button>
-        <button type="button" class="btn-sm" id="themeBtn">🎨 Theme</button>
+        <button type="button" class="btn-sm" id="syncNowBtn">🔄 Refresh</button>
         <button type="button" class="btn-sm btn-primary" id="openBudgetBtn">+ ដាក់ថវិកា</button>
-        <button type="button" class="btn-sm" id="resetZeroBtn" style="color: var(--danger);">🔄 Reset $0</button>
+        <span class="badge" id="activeUserBadge" style="border-color: var(--primary); cursor:pointer;" title="ចុចដើម្បីចាក់សោ ឬប្ដូរអ្នកប្រើប្រាស់">👤 Admin · 🔒</span>
       </div>
     </header>
 
@@ -845,6 +840,8 @@
           <div class="row">
             <button type="button" class="btn-primary" id="saveSettingsBtn">💾 រក្សាទុកការកំណត់ Cloud</button>
             <button type="button" class="btn-sm" id="testTgBtn">📨 សាកល្បងផ្ញើ Telegram ពី Cloud</button>
+            <a id="openSheetBtn" href="https://docs.google.com/spreadsheets/d/1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c/edit" target="_blank" style="text-decoration:none;"><button type="button" class="btn-sm">📊 បើក Google Sheet</button></a>
+            <button type="button" class="btn-sm" id="curToggleBtn">💱 USD ($)</button>
           </div>
         </div>
       </div>
@@ -2740,7 +2737,7 @@
         showToast('🔄 បាន Reset All ប្រព័ន្ធទៅ $0.00 ជោគជ័យ!');
       });
     }
-    document.getElementById('resetZeroBtn').addEventListener('click', triggerAdminResetAll);
+    document.getElementById('resetZeroBtn')?.addEventListener('click', triggerAdminResetAll);
     document.getElementById('adminResetAllBtn').addEventListener('click', triggerAdminResetAll);
     document.getElementById('changePinBtn').addEventListener('click', () => {
       const oldP = document.getElementById('oldPinInput').value.trim();
@@ -2799,7 +2796,7 @@
       { id:'royal_gold', accent:'#d4af37' }, { id:'emerald', accent:'#10b981' },
       { id:'ivory', accent:'#b45309' }, { id:'midnight', accent:'#3b82f6' }, { id:'rosewood', accent:'#e11d48' }
     ];
-    document.getElementById('themeBtn').addEventListener('click', async () => {
+    document.getElementById('themeBtn')?.addEventListener('click', async () => {
       const cur = (appState && appState.config.themePreset) || 'royal_gold';
       const next = THEMES[(THEMES.findIndex(x => x.id === cur) + 1) % THEMES.length];
       await cloudPost({ action: 'saveConfig', themePreset: next.id, accentColor: next.accent });
@@ -2889,7 +2886,7 @@
       showToast(`💾 បានទាញយកឯកសារ Backup ខែ ${selectedMonth} (${backupObj.topups.length} ប្រាក់ចូល · ${backupObj.transactions.length} ចំណាយ)!`);
     }
     document.getElementById('downloadBackupBtn').addEventListener('click', downloadFullBackupJson);
-    document.getElementById('quickBackupBtn').addEventListener('click', downloadFullBackupJson);
+    document.getElementById('quickBackupBtn')?.addEventListener('click', downloadFullBackupJson);
 
     function previewBackupForRestore(data) {
       if (!data || (!Array.isArray(data.transactions) && !Array.isArray(data.topups))) {
