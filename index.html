@@ -173,7 +173,7 @@
     @media (max-width: 480px) { .ws-switcher { grid-template-columns: 1fr; } }
 
     /* ===== AUTHENTIC MASTER N8N CURVED-WIRE CANVAS (ZERO BOXY AI CARDS!) ===== */
-    .mn-board { position: relative; min-width: 1120px; height: 410px; }
+    .mn-board { position: relative; min-width: 1120px; height: 432px; }
     .mn-wire-err { fill: none; stroke: #ef4444 !important; stroke-width: 2.8; stroke-dasharray: 6 6; animation: none !important; opacity: 0.95; }
     .mn-wire-halted { fill: none; stroke: rgba(148,163,184,0.26) !important; stroke-width: 2; stroke-dasharray: 4 6; animation: none !important; opacity: 0.5; }
     .n8n-node.err { border-color: #ef4444 !important; background: rgba(69,10,10,0.95) !important; box-shadow: 0 0 0 2px rgba(239,68,68,0.35), 0 0 24px rgba(239,68,68,0.5) !important; }
@@ -345,7 +345,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v4.8</strong> · ⚡ n8n រួម · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល (ចេញវិក្កយបត្រ / Close ចូលចំណូល · 80mm) · 📊 P&amp;L · ⚙️ កំណត់រួម
+            Cloud POS Suite <strong>v4.9</strong> · ⚡ n8n រួម · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល + Auto-Send គ្រុប «ផ្ទះជួល» · 📊 P&amp;L · ⚙️ កំណត់រួម
           </div>
         </div>
       </div>
@@ -1028,6 +1028,17 @@
             <button type="button" class="btn-sm" id="curToggleBtn">💱 USD ($)</button>
           </div>
           <div class="subcard" style="margin-top:4px; border-color: rgba(16,185,129,0.45);">
+            <div class="row between" style="margin-bottom:4px;">
+              <strong style="font-size:12.5px;">🏠 Telegram Bot គ្រុប «ផ្ទះជួល» (Auto-Send ពេល Close បន្ទប់)</strong>
+              <span class="badge" style="font-size:11px; color:var(--success); border-color:var(--success);">✅ @NissaiRental_bot · Online</span>
+            </div>
+            <div class="muted" style="margin-bottom:6px;">រាល់ពេលចុច <strong>✅ Close បង់ប្រាក់</strong> ក្នុង POS បន្ទប់ជួល ប្រព័ន្ធនឹងផ្ញើវិក្កយបត្រលម្អិត (បន្ទប់ · ឈ្មោះ · ទឹកភ្លើង · កក់ · CASH/ABA) ចូលគ្រុប <strong>«ផ្ទះជួល»</strong> (<code>-1002773979018</code>) ដោយស្វ័យប្រវត្តិ (Token រក្សាទុកសុវត្ថិភាពលើម៉ាស៊ីនផ្ទាល់)។</div>
+            <div class="row">
+              <a href="https://web.telegram.org/a/#-1002773979018" target="_blank" style="text-decoration:none;"><button type="button" class="btn-sm btn-success">✈️ បើកគ្រុប «ផ្ទះជួល»</button></a>
+              <a href="https://web.telegram.org/a/#-4274189670" target="_blank" style="text-decoration:none;"><button type="button" class="btn-sm">📊 បើកគ្រុប «汽车旅馆财务»</button></a>
+            </div>
+          </div>
+          <div class="subcard" style="margin-top:4px; border-color: rgba(16,185,129,0.45);">
             <div class="row between" style="margin-bottom:6px;">
               <strong style="font-size:12.5px;">🪪 ម៉ាស៊ីន AI ស្កែនអត្តសញ្ញាណប័ណ្ណខ្មែរ (Gemini Vision API Key)</strong>
               <span id="geminiKeyStatusBadge" class="badge" style="font-size:11px;">🔍 Built-in Khmer+MRZ OCR</span>
@@ -1258,6 +1269,7 @@
             <div class="muted">កត់ត្រាថ្លៃទឹក · ភ្លើង · បន្ទប់ · កក់/ចំណត (CASH &amp; ABA) · រាប់លេខរៀង 1, 2, 3... អូតូតាមខែ · ភ្ជាប់ Google Sheet ស្តង់ដារ</div>
           </div>
           <div class="row">
+            <a href="https://web.telegram.org/a/#-1002773979018" target="_blank" class="badge" style="text-decoration:none; color:var(--success); border-color:rgba(34,197,94,0.45);" title="រាល់ពេល Close បន្ទប់ ផ្ញើវិក្កយបត្រស្វ័យប្រវត្តិចូលគ្រុប «ផ្ទះជួល»">✈️ Auto-Send ផ្ទះជួល (@NissaiRental_bot)</a>
             <a href="https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit#gid=1131052969" target="_blank" class="btn-sm" style="text-decoration:none; color:var(--text);">📊 បើក Google Sheet បន្ទប់ជួល</a>
             <button type="button" class="btn-sm" id="rentCopyTsvBtn">📋 Copy ដាក់ Google Sheet</button>
             <button type="button" class="btn-sm" id="rentBackupBtn">⬇️ Backup ចំណូល (.JSON)</button>
@@ -1754,12 +1766,14 @@
               <path id="mw-6" class="n8n-wire-live" style="stroke:url(#mnGradRent);" d="" />
               <path id="mw-7" class="n8n-wire-live" style="stroke:url(#mnGradRent);" d="" />
               <path id="mw-8" class="n8n-wire-live" style="stroke:url(#mnGradPnl);" d="" />
+              <path id="mw-9" class="n8n-wire-live" style="stroke:url(#mnGradRent);" d="" />
 
               <!-- Ambient Glowing Flow Packets -->
               <circle id="mpkt-1" class="n8n-packet moving" r="3.6" fill="#fbbf24" />
               <circle id="mpkt-2" class="n8n-packet moving" r="3.6" fill="#38bdf8" />
               <circle id="mpkt-3" class="n8n-packet moving" r="3.6" fill="#34d399" />
               <circle id="mpkt-4" class="n8n-packet moving" r="3.6" fill="#c084fc" />
+              <circle id="mpkt-5" class="n8n-packet moving" r="3.6" fill="#4ade80" />
 
               <!-- Error Break Cross Marker (appears at broken wire midpoint when Error occurs!) -->
               <g id="mnBreakMark" style="display:none;">
@@ -1844,8 +1858,8 @@
               <span class="n8n-port out"></span>
             </div>
 
-            <!-- CONVERGENCE: MONTHLY P&L + TELEGRAM FINANCE BOT -->
-            <div class="n8n-node done" id="mn-pnl" data-mn="pnl_calc" style="left:705px; top:198px;">
+            <!-- CONVERGENCE: MONTHLY P&L + TELEGRAM FINANCE BOT + RENTAL RECEIPT BOT -->
+            <div class="n8n-node done" id="mn-pnl" data-mn="pnl_calc" style="left:705px; top:152px;">
               <span class="n8n-badge-ok">✔ P&amp;L</span>
               <span class="n8n-port in"></span>
               <div class="n8n-node-hdr">
@@ -1856,7 +1870,7 @@
               <span class="n8n-port out"></span>
             </div>
 
-            <div class="n8n-node done" id="mn-tg-fin" data-mn="pnl_tg" style="left:934px; top:198px;">
+            <div class="n8n-node done" id="mn-tg-fin" data-mn="pnl_tg" style="left:934px; top:152px;">
               <span class="n8n-badge-ok">✔ Bot #2</span>
               <span class="n8n-port in"></span>
               <div class="n8n-node-hdr">
@@ -1864,6 +1878,16 @@
                 <div><div class="n8n-title">汽车旅馆财务 Bot</div><div class="n8n-sub">@NissayFinancePnL_bot</div></div>
               </div>
               <div class="n8n-metric"><span>អត្រាចំណេញ</span><strong id="mnPnlMargin" style="color:#fbbf24;">37.9%</strong></div>
+            </div>
+
+            <div class="n8n-node done" id="mn-tg-rent" data-mn="rent_tg" style="left:705px; top:304px;">
+              <span class="n8n-badge-ok">✔ Bot #3</span>
+              <span class="n8n-port in"></span>
+              <div class="n8n-node-hdr">
+                <div class="n8n-icon" style="background:rgba(16,185,129,0.25); color:#4ade80;">🏠</div>
+                <div><div class="n8n-title">គ្រុប «ផ្ទះជួល» Bot</div><div class="n8n-sub">@NissaiRental_bot</div></div>
+              </div>
+              <div class="n8n-metric"><span>ពេល Close បន្ទប់</span><strong style="color:#4ade80;">Auto-Send</strong></div>
             </div>
           </div>
         </div>
@@ -1875,7 +1899,8 @@
           <a class="mn-chip" href="https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit#gid=1168018088" target="_blank">📗 Sheet #2 បន្ទប់ជួល &amp; P&amp;L (Synchronized)</a>
           <a class="mn-chip" href="https://drive.google.com/drive/search?q=Nissay_Boutique_Slips" target="_blank">📁 Drive Slips</a>
           <a class="mn-chip" href="https://github.com/bongseckhuy-bit/NISAI-CHOMNAY" target="_blank">🌐 GitHub Hosting</a>
-          <a class="mn-chip" href="https://web.telegram.org/a/" target="_blank">✈️ Telegram (汽车旅馆财务)</a>
+          <a class="mn-chip" href="https://web.telegram.org/a/#-1002773979018" target="_blank">🏠 Telegram (ផ្ទះជួល)</a>
+          <a class="mn-chip" href="https://web.telegram.org/a/#-4274189670" target="_blank">✈️ Telegram (汽车旅馆财务)</a>
           <button type="button" class="mn-chip" onclick="copyStoragePath('C:\\Users\\User\\.gemini\\antigravity\\scratch\\nissay-boutique-pos\\','ថតឯកសារ PC')">💻 Copy ទីតាំង PC</button>
         </div>
       </div>
@@ -5333,7 +5358,10 @@
       const cash = Number(r.wC||0)+Number(r.eC||0)+Number(r.rC||0)+Number(r.dC||0);
       const aba = Number(r.wA||0)+Number(r.eA||0)+Number(r.rA||0)+Number(r.dA||0);
       const tot = Math.round((cash + aba) * 100) / 100;
-      const amtCsv = [r.wC||0,r.wA||0,r.eC||0,r.eA||0,r.rC||0,r.rA||0,r.dC||0,r.dA||0].map(v => Number(v||0)).join('|');
+      const amtCsv = [
+        r.wC||0,r.wA||0,r.eC||0,r.eA||0,r.rC||0,r.rA||0,r.dC||0,r.dA||0,
+        r.eOld||0,r.eNew||0,r.eRate||0,r.wOld||0,r.wNew||0,r.wRate||0
+      ].map(v => Number(v||0)).join('|');
       return [
         r.id || ('RNT-' + (idx + 1)),
         r.date || (r.mk + '-01'),
@@ -5369,7 +5397,8 @@
       const mk = parseCloudMonthKey('', r.source, r.timestamp);
       if (!/^\d{4}-\d{2}$/.test(mk)) return null;
       const parts = String(r.categoryLabel || '').split('|').map(x => Number(x) || 0);
-      const hasParts = parts.length === 8;
+      const hasParts = parts.length >= 8;
+      const hasMeters = parts.length >= 14;
       return {
         id: String(r.voucherNo || ('RNT-' + (idx + 1))),
         mk,
@@ -5381,6 +5410,8 @@
         eC: hasParts ? parts[2] : 0, eA: hasParts ? parts[3] : 0,
         rC: hasParts ? parts[4] : 0, rA: hasParts ? parts[5] : (Number(r.amountUsd) || 0),
         dC: hasParts ? parts[6] : 0, dA: hasParts ? parts[7] : 0,
+        eOld: hasMeters ? parts[8] : 0, eNew: hasMeters ? parts[9] : 0, eRate: hasMeters ? parts[10] : 0,
+        wOld: hasMeters ? parts[11] : 0, wNew: hasMeters ? parts[12] : 0, wRate: hasMeters ? parts[13] : 0,
         status: String(r.bankRemark || 'បានបង់រួច').trim(),
         remark: String(r.note || '').trim()
       };
@@ -5571,8 +5602,9 @@
       'mn-rent-in':   { x: 16,  y: 264 },
       'mn-rent-sh2':  { x: 244, y: 264 },
       'mn-sync-2way': { x: 472, y: 264 },
-      'mn-pnl':       { x: 705, y: 198 },
-      'mn-tg-fin':    { x: 934, y: 198 }
+      'mn-pnl':       { x: 705, y: 152 },
+      'mn-tg-fin':    { x: 934, y: 152 },
+      'mn-tg-rent':   { x: 705, y: 304 }
     };
     const MN_LINKS = [
       ['mw-1', 'mn-exp-in',    'mn-exp-api'],
@@ -5582,7 +5614,8 @@
       ['mw-5', 'mn-rent-in',   'mn-rent-sh2'],
       ['mw-6', 'mn-rent-sh2',  'mn-sync-2way'],
       ['mw-7', 'mn-sync-2way', 'mn-pnl'],
-      ['mw-8', 'mn-pnl',       'mn-tg-fin']
+      ['mw-8', 'mn-pnl',       'mn-tg-fin'],
+      ['mw-9', 'mn-sync-2way', 'mn-tg-rent']
     ];
     let mnCurrentBrokenWires = new Set();
 
@@ -5630,7 +5663,8 @@
           ['mpkt-1', (el * 0.45) % 1, ['mw-1','mw-2'][Math.floor(el * 0.45) % 2]],
           ['mpkt-2', ((el * 0.45) + 0.35) % 1, ['mw-3','mw-4'][Math.floor(el * 0.45) % 2]],
           ['mpkt-3', ((el * 0.45) + 0.2) % 1, ['mw-5','mw-6','mw-7'][Math.floor(el * 0.45) % 3]],
-          ['mpkt-4', ((el * 0.45) + 0.6) % 1, 'mw-8']
+          ['mpkt-4', ((el * 0.45) + 0.6) % 1, 'mw-8'],
+          ['mpkt-5', ((el * 0.45) + 0.4) % 1, 'mw-9']
         ];
         defs.forEach(([pktId, prog, wId]) => {
           const pkt = document.getElementById(pktId);
@@ -5821,7 +5855,7 @@
         ['mn-exp-in','mn-rent-in'],
         ['mn-exp-api','mn-rent-sh2'],
         ['mn-exp-sh1','mn-sync-2way'],
-        ['mn-exp-drv','mn-pnl'],
+        ['mn-exp-drv','mn-pnl','mn-tg-rent'],
         ['mn-tg-fin']
       ];
       document.querySelectorAll('#masterN8nBoard .n8n-node').forEach(n => n.classList.remove('running','err','halted'));
