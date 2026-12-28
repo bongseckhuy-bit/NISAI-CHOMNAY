@@ -150,97 +150,25 @@
     .ws-pill.active-exp { background: rgba(245,158,11,0.16); border-color: #f59e0b; color: #fbbf24; box-shadow: 0 4px 14px rgba(245,158,11,0.18); }
     .ws-pill.active-rent { background: rgba(16,185,129,0.16); border-color: #10b981; color: #34d399; box-shadow: 0 4px 14px rgba(16,185,129,0.18); }
     .ws-pill.active-pnl { background: rgba(14,165,233,0.16); border-color: #0ea5e9; color: #38bdf8; box-shadow: 0 4px 14px rgba(14,165,233,0.18); }
-    .ws-pill.active-master { background: rgba(168,85,247,0.18); border-color: #a855f7; color: #c084fc; box-shadow: 0 4px 14px rgba(168,85,247,0.22); }
+    .ws-pill.active-master { background: linear-gradient(135deg, rgba(212,175,55,0.22), rgba(168,85,247,0.24)); border-color: #d4af37; color: #fde68a; box-shadow: 0 4px 18px rgba(212,175,55,0.25); }
     @media (max-width: 980px) { .ws-switcher { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 540px) { .ws-switcher { grid-template-columns: 1fr; } }
 
-    /* ===== MASTER N8N UNIFIED SYSTEM MAP (2 CLEAN INDEPENDENT LANES + P&L BRIDGE + STORAGE REGISTRY) ===== */
-    .master-n8n-board {
-      position: relative; padding: 18px; border-radius: 16px;
-      background-color: #09101f;
-      background-image: radial-gradient(rgba(148,163,184,0.2) 1.2px, transparent 1.2px);
-      background-size: 22px 22px;
-      border: 1px solid rgba(168,85,247,0.35);
-      display: flex; flex-direction: column; gap: 14px;
-    }
-    .mn-lane {
-      border-radius: 14px; padding: 14px; background: rgba(15,23,42,0.86);
-      border: 1.5px solid var(--border); position: relative;
-    }
-    .mn-lane.lane-exp { border-color: rgba(245,158,11,0.5); box-shadow: inset 0 0 24px rgba(245,158,11,0.06); }
-    .mn-lane.lane-rent { border-color: rgba(16,185,129,0.5); box-shadow: inset 0 0 24px rgba(16,185,129,0.06); }
-    .mn-lane.lane-pnl { border-color: rgba(14,165,233,0.55); box-shadow: inset 0 0 28px rgba(14,165,233,0.08); }
-    .mn-lane-hdr { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .mn-lane-tag { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
-    .mn-flow-row { display: flex; align-items: stretch; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
-    .mn-node {
-      flex: 1; min-width: 162px; background: rgba(22,33,54,0.96); border: 1.5px solid rgba(148,163,184,0.28);
-      border-radius: 12px; padding: 11px 11px; cursor: pointer; transition: all .22s ease; position: relative;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
-    }
-    .mn-node:hover { transform: translateY(-2px); border-color: #c084fc; box-shadow: 0 10px 24px rgba(168,85,247,0.22); }
-    .mn-node.pulse { border-color: #38bdf8 !important; box-shadow: 0 0 0 2px rgba(56,189,248,0.28), 0 0 22px rgba(56,189,248,0.45) !important; transform: translateY(-3px) scale(1.02); }
-    .mn-node.ok { border-color: rgba(34,197,94,0.65); }
-    .mn-node.err {
-      border-color: #ef4444 !important; background: rgba(69,10,10,0.92) !important;
-      box-shadow: 0 0 0 2px rgba(239,68,68,0.35), 0 0 26px rgba(239,68,68,0.5) !important;
-      animation: errShake .36s ease;
-    }
-    .mn-node.halted {
-      opacity: 0.45; border-style: dashed !important; border-color: rgba(239,68,68,0.45) !important;
-      filter: grayscale(0.45);
-    }
-    .mn-state-badge {
-      position: absolute; top: -8px; right: -6px; font-size: 10px; font-weight: 700;
-      padding: 2px 7px; border-radius: 999px; display: none; box-shadow: 0 3px 10px rgba(0,0,0,0.45);
-    }
-    .mn-node.ok .mn-state-badge { display: inline-block; background: #16a34a; color: #fff; }
-    .mn-node.err .mn-state-badge { display: inline-block; background: #dc2626; color: #fff; }
-    .mn-node.halted .mn-state-badge { display: inline-block; background: #475569; color: #f8fafc; }
-    @keyframes errShake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
-    .mn-node-top { display: flex; align-items: center; gap: 8px; }
-    .mn-ico { width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
-    .mn-title { font-size: 12px; font-weight: 700; color: #f8fafc; line-height: 1.25; }
-    .mn-desc { font-size: 10.5px; color: #94a3b8; line-height: 1.35; }
-    .mn-stat { font-size: 10.5px; padding: 4px 7px; border-radius: 8px; background: rgba(9,16,31,0.8); border: 1px solid rgba(148,163,184,0.2); display: flex; justify-content: space-between; align-items: center; color: #e2e8f0; gap: 5px; }
-    .mn-arrow {
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 28px; position: relative;
-    }
-    .mn-arrow-line {
-      width: 100%; height: 3px; border-radius: 3px; background: rgba(148,163,184,0.28); position: relative; overflow: hidden;
-    }
-    .mn-arrow-line::after {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(90deg, transparent, #38bdf8, #a855f7, transparent);
-      animation: flowPulse 1.35s linear infinite;
-    }
-    .mn-arrow-tip { font-size: 11px; color: #94a3b8; margin-left: -4px; }
-    .mn-arrow.broken .mn-arrow-line { background: repeating-linear-gradient(90deg, #ef4444 0 4px, transparent 4px 8px); }
-    .mn-arrow.broken .mn-arrow-line::after { display: none; animation: none; }
-    .mn-arrow.broken .mn-arrow-tip { display: none; }
-    .mn-arrow-x { display: none; position: absolute; width: 20px; height: 20px; border-radius: 50%; background: #dc2626; color: #fff; font-size: 12px; font-weight: 800; align-items: center; justify-content: center; box-shadow: 0 0 12px rgba(239,68,68,0.85); }
-    .mn-arrow.broken .mn-arrow-x { display: flex; }
-    .mn-arrow.halted .mn-arrow-line { background: rgba(100,116,139,0.3); }
-    .mn-arrow.halted .mn-arrow-line::after { display: none; animation: none; }
-    .mn-converge {
-      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: #38bdf8; font-weight: 600; padding: 6px 12px; border-radius: 10px; background: rgba(14,165,233,0.08); border: 1px dashed rgba(14,165,233,0.35);
-    }
-    .mn-converge.broken { color: #fca5a5; background: rgba(220,38,38,0.16); border-color: #ef4444; }
+    /* ===== AUTHENTIC MASTER N8N CURVED-WIRE CANVAS (ZERO BOXY AI CARDS!) ===== */
+    .mn-board { position: relative; min-width: 1120px; height: 410px; }
+    .mn-wire-err { fill: none; stroke: #ef4444 !important; stroke-width: 2.8; stroke-dasharray: 6 6; animation: none !important; opacity: 0.95; }
+    .mn-wire-halted { fill: none; stroke: rgba(148,163,184,0.26) !important; stroke-width: 2; stroke-dasharray: 4 6; animation: none !important; opacity: 0.5; }
+    .n8n-node.err { border-color: #ef4444 !important; background: rgba(69,10,10,0.95) !important; box-shadow: 0 0 0 2px rgba(239,68,68,0.35), 0 0 24px rgba(239,68,68,0.5) !important; }
+    .n8n-node.err .n8n-port { border-color: #ef4444 !important; background: #ef4444 !important; }
+    .n8n-node.halted { opacity: 0.44; border-style: dashed !important; border-color: rgba(148,163,184,0.4) !important; filter: grayscale(0.5); }
+    .n8n-badge-err { position: absolute; top: -8px; right: -8px; background: #dc2626; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; box-shadow: 0 3px 10px rgba(220,38,38,0.55); }
+    .n8n-badge-halt { position: absolute; top: -8px; right: -8px; background: #475569; color: #e2e8f0; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .mn-storage-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
+    .mn-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 9px; font-size: 11.5px; font-weight: 600; background: rgba(15,23,42,0.85); border: 1px solid var(--border); color: var(--text); text-decoration: none; cursor: pointer; transition: all .18s ease; }
+    .mn-chip:hover { border-color: var(--primary); transform: translateY(-1px); color: #fde68a; }
     .sync-node.err { border-color: #ef4444 !important; color: #fca5a5 !important; background: rgba(127,29,29,0.55) !important; box-shadow: 0 0 12px rgba(239,68,68,0.45); }
     .sync-wire.broken { background: repeating-linear-gradient(90deg, #ef4444 0 4px, transparent 4px 8px) !important; }
     .sync-wire.broken::after { display: none !important; }
-    .mn-reg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    @media (max-width: 980px) { .mn-reg-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 640px) { .mn-reg-grid { grid-template-columns: 1fr; } }
-    .mn-reg-card {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
-    }
-    .mn-path-box {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px;
-      background: rgba(9,16,31,0.75); border: 1px solid rgba(148,163,184,0.22); border-radius: 7px;
-      padding: 5px 8px; color: #cbd5e1; word-break: break-all;
-    }
 
     /* ===== N8N ANIMATED ENTRY / LOGIN POP-UP OVERLAY ===== */
     .n8n-lock-overlay {
@@ -319,7 +247,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#38bdf8; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V4.1</div>
+        <div style="font-size:11.5px; color:#38bdf8; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V4.2</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -399,7 +327,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v4.1</strong> · 🧾 POS ចំណាយ · 🏠 បន្ទប់ជួលខែ · 📊 កាត់កង P&amp;L · ⚡ n8n រួម
+            Cloud POS Suite <strong>v4.2</strong> · ⚡ n8n រួម · 🧾 POS ចំណាយ · 🏠 បន្ទប់ជួលខែ · 📊 កាត់កង P&amp;L
           </div>
         </div>
       </div>
@@ -418,13 +346,20 @@
       </div>
     </header>
 
-    <!-- 4-WORKSPACE TOP SWITCHER (EXPENSE POS | RENTAL INCOME POS | MONTHLY P&L | MASTER N8N SYSTEM MAP) -->
+    <!-- 4-WORKSPACE TOP SWITCHER (MASTER N8N FLOW FIRST & STANDOUT | EXPENSE POS | RENTAL INCOME | MONTHLY P&L) -->
     <nav class="ws-switcher no-print" id="workspaceSwitcher">
+      <button type="button" class="ws-pill" data-ws="master">⚡ ប្រព័ន្ធ n8n រួម (Master Flow)</button>
       <button type="button" class="ws-pill active-exp" data-ws="expense">🧾 ប្រព័ន្ធ POS ចំណាយ (Expenses)</button>
       <button type="button" class="ws-pill" data-ws="rental">🏠 ប្រព័ន្ធចំណូលបន្ទប់ជួល (Rental Income)</button>
       <button type="button" class="ws-pill" data-ws="pnl">📊 កាត់កងចំណូល-ចំណាយ (Monthly P&amp;L)</button>
-      <button type="button" class="ws-pill" data-ws="master">⚡ ប្រព័ន្ធ n8n រួម (Master Map)</button>
     </nav>
+    <!-- DAY-1 MONTH-END CLOSING REMINDER (Auto-shows on the 1st of a new month) -->
+    <div id="day1CloseBanner" class="card hidden no-print" style="margin-bottom:10px; border-color:#f59e0b; background:rgba(120,53,15,0.28); padding:10px 14px;">
+      <div class="row between">
+        <div style="font-size:12.5px;">📅 <strong>ថ្ងៃទី ១ ដើមខែថ្មី!</strong> សូមបិទបញ្ជីខែចាស់ (<span id="day1PrevMonthLbl"></span>) ដោយវាយលេខកូដ PIN ដើម្បីផ្ទេរសមតុល្យសល់ចូលខែថ្មីដោយស្វ័យប្រវត្តិ។</div>
+        <button type="button" class="btn-primary btn-sm" id="day1JumpCloseBtn">🔒 ទៅបិទបញ្ជី &amp; ផ្ទេរលុយសល់</button>
+      </div>
+    </div>
 
     <!-- ==================== WORKSPACE 1: EXPENSE POS (100% ISOLATED) ==================== -->
     <div id="ws-expense">
@@ -1471,253 +1406,177 @@
       </div>
     </div><!-- END WORKSPACE 3: MONTHLY P&L -->
 
-    <!-- ==================== WORKSPACE 4: UNIFIED MASTER N8N SYSTEM MAP & STORAGE REGISTRY ==================== -->
+    <!-- ==================== WORKSPACE 4: AUTHENTIC MASTER N8N CURVED-WIRE FLOW CANVAS ==================== -->
     <div id="ws-master-n8n" class="hidden no-print" style="display:flex; flex-direction:column; gap:12px;">
-      <div class="card" style="border-color: #a855f7;">
-        <div class="row between">
+      <div class="card">
+        <div class="row between" style="margin-bottom:10px;">
           <div>
-            <h2 style="font-size:17px;">⚡ ផែនទីប្រព័ន្ធ n8n រួម &amp; ទីតាំងផ្ទុកឯកសារទាំងអស់ (Master System Map)</h2>
-            <div class="muted">បង្ហាញច្បាស់ ១០០% ពីលំហូរប្រព័ន្ធទាំង ២ ដាច់ដោយឡែក — <strong>បើ Node ណាមួយមាន Error Flow នឹងកាត់ផ្ដាច់ (✕ ក្រហម) ហើយផ្អាក Node ខាងក្រោយភ្លាម!</strong></div>
+            <h2 style="font-size:16.5px;">⚡ ប្រព័ន្ធ n8n រួម (Master Live Architecture) — ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
+            <div class="muted">អាចអូសរំកិល Node បានសេរី · សរសៃពន្លឺរត់តភ្ជាប់ផ្ទាល់រវាងប្រព័ន្ធទាំង ២ ទៅកាត់កង P&amp;L — <strong>បើ Node ណា Error សរសៃនឹងដាច់ពណ៌ក្រហម (✕) ភ្លាម!</strong></div>
           </div>
           <div class="row">
-            <button type="button" class="btn-primary" id="masterPulseBtn">▶ តេស្តលំហូរទាំង ២ ប្រព័ន្ធ</button>
-            <button type="button" class="btn-danger btn-sm" id="masterSimErrBtn">🧪 សាកល្បងករណី Error (ដាច់ Flow)</button>
-            <button type="button" class="btn-sm" id="masterRefreshBtn">🔄 អាប់ដេតផ្ទាល់</button>
-          </div>
-        </div>
-        <div id="masterN8nDiagBox" class="subcard" style="margin-top:10px; border-color:rgba(34,197,94,0.45); background:rgba(20,83,45,0.22); font-size:12.5px;">
-          ✅ <strong>ស្ថានភាពប្រព័ន្ធទាំង ២ ធម្មតា ១០០%</strong> — គ្រប់ Node តភ្ជាប់រលូន គ្មាន Error ទេ (Synchronized)
-        </div>
-      </div>
-
-      <!-- CLEAN 2-LANE + CONVERGENCE MASTER N8N FLOW -->
-      <div class="master-n8n-board">
-        <!-- LANE 1: SYSTEM 1 (EXPENSE POS) -->
-        <div class="mn-lane lane-exp">
-          <div class="mn-lane-hdr">
-            <span class="mn-lane-tag" style="background:rgba(245,158,11,0.18); color:#fbbf24; border:1px solid rgba(245,158,11,0.45);">🧾 ប្រព័ន្ធទី ១៖ POS ចំណាយ &amp; Telegram Bot (ឯករាជ្យ ១០០%)</span>
-            <button type="button" class="btn-sm" onclick="switchWorkspace('expense')">↗ ចូលប្រើ POS ចំណាយ</button>
-          </div>
-          <div class="mn-flow-row">
-            <div class="mn-node ok" data-mn="exp_in" onclick="switchWorkspace('expense')">
-              <span class="mn-state-badge">✓ OK</span>
-              <div class="mn-node-top">
-                <div class="mn-ico" style="background:rgba(245,158,11,0.2);">📱</div>
-                <div><div class="mn-title">១. ទទួលចំណាយ</div><div class="mn-desc">Telegram @Huybot1_bot + Cloud POS</div></div>
-              </div>
-              <div class="mn-stat"><span>សុវត្ថិភាពលុប</span><strong style="color:#4ade80;">2-Step Confirm</strong></div>
-            </div>
-            <div class="mn-arrow" data-mn-wire="exp_1"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span><span class="mn-arrow-x">✕</span></div>
-
-            <div class="mn-node ok" data-mn="exp_ocr" onclick="switchWorkspace('expense'); document.querySelector('[data-tab=workflow]')?.click();">
-              <span class="mn-state-badge">✓ OK</span>
-              <div class="mn-node-top">
-                <div class="mn-ico" style="background:rgba(168,85,247,0.2);">🧠</div>
-                <div><div class="mn-title">២. OCR &amp; Apps Script</div><div class="mn-desc">Scan ស្លីប KHR ÷ 4,000 → USD អូតូ</div></div>
-              </div>
-              <div class="mn-stat"><span>Engine 24/7</span><strong id="mnCloudApiStat" style="color:#38bdf8;">Live Cloud API</strong></div>
-            </div>
-            <div class="mn-arrow" data-mn-wire="exp_2"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span><span class="mn-arrow-x">✕</span></div>
-
-            <div class="mn-node ok" data-mn="exp_sheet" onclick="window.open('https://docs.google.com/spreadsheets/d/1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c/edit','_blank')">
-              <span class="mn-state-badge">✓ OK</span>
-              <div class="mn-node-top">
-                <div class="mn-ico" style="background:rgba(34,197,94,0.2);">📊</div>
-                <div><div class="mn-title">៣. Google Sheet #1</div><div class="mn-desc">POS DB (Synchronized · 19 ខែ)</div></div>
-              </div>
-              <div class="mn-stat"><span>ចំណាយសរុប</span><strong id="mnExpTotal" class="num" style="color:#fb7185;">-$202,058.84</strong></div>
-            </div>
-            <div class="mn-arrow" data-mn-wire="exp_3"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span><span class="mn-arrow-x">✕</span></div>
-
-            <div class="mn-node ok" data-mn="exp_drive" onclick="window.open('https://drive.google.com/drive/search?q=Nissay_Boutique_Slips','_blank')">
-              <span class="mn-state-badge">✓ OK</span>
-              <div class="mn-node-top">
-                <div class="mn-ico" style="background:rgba(250,204,21,0.2);">📁</div>
-                <div><div class="mn-title">៤. Google Drive Slips</div><div class="mn-desc">ថតរូបស្លីប Nissay_Boutique_Slips</div></div>
-              </div>
-              <div class="mn-stat"><span>សមតុល្យខែនេះ</span><strong id="mnCurBal" class="num" style="color:#4ade80;">$1,678.46</strong></div>
-            </div>
+            <span class="badge" id="masterStatusBadge"><span class="dot" style="background:var(--success);"></span><span>Live · 2-Way Sync</span></span>
+            <button type="button" class="btn-sm" id="resetMasterLayoutBtn">↺ រៀប Node ដើម</button>
+            <button type="button" class="btn-primary btn-sm" id="masterPulseBtn">▶ តេស្ត Flow</button>
+            <button type="button" class="btn-danger btn-sm" id="masterSimErrBtn">🧪 តេស្ត Error (ដាច់សរសៃ)</button>
+            <button type="button" class="btn-sm" id="masterRefreshBtn">🔄 Sync ផ្ទាល់</button>
           </div>
         </div>
 
-        <!-- LANE 2: SYSTEM 2 (RENTAL INCOME POS) -->
-        <div class="mn-lane lane-rent">
-          <div class="mn-lane-hdr">
-            <span class="mn-lane-tag" style="background:rgba(16,185,129,0.18); color:#34d399; border:1px solid rgba(16,185,129,0.45);">🏠 ប្រព័ន្ធទី ២៖ POS ចំណូលបន្ទប់ជួលខែ (ឯករាជ្យ ១០០%)</span>
-            <button type="button" class="btn-sm" onclick="switchWorkspace('rental')">↗ ចូលប្រើ POS បន្ទប់ជួល</button>
-          </div>
-          <div class="mn-flow-row">
-            <div class="mn-node ok" data-mn="rent_in" onclick="switchWorkspace('rental')">
-              <span class="mn-state-badge">✓ OK</span>
-              <div class="mn-node-top">
-                <div class="mn-ico" style="background:rgba(16,185,129,0.22);">🏠</div>
-                <div><div class="mn-title">១. កត់ត្រាបន្ទប់ជួល</div><div class="mn-desc">ទឹក · ភ្លើង · ថ្លៃបន្ទប់ · កក់ (CASH/ABA)</div></div>
-              </div>
-              <div class="mn-stat"><span>វិក្កយបត្រភ្ញៀវ</span><strong id="mnRentCount" class="num" style="color:#34d399;">118 ជួរ</strong></div>
-            </div>
-            <div class="mn-arrow" data-mn-wire="rent_1"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span><span class="mn-arrow-x">✕</span></div>
+        <div id="masterN8nDiagBox" class="subcard" style="margin-bottom:10px; border-color:rgba(34,197,94,0.45); background:rgba(20,83,45,0.2); font-size:12px; padding:8px 12px;">
+          ✅ <strong>ស្ថានភាពប្រព័ន្ធទាំង ២ ដំណើរការរលូន ១០០%</strong> — Google Sheet #1 &amp; #2 (Synchronized) · 2-Way Sync Active
+        </div>
 
-            <div class="mn-node ok" data-mn="rent_auto" onclick="switchWorkspace('rental'); document.querySelector('[data-rtab=summary]')?.click();">
-              <span class="mn-state-badge">✓ OK</span>
-              <div class="mn-node-top">
-                <div class="mn-ico" style="background:rgba(56,189,248,0.2);">🔢</div>
-                <div><div class="mn-title">២. Renumber &amp; Dashboard</div><div class="mn-desc">រាប់លេខ 1,2,3... អូតូតាមខែ + SUMIF</div></div>
-              </div>
-              <div class="mn-stat"><span>បន្ទប់បានបង់</span><strong id="mnRentPaid" class="num" style="color:#38bdf8;">106 បន្ទប់</strong></div>
-            </div>
-            <div class="mn-arrow" data-mn-wire="rent_2"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span><span class="mn-arrow-x">✕</span></div>
+        <!-- AUTHENTIC N8N CANVAS WITH CURVED BEZIER SVG WIRES & DRAGGABLE NODES -->
+        <div class="n8n-canvas-wrap">
+          <div class="mn-board" id="masterN8nBoard">
+            <svg class="n8n-svg" viewBox="0 0 1120 410">
+              <defs>
+                <linearGradient id="mnGradExp" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f59e0b" /><stop offset="100%" stop-color="#38bdf8" />
+                </linearGradient>
+                <linearGradient id="mnGradRent" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#10b981" /><stop offset="100%" stop-color="#38bdf8" />
+                </linearGradient>
+                <linearGradient id="mnGradPnl" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#38bdf8" /><stop offset="100%" stop-color="#a855f7" />
+                </linearGradient>
+              </defs>
+              <!-- 8 Curved Bezier Wires (auto-routed dynamically on drag!) -->
+              <path id="mw-1" class="n8n-wire-live" style="stroke:url(#mnGradExp);" d="" />
+              <path id="mw-2" class="n8n-wire-live" style="stroke:url(#mnGradExp);" d="" />
+              <path id="mw-3" class="n8n-wire-live" style="stroke:url(#mnGradExp);" d="" />
+              <path id="mw-4" class="n8n-wire-live" style="stroke:url(#mnGradExp);" d="" />
+              <path id="mw-5" class="n8n-wire-live" style="stroke:url(#mnGradRent);" d="" />
+              <path id="mw-6" class="n8n-wire-live" style="stroke:url(#mnGradRent);" d="" />
+              <path id="mw-7" class="n8n-wire-live" style="stroke:url(#mnGradRent);" d="" />
+              <path id="mw-8" class="n8n-wire-live" style="stroke:url(#mnGradPnl);" d="" />
 
-            <div class="mn-node ok" data-mn="rent_sheet" onclick="window.open('https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit#gid=1131052969','_blank')">
-              <span class="mn-state-badge">✓ OK</span>
-              <div class="mn-node-top">
-                <div class="mn-ico" style="background:rgba(34,197,94,0.22);">📗</div>
-                <div><div class="mn-title">៣. Google Sheet #2 (បន្ទប់ជួល)</div><div class="mn-desc">(Synchronized) · 3 ផ្ទាំងស្តង់ដារ</div></div>
+              <!-- Ambient Glowing Flow Packets -->
+              <circle id="mpkt-1" class="n8n-packet moving" r="3.6" fill="#fbbf24" />
+              <circle id="mpkt-2" class="n8n-packet moving" r="3.6" fill="#38bdf8" />
+              <circle id="mpkt-3" class="n8n-packet moving" r="3.6" fill="#34d399" />
+              <circle id="mpkt-4" class="n8n-packet moving" r="3.6" fill="#c084fc" />
+
+              <!-- Error Break Cross Marker (appears at broken wire midpoint when Error occurs!) -->
+              <g id="mnBreakMark" style="display:none;">
+                <circle id="mnBreakCircle" cx="0" cy="0" r="12" fill="#dc2626" stroke="#fecaca" stroke-width="2" />
+                <text id="mnBreakText" x="0" y="4" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">✕</text>
+              </g>
+            </svg>
+
+            <!-- STREAM 1 (TOP): EXPENSE POS SYSTEM -->
+            <div class="n8n-node done" id="mn-exp-in" data-mn="exp_in" style="left:16px; top:38px;">
+              <span class="n8n-badge-ok">✔ Live</span>
+              <div class="n8n-node-hdr">
+                <div class="n8n-icon" style="background:rgba(245,158,11,0.2); color:#fbbf24;">🧾</div>
+                <div><div class="n8n-title">POS ចំណាយ &amp; Bot</div><div class="n8n-sub">@Huybot1_bot · 2-Step</div></div>
               </div>
-              <div class="mn-stat"><span>ចំណូលបន្ទប់សរុប</span><strong id="mnRentTotal" class="num" style="color:#4ade80;">$17,812.65</strong></div>
+              <div class="n8n-metric"><span>ខែនេះសល់</span><strong id="mnCurBal" style="color:#22c55e;">$1,678.46</strong></div>
+              <span class="n8n-port out"></span>
+            </div>
+
+            <div class="n8n-node done" id="mn-exp-api" data-mn="exp_ocr" style="left:244px; top:38px;">
+              <span class="n8n-badge-ok">✔ API</span>
+              <span class="n8n-port in"></span>
+              <div class="n8n-node-hdr">
+                <div class="n8n-icon" style="background:rgba(167,139,250,0.2); color:#a78bfa;">🧠</div>
+                <div><div class="n8n-title">OCR &amp; Cloud Engine</div><div class="n8n-sub">KHR÷4,000 · Apps Script</div></div>
+              </div>
+              <div class="n8n-metric"><span>ស្ថានភាព</span><strong id="mnCloudApiStat" style="color:#38bdf8;">Online 24/7</strong></div>
+              <span class="n8n-port out"></span>
+            </div>
+
+            <div class="n8n-node done" id="mn-exp-sh1" data-mn="exp_sheet" style="left:472px; top:38px;">
+              <span class="n8n-badge-ok">✔ Sync</span>
+              <span class="n8n-port in"></span>
+              <div class="n8n-node-hdr">
+                <div class="n8n-icon" style="background:rgba(34,197,94,0.2); color:#4ade80;">📊</div>
+                <div><div class="n8n-title">Google Sheet #1</div><div class="n8n-sub">POS (Synchronized)</div></div>
+              </div>
+              <div class="n8n-metric"><span>19 ខែសរុប</span><strong id="mnExpTotal" style="color:#fb7185;">-$202,058.84</strong></div>
+              <span class="n8n-port out"></span>
+            </div>
+
+            <div class="n8n-node done" id="mn-exp-drv" data-mn="exp_drive" style="left:705px; top:16px;">
+              <span class="n8n-badge-ok">✔ Drive</span>
+              <span class="n8n-port in"></span>
+              <div class="n8n-node-hdr">
+                <div class="n8n-icon" style="background:rgba(250,204,21,0.2); color:#facc15;">📁</div>
+                <div><div class="n8n-title">Drive Slips Folder</div><div class="n8n-sub">Nissay_Boutique_Slips</div></div>
+              </div>
+              <div class="n8n-metric"><span>រូបស្លីប</span><strong style="color:#facc15;">Auto-Upload</strong></div>
+            </div>
+
+            <!-- STREAM 2 (BOTTOM): RENTAL INCOME SYSTEM -->
+            <div class="n8n-node done" id="mn-rent-in" data-mn="rent_in" style="left:16px; top:264px;">
+              <span class="n8n-badge-ok">✔ Live</span>
+              <div class="n8n-node-hdr">
+                <div class="n8n-icon" style="background:rgba(16,185,129,0.22); color:#34d399;">🏠</div>
+                <div><div class="n8n-title">POS បន្ទប់ជួលខែ</div><div class="n8n-sub">ទឹក · ភ្លើង · CASH/ABA</div></div>
+              </div>
+              <div class="n8n-metric"><span>កំណត់ត្រា</span><strong id="mnRentCount" style="color:#34d399;">118 ជួរ</strong></div>
+              <span class="n8n-port out"></span>
+            </div>
+
+            <div class="n8n-node done" id="mn-rent-sh2" data-mn="rent_auto" style="left:244px; top:264px;">
+              <span class="n8n-badge-ok">✔ 2-Way</span>
+              <span class="n8n-port in"></span>
+              <div class="n8n-node-hdr">
+                <div class="n8n-icon" style="background:rgba(16,185,129,0.22); color:#4ade80;">📗</div>
+                <div><div class="n8n-title">Google Sheet #2</div><div class="n8n-sub">បន្ទប់ជួល (Synchronized)</div></div>
+              </div>
+              <div class="n8n-metric"><span>បានបង់</span><strong id="mnRentPaid" style="color:#38bdf8;">106 បន្ទប់</strong></div>
+              <span class="n8n-port out"></span>
+            </div>
+
+            <div class="n8n-node done" id="mn-sync-2way" data-mn="rent_sheet" style="left:472px; top:264px;">
+              <span class="n8n-badge-ok">✔ Auto</span>
+              <span class="n8n-port in"></span>
+              <div class="n8n-node-hdr">
+                <div class="n8n-icon" style="background:rgba(56,189,248,0.22); color:#38bdf8;">🔄</div>
+                <div><div class="n8n-title">2-Way Sheet Bridge</div><div class="n8n-sub">Sheet #2 ↔ Cloud POS</div></div>
+              </div>
+              <div class="n8n-metric"><span>បន្ទប់ជួលសរុប</span><strong id="mnRentTotal" style="color:#4ade80;">$17,812.65</strong></div>
+              <span class="n8n-port out"></span>
+            </div>
+
+            <!-- CONVERGENCE: MONTHLY P&L + TELEGRAM FINANCE BOT -->
+            <div class="n8n-node done" id="mn-pnl" data-mn="pnl_calc" style="left:705px; top:198px;">
+              <span class="n8n-badge-ok">✔ P&amp;L</span>
+              <span class="n8n-port in"></span>
+              <div class="n8n-node-hdr">
+                <div class="n8n-icon" style="background:rgba(14,165,233,0.22); color:#38bdf8;">📊</div>
+                <div><div class="n8n-title">Monthly P&amp;L កាត់កង</div><div class="n8n-sub">Rev <span id="mnPnlRev">$312.6k</span></div></div>
+              </div>
+              <div class="n8n-metric"><span>ចំណេញសុទ្ធ</span><strong id="mnPnlNet" style="color:#38bdf8;">$118,499.71</strong></div>
+              <span class="n8n-port out"></span>
+            </div>
+
+            <div class="n8n-node done" id="mn-tg-fin" data-mn="pnl_tg" style="left:934px; top:198px;">
+              <span class="n8n-badge-ok">✔ Bot</span>
+              <span class="n8n-port in"></span>
+              <div class="n8n-node-hdr">
+                <div class="n8n-icon" style="background:rgba(168,85,247,0.22); color:#c084fc;">✈️</div>
+                <div><div class="n8n-title">汽车旅馆财务 Bot</div><div class="n8n-sub">របាយការណ៍ &amp; ភាគលាភ</div></div>
+              </div>
+              <div class="n8n-metric"><span>អត្រាចំណេញ</span><strong id="mnPnlMargin" style="color:#fbbf24;">37.9%</strong></div>
             </div>
           </div>
         </div>
 
-        <!-- CLEAN CONVERGENCE INDICATOR -->
-        <div id="mnConvergeBar" class="mn-converge">
-          <span>⬇ ទាញចំណាយសរុបពីប្រព័ន្ធទី ១ (POS)</span>
-          <span>➕</span>
-          <span>⬇ ទាញបន្ទប់ជួលពីប្រព័ន្ធទី ២ (AUTO)</span>
-          <span>➜</span>
-          <span style="color:#fbbf24;">បញ្ចូលក្នុងប្រព័ន្ធកាត់កង P&amp;L (គ្មានបូកស្ទួន!)</span>
-        </div>
-
-        <!-- LANE 3: CONVERGENCE BRIDGE (MONTHLY P&L REPORT) -->
-        <div class="mn-lane lane-pnl">
-          <div class="mn-lane-hdr">
-            <span class="mn-lane-tag" style="background:rgba(14,165,233,0.18); color:#38bdf8; border:1px solid rgba(14,165,233,0.45);">📊 ប្រព័ន្ធកាត់កងរួម៖ Monthly Report P&amp;L (ចំណូល − ចំណាយ = ចំណេញសុទ្ធ)</span>
-            <button type="button" class="btn-sm" onclick="switchWorkspace('pnl')">↗ ចូលប្រើ កាត់កង P&amp;L</button>
-          </div>
-          <div class="mn-flow-row">
-            <div class="mn-node ok" data-mn="pnl_set" onclick="switchWorkspace('pnl')">
-              <span class="mn-state-badge">✓ OK</span>
-              <div class="mn-node-top">
-                <div class="mn-ico" style="background:rgba(16,185,129,0.22);">💵</div>
-                <div><div class="mn-title">១. Set ចំណូល System</div><div class="mn-desc">ចំណូលលក់សរុប (រួមបន្ទប់ជួលខែស្រាប់)</div></div>
-              </div>
-              <div class="mn-stat"><span>ចំណូលសរុប</span><strong id="mnPnlRev" class="num" style="color:#4ade80;">$312,573.84</strong></div>
-            </div>
-            <div class="mn-arrow" data-mn-wire="pnl_1"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span><span class="mn-arrow-x">✕</span></div>
-
-            <div class="mn-node ok" data-mn="pnl_calc" onclick="window.open('https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit#gid=1168018088','_blank')">
-              <span class="mn-state-badge">✓ OK</span>
-              <div class="mn-node-top">
-                <div class="mn-ico" style="background:rgba(14,165,233,0.22);">🧮</div>
-                <div><div class="mn-title">២. MONTHLY REPORT (ស្តង់ដារ)</div><div class="mn-desc">Google Sheet #2 (Synchronized)</div></div>
-              </div>
-              <div class="mn-stat"><span>ចំណេញសុទ្ធ</span><strong id="mnPnlNet" class="num" style="color:#38bdf8;">$118,499.71</strong></div>
-            </div>
-            <div class="mn-arrow" data-mn-wire="pnl_2"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span><span class="mn-arrow-x">✕</span></div>
-
-            <div class="mn-node ok" data-mn="pnl_tg" onclick="switchWorkspace('pnl')">
-              <span class="mn-state-badge">✓ OK</span>
-              <div class="mn-node-top">
-                <div class="mn-ico" style="background:rgba(168,85,247,0.22);">✈️</div>
-                <div><div class="mn-title">៣. របាយការណ៍ Telegram &amp; A4</div><div class="mn-desc">Copy 1-Click ផ្ញើគ្រុប + បោះពុម្ព A4</div></div>
-              </div>
-              <div class="mn-stat"><span>អត្រាចំណេញ</span><strong id="mnPnlMargin" class="num" style="color:#fbbf24;">37.9%</strong></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- COMPLETE FILE, CLOUD & LOCAL STORAGE REGISTRY (SO NOTHING IS EVER LOST!) -->
-      <div class="card">
-        <div class="row between" style="margin-bottom:12px;">
-          <div>
-            <h3 style="font-size:15.5px;">📁 បញ្ជីទីតាំងផ្ទុកឯកសារ &amp; Database ទាំងអស់ (File &amp; Cloud Storage Registry)</h3>
-            <div class="muted">ចុចបើកផ្ទាល់ ឬ Copy ទីតាំងគ្រប់ Google Sheet, Drive, GitHub Hosting និងកុំព្យូទ័របានភ្លាមៗ មិនភ័យរកឯកសារលែងឃើញ!</div>
-          </div>
-          <span class="badge" style="border-color:#22c55e; color:#4ade80;">🟢 6 ទីតាំងបានភ្ជាប់</span>
-        </div>
-
-        <div class="mn-reg-grid">
-          <!-- 1. Google Sheet #1 -->
-          <div class="mn-reg-card" style="border-color:rgba(245,158,11,0.45);">
-            <div>
-              <div style="font-weight:700; color:#fbbf24; margin-bottom:4px;">📊 1. Google Sheet #1 (Synchronized)</div>
-              <div class="muted" style="margin-bottom:6px;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក — បញ្ជីចំណាយប្រចាំខែ (POS) (Synchronized) · 19 ខែ</div>
-              <div class="mn-path-box">ID: 1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c</div>
-            </div>
-            <div class="row">
-              <a href="https://docs.google.com/spreadsheets/d/1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c/edit" target="_blank" class="btn-sm btn-primary" style="text-decoration:none;">↗ បើក Sheet #1</a>
-              <button type="button" class="btn-sm" onclick="copyStoragePath('https://docs.google.com/spreadsheets/d/1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c/edit','Google Sheet #1')">📋 Copy Link</button>
-            </div>
-          </div>
-
-          <!-- 2. Google Sheet #2 -->
-          <div class="mn-reg-card" style="border-color:rgba(16,185,129,0.45);">
-            <div>
-              <div style="font-weight:700; color:#34d399; margin-bottom:4px;">📗 2. Google Sheet #2 (Synchronized)</div>
-              <div class="muted" style="margin-bottom:6px;">(និស្ស័យ)របាយការណ៍ចំណាយក្នុងការងារផ្គត់ផ្គង់ ពីហ៊ុយ (Synchronized) · 3 ផ្ទាំងស្តង់ដារ</div>
-              <div class="mn-path-box">ID: 1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs</div>
-            </div>
-            <div class="row">
-              <a href="https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit#gid=1168018088" target="_blank" class="btn-sm btn-success" style="text-decoration:none;">↗ បើក P&amp;L</a>
-              <a href="https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit#gid=1131052969" target="_blank" class="btn-sm" style="text-decoration:none; color:var(--text);">↗ បន្ទប់ជួល</a>
-              <button type="button" class="btn-sm" onclick="copyStoragePath('https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit','Google Sheet #2')">📋 Copy</button>
-            </div>
-          </div>
-
-          <!-- 3. GitHub Hosting -->
-          <div class="mn-reg-card" style="border-color:rgba(14,165,233,0.45);">
-            <div>
-              <div style="font-weight:700; color:#38bdf8; margin-bottom:4px;">🌐 3. Cloud POS Hosting (GitHub Pages)</div>
-              <div class="muted" style="margin-bottom:6px;">លីងកម្មវិធី Cloud POS ផ្ទាល់ (បើកបានទាំងទូរស័ព្ទ &amp; កុំព្យូទ័រ 24/7)</div>
-              <div class="mn-path-box">https://bongseckhuy-bit.github.io/NISAI-CHOMNAY/</div>
-            </div>
-            <div class="row">
-              <a href="https://github.com/bongseckhuy-bit/NISAI-CHOMNAY" target="_blank" class="btn-sm" style="text-decoration:none; color:var(--text);">↗ GitHub Repo</a>
-              <button type="button" class="btn-sm" onclick="copyStoragePath('https://bongseckhuy-bit.github.io/NISAI-CHOMNAY/','Cloud POS Link')">📋 Copy Link</button>
-            </div>
-          </div>
-
-          <!-- 4. Google Drive & Apps Script -->
-          <div class="mn-reg-card" style="border-color:rgba(250,204,21,0.4);">
-            <div>
-              <div style="font-weight:700; color:#facc15; margin-bottom:4px;">📁 4. Google Drive Slips &amp; Apps Script</div>
-              <div class="muted" style="margin-bottom:6px;">ថតផ្ទុករូបស្លីបធនាគារអូតូ + Cloud API Web App URL (ដំណើរការ 24/7)</div>
-              <div class="mn-path-box">Drive Folder: Nissay_Boutique_Slips</div>
-            </div>
-            <div class="row">
-              <a href="https://drive.google.com/drive/search?q=Nissay_Boutique_Slips" target="_blank" class="btn-sm" style="text-decoration:none; color:var(--text);">↗ រកក្នុង Drive</a>
-              <button type="button" class="btn-sm" onclick="copyStoragePath(cloudApiUrl || DEFAULT_CLOUD_API_URL,'Apps Script API URL')">📋 Copy API</button>
-            </div>
-          </div>
-
-          <!-- 5. Telegram Bot & Group -->
-          <div class="mn-reg-card" style="border-color:rgba(56,189,248,0.4);">
-            <div>
-              <div style="font-weight:700; color:#60a5fa; margin-bottom:4px;">✈️ 5. Telegram Bot &amp; គ្រុបវិក្កយបត្រ</div>
-              <div class="muted" style="margin-bottom:6px;">Bot: @Huybot1_bot (មានបញ្ជាក់លុប 2 ដំណាក់កាល) · គ្រុប៖ និស្ស័យប៊ូតិក-វិក័យប័ត្រ</div>
-              <div class="mn-path-box">Chat ID: -1002818404012</div>
-            </div>
-            <div class="row">
-              <a href="https://web.telegram.org/a/" target="_blank" class="btn-sm" style="text-decoration:none; color:var(--text);">↗ បើក Telegram</a>
-              <button type="button" class="btn-sm" onclick="copyStoragePath('-1002818404012','Telegram Chat ID')">📋 Copy ID</button>
-            </div>
-          </div>
-
-          <!-- 6. Local PC Project & Backups -->
-          <div class="mn-reg-card" style="border-color:rgba(168,85,247,0.45);">
-            <div>
-              <div style="font-weight:700; color:#c084fc; margin-bottom:4px;">💻 6. ថតឯកសារ &amp; Backup ក្នុងកុំព្យូទ័រ (PC)</div>
-              <div class="muted" style="margin-bottom:6px;">កូដ POS, Telegram Bot, ឯកសារ Excel ស្តង់ដារ និង Backup (.JSON) ក្នុងម៉ាស៊ីន</div>
-              <div class="mn-path-box">C:\Users\User\.gemini\antigravity\scratch\nissay-boutique-pos\</div>
-            </div>
-            <div class="row">
-              <button type="button" class="btn-sm" onclick="copyStoragePath('C:\\Users\\User\\.gemini\\antigravity\\scratch\\nissay-boutique-pos\\','ថតឯកសារកុំព្យូទ័រ')">📋 Copy Path</button>
-              <button type="button" class="btn-sm" onclick="document.getElementById('rentBackupBtn')?.click()">⬇️ Backup JSON</button>
-            </div>
-          </div>
+        <!-- COMPACT SLEEK FILE & CLOUD STORAGE STRIP (ZERO CLUTTER) -->
+        <div class="mn-storage-bar" style="margin-top:12px;">
+          <span class="muted" style="font-weight:700; color:var(--text);">📁 ទីតាំងផ្ទុកឯកសារ៖</span>
+          <a class="mn-chip" href="https://docs.google.com/spreadsheets/d/1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c/edit" target="_blank">📊 Sheet #1 ចំណាយ (Synchronized)</a>
+          <a class="mn-chip" href="https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit#gid=1168018088" target="_blank">📗 Sheet #2 បន្ទប់ជួល &amp; P&amp;L (Synchronized)</a>
+          <a class="mn-chip" href="https://drive.google.com/drive/search?q=Nissay_Boutique_Slips" target="_blank">📁 Drive Slips</a>
+          <a class="mn-chip" href="https://github.com/bongseckhuy-bit/NISAI-CHOMNAY" target="_blank">🌐 GitHub Hosting</a>
+          <a class="mn-chip" href="https://web.telegram.org/a/" target="_blank">✈️ Telegram (汽车旅馆财务)</a>
+          <button type="button" class="mn-chip" onclick="copyStoragePath('C:\\Users\\User\\.gemini\\antigravity\\scratch\\nissay-boutique-pos\\','ថតឯកសារ PC')">💻 Copy ទីតាំង PC</button>
         </div>
       </div>
-    </div><!-- END WORKSPACE 4: MASTER N8N SYSTEM MAP -->
+    </div><!-- END WORKSPACE 4: AUTHENTIC MASTER N8N FLOW -->
   </div>
 
   <!-- EDIT MODAL -->
@@ -3786,11 +3645,70 @@
     // Voucher Modal
     document.getElementById('closeVoucherBtn').addEventListener('click', () => document.getElementById('voucherModal').classList.add('hidden'));
 
-    // Close / Reopen Month (Admin PIN Protected)
+    // Close / Reopen Month + AUTOMATIC DAY-1 REMAINING BALANCE ROLLOVER TO NEXT MONTH (Admin PIN Protected!)
+    function getNextMonthKey(mk) {
+      const [y, m] = String(mk || '').split('-').map(Number);
+      if (!y || !m) return '';
+      const d = new Date(y, m, 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+    function getPrevMonthKey(mk) {
+      const [y, m] = String(mk || '').split('-').map(Number);
+      if (!y || !m) return '';
+      const d = new Date(y, m - 2, 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+    function checkDay1ClosingBanner() {
+      const b = document.getElementById('day1CloseBanner');
+      if (!b) return;
+      const now = new Date();
+      if (now.getDate() === 1) {
+        const prevMk = getPrevMonthKey(now.toISOString().slice(0, 7));
+        const lbl = document.getElementById('day1PrevMonthLbl');
+        if (lbl) lbl.textContent = prevMk;
+        b.classList.remove('hidden');
+      } else {
+        b.classList.add('hidden');
+      }
+    }
+    document.getElementById('day1JumpCloseBtn')?.addEventListener('click', () => {
+      const prevMk = getPrevMonthKey(new Date().toISOString().slice(0, 7));
+      switchWorkspace('expense');
+      if (prevMk) { selectedMonth = prevMk; cloudGetState(); }
+      document.querySelector('[data-tab="statement"]')?.click();
+    });
+
     document.getElementById('closeMonthBtn').addEventListener('click', () => {
-      requireAdminPin(`🔒 បញ្ចូល Admin PIN ដើម្បីបិទបញ្ជីប្រចាំខែ ${selectedMonth}៖`, async () => {
-        const d = await cloudPost({ action: 'closeMonth', closedBy: document.getElementById('closeByInput').value.trim(), closingNote: document.getElementById('closeNoteInput').value.trim() });
-        if (d.ok) showToast('🔒 បានបិទបញ្ជីប្រចាំខែរួចរាល់!');
+      const rem = Number((appState && appState.summary && appState.summary.remaining) || 0);
+      const nextMk = getNextMonthKey(selectedMonth);
+      const msg = `🔒 បញ្ចូលលេខកូដ PIN ៤ ខ្ទង់ ដើម្បីបិទបញ្ជីខែ ${selectedMonth} និងផ្ទេរសមតុល្យសល់ ${fmtUsd(rem)} ចូលជាសមតុល្យដើមខែ ${nextMk} ដោយស្វ័យប្រវត្តិ៖`;
+      requireAdminPin(msg, async () => {
+        const closedBy = document.getElementById('closeByInput').value.trim() || 'VOEURN SEAKHUY';
+        const closingNote = document.getElementById('closeNoteInput').value.trim() || `បិទបញ្ជីថ្ងៃទី ១ · ផ្ទេរសមតុល្យសល់ ${fmtUsd(rem)} ទៅខែ ${nextMk}`;
+        const d = await cloudPost({ action: 'closeMonth', closedBy, closingNote });
+        if (d.ok) {
+          if (nextMk) {
+            const rollRes = await fetch(cloudApiUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'setBudget',
+                monthKey: nextMk,
+                mode: 'set',
+                amountUsd: Math.max(0, Math.round(rem * 100) / 100),
+                note: `ផ្ទេរសមតុល្យសល់ស្វ័យប្រវត្តិពីការបិទបញ្ជីខែ ${selectedMonth}`
+              })
+            }).then(r => r.json()).catch(() => ({ ok: false }));
+            if (rollRes && rollRes.ok) {
+              showToast(`🔒 បានបិទបញ្ជីខែ ${selectedMonth} និងផ្ទេរសមតុល្យសល់ ${fmtUsd(rem)} ចូលដើមខែ ${nextMk} រួចរាល់ ១០០%!`);
+            } else {
+              showToast(`🔒 បានបិទបញ្ជីខែ ${selectedMonth} រួចរាល់! (សូមពិនិត្យសមតុល្យដើមខែ ${nextMk})`);
+            }
+          } else {
+            showToast('🔒 បានបិទបញ្ជីប្រចាំខែរួចរាល់!');
+          }
+          await cloudGetState();
+        }
       });
     });
     document.getElementById('reopenMonthBtn').addEventListener('click', () => {
@@ -5168,97 +5086,230 @@
       }
     };
 
-    function applyMasterNodeState(nodeKey, state, badgeText) {
-      const el = document.querySelector(`[data-mn="${nodeKey}"]`);
-      if (!el) return;
-      el.classList.remove('ok','err','halted','pulse');
-      if (state) el.classList.add(state);
-      const b = el.querySelector('.mn-state-badge');
-      if (b) b.textContent = badgeText || (state === 'err' ? '✕ ERROR' : (state === 'halted' ? '⏸️ ផ្អាក' : '✓ OK'));
+    const MN_DEFAULT_POS = {
+      'mn-exp-in':    { x: 16,  y: 38  },
+      'mn-exp-api':   { x: 244, y: 38  },
+      'mn-exp-sh1':   { x: 472, y: 38  },
+      'mn-exp-drv':   { x: 705, y: 16  },
+      'mn-rent-in':   { x: 16,  y: 264 },
+      'mn-rent-sh2':  { x: 244, y: 264 },
+      'mn-sync-2way': { x: 472, y: 264 },
+      'mn-pnl':       { x: 705, y: 198 },
+      'mn-tg-fin':    { x: 934, y: 198 }
+    };
+    const MN_LINKS = [
+      ['mw-1', 'mn-exp-in',    'mn-exp-api'],
+      ['mw-2', 'mn-exp-api',   'mn-exp-sh1'],
+      ['mw-3', 'mn-exp-sh1',   'mn-exp-drv'],
+      ['mw-4', 'mn-exp-sh1',   'mn-pnl'],
+      ['mw-5', 'mn-rent-in',   'mn-rent-sh2'],
+      ['mw-6', 'mn-rent-sh2',  'mn-sync-2way'],
+      ['mw-7', 'mn-sync-2way', 'mn-pnl'],
+      ['mw-8', 'mn-pnl',       'mn-tg-fin']
+    ];
+    let mnCurrentBrokenWires = new Set();
+
+    function updateMasterN8nWires() {
+      let breakPt = null;
+      MN_LINKS.forEach(([wId, fromId, toId]) => {
+        const w = document.getElementById(wId);
+        const a = document.getElementById(fromId);
+        const b = document.getElementById(toId);
+        if (!w || !a || !b) return;
+        const x1 = a.offsetLeft + a.offsetWidth;
+        const y1 = a.offsetTop + a.offsetHeight / 2;
+        const x2 = b.offsetLeft;
+        const y2 = b.offsetTop + b.offsetHeight / 2;
+        const dx = Math.max(42, Math.abs(x2 - x1) * 0.5);
+        w.setAttribute('d', `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`);
+        if (mnCurrentBrokenWires.has(wId) && !breakPt) {
+          try {
+            const len = w.getTotalLength();
+            if (len > 0) breakPt = w.getPointAtLength(len * 0.5);
+          } catch {}
+        }
+      });
+      const bm = document.getElementById('mnBreakMark');
+      if (bm) {
+        if (breakPt) {
+          bm.style.display = 'inline';
+          document.getElementById('mnBreakCircle')?.setAttribute('cx', breakPt.x.toFixed(1));
+          document.getElementById('mnBreakCircle')?.setAttribute('cy', breakPt.y.toFixed(1));
+          document.getElementById('mnBreakText')?.setAttribute('x', breakPt.x.toFixed(1));
+          document.getElementById('mnBreakText')?.setAttribute('y', (breakPt.y + 4.5).toFixed(1));
+        } else {
+          bm.style.display = 'none';
+        }
+      }
     }
-    function applyMasterWireState(wireKey, state) {
-      const el = document.querySelector(`[data-mn-wire="${wireKey}"]`);
+
+    // Continuous smooth ambient light packets on Master n8n curved wires (auto-pauses on broken wires!)
+    let _mnAmbStart = performance.now();
+    function tickMasterN8nAmbient(now) {
+      const wsM = document.getElementById('ws-master-n8n');
+      if (wsM && !wsM.classList.contains('hidden')) {
+        const el = (now - _mnAmbStart) / 1000;
+        const defs = [
+          ['mpkt-1', (el * 0.45) % 1, ['mw-1','mw-2'][Math.floor(el * 0.45) % 2]],
+          ['mpkt-2', ((el * 0.45) + 0.35) % 1, ['mw-3','mw-4'][Math.floor(el * 0.45) % 2]],
+          ['mpkt-3', ((el * 0.45) + 0.2) % 1, ['mw-5','mw-6','mw-7'][Math.floor(el * 0.45) % 3]],
+          ['mpkt-4', ((el * 0.45) + 0.6) % 1, 'mw-8']
+        ];
+        defs.forEach(([pktId, prog, wId]) => {
+          const pkt = document.getElementById(pktId);
+          const path = document.getElementById(wId);
+          if (!pkt || !path) return;
+          if (path.classList.contains('mn-wire-err') || path.classList.contains('mn-wire-halted')) {
+            pkt.style.display = 'none';
+            return;
+          }
+          pkt.style.display = 'inline';
+          try {
+            const len = path.getTotalLength();
+            if (len > 0) {
+              const pt = path.getPointAtLength(len * prog);
+              pkt.setAttribute('cx', pt.x.toFixed(1));
+              pkt.setAttribute('cy', pt.y.toFixed(1));
+            }
+          } catch {}
+        });
+      }
+      requestAnimationFrame(tickMasterN8nAmbient);
+    }
+    requestAnimationFrame(tickMasterN8nAmbient);
+
+    // Draggable Master n8n nodes (short click opens workspace/link, drag re-routes curved wires live!)
+    let mnDidDrag = false;
+    const MN_CLICK_ACTIONS = {
+      exp_in: () => switchWorkspace('expense'),
+      exp_ocr: () => { switchWorkspace('expense'); document.querySelector('[data-tab="workflow"]')?.click(); },
+      exp_sheet: () => window.open('https://docs.google.com/spreadsheets/d/1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c/edit','_blank'),
+      exp_drive: () => window.open('https://drive.google.com/drive/search?q=Nissay_Boutique_Slips','_blank'),
+      rent_in: () => switchWorkspace('rental'),
+      rent_auto: () => window.open('https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit#gid=1131052969','_blank'),
+      rent_sheet: () => pullCloudRentalAndPnl(false),
+      pnl_calc: () => switchWorkspace('pnl'),
+      pnl_tg: () => window.open('https://web.telegram.org/a/','_blank')
+    };
+    document.querySelectorAll('#masterN8nBoard [data-mn]').forEach(node => {
+      let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+      const onDown = ev => {
+        const pt = ev.touches ? ev.touches[0] : ev;
+        dragging = true; mnDidDrag = false;
+        sx = pt.clientX; sy = pt.clientY;
+        ox = node.offsetLeft; oy = node.offsetTop;
+        node.classList.add('dragging');
+      };
+      const onMove = ev => {
+        if (!dragging) return;
+        const pt = ev.touches ? ev.touches[0] : ev;
+        const dx = pt.clientX - sx, dy = pt.clientY - sy;
+        if (Math.abs(dx) > 5 || Math.abs(dy) > 5) mnDidDrag = true;
+        const board = document.getElementById('masterN8nBoard');
+        const nx = Math.max(4, Math.min((board?.clientWidth || 1120) - node.offsetWidth - 4, ox + dx));
+        const ny = Math.max(4, Math.min((board?.clientHeight || 410) - node.offsetHeight - 4, oy + dy));
+        node.style.left = nx + 'px';
+        node.style.top = ny + 'px';
+        updateMasterN8nWires();
+      };
+      const onUp = () => { if (dragging) { dragging = false; node.classList.remove('dragging'); } };
+      node.addEventListener('mousedown', onDown);
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+      node.addEventListener('touchstart', onDown, { passive: true });
+      window.addEventListener('touchmove', onMove, { passive: true });
+      window.addEventListener('touchend', onUp);
+      node.addEventListener('click', () => {
+        if (!mnDidDrag) {
+          const fn = MN_CLICK_ACTIONS[node.dataset.mn];
+          if (fn) fn();
+        }
+      });
+    });
+    document.getElementById('resetMasterLayoutBtn')?.addEventListener('click', () => {
+      Object.entries(MN_DEFAULT_POS).forEach(([id, pos]) => {
+        const el = document.getElementById(id);
+        if (el) { el.style.left = pos.x + 'px'; el.style.top = pos.y + 'px'; }
+      });
+      setTimeout(updateMasterN8nWires, 30);
+      showToast('↺ បានរៀបទីតាំង Node ប្រព័ន្ធ n8n រួមឡើងវិញ!');
+    });
+
+    function setMasterNodeVisual(domId, state, label) {
+      const el = document.getElementById(domId);
       if (!el) return;
-      el.classList.remove('broken','halted');
-      if (state) el.classList.add(state);
+      el.classList.remove('done','running','err','halted');
+      el.classList.add(state === 'err' ? 'err' : (state === 'halted' ? 'halted' : 'done'));
+      const b = el.querySelector('.n8n-badge-ok, .n8n-badge-err, .n8n-badge-halt');
+      if (b) {
+        b.className = state === 'err' ? 'n8n-badge-err' : (state === 'halted' ? 'n8n-badge-halt' : 'n8n-badge-ok');
+        b.textContent = label || (state === 'err' ? '✕ ERROR' : (state === 'halted' ? '⏸️ ផ្អាក' : '✔ Live'));
+      }
     }
 
     function evaluateMasterN8nHealth(simulatedFault = null) {
-      // Real health checks across System 1 (Expenses), System 2 (Rentals), and Master P&L Bridge
-      const expOrder = ['exp_in','exp_ocr','exp_sheet','exp_drive'];
-      const expWires = ['exp_1','exp_2','exp_3'];
-      const rentOrder = ['rent_in','rent_auto','rent_sheet'];
-      const rentWires = ['rent_1','rent_2'];
-      const pnlOrder = ['pnl_set','pnl_calc','pnl_tg'];
-      const pnlWires = ['pnl_1','pnl_2'];
+      const allIds = Object.keys(MN_DEFAULT_POS);
+      allIds.forEach(id => setMasterNodeVisual(id, 'done', '✔ Live'));
+      MN_LINKS.forEach(([wId]) => {
+        document.getElementById(wId)?.classList.remove('mn-wire-err','mn-wire-halted');
+      });
+      mnCurrentBrokenWires = new Set();
 
-      let faultNode = simulatedFault;
+      let faultId = simulatedFault;
       let faultReason = '';
-      if (!faultNode) {
-        if (!navigator.onLine) { faultNode = 'exp_ocr'; faultReason = 'គ្មានអ៊ីនធឺណិត (Offline) — មិនអាចភ្ជាប់ Cloud Apps Script បានទេ'; }
-        else if (!cloudApiUrl) { faultNode = 'exp_ocr'; faultReason = 'មិនទាន់បានកំណត់ Apps Script Web App URL'; }
-        else if (lastCloudError) { faultNode = 'exp_ocr'; faultReason = 'កំហុស Cloud API៖ ' + lastCloudError; }
-        else if (!appState || !appState.summary) { faultNode = 'exp_sheet'; faultReason = 'មិនទាន់ទាញទិន្នន័យពី Google Sheet #1 បានទេ'; }
-        else if (!getRentalRecords().length) { faultNode = 'rent_in'; faultReason = 'គ្មានទិន្នន័យបន្ទប់ជួលក្នុងប្រព័ន្ធទី ២'; }
-      } else {
-        if (faultNode === 'exp_ocr') faultReason = 'តេស្តករណី Error នៅ Apps Script Cloud Engine (ប្រព័ន្ធទី ១) — លំហូរឈប់ត្រឹមនេះ មិនបញ្ជូនទៅ Google Sheet #1 / Drive / P&L ទេ!';
-        else if (faultNode === 'rent_auto') faultReason = 'តេស្តករណី Error នៅប្រព័ន្ធបន្ទប់ជួល (ប្រព័ន្ធទី ២) — លំហូរកាត់ផ្ដាច់ត្រឹមនេះ មិនបញ្ជូនទៅ Google Sheet #2 / P&L ទេ!';
+      if (!faultId) {
+        if (!navigator.onLine) { faultId = 'mn-exp-api'; faultReason = 'គ្មានអ៊ីនធឺណិត (Offline) — សរសៃដាច់ត្រង់ Cloud Engine!'; }
+        else if (!cloudApiUrl) { faultId = 'mn-exp-api'; faultReason = 'មិនទាន់កំណត់ Apps Script Web App URL!'; }
+        else if (lastCloudError) { faultId = 'mn-exp-api'; faultReason = 'កំហុស Cloud API៖ ' + lastCloudError; }
+      } else if (faultId === 'mn-exp-api') {
+        faultReason = 'តេស្តករណី Error នៅ OCR & Cloud Engine — សរសៃពណ៌ក្រហមដាច់ត្រឹមនេះ ផ្អាក Google Sheet #1, Drive, P&L & Telegram Bot!';
+      } else if (faultId === 'mn-rent-sh2') {
+        faultReason = 'តេស្តករណី Error នៅ Google Sheet #2 — សរសៃដាច់ត្រឹមនេះ ផ្អាក 2-Way Bridge, P&L & Telegram Bot!';
       }
 
-      const setLane = (nodes, wires, fNode) => {
-        const fIdx = fNode ? nodes.indexOf(fNode) : -1;
-        nodes.forEach((nk, i) => {
-          if (fIdx === -1 || i < fIdx) applyMasterNodeState(nk, 'ok', '✓ OK');
-          else if (i === fIdx) applyMasterNodeState(nk, 'err', '✕ ERROR');
-          else applyMasterNodeState(nk, 'halted', '⏸️ ផ្អាក');
-        });
-        wires.forEach((wk, i) => {
-          if (fIdx === -1 || i < fIdx) applyMasterWireState(wk, '');
-          else if (i === fIdx) applyMasterWireState(wk, 'broken');
-          else applyMasterWireState(wk, 'halted');
-        });
-        return fIdx !== -1;
-      };
-
-      const expBroken = setLane(expOrder, expWires, faultNode);
-      const rentBroken = setLane(rentOrder, rentWires, faultNode);
-      const anyBroken = expBroken || rentBroken;
-
-      const convEl = document.getElementById('mnConvergeBar');
       const diagEl = document.getElementById('masterN8nDiagBox');
-      const apiStatEl = document.getElementById('mnCloudApiStat');
+      const apiStat = document.getElementById('mnCloudApiStat');
+      const badge = document.getElementById('masterStatusBadge');
 
-      if (anyBroken) {
-        pnlOrder.forEach(nk => applyMasterNodeState(nk, 'halted', '⏸️ ផ្អាក'));
-        pnlWires.forEach(wk => applyMasterWireState(wk, 'halted'));
-        if (convEl) {
-          convEl.classList.add('broken');
-          convEl.innerHTML = '<span>⛔ <strong>លំហូរត្រូវបានផ្ដាច់ (FLOW HALTED)</strong> — ផ្អាកការកាត់កង P&amp;L ជាបណ្ដោះអាសន្ន ព្រោះប្រព័ន្ធខាងលើមាន Error!</span>';
+      if (faultId) {
+        setMasterNodeVisual(faultId, 'err', '✕ ERROR');
+        const directOut = MN_LINKS.filter(l => l[1] === faultId);
+        const haltedNodes = new Set();
+        const queue = [];
+        directOut.forEach(([wId, , toId]) => {
+          document.getElementById(wId)?.classList.add('mn-wire-err');
+          mnCurrentBrokenWires.add(wId);
+          haltedNodes.add(toId);
+          queue.push(toId);
+        });
+        while (queue.length) {
+          const cur = queue.shift();
+          MN_LINKS.filter(l => l[1] === cur).forEach(([wId, , toId]) => {
+            document.getElementById(wId)?.classList.add('mn-wire-halted');
+            if (!haltedNodes.has(toId)) { haltedNodes.add(toId); queue.push(toId); }
+          });
         }
+        haltedNodes.forEach(nid => setMasterNodeVisual(nid, 'halted', '⏸️ ផ្អាក'));
         if (diagEl) {
           diagEl.style.borderColor = '#ef4444';
           diagEl.style.background = 'rgba(127,29,29,0.38)';
-          diagEl.innerHTML = `❌ <strong>រកឃើញ Error នៅ Node [${esc(faultNode)}]៖</strong> ${esc(faultReason)} <button type="button" class="btn-sm btn-success" style="margin-left:8px;" onclick="runMasterN8nPulse(null)">🔄 ជួសជុល &amp; តេស្តឡើងវិញ</button>`;
+          diagEl.innerHTML = `❌ <strong>Flow ត្រូវបានកាត់ផ្ដាច់ (✕ ERROR)៖</strong> ${esc(faultReason)} <button type="button" class="btn-sm btn-success" style="margin-left:8px;" onclick="runMasterN8nPulse(null)">🔄 ជួសជុល &amp; រត់ Flow ឡើងវិញ</button>`;
         }
-        if (apiStatEl && faultNode === 'exp_ocr') { apiStatEl.textContent = '❌ ដាច់ការតភ្ជាប់'; apiStatEl.style.color = '#f87171'; }
+        if (apiStat && faultId === 'mn-exp-api') { apiStat.textContent = '❌ ដាច់ការតភ្ជាប់'; apiStat.style.color = '#f87171'; }
+        if (badge) badge.innerHTML = '<span class="dot" style="background:#ef4444;"></span><span style="color:#fca5a5;">✕ Flow Halted</span>';
       } else {
-        setLane(pnlOrder, pnlWires, null);
-        if (convEl) {
-          convEl.classList.remove('broken');
-          convEl.innerHTML = '<span>⬇ ទាញចំណាយសរុបពីប្រព័ន្ធទី ១ (POS)</span><span>➕</span><span>⬇ ទាញបន្ទប់ជួលពីប្រព័ន្ធទី ២ (AUTO)</span><span>➜</span><span style="color:#fbbf24;">បញ្ចូលក្នុងប្រព័ន្ធកាត់កង P&amp;L (គ្មានបូកស្ទួន!)</span>';
-        }
         if (diagEl) {
           diagEl.style.borderColor = 'rgba(34,197,94,0.45)';
-          diagEl.style.background = 'rgba(20,83,45,0.22)';
-          diagEl.innerHTML = '✅ <strong>ស្ថានភាពប្រព័ន្ធទាំង ២ ធម្មតា ១០០%</strong> — គ្រប់ Node តភ្ជាប់រលូន គ្មាន Error ទេ (Google Sheet #1 &amp; #2 Synchronized)';
+          diagEl.style.background = 'rgba(20,83,45,0.2)';
+          diagEl.innerHTML = '✅ <strong>ស្ថានភាពប្រព័ន្ធទាំង ២ ដំណើរការរលូន ១០០%</strong> — Google Sheet #1 &amp; #2 (Synchronized) · 2-Way Sync Active';
         }
-        if (apiStatEl) { apiStatEl.textContent = 'Live Cloud API'; apiStatEl.style.color = '#38bdf8'; }
+        if (apiStat) { apiStat.textContent = 'Online 24/7'; apiStat.style.color = '#38bdf8'; }
+        if (badge) badge.innerHTML = '<span class="dot" style="background:var(--success);"></span><span>Live · 2-Way Sync</span>';
       }
-      return { faultNode, faultReason };
+      setTimeout(updateMasterN8nWires, 25);
     }
 
     function renderMasterN8nWorkspace(simulatedFault = null) {
-      // Live metrics across System 1 (Expenses), System 2 (Rentals), and Master P&L Bridge
       const expKeys = Object.keys(DEFAULT_POS_EXPENSES);
       const totalExpAll = expKeys.reduce((s, mk) => s + getPosExpenseForMonth(mk), 0);
       const curRem = (appState && appState.summary) ? Number(appState.summary.remaining || 0) : 1678.46;
@@ -5278,7 +5329,7 @@
       setTxt('mnRentCount', `${rentList.length} ជួរ`);
       setTxt('mnRentPaid', `${rentPaid} បន្ទប់`);
       setTxt('mnRentTotal', fmtUsd(rentTot));
-      setTxt('mnPnlRev', fmtUsd(pnlRev));
+      setTxt('mnPnlRev', '$' + (pnlRev / 1000).toFixed(1) + 'k');
       setTxt('mnPnlNet', fmtUsd(pnlNet));
       setTxt('mnPnlMargin', pnlPct.toFixed(1) + '%');
       evaluateMasterN8nHealth(simulatedFault);
@@ -5290,52 +5341,38 @@
       if (masterPulseBusy) return;
       masterPulseBusy = true;
       const seq = [
-        ['exp_in','rent_in'],
-        ['exp_ocr','rent_auto'],
-        ['exp_sheet','rent_sheet'],
-        ['exp_drive'],
-        ['pnl_set'],
-        ['pnl_calc'],
-        ['pnl_tg']
+        ['mn-exp-in','mn-rent-in'],
+        ['mn-exp-api','mn-rent-sh2'],
+        ['mn-exp-sh1','mn-sync-2way'],
+        ['mn-exp-drv','mn-pnl'],
+        ['mn-tg-fin']
       ];
-      const allNodes = document.querySelectorAll('[data-mn]');
-      allNodes.forEach(n => n.classList.remove('pulse','err','halted'));
-      document.querySelectorAll('[data-mn-wire]').forEach(w => w.classList.remove('broken','halted'));
+      document.querySelectorAll('#masterN8nBoard .n8n-node').forEach(n => n.classList.remove('running','err','halted'));
       let stoppedEarly = false;
       for (const group of seq) {
-        allNodes.forEach(n => n.classList.remove('pulse'));
-        group.forEach(k => document.querySelector(`[data-mn="${k}"]`)?.classList.add('pulse'));
+        document.querySelectorAll('#masterN8nBoard .n8n-node').forEach(n => n.classList.remove('running'));
+        group.forEach(id => document.getElementById(id)?.classList.add('running'));
         await new Promise(r => setTimeout(r, 340));
-        if (simulatedFault && group.includes(simulatedFault)) {
-          stoppedEarly = true;
-          break;
-        }
-        if (!simulatedFault && lastCloudError && group.includes('exp_ocr')) {
-          stoppedEarly = true;
-          break;
-        }
+        if (simulatedFault && group.includes(simulatedFault)) { stoppedEarly = true; break; }
+        if (!simulatedFault && lastCloudError && group.includes('mn-exp-api')) { stoppedEarly = true; break; }
       }
-      allNodes.forEach(n => n.classList.remove('pulse'));
+      document.querySelectorAll('#masterN8nBoard .n8n-node').forEach(n => n.classList.remove('running'));
       renderMasterN8nWorkspace(simulatedFault);
-      if (stoppedEarly || lastCloudError) {
-        showToast('❌ Flow ត្រូវបានកាត់ផ្ដាច់ (✕ ក្រហម) នៅត្រង់ចំណុច Error — Node ខាងក្រោយត្រូវបានផ្អាក!');
-      } else {
-        showToast('⚡ លំហូរប្រព័ន្ធទាំង ២ (POS ចំណាយ + បន្ទប់ជួល → P&L) ដំណើរការរលូន ១០០%!');
-      }
+      showToast(stoppedEarly || lastCloudError ? '❌ សរសៃ Flow ដាច់ពណ៌ក្រហម (✕) នៅចំណុច Error!' : '⚡ សរសៃពន្លឺប្រព័ន្ធ n8n រួមដំណើរការរលូន ១០០%!');
       masterPulseBusy = false;
     }
     window.runMasterN8nPulse = runMasterN8nPulse;
     document.getElementById('masterPulseBtn')?.addEventListener('click', () => runMasterN8nPulse(null));
     document.getElementById('masterSimErrBtn')?.addEventListener('click', () => {
-      const targets = ['exp_ocr', 'rent_auto'];
+      const targets = ['mn-exp-api', 'mn-rent-sh2'];
       const pick = targets[simErrToggleIdx % targets.length];
       simErrToggleIdx++;
       runMasterN8nPulse(pick);
     });
     document.getElementById('masterRefreshBtn')?.addEventListener('click', async () => {
-      await cloudGetState(true);
+      await Promise.all([cloudGetState(true), pullCloudRentalAndPnl(true)]);
       renderMasterN8nWorkspace(null);
-      showToast('✅ បានអាប់ដេតតួលេខ និងពិនិត្យសុខភាពប្រព័ន្ធ n8n រួចរាល់!');
+      showToast('✅ បាន Sync ទិន្នន័យ 2-Way និងពិនិត្យសរសៃ n8n រួចរាល់!');
     });
 
     document.querySelectorAll('[data-rtab]').forEach(b => b.addEventListener('click', () => {
@@ -5774,6 +5811,7 @@
     applyUiLanguage(getUiLang());
     renderBrandingPreviews();
     renderPosUsersUI();
+    checkDay1ClosingBanner();
     const curUser = getActivePosUser();
     if (curUser) {
       document.getElementById('n8nLockOverlay').classList.add('hidden');
