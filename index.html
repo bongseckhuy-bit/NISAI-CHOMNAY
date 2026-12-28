@@ -134,16 +134,16 @@
     .sync-pipeline { cursor: pointer; }
     .sync-pipeline:hover { border-color: var(--primary); }
 
-    /* ===== TOP 4-WORKSPACE SWITCHER (CLEAN SEPARATION: EXPENSE | RENTAL INCOME | MONTHLY P&L | MASTER N8N MAP) ===== */
+    /* ===== TOP 5-WORKSPACE SWITCHER (MASTER N8N | EXPENSE POS | RENTAL INCOME | MONTHLY P&L | UNIFIED SETTINGS HUB) ===== */
     .ws-switcher {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
       margin-bottom: 12px; padding: 6px; border-radius: 14px;
       background: var(--card); border: 1px solid var(--border);
     }
     .ws-pill {
-      display: flex; align-items: center; justify-content: center; gap: 7px;
-      padding: 11px 12px; border-radius: 10px; border: 1.5px solid transparent;
-      background: transparent; color: var(--muted); font-weight: 700; font-size: 13px;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 10px; border-radius: 10px; border: 1.5px solid transparent;
+      background: transparent; color: var(--muted); font-weight: 700; font-size: 12.5px;
       cursor: pointer; transition: all .2s ease; text-align: center;
     }
     .ws-pill:hover { background: rgba(148,163,184,0.1); color: var(--text); }
@@ -151,8 +151,12 @@
     .ws-pill.active-rent { background: rgba(16,185,129,0.16); border-color: #10b981; color: #34d399; box-shadow: 0 4px 14px rgba(16,185,129,0.18); }
     .ws-pill.active-pnl { background: rgba(14,165,233,0.16); border-color: #0ea5e9; color: #38bdf8; box-shadow: 0 4px 14px rgba(14,165,233,0.18); }
     .ws-pill.active-master { background: linear-gradient(135deg, rgba(212,175,55,0.22), rgba(168,85,247,0.24)); border-color: #d4af37; color: #fde68a; box-shadow: 0 4px 18px rgba(212,175,55,0.25); }
-    @media (max-width: 980px) { .ws-switcher { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 540px) { .ws-switcher { grid-template-columns: 1fr; } }
+    .ws-pill.active-set { background: rgba(148,163,184,0.2); border-color: #94a3b8; color: #f8fafc; box-shadow: 0 4px 14px rgba(148,163,184,0.2); }
+    body.theme-ivory .ws-pill.active-set { background: rgba(180,83,9,0.14); border-color: #b45309; color: #78350f; }
+    body.has-custom-bg { background-size: cover !important; background-position: center !important; background-attachment: fixed !important; }
+    @media (max-width: 1060px) { .ws-switcher { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 680px) { .ws-switcher { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .ws-switcher { grid-template-columns: 1fr; } }
 
     /* ===== AUTHENTIC MASTER N8N CURVED-WIRE CANVAS (ZERO BOXY AI CARDS!) ===== */
     .mn-board { position: relative; min-width: 1120px; height: 410px; }
@@ -247,7 +251,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#38bdf8; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V4.4</div>
+        <div style="font-size:11.5px; color:#38bdf8; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V4.5</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -327,7 +331,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v4.4</strong> · ⚡ n8n រួម · 🧾 POS ចំណាយ · 🏠 បន្ទប់ជួលខែ · 📊 កាត់កង P&amp;L
+            Cloud POS Suite <strong>v4.5</strong> · ⚡ n8n រួម · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល · 📊 កាត់កង P&amp;L · ⚙️ កំណត់រួម
           </div>
         </div>
       </div>
@@ -340,18 +344,20 @@
           <option value="zh">🇨🇳 中文 (普通话)</option>
           <option value="yue">🇭🇰 廣東話 (粵語)</option>
         </select>
+        <button type="button" class="btn-sm" id="quickLightDarkBtn" title="ប្ដូរភ្លឺ (ស) / ងងឹត (ខ្មៅ)">☀️/🌙</button>
         <button type="button" class="btn-sm" id="syncNowBtn">🔄 Refresh</button>
         <button type="button" class="btn-sm btn-primary" id="openBudgetBtn">+ ដាក់ថវិកា</button>
         <span class="badge" id="activeUserBadge" style="border-color: var(--primary); cursor:pointer;" title="ចុចដើម្បីចាក់សោ ឬប្ដូរអ្នកប្រើប្រាស់">👤 Admin · 🔒</span>
       </div>
     </header>
 
-    <!-- 4-WORKSPACE TOP SWITCHER (MASTER N8N FLOW FIRST & STANDOUT | EXPENSE POS | RENTAL INCOME | MONTHLY P&L) -->
+    <!-- 5-WORKSPACE TOP SWITCHER (MASTER N8N FLOW | EXPENSE POS | RENTAL INCOME | MONTHLY P&L | UNIFIED SYSTEM SETTINGS) -->
     <nav class="ws-switcher no-print" id="workspaceSwitcher">
-      <button type="button" class="ws-pill" data-ws="master">⚡ ប្រព័ន្ធ n8n រួម (Master Flow)</button>
-      <button type="button" class="ws-pill active-exp" data-ws="expense">🧾 ប្រព័ន្ធ POS ចំណាយ (Expenses)</button>
-      <button type="button" class="ws-pill" data-ws="rental">🏠 ប្រព័ន្ធចំណូលបន្ទប់ជួល (Rental Income)</button>
-      <button type="button" class="ws-pill" data-ws="pnl">📊 កាត់កងចំណូល-ចំណាយ (Monthly P&amp;L)</button>
+      <button type="button" class="ws-pill" data-ws="master">⚡ ប្រព័ន្ធ n8n រួម</button>
+      <button type="button" class="ws-pill active-exp" data-ws="expense">🧾 POS ចំណាយ</button>
+      <button type="button" class="ws-pill" data-ws="rental">🏠 POS បន្ទប់ជួល</button>
+      <button type="button" class="ws-pill" data-ws="pnl">📊 កាត់កង P&amp;L</button>
+      <button type="button" class="ws-pill" data-ws="settings">⚙️ ការកំណត់រួម (Settings)</button>
     </nav>
     <!-- DAY-1 MONTH-END CLOSING REMINDER (Auto-shows on the 1st of a new month) -->
     <div id="day1CloseBanner" class="card hidden no-print" style="margin-bottom:10px; border-color:#f59e0b; background:rgba(120,53,15,0.28); padding:10px 14px;">
@@ -488,7 +494,6 @@
       <button type="button" class="tab-btn" data-tab="alltime" data-i18n="tabAllTime">📈 សរុបតាំងពីដើម (All-Time)</button>
       <button type="button" class="tab-btn" data-tab="workflow" data-i18n="tabWorkflow">⚡ ប្រព័ន្ធ n8n Flow</button>
       <button type="button" class="tab-btn" data-tab="statement" data-i18n="tabStatement">🖨️ របាយការណ៍បិទបញ្ជីប្រចាំខែ (A4)</button>
-      <button type="button" class="tab-btn" data-tab="settings" data-i18n="tabSettings">⚙️ ការកំណត់ Cloud, Backup &amp; Logo</button>
     </nav>
 
     <!-- TAB 1: CLOUD POS ENTRY -->
@@ -957,9 +962,24 @@
       </div>
       <div id="printableStatement" class="voucher-sheet"></div>
     </section>
+    </div><!-- END WORKSPACE 1: EXPENSE POS -->
 
-    <!-- TAB 4: CLOUD SETTINGS & THEME -->
-    <section id="tab-settings" class="tab-panel hidden grid-2 no-print">
+    <!-- ==================== WORKSPACE 5: UNIFIED SYSTEM SETTINGS HUB (THEME · WALLPAPER · PIN · PERMISSIONS · FULL BACKUP/RESTORE · LOGO) ==================== -->
+    <div id="ws-settings" class="hidden no-print" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card" style="border-color: var(--primary);">
+        <div class="row between">
+          <div>
+            <h2 style="font-size:17px;">⚙️ ការកំណត់ប្រព័ន្ធរួម (Unified System Settings) — ផ្ទះសំណាក់ និស្ស័យប៊ូទិក (Nissai)</h2>
+            <div class="muted">ប្រមូលផ្ដុំគ្រប់ការកំណត់រួមតែមួយកន្លែង៖ <strong>Theme ភ្លឺ/ងងឹត &amp; Background</strong> · <strong>លេខកូដ PIN &amp; កំណត់សិទ្ធិ User</strong> · <strong>Backup &amp; Restore រួម (.JSON)</strong> · <strong>Cloud &amp; Logo</strong></div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn-sm" data-theme-pick="ivory" data-accent="#b45309">☀️ ផ្ទាំងពណ៌ស (Light)</button>
+            <button type="button" class="btn-sm" data-theme-pick="royal_gold" data-accent="#d4af37">🌙 ផ្ទាំងងងឹត (Dark)</button>
+          </div>
+        </div>
+      </div>
+
+    <section id="tab-settings" class="grid-2 no-print">
       <div class="card">
         <h2 style="font-size: 16px; margin-bottom: 12px;">☁️ ការកំណត់ Google Cloud &amp; Telegram</h2>
         <div style="display:flex; flex-direction:column; gap:10px;">
@@ -997,13 +1017,28 @@
       </div>
 
       <div class="card">
-        <h2 style="font-size: 16px; margin-bottom: 12px;">🎨 រចនាប័ទ្ម Boutique Theme &amp; ប្រភេទចំណាយ</h2>
-        <div class="row" style="margin-bottom: 12px;">
-          <button type="button" class="btn-sm" data-theme-pick="royal_gold" data-accent="#d4af37">👑 Royal Gold</button>
+        <h2 style="font-size: 16px; margin-bottom: 12px;">🎨 រចនាប័ទ្ម UI Theme, ភ្លឺ/ងងឹត &amp; រូបផ្ទៃខាងក្រោយ (Background)</h2>
+        <div class="row" style="margin-bottom: 10px;">
+          <button type="button" class="btn-sm" data-theme-pick="royal_gold" data-accent="#d4af37">👑 Royal Gold (ងងឹត)</button>
+          <button type="button" class="btn-sm" data-theme-pick="ivory" data-accent="#b45309">☀️ Ivory (សភ្លឺ)</button>
           <button type="button" class="btn-sm" data-theme-pick="emerald" data-accent="#10b981">🌿 Emerald</button>
-          <button type="button" class="btn-sm" data-theme-pick="ivory" data-accent="#b45309">🏛️ Ivory</button>
           <button type="button" class="btn-sm" data-theme-pick="midnight" data-accent="#3b82f6">🌌 Midnight</button>
           <button type="button" class="btn-sm" data-theme-pick="rosewood" data-accent="#e11d48">🌹 Rosewood</button>
+        </div>
+        <div class="subcard" style="margin-bottom: 12px; border-color: rgba(56,189,248,0.4);">
+          <div class="row between" style="margin-bottom:6px;">
+            <strong style="font-size:12.5px;">🖼️ រូបផ្ទៃខាងក្រោយផ្ទាល់ខ្លួន (Custom Background Wallpaper)</strong>
+            <div class="row" style="gap:5px;">
+              <input id="bgFileInput" type="file" accept="image/*" class="hidden" />
+              <button type="button" class="btn-sm btn-primary" id="uploadBgBtn">📤 ដាក់រូប Background</button>
+              <button type="button" class="btn-sm" id="clearBgBtn" style="color:var(--danger);">✕ ដកចេញ</button>
+            </div>
+          </div>
+          <div class="row" style="gap:10px; font-size:12px;">
+            <label class="muted">កម្រិតភាពងងឹតលើរូប៖</label>
+            <input id="bgDimRange" type="range" min="35" max="92" value="76" style="flex:1; padding:0;" />
+            <span id="bgDimVal" class="muted num">76%</span>
+          </div>
         </div>
         <div class="grid-2" style="margin-bottom: 14px;">
           <div>
@@ -1166,7 +1201,7 @@
         </div>
       </div>
     </section>
-    </div><!-- END WORKSPACE 1: EXPENSE POS -->
+    </div><!-- END WORKSPACE 5: UNIFIED SYSTEM SETTINGS HUB -->
 
     <!-- ==================== WORKSPACE 2: MONTHLY ROOM RENTAL INCOME POS (100% ISOLATED) ==================== -->
     <div id="ws-rental" class="hidden no-print" style="display:flex; flex-direction:column; gap:12px;">
@@ -3741,6 +3776,8 @@
       showToast('🎨 ប្ដូរ Theme ទៅ ' + next.id);
     });
     document.querySelectorAll('[data-theme-pick]').forEach(btn => btn.addEventListener('click', async () => {
+      applyTheme({ ...(appState?.config || {}), themePreset: btn.dataset.themePick, accentColor: btn.dataset.accent });
+      applyCustomBgPrefs();
       await cloudPost({ action: 'saveConfig', themePreset: btn.dataset.themePick, accentColor: btn.dataset.accent });
       showToast('🎨 បានប្ដូរ Theme រួចរាល់!');
     }));
@@ -3782,8 +3819,8 @@
     document.getElementById('quickAddCatLedgerBtn').addEventListener('click', promptAndAddCustomCategory);
     document.getElementById('quickAddCatStmtBtn').addEventListener('click', promptAndAddCustomCategory);
     document.getElementById('jumpBrandingBtn').addEventListener('click', () => {
-      document.querySelector('[data-tab="settings"]').click();
-      setTimeout(() => document.getElementById('brandingCard').scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+      switchWorkspace('settings');
+      setTimeout(() => document.getElementById('brandingCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
     });
     document.getElementById('toggleCustomizePrintBtn').addEventListener('click', () => {
       document.getElementById('customizePrintPanel').classList.toggle('hidden');
@@ -3799,12 +3836,67 @@
       showToast('↺ បានដាក់ទម្រង់ Preview ទៅស្តង់ដារដើម!');
     });
 
-    // ===== BACKUP (.JSON DOWNLOAD) & UPLOAD / RESTORE =====
+    // ===== CUSTOM BACKGROUND WALLPAPER & QUICK LIGHT/DARK SWITCH =====
+    const CUSTOM_BG_KEY = 'nissay_custom_bg_v1';
+    function getCustomBgPrefs() {
+      try { return JSON.parse(localStorage.getItem(CUSTOM_BG_KEY) || '{}'); } catch { return {}; }
+    }
+    function applyCustomBgPrefs() {
+      const p = getCustomBgPrefs();
+      const dim = Number(p.dim || 76);
+      const rng = document.getElementById('bgDimRange');
+      const lbl = document.getElementById('bgDimVal');
+      if (rng) rng.value = String(dim);
+      if (lbl) lbl.textContent = dim + '%';
+      if (p.dataUrl) {
+        const isLight = document.body.classList.contains('theme-ivory');
+        const ov = isLight ? `rgba(248,246,240,${(dim/100).toFixed(2)})` : `rgba(11,17,32,${(dim/100).toFixed(2)})`;
+        document.body.classList.add('has-custom-bg');
+        document.body.style.backgroundImage = `linear-gradient(${ov}, ${ov}), url("${p.dataUrl}")`;
+      } else {
+        document.body.classList.remove('has-custom-bg');
+        document.body.style.backgroundImage = '';
+      }
+    }
+    document.getElementById('uploadBgBtn')?.addEventListener('click', () => document.getElementById('bgFileInput')?.click());
+    document.getElementById('bgFileInput')?.addEventListener('change', async e => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const dataUrl = await compressImageToDataUrl(f, 1280, 720, false);
+      const p = getCustomBgPrefs();
+      p.dataUrl = dataUrl;
+      if (!p.dim) p.dim = 76;
+      localStorage.setItem(CUSTOM_BG_KEY, JSON.stringify(p));
+      applyCustomBgPrefs();
+      showToast('🖼️ បានដាក់រូបផ្ទៃខាងក្រោយ (Background) ជោគជ័យ!');
+    });
+    document.getElementById('bgDimRange')?.addEventListener('input', e => {
+      const p = getCustomBgPrefs();
+      p.dim = Number(e.target.value || 76);
+      localStorage.setItem(CUSTOM_BG_KEY, JSON.stringify(p));
+      applyCustomBgPrefs();
+    });
+    document.getElementById('clearBgBtn')?.addEventListener('click', () => {
+      localStorage.removeItem(CUSTOM_BG_KEY);
+      applyCustomBgPrefs();
+      showToast('🗑️ បានដករូប Background ចេញវិញ!');
+    });
+    document.getElementById('quickLightDarkBtn')?.addEventListener('click', async () => {
+      const isLight = document.body.classList.contains('theme-ivory');
+      const preset = isLight ? 'royal_gold' : 'ivory';
+      const accent = isLight ? '#d4af37' : '#b45309';
+      applyTheme({ ...(appState?.config || {}), themePreset: preset, accentColor: accent });
+      applyCustomBgPrefs();
+      if (cloudApiUrl) cloudPost({ action: 'saveConfig', themePreset: preset, accentColor: accent });
+      showToast(isLight ? '🌙 បានប្ដូរទៅផ្ទាំងងងឹត (Dark Mode)!' : '☀️ បានប្ដូរទៅផ្ទាំងពណ៌សភ្លឺ (Light Mode)!');
+    });
+
+    // ===== UNIFIED BACKUP (.JSON DOWNLOAD) & UPLOAD / RESTORE (EXPENSES + RENTALS + P&L + USERS/PERMS + BRANDING) =====
     function downloadFullBackupJson() {
       if (!appState) { showToast('សូមរង់ចាំប្រព័ន្ធ Sync រួចសិន!'); return; }
       const backupObj = {
-        app: 'Nissai Boutique Cloud POS',
-        version: 2,
+        app: 'Nissai Boutique Cloud POS Suite',
+        version: 4,
         exportedAt: new Date().toISOString(),
         monthKey: selectedMonth,
         businessName: appState.config.businessName || 'ផ្ទះសំណាក់ និស្ស័យប៊ូទិក',
@@ -3812,22 +3904,26 @@
         startingBalance: appState.summary.startingBalance || 0,
         topups: appState.topups || [],
         transactions: appState.transactions || [],
+        rentals: getRentalRecords(),
+        pnlRevenues: getPnlRevenues(),
+        posUsers: getPosUsers(),
         customCategories: getLocalCustomCategories(),
-        branding: getBranding()
+        branding: getBranding(),
+        customBg: getCustomBgPrefs()
       };
       const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-      a.download = `Nissai_POS_Backup_${selectedMonth}_${stamp}.json`;
+      a.download = `Nissai_FullSuite_Backup_${selectedMonth}_${stamp}.json`;
       a.click();
-      showToast(`💾 បានទាញយកឯកសារ Backup ខែ ${selectedMonth} (${backupObj.topups.length} ប្រាក់ចូល · ${backupObj.transactions.length} ចំណាយ)!`);
+      showToast(`💾 បានទាញយក Full Backup រួម (${backupObj.transactions.length} ចំណាយ · ${backupObj.rentals.length} បន្ទប់ជួល · P&L & Users)!`);
     }
     document.getElementById('downloadBackupBtn').addEventListener('click', downloadFullBackupJson);
     document.getElementById('quickBackupBtn')?.addEventListener('click', downloadFullBackupJson);
 
     function previewBackupForRestore(data) {
-      if (!data || (!Array.isArray(data.transactions) && !Array.isArray(data.topups))) {
+      if (!data || (!Array.isArray(data.transactions) && !Array.isArray(data.topups) && !Array.isArray(data.rentals))) {
         showToast('❌ ឯកសារ Backup .JSON មិនត្រឹមត្រូវទេ!');
         return;
       }
@@ -3835,10 +3931,10 @@
       const depSum = (data.topups || []).reduce((s, x) => s + Math.abs(Number(x.amountUsd) || 0), 0);
       const expSum = (data.transactions || []).reduce((s, x) => s + Math.abs(Number(x.amountUsd) || 0), 0);
       document.getElementById('restorePreviewText').innerHTML =
-        `📦 <strong>ឯកសារ Backup ត្រឹមត្រូវ!</strong><br>` +
+        `📦 <strong>ឯកសារ Backup រួមត្រឹមត្រូវ!</strong><br>` +
         `• ខែ៖ <strong>${esc(data.monthKey || selectedMonth)}</strong> · រក្សាទុក៖ ${esc(data.exportedAt || '-')}<br>` +
-        `• ប្រាក់ដាក់ចូល៖ <strong>${(data.topups || []).length} សន្លឹក (+${fmtUsd(depSum)})</strong> · ដើមខែ ${fmtUsd(data.startingBalance || 0)}<br>` +
-        `• វិក្កយបត្រចំណាយ៖ <strong>${(data.transactions || []).length} សន្លឹក (-${fmtUsd(expSum)})</strong><br>` +
+        `• ប្រាក់ដាក់ចូល៖ <strong>${(data.topups || []).length} សន្លឹក (+${fmtUsd(depSum)})</strong> · ចំណាយ៖ <strong>${(data.transactions || []).length} សន្លឹក (-${fmtUsd(expSum)})</strong><br>` +
+        `• បន្ទប់ជួល៖ <strong>${Array.isArray(data.rentals) ? data.rentals.length + ' ជួរ' : 'មិនមាន'}</strong> · P&amp;L៖ <strong>${data.pnlRevenues ? Object.keys(data.pnlRevenues).length + ' ខែ' : 'មិនមាន'}</strong> · Users៖ <strong>${Array.isArray(data.posUsers) ? data.posUsers.length + ' គណនី' : 'មិនមាន'}</strong><br>` +
         `• Logo &amp; ហត្ថលេខា៖ ${data.branding && (data.branding.logo || data.branding.approvedSig) ? '✅ មានរួមបញ្ចូល' : 'មិនមាន'}`;
       document.getElementById('restorePreviewBox').classList.remove('hidden');
     }
@@ -3869,15 +3965,21 @@
     document.getElementById('confirmRestoreBtn').addEventListener('click', () => {
       if (!pendingRestoreData) return;
       const bk = pendingRestoreData;
-      requireAdminPin(`♻️ បញ្ចូល Admin PIN ដើម្បី Restore ទិន្នន័យ Backup ខែ ${bk.monthKey || selectedMonth} ចូល Cloud POS & Google Sheet៖`, async () => {
+      requireAdminPin(`♻️ បញ្ចូល Admin PIN ដើម្បី Restore ទិន្នន័យ Backup រួម (ខែ ${bk.monthKey || selectedMonth}) ចូល Cloud POS & Google Sheet៖`, async () => {
         if (bk.monthKey) selectedMonth = bk.monthKey;
         if (bk.branding) setBranding({ ...getBranding(), ...bk.branding });
+        if (bk.customBg) { localStorage.setItem(CUSTOM_BG_KEY, JSON.stringify(bk.customBg)); applyCustomBgPrefs(); }
         if (Array.isArray(bk.customCategories)) bk.customCategories.forEach(c => saveLocalCustomCategory(c));
-        await syncDepositsToSheetAndCloud(bk.topups || [], Number(bk.startingBalance || 0), false, bk.transactions || []);
+        if (Array.isArray(bk.rentals) && bk.rentals.length) saveRentalRecords(bk.rentals, true);
+        if (bk.pnlRevenues && Object.keys(bk.pnlRevenues).length) savePnlRevenues(bk.pnlRevenues, true);
+        if (Array.isArray(bk.posUsers) && bk.posUsers.length) savePosUsers(bk.posUsers, true);
+        if (Array.isArray(bk.transactions) || Array.isArray(bk.topups)) {
+          await syncDepositsToSheetAndCloud(bk.topups || [], Number(bk.startingBalance || 0), false, bk.transactions || []);
+        }
         pendingRestoreData = null;
         document.getElementById('restoreFileInput').value = '';
         document.getElementById('restorePreviewBox').classList.add('hidden');
-        showToast('✅ បាន Restore ទិន្នន័យ Backup ទៅ Cloud POS & Google Sheet ជោគជ័យ ១០០%!');
+        showToast('✅ បាន Restore ទិន្នន័យ Backup រួម (ចំណាយ + បន្ទប់ជួល + P&L + Users) ជោគជ័យ ១០០%!');
       });
     });
 
@@ -4269,8 +4371,8 @@
       const posFrom = document.getElementById('posFrom');
       if (posFrom && !posFrom.value) posFrom.placeholder = u.name;
 
-      // Enforce Workspace visibility strictly by user permissions
-      const wsAllowed = { expense: perms.expenseView, rental: perms.rentalView, pnl: perms.pnlView, master: perms.masterMap };
+      // Enforce Workspace visibility strictly by user permissions (all 5 top-level workspaces!)
+      const wsAllowed = { expense: perms.expenseView, rental: perms.rentalView, pnl: perms.pnlView, master: perms.masterMap, settings: perms.settings };
       document.querySelectorAll('[data-ws]').forEach(btn => {
         btn.classList.toggle('hidden', !wsAllowed[btn.dataset.ws]);
       });
@@ -4280,9 +4382,6 @@
       const openBudget = document.getElementById('openBudgetBtn');
       if (posSubmit) posSubmit.disabled = !perms.expenseAdd;
       if (openBudget) openBudget.classList.toggle('hidden', !perms.expenseAdd);
-
-      const settingsTabBtn = document.querySelector('[data-tab="settings"]');
-      if (settingsTabBtn) settingsTabBtn.classList.toggle('hidden', !perms.settings);
 
       const rentSave = document.getElementById('rentSaveBtn');
       const rentClone = document.getElementById('rentCloneMonthBtn');
@@ -4294,10 +4393,10 @@
       if (pnlSetCard) pnlSetCard.classList.toggle('hidden', !perms.pnlEdit);
 
       // Auto-switch to first permitted workspace if current workspace is blocked
-      const curActiveBtn = document.querySelector('[data-ws].active-exp, [data-ws].active-rent, [data-ws].active-pnl, [data-ws].active-master');
+      const curActiveBtn = document.querySelector('[data-ws].active-exp, [data-ws].active-rent, [data-ws].active-pnl, [data-ws].active-master, [data-ws].active-set');
       const curWs = curActiveBtn ? curActiveBtn.dataset.ws : 'expense';
       if (!wsAllowed[curWs]) {
-        const firstAllowed = ['expense','rental','pnl','master'].find(k => wsAllowed[k]);
+        const firstAllowed = ['master','expense','rental','pnl','settings'].find(k => wsAllowed[k]);
         if (firstAllowed && typeof window.switchWorkspace === 'function') window.switchWorkspace(firstAllowed);
       }
     }
@@ -5068,7 +5167,7 @@
     }
 
     function switchWorkspace(ws) {
-      const permMap = { expense: 'expenseView', rental: 'rentalView', pnl: 'pnlView', master: 'masterMap' };
+      const permMap = { expense: 'expenseView', rental: 'rentalView', pnl: 'pnlView', master: 'masterMap', settings: 'settings' };
       if (permMap[ws] && !userCan(permMap[ws])) {
         showToast('🔒 គណនីនេះមិនមានសិទ្ធិចូលប្រើផ្ទាំងនេះទេ!');
         return;
@@ -5077,10 +5176,12 @@
       const wRent = document.getElementById('ws-rental');
       const wPnl = document.getElementById('ws-pnl');
       const wMaster = document.getElementById('ws-master-n8n');
+      const wSet = document.getElementById('ws-settings');
       wExp.classList.toggle('hidden', ws !== 'expense');
       wRent.classList.toggle('hidden', ws !== 'rental');
       wPnl.classList.toggle('hidden', ws !== 'pnl');
       if (wMaster) wMaster.classList.toggle('hidden', ws !== 'master');
+      if (wSet) wSet.classList.toggle('hidden', ws !== 'settings');
       // Keep top bar ultra-clean: show expense-only header buttons only in Expense POS
       ['monthSelect','monthStatusBadge'].forEach(id => {
         const el = document.getElementById(id);
@@ -5089,14 +5190,16 @@
       const ob = document.getElementById('openBudgetBtn');
       if (ob) ob.classList.toggle('hidden', ws !== 'expense' || !userCan('expenseAdd'));
       document.querySelectorAll('[data-ws]').forEach(b => {
-        b.classList.remove('active-exp','active-rent','active-pnl','active-master');
+        b.classList.remove('active-exp','active-rent','active-pnl','active-master','active-set');
         if (b.dataset.ws === ws) {
-          b.classList.add(ws === 'expense' ? 'active-exp' : (ws === 'rental' ? 'active-rent' : (ws === 'pnl' ? 'active-pnl' : 'active-master')));
+          const cls = ws === 'expense' ? 'active-exp' : (ws === 'rental' ? 'active-rent' : (ws === 'pnl' ? 'active-pnl' : (ws === 'settings' ? 'active-set' : 'active-master')));
+          b.classList.add(cls);
         }
       });
       if (ws === 'rental') { renderRentalWorkspace(); pullCloudRentalAndPnl(true); }
       if (ws === 'pnl') { renderPnlWorkspace(); pullCloudRentalAndPnl(true); }
       if (ws === 'master') { renderMasterN8nWorkspace(); pullCloudRentalAndPnl(true); }
+      if (ws === 'settings') { renderPosUsersUI(); renderBrandingPreviews(); applyCustomBgPrefs(); }
       applyUiLanguage(getUiLang());
     }
     window.switchWorkspace = switchWorkspace;
@@ -5897,6 +6000,7 @@
     applyUiLanguage(getUiLang());
     renderBrandingPreviews();
     renderPosUsersUI();
+    applyCustomBgPrefs();
     checkDay1ClosingBanner();
     const curUser = getActivePosUser();
     if (curUser) {
