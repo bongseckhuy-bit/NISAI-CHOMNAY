@@ -291,7 +291,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Edition <strong>v3.0</strong> · ⚡ n8n Interactive Flow · 🔒 Secure PIN · Auto-KHR (÷4,000)
+            Cloud POS Edition <strong>v3.1</strong> · ⚡ n8n Interactive Flow · 📈 All-Time Summary · Auto-KHR (÷4,000)
           </div>
         </div>
       </div>
@@ -431,6 +431,7 @@
       <button type="button" class="tab-btn active" data-tab="pos" data-i18n="tabPos">🧾 កត់ត្រាចំណាយ (Cloud POS)</button>
       <button type="button" class="tab-btn" data-tab="ledger" data-i18n="tabLedger">📑 បញ្ជីចំណូល-ចំណាយ &amp; វិក្កយបត្រ</button>
       <button type="button" class="tab-btn" data-tab="analytics" data-i18n="tabAnalytics">📊 ក្រាហ្វិកវិភាគ (Graphic Data)</button>
+      <button type="button" class="tab-btn" data-tab="alltime" data-i18n="tabAllTime">📈 សរុបតាំងពីដើម (All-Time)</button>
       <button type="button" class="tab-btn" data-tab="workflow" data-i18n="tabWorkflow">⚡ ប្រព័ន្ធ n8n Flow</button>
       <button type="button" class="tab-btn" data-tab="statement" data-i18n="tabStatement">🖨️ របាយការណ៍បិទបញ្ជីប្រចាំខែ (A4)</button>
       <button type="button" class="tab-btn" data-tab="settings" data-i18n="tabSettings">⚙️ ការកំណត់ Cloud, Backup &amp; Logo</button>
@@ -594,6 +595,101 @@
           <span class="muted">ជួយតាមដានការចំណាយធំៗបានរហ័ស</span>
         </div>
         <div id="analyticsTop5Wrap" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3A-2: ALL-TIME CUMULATIVE EXPENSE SUMMARY -->
+    <section id="tab-alltime" class="tab-panel hidden no-print" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="card">
+        <div class="row between" style="margin-bottom: 8px;">
+          <div>
+            <h2 style="font-size: 17px;">📈 របាយការណ៍ចំណាយសរុបតាំងពីដើមដល់ឥឡូវ (All-Time Summary)</h2>
+            <div class="muted" id="allTimeRangeSubtitle">សរុបរួមរាល់ខែទាំងអស់ក្នុងប្រព័ន្ធ Cloud POS &amp; Google Sheet</div>
+          </div>
+          <div class="row">
+            <span class="badge" id="allTimeStatusBadge">⏳ រង់ចាំទាញទិន្នន័យ</span>
+            <button type="button" class="btn-sm" id="refreshAllTimeBtn">🔄 ទាញសរុបឡើងវិញ</button>
+            <button type="button" class="btn-primary" id="printAllTimeBtn">🖨️ បោះពុម្ពសរុប (A4)</button>
+          </div>
+        </div>
+        <div id="allTimeProgressWrap" class="hidden" style="margin-top:8px;">
+          <div class="row between" style="font-size:12px; margin-bottom:4px;">
+            <span id="allTimeProgressText">កំពុងទាញទិន្នន័យគ្រប់ខែពី Google Sheet...</span>
+            <strong id="allTimeProgressPct">0%</strong>
+          </div>
+          <div class="progress" style="height:10px; margin-top:0;"><div id="allTimeProgressBar" style="width:0%; background:var(--primary); transition:width 0.25s;"></div></div>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card" style="border-color: var(--danger);">
+          <div class="muted">ចំណាយសរុបតាំងពីដើមដល់ឥឡូវ</div>
+          <div class="kpi-val num" id="atTotalSpent" style="color: var(--danger);">$0.00</div>
+          <div class="muted num" id="atTotalSpentKhr">≈ 0 ៛</div>
+        </div>
+        <div class="card">
+          <div class="muted">ចំនួនខែ &amp; វិក្កយបត្រសរុប</div>
+          <div class="kpi-val num" id="atMonthsCount" style="color: var(--primary);">0 ខែ</div>
+          <div class="muted" id="atTxTotalCount">0 វិក្កយបត្រសរុប</div>
+        </div>
+        <div class="card">
+          <div class="muted">មធ្យមចំណាយប្រចាំខែ</div>
+          <div class="kpi-val num" id="atMonthlyAvg">$0.00</div>
+          <div class="muted num" id="atMonthlyAvgKhr">≈ 0 ៛ / ខែ</div>
+        </div>
+        <div class="card">
+          <div class="muted">ខែចំណាយខ្ពស់បំផុត / ទាបបំផុត</div>
+          <div class="kpi-val num" id="atPeakMonth" style="font-size:19px; color: var(--warning);">-</div>
+          <div class="muted" id="atMinMonth">ទាបបំផុត៖ -</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row between" style="margin-bottom: 10px;">
+          <h2 style="font-size: 16px;">📊 ក្រាហ្វិកចំណាយប្រចាំខែតាំងពីដើមដល់ឥឡូវ (Monthly Trend)</h2>
+          <span class="muted">ចុចលើជួរខែណាមួយ ឬតារាងខាងក្រោមដើម្បីបើកមើលលម្អិត</span>
+        </div>
+        <div id="allTimeMonthlyChartWrap" style="overflow-x:auto;"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="row between" style="margin-bottom: 10px;">
+            <h2 style="font-size: 16px;">🍩 ចំណាយសរុបគ្រប់ខែតាមប្រភេទ (All-Time Category)</h2>
+            <span class="badge" id="atCatTotalBadge">$0.00</span>
+          </div>
+          <div id="allTimeDonutWrap" class="row" style="align-items:center; justify-content:space-around; gap:14px;"></div>
+        </div>
+        <div class="card">
+          <div class="row between" style="margin-bottom: 10px;">
+            <h2 style="font-size: 16px;">🏷️ ចំណាត់ថ្នាក់ប្រភេទចំណាយសរុប (តាំងពីដើម)</h2>
+            <span class="muted">រៀបពីច្រើនទៅតិច</span>
+          </div>
+          <div id="allTimeCatBarsWrap" style="display:flex; flex-direction:column; gap:8px; max-height:300px; overflow-y:auto;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row between" style="margin-bottom: 10px;">
+          <h2 style="font-size: 16px;">📅 តារាងសង្ខេបចំណាយតាមខែនីមួយៗ (តាំងពីដើមដល់ឥឡូវ)</h2>
+          <span class="badge" id="atTableGrandBadge">សរុប $0.00</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>ខែ / ឆ្នាំ</th>
+                <th class="text-right">ចំនួនវិក្កយបត្រ</th>
+                <th class="text-right">ចំណាយសរុប (USD)</th>
+                <th class="text-right">ចំណាយសរុប (KHR)</th>
+                <th class="text-right">ភាគរយ (%)</th>
+                <th class="text-right">សកម្មភាព</th>
+              </tr>
+            </thead>
+            <tbody id="allTimeMonthTbody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -1590,7 +1686,8 @@
       if (config.spreadsheetUrl) document.getElementById('openSheetBtn').href = config.spreadsheetUrl;
 
       const ms = document.getElementById('monthSelect');
-      ms.innerHTML = months.map(m => `<option value="${m}" ${m === selectedMonth ? 'selected' : ''}>ខែ ${m}</option>`).join('');
+      ms.innerHTML = `<option value="__ALL__">📈 សរុបតាំងពីដើម (${months.length} ខែ)</option>` +
+        months.map(m => `<option value="${m}" ${m === selectedMonth ? 'selected' : ''}>ខែ ${m}</option>`).join('');
 
       const isClosed = summary.status === 'closed';
       document.getElementById('monthStatusBadge').innerHTML = isClosed
@@ -2162,9 +2259,249 @@
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
       if (btn.dataset.tab === 'workflow') setTimeout(() => runN8nFlowAnimation(false), 120);
+      if (btn.dataset.tab === 'alltime') loadAllTimeSummary(false);
     }));
 
-    document.getElementById('monthSelect').addEventListener('change', e => { selectedMonth = e.target.value; cloudGetState(); });
+    document.getElementById('monthSelect').addEventListener('change', e => {
+      if (e.target.value === '__ALL__') {
+        e.target.value = selectedMonth;
+        document.querySelector('[data-tab="alltime"]')?.click();
+        return;
+      }
+      selectedMonth = e.target.value;
+      cloudGetState();
+    });
+
+    // ===== ALL-TIME CUMULATIVE EXPENSE SUMMARY (តាំងពីដើមដល់ឥឡូវ) =====
+    let allTimeDataCache = null;
+    let isAllTimeLoading = false;
+
+    function buildMonthlyTrendSvg(monthRows) {
+      if (!monthRows.length) return '<div class="muted" style="padding:18px; text-align:center;">មិនទាន់មានទិន្នន័យ</div>';
+      const W = Math.max(760, monthRows.length * 48 + 90), H = 225, padL = 62, padR = 20, padT = 24, padB = 40;
+      const chartW = W - padL - padR, chartH = H - padT - padB;
+      const maxVal = Math.max(...monthRows.map(m => m.totalSpent), 100);
+      const avgVal = monthRows.reduce((s, m) => s + m.totalSpent, 0) / monthRows.length;
+      const slot = chartW / monthRows.length;
+      const barW = Math.max(16, Math.min(34, slot * 0.66));
+      const yLines = [0, 0.25, 0.5, 0.75, 1].map(f => {
+        const y = padT + chartH * (1 - f);
+        const lbl = '$' + Math.round(maxVal * f).toLocaleString('en-US');
+        return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.22)" stroke-dasharray="3,3" />
+                <text x="${padL - 7}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="10">${lbl}</text>`;
+      }).join('');
+      const bars = monthRows.map((m, idx) => {
+        const v = m.totalSpent;
+        const h = maxVal > 0 ? (v / maxVal) * chartH : 0;
+        const x = padL + idx * slot + (slot - barW) / 2;
+        const y = padT + chartH - h;
+        const isPeak = v > 0 && v === maxVal;
+        const isCur = m.monthKey === selectedMonth;
+        const fill = isPeak ? '#f43f5e' : (isCur ? '#22c55e' : '#38bdf8');
+        const shortLbl = m.monthKey.slice(2);
+        return `
+          <g style="cursor:pointer;" onclick="jumpToMonthLedger('${esc(m.monthKey)}')">
+            <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(3, h).toFixed(1)}" rx="4" fill="${fill}">
+              <title>ខែ ${esc(m.monthKey)}: ${fmtUsd(v)} (${m.txCount} វិក្កយបត្រ)</title>
+            </rect>
+            <text x="${(x + barW / 2).toFixed(1)}" y="${Math.max(12, y - 5).toFixed(1)}" text-anchor="middle" fill="#e2e8f0" font-size="9" font-weight="600">$${v >= 1000 ? (v / 1000).toFixed(1) + 'k' : Math.round(v)}</text>
+            <text x="${(x + barW / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="#94a3b8" font-size="9.5">${esc(shortLbl)}</text>
+          </g>`;
+      }).join('');
+      const avgY = padT + chartH * (1 - (avgVal / maxVal));
+      const avgLine = `<line x1="${padL}" y1="${avgY.toFixed(1)}" x2="${W - padR}" y2="${avgY.toFixed(1)}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5,4" />
+                       <text x="${W - padR - 4}" y="${Math.max(14, avgY - 4).toFixed(1)}" text-anchor="end" fill="#fbbf24" font-size="9.5" font-weight="600">មធ្យម ${fmtUsd(avgVal)}/ខែ</text>`;
+      return `<svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:640px; height:auto; display:block;">${yLines}${bars}${avgLine}</svg>`;
+    }
+
+    window.jumpToMonthLedger = function(mk) {
+      if (!mk) return;
+      selectedMonth = mk;
+      const ms = document.getElementById('monthSelect');
+      if (ms) ms.value = mk;
+      document.querySelector('[data-tab="ledger"]')?.click();
+      cloudGetState();
+    };
+
+    function renderAllTimeSummary(rows) {
+      if (!rows || !rows.length) return;
+      const sortedAsc = [...rows].sort((a, b) => a.monthKey.localeCompare(b.monthKey));
+      const rate = Number((appState && appState.config && appState.config.exchangeRate) || 4000);
+      const grandTotal = Number(sortedAsc.reduce((s, r) => s + r.totalSpent, 0).toFixed(2));
+      const grandTx = sortedAsc.reduce((s, r) => s + r.txCount, 0);
+      const avgMonth = sortedAsc.length ? Number((grandTotal / sortedAsc.length).toFixed(2)) : 0;
+      const peak = [...sortedAsc].sort((a, b) => b.totalSpent - a.totalSpent)[0];
+      const low = [...sortedAsc].filter(x => x.totalSpent > 0).sort((a, b) => a.totalSpent - b.totalSpent)[0] || sortedAsc[0];
+
+      const firstMk = sortedAsc[0].monthKey, lastMk = sortedAsc[sortedAsc.length - 1].monthKey;
+      document.getElementById('allTimeRangeSubtitle').textContent = `សរុបចំណាយចាប់ពីខែ ${firstMk} រហូតដល់ខែ ${lastMk} (${sortedAsc.length} ខែ · ${grandTx} វិក្កយបត្រ)`;
+      document.getElementById('allTimeStatusBadge').textContent = `✅ ទាញរួច ${sortedAsc.length}/${sortedAsc.length} ខែ`;
+      document.getElementById('atTotalSpent').textContent = fmt(grandTotal);
+      document.getElementById('atTotalSpentKhr').textContent = `≈ ${Math.round(grandTotal * rate).toLocaleString('en-US')} ៛ (${fmtUsd(grandTotal)})`;
+      document.getElementById('atMonthsCount').textContent = `${sortedAsc.length} ខែ`;
+      document.getElementById('atTxTotalCount').textContent = `${grandTx.toLocaleString('en-US')} វិក្កយបត្រសរុប`;
+      document.getElementById('atMonthlyAvg').textContent = fmt(avgMonth);
+      document.getElementById('atMonthlyAvgKhr').textContent = `≈ ${Math.round(avgMonth * rate).toLocaleString('en-US')} ៛ / ខែ`;
+      document.getElementById('atPeakMonth').textContent = peak ? `${peak.monthKey} · ${fmtUsd(peak.totalSpent)}` : '-';
+      document.getElementById('atMinMonth').textContent = low ? `ទាបបំផុត៖ ${low.monthKey} (${fmtUsd(low.totalSpent)})` : 'ទាបបំផុត៖ -';
+      document.getElementById('atCatTotalBadge').textContent = fmt(grandTotal);
+      document.getElementById('atTableGrandBadge').textContent = `សរុប ${fmtUsd(grandTotal)}`;
+
+      document.getElementById('allTimeMonthlyChartWrap').innerHTML = buildMonthlyTrendSvg(sortedAsc);
+
+      // Aggregate categories across all months
+      const catMap = {};
+      sortedAsc.forEach(m => {
+        Object.entries(m.byCategory || {}).forEach(([cid, amt]) => {
+          catMap[cid] = (catMap[cid] || 0) + amt;
+        });
+      });
+      const catSums = Object.entries(catMap).map(([id, total]) => ({
+        id,
+        label: getCatLabel(id),
+        color: CAT_COLORS[id] || '#94a3b8',
+        total: Number(total.toFixed(2))
+      })).filter(c => c.total > 0).sort((a, b) => b.total - a.total);
+
+      document.getElementById('allTimeDonutWrap').innerHTML = buildDonutChartSvg(catSums, grandTotal, true);
+      document.getElementById('allTimeCatBarsWrap').innerHTML = catSums.map(c => {
+        const pct = grandTotal > 0 ? (c.total / grandTotal) * 100 : 0;
+        return `<div>
+          <div class="row between" style="font-size:12.5px; margin-bottom:3px;">
+            <span><span class="dot" style="display:inline-block; width:8px; height:8px; background:${c.color}; margin-right:6px;"></span>${esc(c.label)}</span>
+            <strong class="num">${fmt(c.total)} <span class="muted">(${pct.toFixed(1)}%)</span></strong>
+          </div>
+          <div class="progress" style="margin-top:0; height:8px;"><div style="width:${pct.toFixed(1)}%; background:${c.color};"></div></div>
+        </div>`;
+      }).join('');
+
+      // Month-by-month table (newest first)
+      const desc = [...sortedAsc].reverse();
+      document.getElementById('allTimeMonthTbody').innerHTML = desc.map((m, idx) => {
+        const pct = grandTotal > 0 ? (m.totalSpent / grandTotal) * 100 : 0;
+        const khr = Math.round(m.totalSpent * rate).toLocaleString('en-US') + ' ៛';
+        return `<tr>
+          <td class="muted">${idx + 1}</td>
+          <td><strong>ខែ ${esc(m.monthKey)}</strong>${m.monthKey === selectedMonth ? ' <span class="badge" style="padding:2px 6px; font-size:10px;">កំពុងមើល</span>' : ''}</td>
+          <td class="text-right num">${m.txCount}</td>
+          <td class="text-right num" style="color:var(--danger); font-weight:700;">-${fmtUsd(m.totalSpent)}</td>
+          <td class="text-right num muted">${khr}</td>
+          <td class="text-right num">${pct.toFixed(1)}%</td>
+          <td class="text-right"><button type="button" class="btn-sm" onclick="jumpToMonthLedger('${esc(m.monthKey)}')">👁️ មើលខែនេះ</button></td>
+        </tr>`;
+      }).join('') + `
+        <tr style="background:rgba(212,175,55,0.12); font-weight:700;">
+          <td colspan="2">🏆 សរុបរួមទាំងអស់ (${sortedAsc.length} ខែ)</td>
+          <td class="text-right num">${grandTx.toLocaleString('en-US')}</td>
+          <td class="text-right num" style="color:var(--danger);">-${fmtUsd(grandTotal)}</td>
+          <td class="text-right num">${Math.round(grandTotal * rate).toLocaleString('en-US')} ៛</td>
+          <td class="text-right num">100.0%</td>
+          <td></td>
+        </tr>`;
+    }
+
+    async function loadAllTimeSummary(forceRefresh = false) {
+      if (!cloudApiUrl || !appState || isAllTimeLoading) return;
+      const months = [...(appState.months || [selectedMonth])];
+      if (!forceRefresh && allTimeDataCache && allTimeDataCache.length === months.length) {
+        renderAllTimeSummary(allTimeDataCache);
+        return;
+      }
+      if (!forceRefresh) {
+        try {
+          const cached = JSON.parse(sessionStorage.getItem('nissay_alltime_cache_v1') || 'null');
+          if (cached && Array.isArray(cached.rows) && cached.rows.length === months.length && (Date.now() - cached.savedAt) < 5 * 60 * 1000) {
+            allTimeDataCache = cached.rows;
+            renderAllTimeSummary(allTimeDataCache);
+            return;
+          }
+        } catch {}
+      }
+
+      isAllTimeLoading = true;
+      const pWrap = document.getElementById('allTimeProgressWrap');
+      const pBar = document.getElementById('allTimeProgressBar');
+      const pTxt = document.getElementById('allTimeProgressText');
+      const pPct = document.getElementById('allTimeProgressPct');
+      const badge = document.getElementById('allTimeStatusBadge');
+      pWrap.classList.remove('hidden');
+      badge.textContent = `⏳ កំពុងទាញ 0/${months.length} ខែ...`;
+
+      const summarizeState = (st) => {
+        const norm = normalizeState(st);
+        const byCat = {};
+        (norm.transactions || []).forEach(t => {
+          const cid = t.category || 'furniture_other';
+          byCat[cid] = (byCat[cid] || 0) + Math.abs(Number(t.amountUsd) || 0);
+        });
+        return {
+          monthKey: norm.monthKey,
+          txCount: (norm.transactions || []).length,
+          totalSpent: Number((norm.summary && norm.summary.totalSpent) || 0),
+          byCategory: byCat
+        };
+      };
+
+      const results = [];
+      let done = 0;
+      const updateProg = () => {
+        const pct = Math.round((done / months.length) * 100);
+        pBar.style.width = pct + '%';
+        pPct.textContent = pct + '%';
+        pTxt.textContent = `កំពុងទាញទិន្នន័យពី Google Sheet (${done}/${months.length} ខែ)...`;
+        badge.textContent = `⏳ កំពុងទាញ ${done}/${months.length} ខែ`;
+      };
+
+      try {
+        const toFetch = [];
+        for (const mk of months) {
+          if (mk === appState.monthKey) {
+            results.push(summarizeState(appState));
+            done++;
+            updateProg();
+          } else {
+            toFetch.push(mk);
+          }
+        }
+        // Fetch in parallel batches of 4 for speed & stability
+        for (let i = 0; i < toFetch.length; i += 4) {
+          const batch = toFetch.slice(i, i + 4);
+          const batchRes = await Promise.all(batch.map(async mk => {
+            try {
+              const r = await fetch(`${cloudApiUrl}?action=state&month=${encodeURIComponent(mk)}`);
+              const j = await r.json();
+              return j && j.ok ? summarizeState(j) : { monthKey: mk, txCount: 0, totalSpent: 0, byCategory: {} };
+            } catch {
+              return { monthKey: mk, txCount: 0, totalSpent: 0, byCategory: {} };
+            }
+          }));
+          batchRes.forEach(item => { results.push(item); done++; });
+          updateProg();
+          renderAllTimeSummary(results);
+        }
+        allTimeDataCache = results;
+        try { sessionStorage.setItem('nissay_alltime_cache_v1', JSON.stringify({ savedAt: Date.now(), rows: results })); } catch {}
+        renderAllTimeSummary(results);
+      } finally {
+        isAllTimeLoading = false;
+        setTimeout(() => pWrap.classList.add('hidden'), 600);
+      }
+    }
+
+    document.getElementById('refreshAllTimeBtn')?.addEventListener('click', () => loadAllTimeSummary(true));
+    document.getElementById('printAllTimeBtn')?.addEventListener('click', () => {
+      if (!allTimeDataCache || !allTimeDataCache.length) { showToast('សូមរង់ចាំទាញទិន្នន័យរួចសិន!'); return; }
+      const rate = Number((appState && appState.config && appState.config.exchangeRate) || 4000);
+      const biz = (appState && appState.config && appState.config.businessName) || 'ផ្ទះសំណាក់ និស្ស័យប៊ូទិក';
+      const sorted = [...allTimeDataCache].sort((a, b) => a.monthKey.localeCompare(b.monthKey));
+      const grand = sorted.reduce((s, m) => s + m.totalSpent, 0);
+      const txSum = sorted.reduce((s, m) => s + m.txCount, 0);
+      const rowsHtml = sorted.map((m, i) => `<tr><td>${i + 1}</td><td><strong>${esc(m.monthKey)}</strong></td><td style="text-align:right;">${m.txCount}</td><td style="text-align:right;">$${m.totalSpent.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td style="text-align:right;">${Math.round(m.totalSpent * rate).toLocaleString('en-US')} ៛</td><td style="text-align:right;">${grand > 0 ? ((m.totalSpent / grand) * 100).toFixed(1) : '0.0'}%</td></tr>`).join('');
+      const w = window.open('', '_blank', 'width=900,height=720');
+      if (!w) { showToast('សូមអនុញ្ញាត Pop-up ដើម្បីបោះពុម្ព!'); return; }
+      w.document.write(`<!doctype html><html lang="km"><head><meta charset="utf-8"><title>របាយការណ៍ចំណាយសរុបតាំងពីដើម — ${esc(biz)}</title><style>body{font-family:'Khmer OS Siemreap','Kantumruy Pro',sans-serif;padding:20px;color:#0f172a;}h1{margin:0 0 4px;font-size:20px;}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12.5px;}th,td{border:1px solid #cbd5e1;padding:6px 8px;}th{background:#f1f5f9;text-align:left;}tr.tot{background:#fef3c7;font-weight:700;}</style></head><body><h1>${esc(biz)}</h1><div>របាយការណ៍ចំណាយសរុបតាំងពីដើមដល់ឥឡូវ (${esc(sorted[0].monthKey)} → ${esc(sorted[sorted.length-1].monthKey)} · ${sorted.length} ខែ)</div><table><thead><tr><th>#</th><th>ខែ / ឆ្នាំ</th><th style="text-align:right;">វិក្កយបត្រ</th><th style="text-align:right;">ចំណាយ (USD)</th><th style="text-align:right;">ចំណាយ (KHR)</th><th style="text-align:right;">%</th></tr></thead><tbody>${rowsHtml}<tr class="tot"><td colspan="2">សរុបរួមទាំងអស់ (${sorted.length} ខែ)</td><td style="text-align:right;">${txSum}</td><td style="text-align:right;">$${grand.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td style="text-align:right;">${Math.round(grand * rate).toLocaleString('en-US')} ៛</td><td style="text-align:right;">100%</td></tr></tbody></table><script>window.onload=()=>window.print();<\/script></body></html>`);
+      w.document.close();
+    });
     document.getElementById('syncNowBtn').addEventListener('click', () => cloudGetState());
     document.getElementById('curToggleBtn').addEventListener('click', () => {
       currency = currency === 'USD' ? 'KHR' : 'USD';
@@ -3476,6 +3813,7 @@
       ['🧾 កត់ត្រាចំណាយ (Cloud POS)', '🧾 Record Expense (POS)', '🧾 记录支出 (云端 POS)', '🧾 記低支出 (雲端 POS)'],
       ['📑 បញ្ជីចំណូល-ចំណាយ & វិក្កយបត្រ', '📑 Income & Expense Ledger', '📑 收支明细与凭证', '📑 收支明細同單據'],
       ['📊 ក្រាហ្វិកវិភាគ (Graphic Data)', '📊 Graphic Data Charts', '📊 图形数据分析 (图表)', '📊 圖表數據分析'],
+      ['📈 សរុបតាំងពីដើម (All-Time)', '📈 All-Time Total Summary', '📈 历史累计总支出 (全部月份)', '📈 歷年累計總支出 (全部月份)'],
       ['⚡ ប្រព័ន្ធ n8n Flow', '⚡ n8n Live Workflow', '⚡ n8n 实时工作流', '⚡ n8n 即時工作流'],
       ['🖨️ របាយការណ៍បិទបញ្ជីប្រចាំខែ (A4)', '🖨️ Monthly Closing Report (A4)', '🖨️ 月结财务报表 (A4打印)', '🖨️ 月結財務報表 (A4列印)'],
       ['⚙️ ការកំណត់ Cloud, Backup & Logo', '⚙️ Settings, Backup & Logo', '⚙️ 云端设置、备份与Logo', '⚙️ 雲端設定、備份同Logo'],
@@ -3529,6 +3867,19 @@
       ['💰 ក្រាហ្វិកលំហូរសាច់ប្រាក់ប្រចាំខែ (Cashflow)', '💰 Monthly Cashflow Overview', '💰 本月资金流向图', '💰 今個月資金流向圖'],
       ['📈 ក្រាហ្វិកចំណាយតាមថ្ងៃក្នុងខែ (Daily Expense Trend)', '📈 Daily Expense Trend Chart', '📈 每日支出趋势柱状图', '📈 每日支出趨勢柱狀圖'],
       ['🏆 ចំណាយធំបំផុតទាំង ៥ ក្នុងខែ (Top 5 Expenses)', '🏆 Top 5 Largest Expenses', '🏆 本月前 5 大支出', '🏆 今個月頭 5 大支出'],
+      // All-Time Summary
+      ['📈 របាយការណ៍ចំណាយសរុបតាំងពីដើមដល់ឥឡូវ (All-Time Summary)', '📈 All-Time Cumulative Expense Summary', '📈 历史累计总支出报表 (全部月份)', '📈 歷年累計總支出報表 (全部月份)'],
+      ['🔄 ទាញសរុបឡើងវិញ', '🔄 Refresh All Months', '🔄 重新汇总全部月份', '🔄 重新匯總全部月份'],
+      ['🖨️ បោះពុម្ពសរុប (A4)', '🖨️ Print All-Time (A4)', '🖨️ 打印历史总表 (A4)', '🖨️ 列印總報表 (A4)'],
+      ['ចំណាយសរុបតាំងពីដើមដល់ឥឡូវ', 'All-Time Total Expenses', '历史累计总支出', '歷年累計總支出'],
+      ['ចំនួនខែ & វិក្កយបត្រសរុប', 'Total Months & Vouchers', '统计月份与总单据数', '統計月份同總單據數'],
+      ['មធ្យមចំណាយប្រចាំខែ', 'Monthly Average Spend', '月均支出金额', '每月平均支出'],
+      ['ខែចំណាយខ្ពស់បំផុត / ទាបបំផុត', 'Highest / Lowest Month', '最高 / 最低支出月份', '最高 / 最低支出月份'],
+      ['📊 ក្រាហ្វិកចំណាយប្រចាំខែតាំងពីដើមដល់ឥឡូវ (Monthly Trend)', '📊 Monthly Spending Trend (All-Time)', '📊 各月支出趋势柱状图 (历史全部)', '📊 每月支出趨勢柱狀圖 (歷年全部)'],
+      ['🍩 ចំណាយសរុបគ្រប់ខែតាមប្រភេទ (All-Time Category)', '🍩 All-Time Expenses by Category', '🍩 历史全部分类支出占比', '🍩 歷年全部分類支出佔比'],
+      ['🏷️ ចំណាត់ថ្នាក់ប្រភេទចំណាយសរុប (តាំងពីដើម)', '🏷️ All-Time Category Ranking', '🏷️ 历史分类支出排行', '🏷️ 歷年分類支出排行'],
+      ['📅 តារាងសង្ខេបចំណាយតាមខែនីមួយៗ (តាំងពីដើមដល់ឥឡូវ)', '📅 Month-by-Month Summary Table', '📅 各月支出明细汇总表', '📅 每月支出明細匯總表'],
+      ['👁️ មើលខែនេះ', '👁️ View Month', '👁️ 查看本月', '👁️ 睇呢個月'],
       // n8n Flow
       ['⚡ ប្រព័ន្ធស្វ័យប្រវត្តិកម្ម n8n Live Workflow — ផ្ទះសំណាក់ និស្ស័យប៊ូទិក', '⚡ n8n Live Automation Workflow — Nissay Boutique', '⚡ n8n 实时自动化工作流 — 尼赛精品宾馆', '⚡ n8n 即時自動化工作流 — 尼賽精品賓館'],
       ['↺ រៀប Node ដើម', '↺ Reset Layout', '↺ 重置节点位置', '↺ 重置節點位置'],
