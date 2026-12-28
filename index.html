@@ -133,6 +133,40 @@
     .n8n-badge-run { position: absolute; top: -8px; right: -8px; background: #0284c7; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 999px; box-shadow: 0 3px 8px rgba(0,0,0,0.4); }
     .sync-pipeline { cursor: pointer; }
     .sync-pipeline:hover { border-color: var(--primary); }
+
+    /* ===== N8N ANIMATED ENTRY / LOGIN POP-UP OVERLAY ===== */
+    .n8n-lock-overlay {
+      position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px;
+      background-color: #070d19;
+      background-image: radial-gradient(rgba(148,163,184,0.22) 1.3px, transparent 1.3px);
+      background-size: 24px 24px;
+      animation: fadeInBackdrop .3s ease;
+    }
+    .n8n-lock-card {
+      width: 100%; max-width: 470px; background: rgba(15, 23, 42, 0.96);
+      border: 1.5px solid rgba(212,175,55,0.45); border-radius: 20px; padding: 22px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65), 0 0 40px rgba(56,189,248,0.14);
+      animation: popUpSpring .42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .n8n-mini-flow {
+      display: flex; align-items: center; justify-content: center; gap: 6px; margin: 12px 0 16px;
+      padding: 10px; border-radius: 12px; background: rgba(11,17,32,0.85); border: 1px solid rgba(148,163,184,0.2);
+    }
+    .n8n-mini-pill {
+      padding: 5px 9px; border-radius: 9px; font-size: 11px; font-weight: 600;
+      border: 1px solid rgba(56,189,248,0.4); background: rgba(30,41,59,0.9); color: #f8fafc;
+      animation: nodeFloatPulse 2.4s ease-in-out infinite;
+    }
+    .n8n-mini-pill:nth-child(3) { animation-delay: .35s; border-color: rgba(250,204,21,0.5); }
+    .n8n-mini-pill:nth-child(5) { animation-delay: .7s; border-color: rgba(34,197,94,0.5); }
+    @keyframes nodeFloatPulse { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(56,189,248,0.22); } }
+    .pin-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .pin-key { padding: 11px; font-size: 16px; font-weight: 700; border-radius: 11px; background: rgba(30,41,59,0.9); border: 1px solid var(--border); color: #f8fafc; transition: transform .12s ease, background .15s ease; }
+    .pin-key:hover { background: rgba(212,175,55,0.22); border-color: var(--primary); transform: scale(1.04); }
+    .pin-key:active { transform: scale(0.95); }
+    .n8n-node.dragging { cursor: grabbing !important; z-index: 20 !important; transform: scale(1.06) !important; box-shadow: 0 18px 40px rgba(56,189,248,0.45) !important; transition: none !important; }
+    .n8n-node { cursor: grab; }
+    .n8n-wire-live { fill: none; stroke: url(#n8nGrad); stroke-width: 2.8; stroke-linecap: round; stroke-dasharray: 8 10; animation: n8nDashFlow 1.4s linear infinite; opacity: 0.92; }
     .voucher-sheet { background: #fff; color: #0f172a; border-radius: 10px; padding: 20px; border: 1px solid #cbd5e1; }
     .voucher-sheet table { width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1; }
     .voucher-sheet thead th { background: #f1f5f9; color: #0f172a; font-weight: 700; border: 1px solid #cbd5e1; padding: 7px 8px; }
@@ -173,6 +207,58 @@
   </style>
 </head>
 <body>
+  <!-- N8N ANIMATED ENTRY & ADMIN/USER PIN LOCK POP-UP (Default PIN: 1111) -->
+  <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
+    <div class="n8n-lock-card">
+      <div style="text-align:center;">
+        <div style="font-size:11.5px; color:#38bdf8; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS · V2.8</div>
+        <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
+        <div class="muted" style="margin-top:3px;">ជ្រើសរើសអ្នកប្រើប្រាស់ និងបញ្ចូលលេខកូដ ៤ ខ្ទង់ (លេខកូដដំបូង៖ <strong style="color:var(--primary);">1111</strong>)</div>
+        <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
+          <button type="button" class="btn-sm" data-lang-pick="km">🇰🇭 ខ្មែរ</button>
+          <button type="button" class="btn-sm" data-lang-pick="en">🇬🇧 EN</button>
+          <button type="button" class="btn-sm" data-lang-pick="zh">🇨🇳 中文</button>
+          <button type="button" class="btn-sm" data-lang-pick="yue">🇭🇰 廣東話</button>
+        </div>
+      </div>
+
+      <div class="n8n-mini-flow">
+        <span class="n8n-mini-pill">✈️ Telegram</span>
+        <span class="sync-wire flowing" style="width:22px;"></span>
+        <span class="n8n-mini-pill">⚡ n8n Cloud</span>
+        <span class="sync-wire flowing" style="width:22px;"></span>
+        <span class="n8n-mini-pill">📊 Sheet + POS</span>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label class="muted">👤 ជ្រើសគណនីចូលប្រើប្រាស់ (Admin / User)</label>
+        <select id="lockUserSelect" style="width:100%; margin-top:4px; padding:9px 11px; font-weight:600;"></select>
+      </div>
+
+      <div style="margin-bottom:6px;">
+        <label class="muted">🔐 លេខកូដសម្ងាត់ ៤ ខ្ទង់ (Default: 1111)</label>
+        <input id="lockPinInput" type="password" maxlength="4" inputmode="numeric" placeholder="••••" style="width:100%; margin-top:4px; font-size:24px; text-align:center; letter-spacing:12px; font-weight:700; padding:9px;" />
+      </div>
+      <div id="lockPinError" class="muted hidden" style="color:var(--danger); text-align:center; margin-bottom:6px; font-weight:600;">❌ លេខកូដ PIN មិនត្រឹមត្រូវទេ! (Default: 1111)</div>
+
+      <div class="pin-keypad">
+        <button type="button" class="pin-key" data-pk="1">1</button>
+        <button type="button" class="pin-key" data-pk="2">2</button>
+        <button type="button" class="pin-key" data-pk="3">3</button>
+        <button type="button" class="pin-key" data-pk="4">4</button>
+        <button type="button" class="pin-key" data-pk="5">5</button>
+        <button type="button" class="pin-key" data-pk="6">6</button>
+        <button type="button" class="pin-key" data-pk="7">7</button>
+        <button type="button" class="pin-key" data-pk="8">8</button>
+        <button type="button" class="pin-key" data-pk="9">9</button>
+        <button type="button" class="pin-key" data-pk="C" style="color:var(--warning);">C</button>
+        <button type="button" class="pin-key" data-pk="0">0</button>
+        <button type="button" class="pin-key" data-pk="OK" style="background:var(--primary); color:var(--primary-fg);">✓</button>
+      </div>
+      <button type="button" id="lockUnlockBtn" class="btn-primary" style="width:100%; margin-top:12px; padding:11px; font-size:14px;">🔓 ចូលប្រើប្រាស់ប្រព័ន្ធ Cloud POS</button>
+    </div>
+  </div>
+
   <div class="container">
     <!-- CLOUD SETUP BANNER (Shown until connected) -->
     <div id="cloudSetupCard" class="card no-print" style="margin-bottom: 12px; border-color: var(--primary);">
@@ -202,12 +288,19 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Edition <strong>v2.7</strong> · ⚡ n8n Live Flow · Auto-KHR (÷4,000) · Graphic Data · 24/7
+            Cloud POS Edition <strong>v2.8</strong> · ⚡ n8n Interactive Flow · 👥 Admin/User PIN · Auto-KHR (÷4,000)
           </div>
         </div>
       </div>
 
       <div class="row" style="gap: 6px;">
+        <select id="langSelect" title="ជ្រើសរើសភាសា / Language / 語言" style="font-weight:600;">
+          <option value="km">🇰🇭 ខ្មែរ</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="zh">🇨🇳 中文 (普通话)</option>
+          <option value="yue">🇭🇰 廣東話 (粵語)</option>
+        </select>
+        <span class="badge" id="activeUserBadge" style="border-color: var(--primary); cursor:pointer;" title="ចុចដើម្បីចាក់សោ ឬប្ដូរអ្នកប្រើប្រាស់">👤 Admin · 🔒</span>
         <select id="monthSelect"></select>
         <a id="openSheetBtn" href="https://docs.google.com/spreadsheets/d/1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c/edit" target="_blank" style="text-decoration:none;"><button type="button" class="btn-sm">📊 Google Sheet</button></a>
         <button type="button" class="btn-sm" id="syncNowBtn">🔄 Sync</button>
@@ -314,22 +407,22 @@
     <!-- 4 KPI CARDS -->
     <section class="grid-4 no-print" style="margin-bottom: 12px;">
       <div class="card">
-        <div class="muted">ថវិកាសរុបប្រចាំខែ (Pool)</div>
+        <div class="muted" data-i18n="kpiPoolTitle">ថវិកាសរុបប្រចាំខែ (Pool)</div>
         <div class="kpi-val num" id="kpiPool">$0.00</div>
         <div class="muted" id="kpiPoolSub">ដើមខែ $0.00 + ដាក់ចូល $0.00</div>
       </div>
       <div class="card">
-        <div class="muted">ចំណាយសរុបខែនេះ</div>
+        <div class="muted" data-i18n="kpiSpentTitle">ចំណាយសរុបខែនេះ</div>
         <div class="kpi-val num" style="color: var(--danger);" id="kpiSpent">$0.00</div>
         <div class="muted" id="kpiSpentSub">0 វិក្កយបត្រ · 0% នៃថវិកា</div>
       </div>
       <div class="card">
-        <div class="row between"><span class="muted">សមតុល្យនៅសល់</span><span id="kpiStatus" class="muted" style="font-weight:600;">សុវត្ថិភាព</span></div>
+        <div class="row between"><span class="muted" data-i18n="kpiRemainTitle">សមតុល្យនៅសល់</span><span id="kpiStatus" class="muted" style="font-weight:600;">សុវត្ថិភាព</span></div>
         <div class="kpi-val num" style="color: var(--success);" id="kpiRemain">$0.00</div>
         <div class="progress"><div id="kpiRemainBar" style="width:100%; background:var(--success);"></div></div>
       </div>
       <div class="card">
-        <div class="row between"><span class="muted">ព្យាករណ៍ចុងខែ</span><span class="muted" id="kpiDays">ថ្ងៃទី 1/31</span></div>
+        <div class="row between"><span class="muted" data-i18n="kpiForecastTitle">ព្យាករណ៍ចុងខែ</span><span class="muted" id="kpiDays">ថ្ងៃទី 1/31</span></div>
         <div class="kpi-val num" id="kpiForecast">$0.00</div>
         <div class="muted" id="kpiBurn">មធ្យម $0.00/ថ្ងៃ</div>
       </div>
@@ -337,12 +430,12 @@
 
     <!-- TABS -->
     <nav class="tabs no-print">
-      <button type="button" class="tab-btn active" data-tab="pos">🧾 កត់ត្រាចំណាយ (Cloud POS)</button>
-      <button type="button" class="tab-btn" data-tab="ledger">📑 បញ្ជីចំណូល-ចំណាយ &amp; វិក្កយបត្រ</button>
-      <button type="button" class="tab-btn" data-tab="analytics">📊 ក្រាហ្វិកវិភាគ (Graphic Data)</button>
-      <button type="button" class="tab-btn" data-tab="workflow">⚡ ប្រព័ន្ធ n8n Flow</button>
-      <button type="button" class="tab-btn" data-tab="statement">🖨️ របាយការណ៍បិទបញ្ជីប្រចាំខែ (A4)</button>
-      <button type="button" class="tab-btn" data-tab="settings">⚙️ ការកំណត់ Cloud, Backup &amp; Logo</button>
+      <button type="button" class="tab-btn active" data-tab="pos" data-i18n="tabPos">🧾 កត់ត្រាចំណាយ (Cloud POS)</button>
+      <button type="button" class="tab-btn" data-tab="ledger" data-i18n="tabLedger">📑 បញ្ជីចំណូល-ចំណាយ &amp; វិក្កយបត្រ</button>
+      <button type="button" class="tab-btn" data-tab="analytics" data-i18n="tabAnalytics">📊 ក្រាហ្វិកវិភាគ (Graphic Data)</button>
+      <button type="button" class="tab-btn" data-tab="workflow" data-i18n="tabWorkflow">⚡ ប្រព័ន្ធ n8n Flow</button>
+      <button type="button" class="tab-btn" data-tab="statement" data-i18n="tabStatement">🖨️ របាយការណ៍បិទបញ្ជីប្រចាំខែ (A4)</button>
+      <button type="button" class="tab-btn" data-tab="settings" data-i18n="tabSettings">⚙️ ការកំណត់ Cloud, Backup &amp; Logo</button>
     </nav>
 
     <!-- TAB 1: CLOUD POS ENTRY -->
@@ -515,7 +608,8 @@
             <div class="muted">ចុចលើ Node ណាមួយដើម្បីបើក Pop-Up មើលទិន្នន័យផ្ទាល់ ឬចុច <strong>▶ ដំណើរការ Flow</strong> ដើម្បីមើលលំហូរ Sync ជាក់ស្ដែង!</div>
           </div>
           <div class="row">
-            <span class="badge" id="n8nRunStatusBadge"><span class="dot" style="background:var(--success);"></span><span>Idle · ត្រៀមរួចរាល់</span></span>
+            <span class="badge" id="n8nRunStatusBadge"><span class="dot" style="background:var(--success);"></span><span>Live · ពន្លឺកំពុងរត់</span></span>
+            <button type="button" class="btn-sm" id="resetN8nLayoutBtn">↺ រៀប Node ដើម</button>
             <button type="button" class="btn-primary" id="runN8nFlowBtn">▶ ដំណើរការ Flow (Live Sync)</button>
           </div>
         </div>
@@ -530,18 +624,21 @@
                   <stop offset="100%" stop-color="#22c55e" />
                 </linearGradient>
               </defs>
-              <!-- Curved n8n Bezier Paths (exact port-to-port coordinates!) -->
-              <path id="w-tg-ocr"     class="n8n-wire-done" d="M 184 88 C 228 88, 224 178, 266 178" />
-              <path id="w-pos-ocr"    class="n8n-wire-done" d="M 184 268 C 228 268, 224 178, 266 178" />
-              <path id="w-ocr-router" class="n8n-wire-done" d="M 440 178 C 468 178, 470 178, 498 178" />
-              <path id="w-cld-s1"     class="n8n-wire-done" d="M 672 178 C 758 178, 766 60, 854 60" />
-              <path id="w-cld-s2"     class="n8n-wire-done" d="M 672 178 C 758 178, 766 178, 854 178" />
-              <path id="w-cld-s3"     class="n8n-wire-done" d="M 672 178 C 758 178, 766 296, 854 296" />
+              <!-- Curved n8n Bezier Paths (Live animated & auto-updated when dragging any node!) -->
+              <path id="w-tg-ocr"     class="n8n-wire-live" d="M 184 88 C 228 88, 224 178, 266 178" />
+              <path id="w-pos-ocr"    class="n8n-wire-live" d="M 184 268 C 228 268, 224 178, 266 178" />
+              <path id="w-ocr-router" class="n8n-wire-live" d="M 440 178 C 468 178, 470 178, 498 178" />
+              <path id="w-cld-s1"     class="n8n-wire-live" d="M 672 178 C 758 178, 766 60, 854 60" />
+              <path id="w-cld-s2"     class="n8n-wire-live" d="M 672 178 C 758 178, 766 178, 854 178" />
+              <path id="w-cld-s3"     class="n8n-wire-live" d="M 672 178 C 758 178, 766 296, 854 296" />
 
-              <!-- Animated Glowing Light Packets -->
+              <!-- Continuous Ambient & Execution Light Packets -->
               <circle id="pkt-1" class="n8n-packet" r="5" />
               <circle id="pkt-2" class="n8n-packet" r="5" />
               <circle id="pkt-3" class="n8n-packet" r="5" />
+              <circle id="amb-1" class="n8n-packet moving" r="3.6" fill="#38bdf8" />
+              <circle id="amb-2" class="n8n-packet moving" r="3.6" fill="#facc15" />
+              <circle id="amb-3" class="n8n-packet moving" r="3.6" fill="#22c55e" />
             </svg>
 
             <!-- NODE 1A: TELEGRAM TRIGGER -->
@@ -778,7 +875,7 @@
             <button type="button" class="btn-primary btn-sm" id="addCatBtn">+ បន្ថែម</button>
           </div>
         </div>
-        <div class="subcard" style="border-color: var(--danger);">
+        <div class="subcard" style="border-color: var(--danger); margin-bottom: 12px;">
           <div style="font-weight:600; margin-bottom:6px;">🔐 សុវត្ថិភាព Admin PIN (៤ ខ្ទង់) &amp; Reset All ($0.00)</div>
           <div class="muted" style="margin-bottom:8px;">លេខសម្ងាត់ Admin ជាប់ប្រព័ន្ធ (Default៖ <strong>1111</strong>) ប្រើសម្រាប់លុបវិក្កយបត្រ បិទបញ្ជី និង <strong>Reset All ទៅ $0.00</strong> ពេលតេស្តរួច។</div>
           <div class="row" style="margin-bottom:8px;">
@@ -787,6 +884,26 @@
             <button type="button" class="btn-sm" id="changePinBtn">🔑 ប្ដូរ PIN</button>
           </div>
           <button type="button" class="btn-danger btn-sm" id="adminResetAllBtn" style="width:100%;">🔄 Reset All System ទៅ $0.00 (ទាមទារ Admin PIN)</button>
+        </div>
+
+        <!-- ADMIN USER ACCESS CONTROL -->
+        <div class="subcard" style="border-color: var(--primary);">
+          <div class="row between" style="margin-bottom:6px;">
+            <strong>👥 គ្រប់គ្រង Admin &amp; User Access (លេខកូដដំបូង៖ 1111)</strong>
+            <button type="button" class="btn-sm" id="lockNowSettingsBtn">🔒 ចាក់សោភ្លាម</button>
+          </div>
+          <div class="muted" style="margin-bottom:8px;">បន្ថែម ឬគ្រប់គ្រងគណនីបុគ្គលិកសម្រាប់ចូលកត់ត្រាទិន្នន័យ (គ្រប់ User ថ្មីប្រើ PIN ដំបូង <strong>1111</strong> ឬកំណត់លេខ ៤ ខ្ទង់ផ្ទាល់ខ្លួន)៖</div>
+          <div class="row" style="margin-bottom:8px;">
+            <input id="newUserName" type="text" placeholder="ឈ្មោះ User (ឧ. Sok Malin)" style="flex:1; min-width:130px;" />
+            <select id="newUserRole" style="width:130px;">
+              <option value="staff">📝 បុគ្គលិក (Staff)</option>
+              <option value="admin">👑 Admin</option>
+              <option value="viewer">👁️ មើលតែប៉ុណ្ណោះ</option>
+            </select>
+            <input id="newUserPin" type="text" maxlength="4" inputmode="numeric" value="1111" placeholder="PIN (1111)" style="width:82px; text-align:center;" />
+            <button type="button" class="btn-primary btn-sm" id="addUserBtn">+ បន្ថែម</button>
+          </div>
+          <div id="usersListWrap" style="display:flex; flex-direction:column; gap:6px;"></div>
         </div>
       </div>
 
@@ -3022,18 +3139,245 @@
         animateSvgPacket('w-cld-s3', 'pkt-3', 620)
       ]);
       setNode('node-router', 'done', '✔ 340ms');
-      ['w-cld-s1','w-cld-s2','w-cld-s3'].forEach(w => setWire(w, 'n8n-wire-done'));
+      ['w-cld-s1','w-cld-s2','w-cld-s3'].forEach(w => setWire(w, 'n8n-wire-live'));
+      ['w-tg-ocr','w-pos-ocr','w-ocr-router'].forEach(w => setWire(w, 'n8n-wire-live'));
 
       // Stage 4: Output Nodes pop-up done!
       setNode('node-sheet', 'done', '✔ Synced');
       setNode('node-drive', 'done', '✔ Saved');
       setNode('node-report', 'done', '✔ Ready');
-      if (badge) badge.innerHTML = `<span class="dot" style="background:var(--success);"></span><span>✅ Flow ជោគជ័យ ១០០%</span>`;
+      if (badge) badge.innerHTML = `<span class="dot" style="background:var(--success);"></span><span>✅ Flow Live · កំពុងដំណើរការ</span>`;
       const lr = document.getElementById('n8nLastRunTime');
       if (lr) lr.textContent = `ដំណើរការចុងក្រោយ៖ ${new Date().toLocaleTimeString()}`;
       if (btn) { btn.disabled = false; btn.textContent = '▶ ដំណើរការ Flow (Live Sync)'; }
       showToast('⚡ n8n Live Workflow Sync ជោគជ័យ ១០០%!');
     }
+
+    // ===== CONTINUOUS SMOOTH N8N AMBIENT PACKET FLOW + DRAGGABLE NODES =====
+    const N8N_DEFAULT_POS = {
+      'node-tg':     { x: 10,  y: 42  },
+      'node-pos':    { x: 10,  y: 222 },
+      'node-ocr':    { x: 266, y: 132 },
+      'node-router': { x: 498, y: 132 },
+      'node-sheet':  { x: 854, y: 14  },
+      'node-drive':  { x: 854, y: 132 },
+      'node-report': { x: 854, y: 250 }
+    };
+    const N8N_LINKS = [
+      ['w-tg-ocr',     'node-tg',     'node-ocr'],
+      ['w-pos-ocr',    'node-pos',    'node-ocr'],
+      ['w-ocr-router', 'node-ocr',    'node-router'],
+      ['w-cld-s1',     'node-router', 'node-sheet'],
+      ['w-cld-s2',     'node-router', 'node-drive'],
+      ['w-cld-s3',     'node-router', 'node-report']
+    ];
+    function updateAllN8nWires() {
+      N8N_LINKS.forEach(([wId, fromId, toId]) => {
+        const w = document.getElementById(wId);
+        const a = document.getElementById(fromId);
+        const b = document.getElementById(toId);
+        if (!w || !a || !b) return;
+        const x1 = a.offsetLeft + a.offsetWidth;
+        const y1 = a.offsetTop + a.offsetHeight / 2;
+        const x2 = b.offsetLeft;
+        const y2 = b.offsetTop + b.offsetHeight / 2;
+        const dx = Math.max(40, Math.abs(x2 - x1) * 0.5);
+        w.setAttribute('d', `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`);
+      });
+    }
+    let _ambStart = performance.now();
+    function tickN8nAmbientFlow(now) {
+      const wfTab = document.getElementById('tab-workflow');
+      if (wfTab && !wfTab.classList.contains('hidden')) {
+        const elapsed = (now - _ambStart) / 1000;
+        const pairs = [
+          ['amb-1', (elapsed * 0.42) % 1, (Math.floor(elapsed * 0.42) % 2 === 0 ? 'w-tg-ocr' : 'w-pos-ocr')],
+          ['amb-2', ((elapsed * 0.42) + 0.33) % 1, 'w-ocr-router'],
+          ['amb-3', ((elapsed * 0.42) + 0.66) % 1, ['w-cld-s1','w-cld-s2','w-cld-s3'][Math.floor(elapsed * 0.42) % 3]]
+        ];
+        pairs.forEach(([pktId, prog, pathId]) => {
+          const pkt = document.getElementById(pktId);
+          const path = document.getElementById(pathId);
+          if (pkt && path) {
+            const len = path.getTotalLength();
+            if (len > 0) {
+              const pt = path.getPointAtLength(len * prog);
+              pkt.setAttribute('cx', pt.x.toFixed(1));
+              pkt.setAttribute('cy', pt.y.toFixed(1));
+            }
+          }
+        });
+      }
+      requestAnimationFrame(tickN8nAmbientFlow);
+    }
+    requestAnimationFrame(tickN8nAmbientFlow);
+
+    // Draggable n8n nodes (drag moves node & re-routes curved wires live; short click opens Pop-Up Inspector!)
+    let n8nDidDrag = false;
+    document.querySelectorAll('[data-n8n-node]').forEach(node => {
+      let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+      const onDown = ev => {
+        const pt = ev.touches ? ev.touches[0] : ev;
+        dragging = true; n8nDidDrag = false;
+        sx = pt.clientX; sy = pt.clientY;
+        ox = node.offsetLeft; oy = node.offsetTop;
+        node.classList.add('dragging');
+      };
+      const onMove = ev => {
+        if (!dragging) return;
+        const pt = ev.touches ? ev.touches[0] : ev;
+        const dx = pt.clientX - sx, dy = pt.clientY - sy;
+        if (Math.abs(dx) > 5 || Math.abs(dy) > 5) n8nDidDrag = true;
+        const board = document.getElementById('n8nBoard');
+        const nx = Math.max(4, Math.min((board?.clientWidth || 1040) - node.offsetWidth - 4, ox + dx));
+        const ny = Math.max(4, Math.min((board?.clientHeight || 375) - node.offsetHeight - 4, oy + dy));
+        node.style.left = nx + 'px';
+        node.style.top = ny + 'px';
+        updateAllN8nWires();
+      };
+      const onUp = () => { if (dragging) { dragging = false; node.classList.remove('dragging'); } };
+      node.addEventListener('mousedown', onDown);
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+      node.addEventListener('touchstart', onDown, { passive: true });
+      window.addEventListener('touchmove', onMove, { passive: true });
+      window.addEventListener('touchend', onUp);
+    });
+    document.getElementById('resetN8nLayoutBtn')?.addEventListener('click', () => {
+      Object.entries(N8N_DEFAULT_POS).forEach(([id, pos]) => {
+        const el = document.getElementById(id);
+        if (el) { el.style.left = pos.x + 'px'; el.style.top = pos.y + 'px'; }
+      });
+      setTimeout(updateAllN8nWires, 30);
+      showToast('↺ បានរៀបទីតាំង Node n8n ឡើងវិញ!');
+    });
+
+    // ===== ADMIN & USER PIN ACCESS CONTROL (Initial Default PIN: 1111) =====
+    const POS_USERS_KEY = 'nissay_pos_users_v1';
+    const POS_SESSION_KEY = 'nissay_active_user_v1';
+    function getPosUsers() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(POS_USERS_KEY) || 'null');
+        if (Array.isArray(arr) && arr.length > 0) return arr;
+      } catch {}
+      const def = [
+        { id: 'admin_1', name: 'VOEURN SEAKHUY (Admin)', role: 'admin', pin: getAdminPin() || '1111' },
+        { id: 'staff_1', name: 'បុគ្គលិកទូទៅ (User)', role: 'staff', pin: '1111' }
+      ];
+      localStorage.setItem(POS_USERS_KEY, JSON.stringify(def));
+      return def;
+    }
+    function savePosUsers(list, alsoSyncCloud = true) {
+      localStorage.setItem(POS_USERS_KEY, JSON.stringify(list));
+      renderPosUsersUI();
+      if (alsoSyncCloud && cloudApiUrl) {
+        cloudPost({ action: 'saveConfig', posUsers: list });
+      }
+    }
+    function getActivePosUser() {
+      try { return JSON.parse(sessionStorage.getItem(POS_SESSION_KEY) || 'null'); } catch { return null; }
+    }
+    function applyActiveUserUI(u) {
+      const badge = document.getElementById('activeUserBadge');
+      const roleIcon = u.role === 'admin' ? '👑' : (u.role === 'viewer' ? '👁️' : '📝');
+      if (badge) badge.textContent = `${roleIcon} ${u.name} · 🔒`;
+      const posFrom = document.getElementById('posFrom');
+      if (posFrom && !posFrom.value) posFrom.placeholder = u.name;
+      const isViewer = u.role === 'viewer';
+      const posSubmit = document.getElementById('posSubmitBtn');
+      const openBudget = document.getElementById('openBudgetBtn');
+      if (posSubmit) posSubmit.disabled = isViewer;
+      if (openBudget) openBudget.classList.toggle('hidden', isViewer);
+    }
+    function renderPosUsersUI() {
+      const users = getPosUsers();
+      const sel = document.getElementById('lockUserSelect');
+      if (sel) {
+        const prev = sel.value;
+        sel.innerHTML = users.map(u => {
+          const rLbl = u.role === 'admin' ? 'Admin' : (u.role === 'viewer' ? 'Viewer' : 'Staff');
+          return `<option value="${esc(u.id)}" ${u.id === prev ? 'selected' : ''}>${esc(u.name)} (${rLbl})</option>`;
+        }).join('');
+      }
+      const wrap = document.getElementById('usersListWrap');
+      if (wrap) {
+        wrap.innerHTML = users.map(u => `
+          <div class="row between" style="padding:6px 9px; border:1px solid var(--border); border-radius:8px; font-size:12px;">
+            <span><strong>${esc(u.name)}</strong> · <span class="muted">${u.role === 'admin' ? '👑 Admin' : (u.role === 'viewer' ? '👁️ មើលតែប៉ុណ្ណោះ' : '📝 បុគ្គលិក')} · PIN: ••••</span></span>
+            <div class="row" style="gap:4px;">
+              <button type="button" class="btn-sm" data-user-pin="${esc(u.id)}">🔑 ប្ដូរ PIN</button>
+              ${u.id !== 'admin_1' ? `<button type="button" class="btn-sm" data-user-del="${esc(u.id)}" style="color:var(--danger);">🗑️</button>` : ''}
+            </div>
+          </div>`).join('');
+        wrap.querySelectorAll('[data-user-pin]').forEach(b => b.addEventListener('click', () => {
+          requireAdminPin('🔐 បញ្ចូល Admin PIN ដើម្បីប្ដូរលេខកូដ User នេះ៖', () => {
+            const np = (prompt('វាយលេខកូដ PIN ថ្មី ៤ ខ្ទង់ (Default: 1111)៖', '1111') || '').trim();
+            if (!/^\d{4}$/.test(np)) { showToast('❌ PIN ត្រូវតែជាលេខ ៤ ខ្ទង់!'); return; }
+            const list = getPosUsers().map(x => x.id === b.dataset.userPin ? { ...x, pin: np } : x);
+            if (b.dataset.userPin === 'admin_1') localStorage.setItem('nissay_admin_pin', np);
+            savePosUsers(list);
+            showToast('✅ បានប្ដូរ PIN User ជោគជ័យ!');
+          });
+        }));
+        wrap.querySelectorAll('[data-user-del]').forEach(b => b.addEventListener('click', () => {
+          requireAdminPin('🔐 បញ្ចូល Admin PIN ដើម្បីលុប User នេះ៖', () => {
+            savePosUsers(getPosUsers().filter(x => x.id !== b.dataset.userDel));
+            showToast('🗑️ បានលុបគណនី User រួចរាល់!');
+          });
+        }));
+      }
+    }
+    function openLockOverlay() {
+      renderPosUsersUI();
+      document.getElementById('lockPinInput').value = '';
+      document.getElementById('lockPinError').classList.add('hidden');
+      document.getElementById('n8nLockOverlay').classList.remove('hidden');
+      setTimeout(() => document.getElementById('lockPinInput').focus(), 60);
+    }
+    function tryUnlockPos() {
+      const uid = document.getElementById('lockUserSelect').value;
+      const pin = (document.getElementById('lockPinInput').value || '').trim();
+      const users = getPosUsers();
+      const u = users.find(x => x.id === uid) || users[0];
+      if (!u || pin !== String(u.pin || '1111')) {
+        document.getElementById('lockPinError').classList.remove('hidden');
+        document.getElementById('lockPinInput').value = '';
+        return;
+      }
+      sessionStorage.setItem(POS_SESSION_KEY, JSON.stringify(u));
+      document.getElementById('n8nLockOverlay').classList.add('hidden');
+      applyActiveUserUI(u);
+      showToast(`🔓 ស្វាគមន៍ ${u.name}! ប្រព័ន្ធ n8n Cloud POS រួចរាល់!`);
+    }
+    document.querySelectorAll('[data-pk]').forEach(b => b.addEventListener('click', () => {
+      const inp = document.getElementById('lockPinInput');
+      const k = b.dataset.pk;
+      if (k === 'C') { inp.value = ''; document.getElementById('lockPinError').classList.add('hidden'); }
+      else if (k === 'OK') { tryUnlockPos(); }
+      else if (inp.value.length < 4) {
+        inp.value += k;
+        if (inp.value.length === 4) setTimeout(tryUnlockPos, 140);
+      }
+    }));
+    document.getElementById('lockUnlockBtn')?.addEventListener('click', tryUnlockPos);
+    document.getElementById('lockPinInput')?.addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlockPos(); });
+    document.getElementById('activeUserBadge')?.addEventListener('click', () => { sessionStorage.removeItem(POS_SESSION_KEY); openLockOverlay(); });
+    document.getElementById('lockNowSettingsBtn')?.addEventListener('click', () => { sessionStorage.removeItem(POS_SESSION_KEY); openLockOverlay(); });
+    document.getElementById('addUserBtn')?.addEventListener('click', () => {
+      const name = document.getElementById('newUserName').value.trim();
+      const role = document.getElementById('newUserRole').value;
+      const pin = (document.getElementById('newUserPin').value || '1111').trim();
+      if (!name) { showToast('សូមវាយឈ្មោះ User!'); return; }
+      if (!/^\d{4}$/.test(pin)) { showToast('PIN ត្រូវតែជាលេខ ៤ ខ្ទង់ (ឧ. 1111)'); return; }
+      requireAdminPin('🔐 បញ្ចូល Admin PIN ដើម្បីបង្កើតគណនី User ថ្មី៖', () => {
+        const list = getPosUsers();
+        list.push({ id: 'u_' + Date.now(), name, role, pin });
+        savePosUsers(list);
+        document.getElementById('newUserName').value = '';
+        document.getElementById('newUserPin').value = '1111';
+        showToast(`✅ បានបង្កើត User ថ្មី៖ ${name} (PIN: ${pin})`);
+      });
+    });
 
     function openN8nNodeInspector(key) {
       if (!appState) return;
@@ -3083,10 +3427,122 @@
     document.getElementById('runN8nFlowBtn')?.addEventListener('click', () => runN8nFlowAnimation(true));
     document.getElementById('closeN8nModalBtn')?.addEventListener('click', () => document.getElementById('n8nNodeModal').classList.add('hidden'));
     document.getElementById('n8nNodeModal')?.addEventListener('click', e => { if (e.target.id === 'n8nNodeModal') e.target.classList.add('hidden'); });
-    document.querySelectorAll('[data-n8n-node]').forEach(el => el.addEventListener('click', () => openN8nNodeInspector(el.dataset.n8nNode)));
+    document.querySelectorAll('[data-n8n-node]').forEach(el => el.addEventListener('click', () => {
+      if (!n8nDidDrag) openN8nNodeInspector(el.dataset.n8nNode);
+    }));
 
-    // Boot (Safe auto-refresh pauses while typing, saving, or viewing modals so balances NEVER glitch!)
+    // ===== 4-LANGUAGE MULTILINGUAL ENGINE (Default: Khmer 'km', English 'en', Mandarin 'zh', Cantonese 'yue') =====
+    const I18N = {
+      km: {
+        kpiPoolTitle: 'ថវិកាសរុបប្រចាំខែ (Pool)',
+        kpiSpentTitle: 'ចំណាយសរុបខែនេះ',
+        kpiRemainTitle: 'សមតុល្យនៅសល់',
+        kpiForecastTitle: 'ព្យាករណ៍ចុងខែ',
+        tabPos: '🧾 កត់ត្រាចំណាយ (Cloud POS)',
+        tabLedger: '📑 បញ្ជីចំណូល-ចំណាយ & វិក្កយបត្រ',
+        tabAnalytics: '📊 ក្រាហ្វិកវិភាគ (Graphic Data)',
+        tabWorkflow: '⚡ ប្រព័ន្ធ n8n Flow',
+        tabStatement: '🖨️ របាយការណ៍បិទបញ្ជីប្រចាំខែ (A4)',
+        tabSettings: '⚙️ ការកំណត់ Cloud, Backup & Logo',
+        openBudgetBtn: '+ ដាក់ថវិកា',
+        posSubmitBtn: '✅ កត់ត្រាចំណាយ & Sync ទៅ Google Sheet',
+        saveBudgetBtn: '💾 បញ្ចូលប្រាក់ & Sync Google Sheet + Telegram',
+        lockUnlockBtn: '🔓 ចូលប្រើប្រាស់ប្រព័ន្ធ Cloud POS',
+        runN8nFlowBtn: '▶ ដំណើរការ Flow (Live Sync)',
+        closeMonthBtn: '🔒 បិទបញ្ជីប្រចាំខែ'
+      },
+      en: {
+        kpiPoolTitle: 'Monthly Total Budget (Pool)',
+        kpiSpentTitle: 'Total Expenses This Month',
+        kpiRemainTitle: 'Remaining Balance',
+        kpiForecastTitle: 'Month-End Forecast',
+        tabPos: '🧾 Record Expense (POS)',
+        tabLedger: '📑 Income & Expense Ledger',
+        tabAnalytics: '📊 Graphic Data Charts',
+        tabWorkflow: '⚡ n8n Live Workflow',
+        tabStatement: '🖨️ Monthly Closing Report (A4)',
+        tabSettings: '⚙️ Settings, Backup & Logo',
+        openBudgetBtn: '+ Add Budget',
+        posSubmitBtn: '✅ Record Expense & Sync Google Sheet',
+        saveBudgetBtn: '💾 Save Deposit & Sync Sheet + Telegram',
+        lockUnlockBtn: '🔓 Unlock Cloud POS System',
+        runN8nFlowBtn: '▶ Run Flow (Live Sync)',
+        closeMonthBtn: '🔒 Close Month'
+      },
+      zh: {
+        kpiPoolTitle: '本月总预算资金 (Pool)',
+        kpiSpentTitle: '本月总支出',
+        kpiRemainTitle: '当前剩余余额',
+        kpiForecastTitle: '月底结余预测',
+        tabPos: '🧾 记录支出 (云端 POS)',
+        tabLedger: '📑 收支明细与凭证',
+        tabAnalytics: '📊 图形数据分析 (图表)',
+        tabWorkflow: '⚡ n8n 实时工作流',
+        tabStatement: '🖨️ 月结财务报表 (A4打印)',
+        tabSettings: '⚙️ 云端设置、备份与Logo',
+        openBudgetBtn: '+ 存入预算',
+        posSubmitBtn: '✅ 保存支出并同步至 Google 表格',
+        saveBudgetBtn: '💾 存入资金并同步表格 + Telegram',
+        lockUnlockBtn: '🔓 登录进入云端 POS 系统',
+        runN8nFlowBtn: '▶ 运行工作流 (实时同步)',
+        closeMonthBtn: '🔒 月底结账'
+      },
+      yue: {
+        kpiPoolTitle: '今個月總預算 (Pool)',
+        kpiSpentTitle: '今個月總支出',
+        kpiRemainTitle: '而家剩餘結餘',
+        kpiForecastTitle: '月尾結餘預測',
+        tabPos: '🧾 記低支出 (雲端 POS)',
+        tabLedger: '📑 收支明細同單據',
+        tabAnalytics: '📊 圖表數據分析',
+        tabWorkflow: '⚡ n8n 即時工作流',
+        tabStatement: '🖨️ 月結財務報表 (A4列印)',
+        tabSettings: '⚙️ 雲端設定、備份同Logo',
+        openBudgetBtn: '+ 存入預算',
+        posSubmitBtn: '✅ 記低支出並同步去 Google 試算表',
+        saveBudgetBtn: '💾 存入資金並同步試算表 + Telegram',
+        lockUnlockBtn: '🔓 登入雲端 POS 系統',
+        runN8nFlowBtn: '▶ 執行工作流 (即時同步)',
+        closeMonthBtn: '🔒 月尾埋數'
+      }
+    };
+    const POS_LANG_KEY = 'nissay_ui_lang_v1';
+    function getUiLang() { return localStorage.getItem(POS_LANG_KEY) || 'km'; }
+    function applyUiLanguage(lang) {
+      const l = I18N[lang] ? lang : 'km';
+      localStorage.setItem(POS_LANG_KEY, l);
+      const dict = I18N[l];
+      const sel = document.getElementById('langSelect');
+      if (sel) sel.value = l;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        if (dict[k]) el.textContent = dict[k];
+      });
+      ['openBudgetBtn','posSubmitBtn','saveBudgetBtn','lockUnlockBtn','runN8nFlowBtn','closeMonthBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && dict[id]) el.textContent = dict[id];
+      });
+    }
+    document.getElementById('langSelect')?.addEventListener('change', e => {
+      applyUiLanguage(e.target.value);
+      const labels = { km: '🇰🇭 ខ្មែរ', en: '🇬🇧 English', zh: '🇨🇳 中文 (普通话)', yue: '🇭🇰 廣東話 (粵語)' };
+      showToast('🌐 ' + (labels[e.target.value] || e.target.value));
+    });
+    document.querySelectorAll('[data-lang-pick]').forEach(btn => btn.addEventListener('click', () => {
+      applyUiLanguage(btn.dataset.langPick);
+    }));
+
+    // Boot (Safe auto-refresh + n8n Animated Login Lock Screen with default PIN 1111 + Default Khmer language!)
+    applyUiLanguage(getUiLang());
     renderBrandingPreviews();
+    renderPosUsersUI();
+    const curUser = getActivePosUser();
+    if (curUser) {
+      document.getElementById('n8nLockOverlay').classList.add('hidden');
+      applyActiveUserUI(curUser);
+    } else {
+      openLockOverlay();
+    }
     if (cloudApiUrl) {
       document.getElementById('cloudApiInput').value = cloudApiUrl;
       cloudGetState();
