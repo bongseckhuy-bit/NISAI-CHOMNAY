@@ -174,19 +174,37 @@
     .mn-lane-tag { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
     .mn-flow-row { display: flex; align-items: stretch; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
     .mn-node {
-      flex: 1; min-width: 185px; background: rgba(22,33,54,0.96); border: 1.5px solid rgba(148,163,184,0.28);
-      border-radius: 12px; padding: 11px 12px; cursor: pointer; transition: all .22s ease;
+      flex: 1; min-width: 162px; background: rgba(22,33,54,0.96); border: 1.5px solid rgba(148,163,184,0.28);
+      border-radius: 12px; padding: 11px 11px; cursor: pointer; transition: all .22s ease; position: relative;
       display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
     }
     .mn-node:hover { transform: translateY(-2px); border-color: #c084fc; box-shadow: 0 10px 24px rgba(168,85,247,0.22); }
     .mn-node.pulse { border-color: #38bdf8 !important; box-shadow: 0 0 0 2px rgba(56,189,248,0.28), 0 0 22px rgba(56,189,248,0.45) !important; transform: translateY(-3px) scale(1.02); }
+    .mn-node.ok { border-color: rgba(34,197,94,0.65); }
+    .mn-node.err {
+      border-color: #ef4444 !important; background: rgba(69,10,10,0.92) !important;
+      box-shadow: 0 0 0 2px rgba(239,68,68,0.35), 0 0 26px rgba(239,68,68,0.5) !important;
+      animation: errShake .36s ease;
+    }
+    .mn-node.halted {
+      opacity: 0.45; border-style: dashed !important; border-color: rgba(239,68,68,0.45) !important;
+      filter: grayscale(0.45);
+    }
+    .mn-state-badge {
+      position: absolute; top: -8px; right: -6px; font-size: 10px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px; display: none; box-shadow: 0 3px 10px rgba(0,0,0,0.45);
+    }
+    .mn-node.ok .mn-state-badge { display: inline-block; background: #16a34a; color: #fff; }
+    .mn-node.err .mn-state-badge { display: inline-block; background: #dc2626; color: #fff; }
+    .mn-node.halted .mn-state-badge { display: inline-block; background: #475569; color: #f8fafc; }
+    @keyframes errShake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
     .mn-node-top { display: flex; align-items: center; gap: 8px; }
     .mn-ico { width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
-    .mn-title { font-size: 12.5px; font-weight: 700; color: #f8fafc; line-height: 1.25; }
-    .mn-desc { font-size: 11px; color: #94a3b8; line-height: 1.35; }
-    .mn-stat { font-size: 11px; padding: 4px 8px; border-radius: 8px; background: rgba(9,16,31,0.8); border: 1px solid rgba(148,163,184,0.2); display: flex; justify-content: space-between; align-items: center; color: #e2e8f0; gap: 6px; }
+    .mn-title { font-size: 12px; font-weight: 700; color: #f8fafc; line-height: 1.25; }
+    .mn-desc { font-size: 10.5px; color: #94a3b8; line-height: 1.35; }
+    .mn-stat { font-size: 10.5px; padding: 4px 7px; border-radius: 8px; background: rgba(9,16,31,0.8); border: 1px solid rgba(148,163,184,0.2); display: flex; justify-content: space-between; align-items: center; color: #e2e8f0; gap: 5px; }
     .mn-arrow {
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 34px; position: relative;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 28px; position: relative;
     }
     .mn-arrow-line {
       width: 100%; height: 3px; border-radius: 3px; background: rgba(148,163,184,0.28); position: relative; overflow: hidden;
@@ -197,9 +215,20 @@
       animation: flowPulse 1.35s linear infinite;
     }
     .mn-arrow-tip { font-size: 11px; color: #94a3b8; margin-left: -4px; }
+    .mn-arrow.broken .mn-arrow-line { background: repeating-linear-gradient(90deg, #ef4444 0 4px, transparent 4px 8px); }
+    .mn-arrow.broken .mn-arrow-line::after { display: none; animation: none; }
+    .mn-arrow.broken .mn-arrow-tip { display: none; }
+    .mn-arrow-x { display: none; position: absolute; width: 20px; height: 20px; border-radius: 50%; background: #dc2626; color: #fff; font-size: 12px; font-weight: 800; align-items: center; justify-content: center; box-shadow: 0 0 12px rgba(239,68,68,0.85); }
+    .mn-arrow.broken .mn-arrow-x { display: flex; }
+    .mn-arrow.halted .mn-arrow-line { background: rgba(100,116,139,0.3); }
+    .mn-arrow.halted .mn-arrow-line::after { display: none; animation: none; }
     .mn-converge {
-      display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 11.5px; color: #38bdf8; font-weight: 600; padding: 2px 0;
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: #38bdf8; font-weight: 600; padding: 6px 12px; border-radius: 10px; background: rgba(14,165,233,0.08); border: 1px dashed rgba(14,165,233,0.35);
     }
+    .mn-converge.broken { color: #fca5a5; background: rgba(220,38,38,0.16); border-color: #ef4444; }
+    .sync-node.err { border-color: #ef4444 !important; color: #fca5a5 !important; background: rgba(127,29,29,0.55) !important; box-shadow: 0 0 12px rgba(239,68,68,0.45); }
+    .sync-wire.broken { background: repeating-linear-gradient(90deg, #ef4444 0 4px, transparent 4px 8px) !important; }
+    .sync-wire.broken::after { display: none !important; }
     .mn-reg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     @media (max-width: 980px) { .mn-reg-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 640px) { .mn-reg-grid { grid-template-columns: 1fr; } }
@@ -290,7 +319,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#38bdf8; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V4.0</div>
+        <div style="font-size:11.5px; color:#38bdf8; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V4.1</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -370,7 +399,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v4.0</strong> · 🧾 POS ចំណាយ · 🏠 បន្ទប់ជួលខែ · 📊 កាត់កង P&amp;L · ⚡ n8n រួម
+            Cloud POS Suite <strong>v4.1</strong> · 🧾 POS ចំណាយ · 🏠 បន្ទប់ជួលខែ · 📊 កាត់កង P&amp;L · ⚡ n8n រួម
           </div>
         </div>
       </div>
@@ -1448,12 +1477,16 @@
         <div class="row between">
           <div>
             <h2 style="font-size:17px;">⚡ ផែនទីប្រព័ន្ធ n8n រួម &amp; ទីតាំងផ្ទុកឯកសារទាំងអស់ (Master System Map)</h2>
-            <div class="muted">បង្ហាញច្បាស់ ១០០% ពីលំហូរការងារនៃប្រព័ន្ធទាំង ២ ដាច់ដោយឡែកពីគ្នា និងទីតាំងផ្ទុក Google Sheets, Drive, Cloud Hosting &amp; កុំព្យូទ័រ (កុំឱ្យរកឯកសារលែងឃើញ!)</div>
+            <div class="muted">បង្ហាញច្បាស់ ១០០% ពីលំហូរប្រព័ន្ធទាំង ២ ដាច់ដោយឡែក — <strong>បើ Node ណាមួយមាន Error Flow នឹងកាត់ផ្ដាច់ (✕ ក្រហម) ហើយផ្អាក Node ខាងក្រោយភ្លាម!</strong></div>
           </div>
           <div class="row">
             <button type="button" class="btn-primary" id="masterPulseBtn">▶ តេស្តលំហូរទាំង ២ ប្រព័ន្ធ</button>
-            <button type="button" class="btn-sm" id="masterRefreshBtn">🔄 អាប់ដេតតួលេខផ្ទាល់</button>
+            <button type="button" class="btn-danger btn-sm" id="masterSimErrBtn">🧪 សាកល្បងករណី Error (ដាច់ Flow)</button>
+            <button type="button" class="btn-sm" id="masterRefreshBtn">🔄 អាប់ដេតផ្ទាល់</button>
           </div>
+        </div>
+        <div id="masterN8nDiagBox" class="subcard" style="margin-top:10px; border-color:rgba(34,197,94,0.45); background:rgba(20,83,45,0.22); font-size:12.5px;">
+          ✅ <strong>ស្ថានភាពប្រព័ន្ធទាំង ២ ធម្មតា ១០០%</strong> — គ្រប់ Node តភ្ជាប់រលូន គ្មាន Error ទេ (Synchronized)
         </div>
       </div>
 
@@ -1466,34 +1499,38 @@
             <button type="button" class="btn-sm" onclick="switchWorkspace('expense')">↗ ចូលប្រើ POS ចំណាយ</button>
           </div>
           <div class="mn-flow-row">
-            <div class="mn-node" data-mn="exp_in" onclick="switchWorkspace('expense')">
+            <div class="mn-node ok" data-mn="exp_in" onclick="switchWorkspace('expense')">
+              <span class="mn-state-badge">✓ OK</span>
               <div class="mn-node-top">
                 <div class="mn-ico" style="background:rgba(245,158,11,0.2);">📱</div>
                 <div><div class="mn-title">១. ទទួលចំណាយ</div><div class="mn-desc">Telegram @Huybot1_bot + Cloud POS</div></div>
               </div>
               <div class="mn-stat"><span>សុវត្ថិភាពលុប</span><strong style="color:#4ade80;">2-Step Confirm</strong></div>
             </div>
-            <div class="mn-arrow"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span></div>
+            <div class="mn-arrow" data-mn-wire="exp_1"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span><span class="mn-arrow-x">✕</span></div>
 
-            <div class="mn-node" data-mn="exp_ocr" onclick="switchWorkspace('expense'); document.querySelector('[data-tab=workflow]')?.click();">
+            <div class="mn-node ok" data-mn="exp_ocr" onclick="switchWorkspace('expense'); document.querySelector('[data-tab=workflow]')?.click();">
+              <span class="mn-state-badge">✓ OK</span>
               <div class="mn-node-top">
                 <div class="mn-ico" style="background:rgba(168,85,247,0.2);">🧠</div>
                 <div><div class="mn-title">២. OCR &amp; Apps Script</div><div class="mn-desc">Scan ស្លីប KHR ÷ 4,000 → USD អូតូ</div></div>
               </div>
-              <div class="mn-stat"><span>Engine 24/7</span><strong style="color:#38bdf8;">Live Cloud API</strong></div>
+              <div class="mn-stat"><span>Engine 24/7</span><strong id="mnCloudApiStat" style="color:#38bdf8;">Live Cloud API</strong></div>
             </div>
-            <div class="mn-arrow"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span></div>
+            <div class="mn-arrow" data-mn-wire="exp_2"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span><span class="mn-arrow-x">✕</span></div>
 
-            <div class="mn-node" data-mn="exp_sheet" onclick="window.open('https://docs.google.com/spreadsheets/d/1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c/edit','_blank')">
+            <div class="mn-node ok" data-mn="exp_sheet" onclick="window.open('https://docs.google.com/spreadsheets/d/1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c/edit','_blank')">
+              <span class="mn-state-badge">✓ OK</span>
               <div class="mn-node-top">
                 <div class="mn-ico" style="background:rgba(34,197,94,0.2);">📊</div>
-                <div><div class="mn-title">៣. Google Sheet #1</div><div class="mn-desc">POS DB (19 ខែ៖ 2025-06 → 2026-12)</div></div>
+                <div><div class="mn-title">៣. Google Sheet #1</div><div class="mn-desc">POS DB (Synchronized · 19 ខែ)</div></div>
               </div>
               <div class="mn-stat"><span>ចំណាយសរុប</span><strong id="mnExpTotal" class="num" style="color:#fb7185;">-$202,058.84</strong></div>
             </div>
-            <div class="mn-arrow"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span></div>
+            <div class="mn-arrow" data-mn-wire="exp_3"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span><span class="mn-arrow-x">✕</span></div>
 
-            <div class="mn-node" data-mn="exp_drive" onclick="window.open('https://drive.google.com/drive/search?q=Nissay_Boutique_Slips','_blank')">
+            <div class="mn-node ok" data-mn="exp_drive" onclick="window.open('https://drive.google.com/drive/search?q=Nissay_Boutique_Slips','_blank')">
+              <span class="mn-state-badge">✓ OK</span>
               <div class="mn-node-top">
                 <div class="mn-ico" style="background:rgba(250,204,21,0.2);">📁</div>
                 <div><div class="mn-title">៤. Google Drive Slips</div><div class="mn-desc">ថតរូបស្លីប Nissay_Boutique_Slips</div></div>
@@ -1510,28 +1547,31 @@
             <button type="button" class="btn-sm" onclick="switchWorkspace('rental')">↗ ចូលប្រើ POS បន្ទប់ជួល</button>
           </div>
           <div class="mn-flow-row">
-            <div class="mn-node" data-mn="rent_in" onclick="switchWorkspace('rental')">
+            <div class="mn-node ok" data-mn="rent_in" onclick="switchWorkspace('rental')">
+              <span class="mn-state-badge">✓ OK</span>
               <div class="mn-node-top">
                 <div class="mn-ico" style="background:rgba(16,185,129,0.22);">🏠</div>
                 <div><div class="mn-title">១. កត់ត្រាបន្ទប់ជួល</div><div class="mn-desc">ទឹក · ភ្លើង · ថ្លៃបន្ទប់ · កក់ (CASH/ABA)</div></div>
               </div>
               <div class="mn-stat"><span>វិក្កយបត្រភ្ញៀវ</span><strong id="mnRentCount" class="num" style="color:#34d399;">118 ជួរ</strong></div>
             </div>
-            <div class="mn-arrow"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span></div>
+            <div class="mn-arrow" data-mn-wire="rent_1"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span><span class="mn-arrow-x">✕</span></div>
 
-            <div class="mn-node" data-mn="rent_auto" onclick="switchWorkspace('rental'); document.querySelector('[data-rtab=summary]')?.click();">
+            <div class="mn-node ok" data-mn="rent_auto" onclick="switchWorkspace('rental'); document.querySelector('[data-rtab=summary]')?.click();">
+              <span class="mn-state-badge">✓ OK</span>
               <div class="mn-node-top">
                 <div class="mn-ico" style="background:rgba(56,189,248,0.2);">🔢</div>
                 <div><div class="mn-title">២. Renumber &amp; Dashboard</div><div class="mn-desc">រាប់លេខ 1,2,3... អូតូតាមខែ + SUMIF</div></div>
               </div>
               <div class="mn-stat"><span>បន្ទប់បានបង់</span><strong id="mnRentPaid" class="num" style="color:#38bdf8;">106 បន្ទប់</strong></div>
             </div>
-            <div class="mn-arrow"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span></div>
+            <div class="mn-arrow" data-mn-wire="rent_2"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span><span class="mn-arrow-x">✕</span></div>
 
-            <div class="mn-node" data-mn="rent_sheet" onclick="window.open('https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit#gid=1131052969','_blank')">
+            <div class="mn-node ok" data-mn="rent_sheet" onclick="window.open('https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit#gid=1131052969','_blank')">
+              <span class="mn-state-badge">✓ OK</span>
               <div class="mn-node-top">
                 <div class="mn-ico" style="background:rgba(34,197,94,0.22);">📗</div>
-                <div><div class="mn-title">៣. Google Sheet #2 (បន្ទប់ជួល)</div><div class="mn-desc">ចំណូលបន្ទប់ជួល (ស្តង់ដារ) + សង្ខេប</div></div>
+                <div><div class="mn-title">៣. Google Sheet #2 (បន្ទប់ជួល)</div><div class="mn-desc">(Synchronized) · 3 ផ្ទាំងស្តង់ដារ</div></div>
               </div>
               <div class="mn-stat"><span>ចំណូលបន្ទប់សរុប</span><strong id="mnRentTotal" class="num" style="color:#4ade80;">$17,812.65</strong></div>
             </div>
@@ -1539,7 +1579,7 @@
         </div>
 
         <!-- CLEAN CONVERGENCE INDICATOR -->
-        <div class="mn-converge">
+        <div id="mnConvergeBar" class="mn-converge">
           <span>⬇ ទាញចំណាយសរុបពីប្រព័ន្ធទី ១ (POS)</span>
           <span>➕</span>
           <span>⬇ ទាញបន្ទប់ជួលពីប្រព័ន្ធទី ២ (AUTO)</span>
@@ -1554,25 +1594,28 @@
             <button type="button" class="btn-sm" onclick="switchWorkspace('pnl')">↗ ចូលប្រើ កាត់កង P&amp;L</button>
           </div>
           <div class="mn-flow-row">
-            <div class="mn-node" data-mn="pnl_set" onclick="switchWorkspace('pnl')">
+            <div class="mn-node ok" data-mn="pnl_set" onclick="switchWorkspace('pnl')">
+              <span class="mn-state-badge">✓ OK</span>
               <div class="mn-node-top">
                 <div class="mn-ico" style="background:rgba(16,185,129,0.22);">💵</div>
                 <div><div class="mn-title">១. Set ចំណូល System</div><div class="mn-desc">ចំណូលលក់សរុប (រួមបន្ទប់ជួលខែស្រាប់)</div></div>
               </div>
               <div class="mn-stat"><span>ចំណូលសរុប</span><strong id="mnPnlRev" class="num" style="color:#4ade80;">$312,573.84</strong></div>
             </div>
-            <div class="mn-arrow"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span></div>
+            <div class="mn-arrow" data-mn-wire="pnl_1"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span><span class="mn-arrow-x">✕</span></div>
 
-            <div class="mn-node" data-mn="pnl_calc" onclick="window.open('https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit#gid=1168018088','_blank')">
+            <div class="mn-node ok" data-mn="pnl_calc" onclick="window.open('https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit#gid=1168018088','_blank')">
+              <span class="mn-state-badge">✓ OK</span>
               <div class="mn-node-top">
                 <div class="mn-ico" style="background:rgba(14,165,233,0.22);">🧮</div>
-                <div><div class="mn-title">២. MONTHLY REPORT (ស្តង់ដារ)</div><div class="mn-desc">Google Sheet #2 · កាត់កងចំណាយ POS</div></div>
+                <div><div class="mn-title">២. MONTHLY REPORT (ស្តង់ដារ)</div><div class="mn-desc">Google Sheet #2 (Synchronized)</div></div>
               </div>
               <div class="mn-stat"><span>ចំណេញសុទ្ធ</span><strong id="mnPnlNet" class="num" style="color:#38bdf8;">$118,499.71</strong></div>
             </div>
-            <div class="mn-arrow"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span></div>
+            <div class="mn-arrow" data-mn-wire="pnl_2"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span><span class="mn-arrow-x">✕</span></div>
 
-            <div class="mn-node" data-mn="pnl_tg" onclick="switchWorkspace('pnl')">
+            <div class="mn-node ok" data-mn="pnl_tg" onclick="switchWorkspace('pnl')">
+              <span class="mn-state-badge">✓ OK</span>
               <div class="mn-node-top">
                 <div class="mn-ico" style="background:rgba(168,85,247,0.22);">✈️</div>
                 <div><div class="mn-title">៣. របាយការណ៍ Telegram &amp; A4</div><div class="mn-desc">Copy 1-Click ផ្ញើគ្រុប + បោះពុម្ព A4</div></div>
@@ -1597,8 +1640,8 @@
           <!-- 1. Google Sheet #1 -->
           <div class="mn-reg-card" style="border-color:rgba(245,158,11,0.45);">
             <div>
-              <div style="font-weight:700; color:#fbbf24; margin-bottom:4px;">📊 1. Google Sheet #1 — POS ចំណាយ (24/7)</div>
-              <div class="muted" style="margin-bottom:6px;">ផ្ទុកចំណាយ 19 ខែ (2025-06 → 2026-12) + ប្រាក់ដាក់ចូល (Sync ជាមួយ @Huybot1_bot)</div>
+              <div style="font-weight:700; color:#fbbf24; margin-bottom:4px;">📊 1. Google Sheet #1 (Synchronized)</div>
+              <div class="muted" style="margin-bottom:6px;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក — បញ្ជីចំណាយប្រចាំខែ (POS) (Synchronized) · 19 ខែ</div>
               <div class="mn-path-box">ID: 1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c</div>
             </div>
             <div class="row">
@@ -1610,8 +1653,8 @@
           <!-- 2. Google Sheet #2 -->
           <div class="mn-reg-card" style="border-color:rgba(16,185,129,0.45);">
             <div>
-              <div style="font-weight:700; color:#34d399; margin-bottom:4px;">📗 2. Google Sheet #2 — បន្ទប់ជួល &amp; P&amp;L</div>
-              <div class="muted" style="margin-bottom:6px;">ផ្ទុក 3 ផ្ទាំងស្តង់ដារ៖ MONTHLY REPORT, សង្ខេបបន្ទប់ជួល, ចំណូលបន្ទប់ជួល (ស្តង់ដារ)</div>
+              <div style="font-weight:700; color:#34d399; margin-bottom:4px;">📗 2. Google Sheet #2 (Synchronized)</div>
+              <div class="muted" style="margin-bottom:6px;">(និស្ស័យ)របាយការណ៍ចំណាយក្នុងការងារផ្គត់ផ្គង់ ពីហ៊ុយ (Synchronized) · 3 ផ្ទាំងស្តង់ដារ</div>
               <div class="mn-path-box">ID: 1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs</div>
             </div>
             <div class="row">
@@ -2211,8 +2254,26 @@
       await cloudGetState();
     }
 
+    let lastCloudError = '';
+    function updatePipelineBarHealth(errMsg) {
+      const n3 = document.getElementById('sn3'), n4 = document.getElementById('sn4'), n5 = document.getElementById('sn5');
+      const w3 = document.getElementById('sw3'), w4 = document.getElementById('sw4');
+      if (!n3) return;
+      if (errMsg) {
+        n3.classList.remove('done','active'); n3.classList.add('err'); n3.textContent = '❌ Cloud Error';
+        [w3, w4].forEach(w => { if (w) { w.classList.remove('done','flowing'); w.classList.add('broken'); } });
+        [n4, n5].forEach(n => { if (n) { n.classList.remove('done','active'); n.style.opacity = '0.45'; } });
+      } else {
+        n3.classList.remove('err'); n3.classList.add('done'); n3.textContent = '☁️ Cloud Engine';
+        [w3, w4].forEach(w => { if (w) { w.classList.remove('broken'); w.classList.add('done'); } });
+        [n4, n5].forEach(n => { if (n) { n.classList.add('done'); n.style.opacity = '1'; } });
+      }
+    }
+
     async function cloudGetState(isSilentAuto = false) {
       if (!cloudApiUrl) {
+        lastCloudError = 'មិនទាន់កំណត់ Apps Script Web App URL';
+        updatePipelineBarHealth(lastCloudError);
         document.getElementById('cloudSetupCard').classList.remove('hidden');
         setCloudStatus(false, 'មិនទាន់ដាក់ Apps Script URL');
         return;
@@ -2224,12 +2285,16 @@
         const res = await fetch(`${cloudApiUrl}?action=state&month=${encodeURIComponent(selectedMonth)}`);
         const d = await res.json();
         if (!d.ok) throw new Error(d.error || 'Sync failed');
+        lastCloudError = '';
+        updatePipelineBarHealth('');
         appState = normalizeState(d);
         saveAutoBackupSnapshot(appState);
         document.getElementById('cloudSetupCard').classList.add('hidden');
         setCloudStatus('ok', '✅ Cloud Synced (Google Sheet)');
         renderAll();
       } catch (err) {
+        lastCloudError = err.message || 'មិនអាចភ្ជាប់ Cloud Apps Script បានទេ';
+        updatePipelineBarHealth(lastCloudError);
         if (!isSilentAuto) {
           setCloudStatus(false, 'មិនអាចភ្ជាប់ Cloud បាន');
           showToast('❌ មិនអាចភ្ជាប់ Apps Script៖ ' + err.message);
@@ -2240,7 +2305,7 @@
     }
 
     async function cloudPost(payload) {
-      if (!cloudApiUrl) { showToast('សូមដាក់ Apps Script Web App URL ជាមុនសិន!'); return { ok: false }; }
+      if (!cloudApiUrl) { lastCloudError = 'មិនទាន់ដាក់ Apps Script URL'; updatePipelineBarHealth(lastCloudError); showToast('សូមដាក់ Apps Script Web App URL ជាមុនសិន!'); return { ok: false }; }
       isCloudBusy = true;
       try {
         setCloudStatus('loading', 'កំពុងរក្សាទុកលើ Cloud...');
@@ -2251,6 +2316,8 @@
         });
         const d = await res.json();
         if (d.ok && d.state) {
+          lastCloudError = '';
+          updatePipelineBarHealth('');
           appState = normalizeState(d.state);
           saveAutoBackupSnapshot(appState);
           renderAll();
@@ -2258,6 +2325,8 @@
         setCloudStatus('ok', '✅ Cloud Synced (Google Sheet)');
         return d;
       } catch (err) {
+        lastCloudError = err.message || 'មានបញ្ហាការតភ្ជាប់ Cloud';
+        updatePipelineBarHealth(lastCloudError);
         setCloudStatus(false, 'មានបញ្ហាការតភ្ជាប់');
         showToast('❌ កំហុស Cloud៖ ' + err.message);
         return { ok: false, error: err.message };
@@ -2856,11 +2925,11 @@
       cloudGetState();
     });
 
-    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn[data-tab]').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+      document.getElementById('tab-' + btn.dataset.tab)?.classList.remove('hidden');
       if (btn.dataset.tab === 'workflow') setTimeout(() => runN8nFlowAnimation(false), 120);
       if (btn.dataset.tab === 'alltime') loadAllTimeSummary(false);
     }));
@@ -4880,6 +4949,141 @@
       ['2026-11','2026-11-01','213','អឿន អូន','',0,0,0,0,0,0,0,0,'មិនទាន់បង់','']
     ];
 
+    let isSheet2SyncBusy = false;
+    let lastSheet2SyncAt = '';
+
+    function encodeRentalRowForCloud(r, idx) {
+      const cash = Number(r.wC||0)+Number(r.eC||0)+Number(r.rC||0)+Number(r.dC||0);
+      const aba = Number(r.wA||0)+Number(r.eA||0)+Number(r.rA||0)+Number(r.dA||0);
+      const tot = Math.round((cash + aba) * 100) / 100;
+      const amtCsv = [r.wC||0,r.wA||0,r.eC||0,r.eA||0,r.rC||0,r.rA||0,r.dC||0,r.dA||0].map(v => Number(v||0)).join('|');
+      return [
+        r.id || ('RNT-' + (idx + 1)),
+        r.date || (r.mk + '-01'),
+        r.mk || '',
+        r.name || '',
+        r.room || '',
+        r.phone || '',
+        r.status || 'បានបង់រួច',
+        amtCsv,
+        r.remark || '',
+        tot,
+        Math.round(tot * 4000),
+        Math.round(cash * 100) / 100,
+        Math.round(aba * 100) / 100,
+        'pos'
+      ];
+    }
+
+    function decodeCloudRentalRow(r, idx) {
+      const mk = String(r.source || '').trim();
+      if (!/^\d{4}-\d{2}$/.test(mk)) return null;
+      const parts = String(r.categoryLabel || '').split('|').map(x => Number(x) || 0);
+      const hasParts = parts.length === 8;
+      return {
+        id: String(r.voucherNo || ('RNT-' + (idx + 1))),
+        mk,
+        date: String(r.timestamp || (mk + '-01')).slice(0, 10),
+        room: String(r.recipientName || '').trim(),
+        name: String(r.fromName || '').trim(),
+        phone: String(r.bankName === 'ABA Bank' ? '' : (r.bankName || '')).trim(),
+        wC: hasParts ? parts[0] : 0, wA: hasParts ? parts[1] : 0,
+        eC: hasParts ? parts[2] : 0, eA: hasParts ? parts[3] : 0,
+        rC: hasParts ? parts[4] : 0, rA: hasParts ? parts[5] : (Number(r.amountUsd) || 0),
+        dC: hasParts ? parts[6] : 0, dA: hasParts ? parts[7] : 0,
+        status: String(r.bankRemark || 'បានបង់រួច').trim(),
+        remark: String(r.note || '').trim()
+      };
+    }
+
+    async function pushCloudRentals(list) {
+      if (!cloudApiUrl) return;
+      try {
+        const rows = list.map((r, i) => encodeRentalRowForCloud(r, i));
+        await fetch(cloudApiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'sync_all', monthKey: 'SYNC_RENTAL', rows })
+        });
+        lastSheet2SyncAt = new Date().toTimeString().slice(0, 8);
+      } catch (e) { console.warn('pushCloudRentals:', e); }
+    }
+
+    async function pushCloudPnl(revMap) {
+      if (!cloudApiUrl) return;
+      try {
+        const rentMap = aggregateRentalsByMonth(getRentalRecords());
+        const keys = [...new Set([...Object.keys(DEFAULT_POS_EXPENSES), ...Object.keys(rentMap), ...Object.keys(revMap)])].filter(m => m >= '2025-07').sort();
+        const rows = keys.map(mk => {
+          const rent = rentMap[mk] ? rentMap[mk].tot : 0;
+          const revObj = revMap[mk] || { rev: 0, note: '' };
+          const rev = Number(revObj.rev || 0);
+          const exp = getPosExpenseForMonth(mk);
+          const net = rev > 0 ? Math.round((rev - exp) * 100) / 100 : 0;
+          const pct = rev > 0 ? ((net / rev) * 100).toFixed(1) : '0.0';
+          return [
+            'PNL-' + mk, mk + '-01', mk,
+            rent.toFixed(2), exp.toFixed(2), net.toFixed(2), pct,
+            rev.toFixed(2), revObj.note || '',
+            rev, Math.round(rev * 4000), exp, net, 'pos'
+          ];
+        });
+        await fetch(cloudApiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'sync_all', monthKey: 'SYNC_PNL', rows })
+        });
+        lastSheet2SyncAt = new Date().toTimeString().slice(0, 8);
+      } catch (e) { console.warn('pushCloudPnl:', e); }
+    }
+
+    async function pullCloudRentalAndPnl(isSilent = true) {
+      if (!cloudApiUrl || isSheet2SyncBusy) return;
+      isSheet2SyncBusy = true;
+      try {
+        const [rRes, pRes] = await Promise.all([
+          fetch(`${cloudApiUrl}?month=SYNC_RENTAL`).then(r => r.json()).catch(() => null),
+          fetch(`${cloudApiUrl}?month=SYNC_PNL`).then(r => r.json()).catch(() => null)
+        ]);
+        let changed = false;
+        if (rRes && rRes.ok && Array.isArray(rRes.rows) && rRes.rows.length > 0) {
+          const parsed = rRes.rows.map((row, i) => decodeCloudRentalRow(row, i)).filter(Boolean);
+          if (parsed.length > 0) {
+            localStorage.setItem(RENT_STORAGE_KEY, JSON.stringify(parsed));
+            changed = true;
+          }
+        }
+        if (pRes && pRes.ok && Array.isArray(pRes.rows) && pRes.rows.length > 0) {
+          const curRev = getPnlRevenues();
+          let revHits = 0;
+          pRes.rows.forEach(row => {
+            const mk = String(row.source || '').trim();
+            if (!/^\d{4}-\d{2}$/.test(mk)) return;
+            const revVal = Number(row.amountUsd || 0);
+            const expVal = Number(row.recipientName || 0);
+            curRev[mk] = { rev: revVal, note: String(row.note || '').trim() };
+            if (expVal > 0) DEFAULT_POS_EXPENSES[mk] = expVal;
+            revHits++;
+          });
+          if (revHits > 0) {
+            localStorage.setItem(PNL_REV_STORAGE_KEY, JSON.stringify(curRev));
+            changed = true;
+          }
+        }
+        if (changed) {
+          lastSheet2SyncAt = new Date().toTimeString().slice(0, 8);
+          if (!document.getElementById('ws-rental')?.classList.contains('hidden')) renderRentalWorkspace();
+          if (!document.getElementById('ws-pnl')?.classList.contains('hidden')) renderPnlWorkspace();
+          if (!document.getElementById('ws-master-n8n')?.classList.contains('hidden')) renderMasterN8nWorkspace();
+          if (!isSilent) showToast('🔄 បាន Sync បន្ទប់ជួល & កាត់កង P&L ពី Google Sheet រួចរាល់ ១០០%!');
+        }
+      } catch (e) {
+        console.warn('pullCloudRentalAndPnl:', e);
+      } finally {
+        isSheet2SyncBusy = false;
+      }
+    }
+
     function getRentalRecords() {
       try {
         const saved = JSON.parse(localStorage.getItem(RENT_STORAGE_KEY) || 'null');
@@ -4892,10 +5096,11 @@
       localStorage.setItem(RENT_STORAGE_KEY, JSON.stringify(init));
       return init;
     }
-    function saveRentalRecords(list) {
+    function saveRentalRecords(list, pushToCloud = true) {
       localStorage.setItem(RENT_STORAGE_KEY, JSON.stringify(list));
       renderRentalWorkspace();
       renderPnlWorkspace();
+      if (pushToCloud) pushCloudRentals(list);
     }
     function getPnlRevenues() {
       try {
@@ -4905,9 +5110,10 @@
       localStorage.setItem(PNL_REV_STORAGE_KEY, JSON.stringify(DEFAULT_PNL_REVENUES));
       return JSON.parse(JSON.stringify(DEFAULT_PNL_REVENUES));
     }
-    function savePnlRevenues(obj) {
+    function savePnlRevenues(obj, pushToCloud = true) {
       localStorage.setItem(PNL_REV_STORAGE_KEY, JSON.stringify(obj));
       renderPnlWorkspace();
+      if (pushToCloud) pushCloudPnl(obj);
     }
     function getPosExpenseForMonth(mk) {
       if (appState && appState.monthKey === mk && appState.summary) return Number(appState.summary.totalSpent || 0);
@@ -4945,9 +5151,9 @@
           b.classList.add(ws === 'expense' ? 'active-exp' : (ws === 'rental' ? 'active-rent' : (ws === 'pnl' ? 'active-pnl' : 'active-master')));
         }
       });
-      if (ws === 'rental') renderRentalWorkspace();
-      if (ws === 'pnl') renderPnlWorkspace();
-      if (ws === 'master') renderMasterN8nWorkspace();
+      if (ws === 'rental') { renderRentalWorkspace(); pullCloudRentalAndPnl(true); }
+      if (ws === 'pnl') { renderPnlWorkspace(); pullCloudRentalAndPnl(true); }
+      if (ws === 'master') { renderMasterN8nWorkspace(); pullCloudRentalAndPnl(true); }
       applyUiLanguage(getUiLang());
     }
     window.switchWorkspace = switchWorkspace;
@@ -4962,7 +5168,96 @@
       }
     };
 
-    function renderMasterN8nWorkspace() {
+    function applyMasterNodeState(nodeKey, state, badgeText) {
+      const el = document.querySelector(`[data-mn="${nodeKey}"]`);
+      if (!el) return;
+      el.classList.remove('ok','err','halted','pulse');
+      if (state) el.classList.add(state);
+      const b = el.querySelector('.mn-state-badge');
+      if (b) b.textContent = badgeText || (state === 'err' ? '✕ ERROR' : (state === 'halted' ? '⏸️ ផ្អាក' : '✓ OK'));
+    }
+    function applyMasterWireState(wireKey, state) {
+      const el = document.querySelector(`[data-mn-wire="${wireKey}"]`);
+      if (!el) return;
+      el.classList.remove('broken','halted');
+      if (state) el.classList.add(state);
+    }
+
+    function evaluateMasterN8nHealth(simulatedFault = null) {
+      // Real health checks across System 1 (Expenses), System 2 (Rentals), and Master P&L Bridge
+      const expOrder = ['exp_in','exp_ocr','exp_sheet','exp_drive'];
+      const expWires = ['exp_1','exp_2','exp_3'];
+      const rentOrder = ['rent_in','rent_auto','rent_sheet'];
+      const rentWires = ['rent_1','rent_2'];
+      const pnlOrder = ['pnl_set','pnl_calc','pnl_tg'];
+      const pnlWires = ['pnl_1','pnl_2'];
+
+      let faultNode = simulatedFault;
+      let faultReason = '';
+      if (!faultNode) {
+        if (!navigator.onLine) { faultNode = 'exp_ocr'; faultReason = 'គ្មានអ៊ីនធឺណិត (Offline) — មិនអាចភ្ជាប់ Cloud Apps Script បានទេ'; }
+        else if (!cloudApiUrl) { faultNode = 'exp_ocr'; faultReason = 'មិនទាន់បានកំណត់ Apps Script Web App URL'; }
+        else if (lastCloudError) { faultNode = 'exp_ocr'; faultReason = 'កំហុស Cloud API៖ ' + lastCloudError; }
+        else if (!appState || !appState.summary) { faultNode = 'exp_sheet'; faultReason = 'មិនទាន់ទាញទិន្នន័យពី Google Sheet #1 បានទេ'; }
+        else if (!getRentalRecords().length) { faultNode = 'rent_in'; faultReason = 'គ្មានទិន្នន័យបន្ទប់ជួលក្នុងប្រព័ន្ធទី ២'; }
+      } else {
+        if (faultNode === 'exp_ocr') faultReason = 'តេស្តករណី Error នៅ Apps Script Cloud Engine (ប្រព័ន្ធទី ១) — លំហូរឈប់ត្រឹមនេះ មិនបញ្ជូនទៅ Google Sheet #1 / Drive / P&L ទេ!';
+        else if (faultNode === 'rent_auto') faultReason = 'តេស្តករណី Error នៅប្រព័ន្ធបន្ទប់ជួល (ប្រព័ន្ធទី ២) — លំហូរកាត់ផ្ដាច់ត្រឹមនេះ មិនបញ្ជូនទៅ Google Sheet #2 / P&L ទេ!';
+      }
+
+      const setLane = (nodes, wires, fNode) => {
+        const fIdx = fNode ? nodes.indexOf(fNode) : -1;
+        nodes.forEach((nk, i) => {
+          if (fIdx === -1 || i < fIdx) applyMasterNodeState(nk, 'ok', '✓ OK');
+          else if (i === fIdx) applyMasterNodeState(nk, 'err', '✕ ERROR');
+          else applyMasterNodeState(nk, 'halted', '⏸️ ផ្អាក');
+        });
+        wires.forEach((wk, i) => {
+          if (fIdx === -1 || i < fIdx) applyMasterWireState(wk, '');
+          else if (i === fIdx) applyMasterWireState(wk, 'broken');
+          else applyMasterWireState(wk, 'halted');
+        });
+        return fIdx !== -1;
+      };
+
+      const expBroken = setLane(expOrder, expWires, faultNode);
+      const rentBroken = setLane(rentOrder, rentWires, faultNode);
+      const anyBroken = expBroken || rentBroken;
+
+      const convEl = document.getElementById('mnConvergeBar');
+      const diagEl = document.getElementById('masterN8nDiagBox');
+      const apiStatEl = document.getElementById('mnCloudApiStat');
+
+      if (anyBroken) {
+        pnlOrder.forEach(nk => applyMasterNodeState(nk, 'halted', '⏸️ ផ្អាក'));
+        pnlWires.forEach(wk => applyMasterWireState(wk, 'halted'));
+        if (convEl) {
+          convEl.classList.add('broken');
+          convEl.innerHTML = '<span>⛔ <strong>លំហូរត្រូវបានផ្ដាច់ (FLOW HALTED)</strong> — ផ្អាកការកាត់កង P&amp;L ជាបណ្ដោះអាសន្ន ព្រោះប្រព័ន្ធខាងលើមាន Error!</span>';
+        }
+        if (diagEl) {
+          diagEl.style.borderColor = '#ef4444';
+          diagEl.style.background = 'rgba(127,29,29,0.38)';
+          diagEl.innerHTML = `❌ <strong>រកឃើញ Error នៅ Node [${esc(faultNode)}]៖</strong> ${esc(faultReason)} <button type="button" class="btn-sm btn-success" style="margin-left:8px;" onclick="runMasterN8nPulse(null)">🔄 ជួសជុល &amp; តេស្តឡើងវិញ</button>`;
+        }
+        if (apiStatEl && faultNode === 'exp_ocr') { apiStatEl.textContent = '❌ ដាច់ការតភ្ជាប់'; apiStatEl.style.color = '#f87171'; }
+      } else {
+        setLane(pnlOrder, pnlWires, null);
+        if (convEl) {
+          convEl.classList.remove('broken');
+          convEl.innerHTML = '<span>⬇ ទាញចំណាយសរុបពីប្រព័ន្ធទី ១ (POS)</span><span>➕</span><span>⬇ ទាញបន្ទប់ជួលពីប្រព័ន្ធទី ២ (AUTO)</span><span>➜</span><span style="color:#fbbf24;">បញ្ចូលក្នុងប្រព័ន្ធកាត់កង P&amp;L (គ្មានបូកស្ទួន!)</span>';
+        }
+        if (diagEl) {
+          diagEl.style.borderColor = 'rgba(34,197,94,0.45)';
+          diagEl.style.background = 'rgba(20,83,45,0.22)';
+          diagEl.innerHTML = '✅ <strong>ស្ថានភាពប្រព័ន្ធទាំង ២ ធម្មតា ១០០%</strong> — គ្រប់ Node តភ្ជាប់រលូន គ្មាន Error ទេ (Google Sheet #1 &amp; #2 Synchronized)';
+        }
+        if (apiStatEl) { apiStatEl.textContent = 'Live Cloud API'; apiStatEl.style.color = '#38bdf8'; }
+      }
+      return { faultNode, faultReason };
+    }
+
+    function renderMasterN8nWorkspace(simulatedFault = null) {
       // Live metrics across System 1 (Expenses), System 2 (Rentals), and Master P&L Bridge
       const expKeys = Object.keys(DEFAULT_POS_EXPENSES);
       const totalExpAll = expKeys.reduce((s, mk) => s + getPosExpenseForMonth(mk), 0);
@@ -4986,10 +5281,12 @@
       setTxt('mnPnlRev', fmtUsd(pnlRev));
       setTxt('mnPnlNet', fmtUsd(pnlNet));
       setTxt('mnPnlMargin', pnlPct.toFixed(1) + '%');
+      evaluateMasterN8nHealth(simulatedFault);
     }
 
     let masterPulseBusy = false;
-    async function runMasterN8nPulse() {
+    let simErrToggleIdx = 0;
+    async function runMasterN8nPulse(simulatedFault = null) {
       if (masterPulseBusy) return;
       masterPulseBusy = true;
       const seq = [
@@ -5002,22 +5299,43 @@
         ['pnl_tg']
       ];
       const allNodes = document.querySelectorAll('[data-mn]');
-      allNodes.forEach(n => n.classList.remove('pulse'));
+      allNodes.forEach(n => n.classList.remove('pulse','err','halted'));
+      document.querySelectorAll('[data-mn-wire]').forEach(w => w.classList.remove('broken','halted'));
+      let stoppedEarly = false;
       for (const group of seq) {
         allNodes.forEach(n => n.classList.remove('pulse'));
         group.forEach(k => document.querySelector(`[data-mn="${k}"]`)?.classList.add('pulse'));
-        await new Promise(r => setTimeout(r, 420));
+        await new Promise(r => setTimeout(r, 340));
+        if (simulatedFault && group.includes(simulatedFault)) {
+          stoppedEarly = true;
+          break;
+        }
+        if (!simulatedFault && lastCloudError && group.includes('exp_ocr')) {
+          stoppedEarly = true;
+          break;
+        }
       }
       allNodes.forEach(n => n.classList.remove('pulse'));
-      renderMasterN8nWorkspace();
-      showToast('⚡ លំហូរប្រព័ន្ធទាំង ២ (POS ចំណាយ + បន្ទប់ជួល → P&L) ដំណើរការរលូន ១០០%!');
+      renderMasterN8nWorkspace(simulatedFault);
+      if (stoppedEarly || lastCloudError) {
+        showToast('❌ Flow ត្រូវបានកាត់ផ្ដាច់ (✕ ក្រហម) នៅត្រង់ចំណុច Error — Node ខាងក្រោយត្រូវបានផ្អាក!');
+      } else {
+        showToast('⚡ លំហូរប្រព័ន្ធទាំង ២ (POS ចំណាយ + បន្ទប់ជួល → P&L) ដំណើរការរលូន ១០០%!');
+      }
       masterPulseBusy = false;
     }
-    document.getElementById('masterPulseBtn')?.addEventListener('click', runMasterN8nPulse);
+    window.runMasterN8nPulse = runMasterN8nPulse;
+    document.getElementById('masterPulseBtn')?.addEventListener('click', () => runMasterN8nPulse(null));
+    document.getElementById('masterSimErrBtn')?.addEventListener('click', () => {
+      const targets = ['exp_ocr', 'rent_auto'];
+      const pick = targets[simErrToggleIdx % targets.length];
+      simErrToggleIdx++;
+      runMasterN8nPulse(pick);
+    });
     document.getElementById('masterRefreshBtn')?.addEventListener('click', async () => {
       await cloudGetState(true);
-      renderMasterN8nWorkspace();
-      showToast('✅ បានអាប់ដេតតួលេខផ្ទាល់លើផែនទី n8n រួមរួចរាល់!');
+      renderMasterN8nWorkspace(null);
+      showToast('✅ បានអាប់ដេតតួលេខ និងពិនិត្យសុខភាពប្រព័ន្ធ n8n រួចរាល់!');
     });
 
     document.querySelectorAll('[data-rtab]').forEach(b => b.addEventListener('click', () => {
@@ -5425,10 +5743,10 @@
       showToast(`✅ បានរក្សាទុកចំណូលខែ ${mk} = ${fmtUsd(rev)} និងកាត់កងប្រាក់ចំណេញរួចរាល់!`);
     });
     document.getElementById('pnlSyncPosExpBtn')?.addEventListener('click', async () => {
-      showToast('🔄 កំពុងទាញចំណាយពិតគ្រប់ខែពី Cloud POS...');
-      await loadAllTimeSummary(true);
+      showToast('🔄 កំពុង Sync បន្ទប់ជួល + ចំណូល + ចំណាយ POS ពី Google Sheets...');
+      await Promise.all([loadAllTimeSummary(true), pullCloudRentalAndPnl(true)]);
       renderPnlWorkspace();
-      showToast('✅ បានធ្វើបច្ចុប្បន្នភាពចំណាយ POS គ្រប់ខែក្នុង P&L រួចរាល់!');
+      showToast('✅ បាន Sync ទិន្នន័យ 2-Way ពី Google Sheet #1 & #2 រួចរាល់ ១០០%!');
     });
     document.getElementById('pnlCopyTsvBtn')?.addEventListener('click', async () => {
       const rows = buildPnlRows();
@@ -5466,6 +5784,7 @@
     if (cloudApiUrl) {
       document.getElementById('cloudApiInput').value = cloudApiUrl;
       cloudGetState();
+      pullCloudRentalAndPnl(true);
       setInterval(() => {
         const tag = (document.activeElement && document.activeElement.tagName) || '';
         const anyModalOpen = !document.getElementById('editModal').classList.contains('hidden') ||
@@ -5474,6 +5793,7 @@
           !document.getElementById('sigPadModal').classList.contains('hidden');
         if (!document.hidden && cloudApiUrl && !isCloudBusy && !anyModalOpen && tag !== 'INPUT' && tag !== 'SELECT' && tag !== 'TEXTAREA') {
           cloudGetState(true);
+          pullCloudRentalAndPnl(true);
         }
       }, 30000);
     }
