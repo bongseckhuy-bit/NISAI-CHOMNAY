@@ -345,7 +345,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v4.9</strong> · ⚡ n8n រួម · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល + Auto-Send គ្រុប «ផ្ទះជួល» · 📊 P&amp;L · ⚙️ កំណត់រួម
+            Cloud POS Suite <strong>v5.0</strong> · ⚡ n8n រួម · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល + Preview ខែថ្មី + Auto-Send «ផ្ទះជួល» · 📊 P&amp;L · ⚙️ កំណត់រួម
           </div>
         </div>
       </div>
@@ -1310,7 +1310,45 @@
       </div>
 
       <!-- Sub-Tab R1: Rental Entry POS -->
-      <div id="rtab-entry" class="rtab-panel grid-2">
+      <div id="rtab-entry" class="rtab-panel" style="display:flex; flex-direction:column; gap:12px;">
+        <!-- LIVE ACTIVE MONTH REVENUE PREVIEW PANEL (Always visible for current / newly opened month!) -->
+        <div id="rentActiveMonthPreviewBar" class="card" style="border-color: rgba(16,185,129,0.55); background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(14,165,233,0.06));">
+          <div class="row between" style="margin-bottom:10px;">
+            <div class="row" style="gap:8px;">
+              <h3 style="font-size:15.5px;">📊 ផ្ទាំង Preview ចំណូលបន្ទប់ជួលប្រចាំខែ៖ <strong id="rmPrevMonthLabel" style="color:var(--primary);">2026-12</strong></h3>
+              <span class="badge" style="font-size:11px; color:var(--success); border-color:rgba(34,197,94,0.4);">រាប់តែបន្ទប់ Close បង់រួច ១០០%</span>
+            </div>
+            <div class="row" style="gap:6px;">
+              <button type="button" class="btn-sm" id="rmPrevMonthBtn">◀ ខែមុន</button>
+              <button type="button" class="btn-sm" id="rmNextMonthBtn">ខែបន្ទាប់ ▶</button>
+            </div>
+          </div>
+          <div class="grid-4" style="margin-bottom:8px;">
+            <div class="subcard" style="padding:9px 11px; border-color:rgba(34,197,94,0.45);">
+              <div class="muted">✅ ទទួលលុយរួច (Closed)</div>
+              <div id="rmPrevPaidUsd" class="num" style="font-size:20px; font-weight:800; color:var(--success);">$0.00</div>
+              <div id="rmPrevPaidDetail" class="muted num" style="font-size:11px;">0 បន្ទប់ · CASH $0 · ABA $0</div>
+            </div>
+            <div class="subcard" style="padding:9px 11px; border-color:rgba(245,158,11,0.45);">
+              <div class="muted">⏳ រង់ចាំ Close (មិនទាន់រាប់)</div>
+              <div id="rmPrevPendingUsd" class="num" style="font-size:20px; font-weight:800; color:#fbbf24;">$0.00</div>
+              <div id="rmPrevPendingCnt" class="muted" style="font-size:11px;">0 វិក្កយបត្ររង់ចាំបង់</div>
+            </div>
+            <div class="subcard" style="padding:9px 11px;">
+              <div class="muted">📋 បន្ទប់មិនទាន់បង់ក្នុងខែនេះ</div>
+              <div id="rmPrevUnbilledCnt" class="num" style="font-size:20px; font-weight:800; color:var(--text);">0 បន្ទប់</div>
+              <div id="rmPrevExpectedRent" class="muted num" style="font-size:11px;">ថ្លៃបន្ទប់រំពឹង៖ $0.00</div>
+            </div>
+            <div class="subcard" style="padding:9px 11px;">
+              <div class="row between"><span class="muted">📈 ភាគរយប្រមូលបាន</span><strong id="rmPrevPctText" class="num" style="color:var(--success);">0%</strong></div>
+              <div class="progress" style="height:10px; margin-top:8px;"><div id="rmPrevProgressBar" style="width:0%; background:linear-gradient(90deg,#10b981,#38bdf8);"></div></div>
+              <div id="rmPrevProgressSub" class="muted" style="font-size:11px; margin-top:6px;">0 / 0 បន្ទប់ Active</div>
+            </div>
+          </div>
+          <div id="rmPrevPaidChips" class="row" style="gap:6px; font-size:11.5px;"></div>
+        </div>
+
+        <div class="grid-2">
         <div class="card">
           <div class="row between" style="margin-bottom:10px;">
             <h3 style="font-size:15px;">🏠 បញ្ចូលការបង់ប្រាក់បន្ទប់ជួលថ្មី</h3>
@@ -1357,22 +1395,22 @@
               <div style="padding:8px; border-radius:9px; border:1px solid var(--border); background:var(--surface);">
                 <div class="row between" style="margin-bottom:5px;">
                   <strong style="font-size:12px; color:#fbbf24;">⚡ ភ្លើង (kWh / គីឡូ)</strong>
-                  <span style="font-size:11.5px;">តម្លៃ/គីឡូ ($)：<input id="utilElecRate" type="number" step="0.01" value="0.25" style="width:68px; padding:2px 6px; font-size:12px;" /></span>
+                  <span style="font-size:11.5px; display:inline-flex; align-items:center; gap:4px;">តម្លៃ/គីឡូ ($)：<input id="utilElecRate" type="text" inputmode="decimal" autocomplete="off" value="0.25" style="width:74px; padding:3px 7px; font-size:12.5px; font-weight:700; text-align:right;" /></span>
                 </div>
                 <div class="grid-2" style="gap:6px;">
-                  <div><label class="muted" style="font-size:11px;">លេខដើមគ្រា (ចាស់)</label><input id="rentElecOld" type="number" step="0.1" placeholder="0" style="width:100%; margin-top:2px; padding:5px 8px;" /></div>
-                  <div><label class="muted" style="font-size:11px;">លេខចុងគ្រា (ថ្មី)</label><input id="rentElecNew" type="number" step="0.1" placeholder="0" style="width:100%; margin-top:2px; padding:5px 8px;" /></div>
+                  <div><label class="muted" style="font-size:11px;">លេខដើមគ្រា (ចាស់)</label><input id="rentElecOld" type="text" inputmode="decimal" autocomplete="off" placeholder="0" style="width:100%; margin-top:2px; padding:5px 8px;" /></div>
+                  <div><label class="muted" style="font-size:11px;">លេខចុងគ្រា (ថ្មី)</label><input id="rentElecNew" type="text" inputmode="decimal" autocomplete="off" placeholder="0" style="width:100%; margin-top:2px; padding:5px 8px;" /></div>
                 </div>
                 <div id="rentElecCalcBadge" class="muted num" style="margin-top:5px; font-size:11.5px; font-weight:600; color:#fbbf24;">ប្រើអស់ 0 kWh × $0.25 = $0.00</div>
               </div>
               <div style="padding:8px; border-radius:9px; border:1px solid var(--border); background:var(--surface);">
                 <div class="row between" style="margin-bottom:5px;">
                   <strong style="font-size:12px; color:#38bdf8;">💧 ទឹក (m³ / គីប)</strong>
-                  <span style="font-size:11.5px;">តម្លៃ/គីប ($)：<input id="utilWaterRate" type="number" step="0.01" value="0.50" style="width:68px; padding:2px 6px; font-size:12px;" /></span>
+                  <span style="font-size:11.5px; display:inline-flex; align-items:center; gap:4px;">តម្លៃ/គីប ($)：<input id="utilWaterRate" type="text" inputmode="decimal" autocomplete="off" value="0.50" style="width:74px; padding:3px 7px; font-size:12.5px; font-weight:700; text-align:right;" /></span>
                 </div>
                 <div class="grid-2" style="gap:6px;">
-                  <div><label class="muted" style="font-size:11px;">លេខដើមគ្រា (ចាស់)</label><input id="rentWaterOld" type="number" step="0.1" placeholder="0" style="width:100%; margin-top:2px; padding:5px 8px;" /></div>
-                  <div><label class="muted" style="font-size:11px;">លេខចុងគ្រា (ថ្មី)</label><input id="rentWaterNew" type="number" step="0.1" placeholder="0" style="width:100%; margin-top:2px; padding:5px 8px;" /></div>
+                  <div><label class="muted" style="font-size:11px;">លេខដើមគ្រា (ចាស់)</label><input id="rentWaterOld" type="text" inputmode="decimal" autocomplete="off" placeholder="0" style="width:100%; margin-top:2px; padding:5px 8px;" /></div>
+                  <div><label class="muted" style="font-size:11px;">លេខចុងគ្រា (ថ្មី)</label><input id="rentWaterNew" type="text" inputmode="decimal" autocomplete="off" placeholder="0" style="width:100%; margin-top:2px; padding:5px 8px;" /></div>
                 </div>
                 <div id="rentWaterCalcBadge" class="muted num" style="margin-top:5px; font-size:11.5px; font-weight:600; color:#38bdf8;">ប្រើអស់ 0 m³ × $0.50 = $0.00</div>
               </div>
@@ -1380,16 +1418,16 @@
           </div>
 
           <div class="grid-4" style="margin-bottom:8px;">
-            <div><label class="muted">ទឹក (CASH)</label><input id="rentWC" type="number" step="0.01" value="0" style="width:100%; margin-top:4px;" /></div>
-            <div><label class="muted">ទឹក (ABA)</label><input id="rentWA" type="number" step="0.01" value="0" style="width:100%; margin-top:4px;" /></div>
-            <div><label class="muted">ភ្លើង (CASH)</label><input id="rentEC" type="number" step="0.01" value="0" style="width:100%; margin-top:4px;" /></div>
-            <div><label class="muted">ភ្លើង (ABA)</label><input id="rentEA" type="number" step="0.01" value="0" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">ទឹក (CASH)</label><input id="rentWC" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">ទឹក (ABA)</label><input id="rentWA" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">ភ្លើង (CASH)</label><input id="rentEC" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">ភ្លើង (ABA)</label><input id="rentEA" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
           </div>
           <div class="grid-4" style="margin-bottom:8px;">
-            <div><label class="muted">បន្ទប់ (CASH)</label><input id="rentRC" type="number" step="0.01" value="0" style="width:100%; margin-top:4px;" /></div>
-            <div><label class="muted">បន្ទប់ (ABA)</label><input id="rentRA" type="number" step="0.01" value="120" style="width:100%; margin-top:4px;" /></div>
-            <div><label class="muted">កក់/ចំណត (CASH)</label><input id="rentDC" type="number" step="0.01" value="0" style="width:100%; margin-top:4px;" /></div>
-            <div><label class="muted">កក់/ចំណត (ABA)</label><input id="rentDA" type="number" step="0.01" value="0" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">បន្ទប់ (CASH)</label><input id="rentRC" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">បន្ទប់ (ABA)</label><input id="rentRA" type="text" inputmode="decimal" value="120" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">កក់/ចំណត (CASH)</label><input id="rentDC" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">កក់/ចំណត (ABA)</label><input id="rentDA" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
           </div>
           <div class="grid-2" style="margin-bottom:10px;">
             <div>
@@ -1441,9 +1479,10 @@
             </div>
             <div id="rentChartWrap" style="overflow-x:auto;"></div>
             <div class="subcard" style="margin-top:12px; font-size:12px;">
-              💡 <strong>ប្រព័ន្ធ ២ ដំណាក់កាលស្តង់ដារ</strong>៖ <strong>១) ចេញវិក្កយបត្រ</strong> (រក្សាទុកក្នុងតារាងរង់ចាំ + ព្រីន 80mm) → <strong>២) Close បង់ប្រាក់</strong> (កត់ចូលចំណូលបន្ទប់ជួល + <strong>Monthly P&amp;L</strong> ស្វ័យប្រវត្តិ!)
+              💡 <strong>ប្រព័ន្ធ ២ ដំណាក់កាលស្តង់ដារ</strong>៖ <strong>១) Save ទុកធម្មតា</strong> (រក្សាទុកក្នុងតារាងរង់ចាំ មិនទាន់រាប់ចូលចំណូល) → <strong>២) Close &amp; ចេញវិក្កយបត្រ 80mm</strong> (កត់ចូលចំណូលខែនេះ + <strong>Monthly P&amp;L</strong> + ផ្ញើចូលគ្រុប «ផ្ទះជួល» ស្វ័យប្រវត្តិ!)
             </div>
           </div>
+        </div>
         </div>
       </div>
 
@@ -5893,8 +5932,23 @@
       document.getElementById('rtab-' + b.dataset.rtab)?.classList.remove('hidden');
     }));
 
-    // ===== UTILITY UNIT RATES, METER CALCULATOR, ZERO-ERROR TENANT PICKER & PAYMENT-TRIGGERED REVENUE =====
+    // ===== UTILITY UNIT RATES (KHMER + ENGLISH KEYBOARD SAFE), METER CALCULATOR, MONTH REVENUE PREVIEW =====
     const UTIL_RATES_KEY = 'nissay_util_rates_v1';
+    let utilRatesInitialized = false;
+
+    function normalizeKhmerDigitsStr(val) {
+      return String(val ?? '')
+        .replace(/[០-៩]/g, ch => String(ch.charCodeAt(0) - 0x17E0))
+        .replace(/,/g, '.')
+        .replace(/[^0-9.]/g, '')
+        .replace(/(\..*)\./g, '$1');
+    }
+    function parseKhmerNum(val) {
+      const cleaned = normalizeKhmerDigitsStr(val);
+      const n = parseFloat(cleaned);
+      return Number.isFinite(n) ? n : 0;
+    }
+
     function getUtilityRates() {
       try {
         const r = JSON.parse(localStorage.getItem(UTIL_RATES_KEY) || '{}');
@@ -5905,24 +5959,31 @@
         };
       } catch { return { elec: 0.25, water: 0.50, channel: 'ABA' }; }
     }
-    function saveUtilityRates(obj) {
+    function saveUtilityRates(obj, forceSyncInputs = true) {
+      const eVal = parseKhmerNum(obj.elec);
+      const wVal = parseKhmerNum(obj.water);
       const clean = {
-        elec: Math.round(Math.max(0.01, Number(obj.elec) || 0.25) * 1000) / 1000,
-        water: Math.round(Math.max(0.01, Number(obj.water) || 0.50) * 1000) / 1000,
+        elec: Math.round(Math.max(0.001, eVal > 0 ? eVal : 0.25) * 1000) / 1000,
+        water: Math.round(Math.max(0.001, wVal > 0 ? wVal : 0.50) * 1000) / 1000,
         channel: obj.channel === 'CASH' ? 'CASH' : 'ABA'
       };
       localStorage.setItem(UTIL_RATES_KEY, JSON.stringify(clean));
-      syncUtilityRatesInputs();
+      if (forceSyncInputs) syncUtilityRatesInputs(true);
       return clean;
     }
-    function syncUtilityRatesInputs() {
+    function syncUtilityRatesInputs(force = false) {
+      if (utilRatesInitialized && !force) {
+        recalcUtilityMeters(false);
+        return;
+      }
       const r = getUtilityRates();
       const er = document.getElementById('utilElecRate');
       const wr = document.getElementById('utilWaterRate');
       const ch = document.getElementById('utilPayChannel');
-      if (er) er.value = String(r.elec);
-      if (wr) wr.value = String(r.water);
-      if (ch) ch.value = r.channel;
+      if (er && (force || document.activeElement !== er)) er.value = String(r.elec);
+      if (wr && (force || document.activeElement !== wr)) wr.value = String(r.water);
+      if (ch && (force || document.activeElement !== ch)) ch.value = r.channel;
+      utilRatesInitialized = true;
       recalcUtilityMeters(false);
     }
     function getLastMeterReadings(room, name) {
@@ -5955,24 +6016,25 @@
         hintEl.style.color = billUtils ? 'var(--muted)' : '#38bdf8';
       }
 
-      const eRate = Math.max(0, parseFloat(document.getElementById('utilElecRate')?.value) || 0);
-      const wRate = Math.max(0, parseFloat(document.getElementById('utilWaterRate')?.value) || 0);
-      const eOld = parseFloat(document.getElementById('rentElecOld')?.value) || 0;
-      const eNew = billUtils ? (parseFloat(document.getElementById('rentElecNew')?.value) || 0) : 0;
-      const wOld = parseFloat(document.getElementById('rentWaterOld')?.value) || 0;
-      const wNew = billUtils ? (parseFloat(document.getElementById('rentWaterNew')?.value) || 0) : 0;
+      const eRate = Math.max(0, parseKhmerNum(document.getElementById('utilElecRate')?.value));
+      const wRate = Math.max(0, parseKhmerNum(document.getElementById('utilWaterRate')?.value));
+      const eOld = parseKhmerNum(document.getElementById('rentElecOld')?.value);
+      const eNew = billUtils ? parseKhmerNum(document.getElementById('rentElecNew')?.value) : 0;
+      const wOld = parseKhmerNum(document.getElementById('rentWaterOld')?.value);
+      const wNew = billUtils ? parseKhmerNum(document.getElementById('rentWaterNew')?.value) : 0;
       const eUnits = (billUtils && eNew > eOld) ? Math.round((eNew - eOld) * 100) / 100 : 0;
       const wUnits = (billUtils && wNew > wOld) ? Math.round((wNew - wOld) * 100) / 100 : 0;
       const eCost = billUtils ? Math.round(eUnits * eRate * 100) / 100 : 0;
       const wCost = billUtils ? Math.round(wUnits * wRate * 100) / 100 : 0;
+      const exR = Number((appState && appState.config && appState.config.exchangeRate) || 4000);
 
       const eb = document.getElementById('rentElecCalcBadge');
       const wb = document.getElementById('rentWaterCalcBadge');
       if (eb) eb.textContent = billUtils
-        ? `ប្រើអស់ ${eUnits} kWh × $${eRate.toFixed(2)} = ${fmtUsd(eCost)}`
+        ? `ប្រើអស់ ${eUnits} kWh × $${eRate.toFixed(2)} (${Math.round(eRate*exR).toLocaleString('en-US')}៛) = ${fmtUsd(eCost)}`
         : `📌 កត់លេខដើមគ្រា ${eOld || 0} kWh ទុក (មិនគិតលុយ $0.00)`;
       if (wb) wb.textContent = billUtils
-        ? `ប្រើអស់ ${wUnits} m³ × $${wRate.toFixed(2)} = ${fmtUsd(wCost)}`
+        ? `ប្រើអស់ ${wUnits} m³ × $${wRate.toFixed(2)} (${Math.round(wRate*exR).toLocaleString('en-US')}៛) = ${fmtUsd(wCost)}`
         : `📌 កត់លេខដើមគ្រា ${wOld || 0} m³ ទុក (មិនគិតលុយ $0.00)`;
 
       if (applyToAmounts) {
@@ -5996,8 +6058,28 @@
       }
       return { billUtils, eOld, eNew, eUnits, eRate, eCost, wOld, wNew, wUnits, wRate, wCost };
     }
-    ['rentBillUtilitiesToggle','rentElecOld','rentElecNew','rentWaterOld','rentWaterNew','utilElecRate','utilWaterRate','utilPayChannel'].forEach(id => {
-      document.getElementById(id)?.addEventListener('input', () => recalcUtilityMeters(true));
+    ['utilElecRate','utilWaterRate','rentElecOld','rentElecNew','rentWaterOld','rentWaterNew'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        const norm = normalizeKhmerDigitsStr(el.value);
+        if (norm !== el.value) el.value = norm;
+        recalcUtilityMeters(true);
+      });
+      el.addEventListener('change', () => {
+        const norm = normalizeKhmerDigitsStr(el.value);
+        if (norm !== el.value) el.value = norm;
+        if (id === 'utilElecRate' || id === 'utilWaterRate') {
+          saveUtilityRates({
+            elec: document.getElementById('utilElecRate')?.value,
+            water: document.getElementById('utilWaterRate')?.value,
+            channel: document.getElementById('utilPayChannel')?.value
+          }, false);
+        }
+        recalcUtilityMeters(true);
+      });
+    });
+    ['rentBillUtilitiesToggle','utilPayChannel'].forEach(id => {
       document.getElementById(id)?.addEventListener('change', () => recalcUtilityMeters(true));
     });
     document.getElementById('saveUtilRatesBtn')?.addEventListener('click', () => {
@@ -6005,8 +6087,81 @@
         elec: document.getElementById('utilElecRate')?.value,
         water: document.getElementById('utilWaterRate')?.value,
         channel: document.getElementById('utilPayChannel')?.value
-      });
+      }, true);
       showToast(`⚡💧 បានរក្សាទុកតម្លៃឯកតា៖ ភ្លើង $${saved.elec}/kWh · ទឹក $${saved.water}/m³!`);
+    });
+
+    function shiftMonthKey(mk, delta) {
+      const m = String(mk || new Date().toISOString().slice(0, 7)).match(/^(\d{4})-(\d{2})$/);
+      if (!m) return new Date().toISOString().slice(0, 7);
+      const dt = new Date(Number(m[1]), Number(m[2]) - 1 + delta, 1);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function renderActiveMonthRevenuePreview(list) {
+      const curMk = document.getElementById('rentMonth')?.value || new Date().toISOString().slice(0, 7);
+      const rate = Number((appState && appState.config && appState.config.exchangeRate) || 4000);
+      const all = list || getRentalRecords();
+      const monthRecs = all.filter(r => r.mk === curMk);
+      const activeTenants = typeof getTenants === 'function' ? getTenants().filter(t => t.status === 'active') : [];
+      const paidRecs = monthRecs.filter(r => isRentalPaid(r));
+      const pendRecs = monthRecs.filter(r => !isRentalPaid(r));
+
+      const sumAmt = arr => arr.reduce((acc, r) => {
+        const cash = Number(r.wC||0)+Number(r.eC||0)+Number(r.rC||0)+Number(r.dC||0);
+        const aba = Number(r.wA||0)+Number(r.eA||0)+Number(r.rA||0)+Number(r.dA||0);
+        acc.cash += cash; acc.aba += aba; acc.tot += cash + aba;
+        return acc;
+      }, { cash: 0, aba: 0, tot: 0 });
+
+      const paidS = sumAmt(paidRecs);
+      const pendS = sumAmt(pendRecs);
+      const paidRoomSet = new Set(paidRecs.map(r => String(r.room || '').trim().toLowerCase()));
+      const unbilledTenants = activeTenants.filter(t => !paidRoomSet.has(String(t.room || '').trim().toLowerCase()));
+      const expectedUnpaid = unbilledTenants.reduce((s, t) => s + (Number(t.baseRent) || 0), 0);
+      const denom = Math.max(activeTenants.length, paidRecs.length, 1);
+      const pct = Math.min(100, Math.round((paidRecs.length / denom) * 100));
+
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setT('rmPrevMonthLabel', `ខែ ${curMk}`);
+      setT('rmPrevPaidUsd', fmtUsd(paidS.tot));
+      setT('rmPrevPaidDetail', `${paidRecs.length} បន្ទប់ · 💵 ${fmtUsd(paidS.cash)} · 🏦 ${fmtUsd(paidS.aba)} · ≈ ${Math.round(paidS.tot * rate).toLocaleString('en-US')} ៛`);
+      setT('rmPrevPendingUsd', fmtUsd(pendS.tot));
+      setT('rmPrevPendingCnt', `${pendRecs.length} វិក្កយបត្ររង់ចាំ Close`);
+      setT('rmPrevUnbilledCnt', `${unbilledTenants.length} បន្ទប់`);
+      setT('rmPrevExpectedRent', `ថ្លៃបន្ទប់រំពឹងនៅសល់៖ ${fmtUsd(expectedUnpaid)}`);
+      setT('rmPrevPctText', `${pct}%`);
+      setT('rmPrevProgressSub', `Close រួច ${paidRecs.length} / ${activeTenants.length} បន្ទប់ Active`);
+      const bar = document.getElementById('rmPrevProgressBar');
+      if (bar) bar.style.width = pct + '%';
+
+      const chipsEl = document.getElementById('rmPrevPaidChips');
+      if (chipsEl) {
+        if (paidRecs.length) {
+          chipsEl.innerHTML = `<span class="muted" style="font-weight:700;">✅ បន្ទប់បាន Close ក្នុងខែ ${esc(curMk)}៖</span>` +
+            paidRecs.map(r => {
+              const t = Number(r.wC||0)+Number(r.eC||0)+Number(r.rC||0)+Number(r.dC||0)+Number(r.wA||0)+Number(r.eA||0)+Number(r.rA||0)+Number(r.dA||0);
+              return `<span class="badge" style="border-color:rgba(34,197,94,0.45); color:var(--success);">✅ បន្ទប់ ${esc(r.room)} · ${esc(r.name)} (<strong>${fmtUsd(t)}</strong>)</span>`;
+            }).join('');
+        } else {
+          chipsEl.innerHTML = `<span class="muted">📅 ខែ ${esc(curMk)} មិនទាន់មានបន្ទប់ Close ទទួលលុយនៅឡើយទេ — ពេលចុច <strong>«✅ ២. Close &amp; ចេញវិក្កយបត្រ 80mm»</strong> ចំណូលខែនេះនឹងលោតឡើងភ្លាមៗ!</span>`;
+        }
+      }
+    }
+
+    document.getElementById('rmPrevMonthBtn')?.addEventListener('click', () => {
+      const inp = document.getElementById('rentMonth');
+      if (!inp) return;
+      inp.value = shiftMonthKey(inp.value, -1);
+      renderActiveTenantQuickPicker();
+      renderActiveMonthRevenuePreview();
+    });
+    document.getElementById('rmNextMonthBtn')?.addEventListener('click', () => {
+      const inp = document.getElementById('rentMonth');
+      if (!inp) return;
+      inp.value = shiftMonthKey(inp.value, 1);
+      renderActiveTenantQuickPicker();
+      renderActiveMonthRevenuePreview();
     });
 
     function selectTenantForRentalForm(tn, silent = false) {
@@ -6071,7 +6226,10 @@
       const tn = getTenants().find(t => t.id === id);
       if (tn) selectTenantForRentalForm(tn);
     });
-    document.getElementById('rentMonth')?.addEventListener('change', renderActiveTenantQuickPicker);
+    document.getElementById('rentMonth')?.addEventListener('change', () => {
+      renderActiveTenantQuickPicker();
+      renderActiveMonthRevenuePreview();
+    });
 
     // Typing Room Number auto-populates Tenant Name, Phone, Base Rent & Previous Meter Readings!
     document.getElementById('rentRoom')?.addEventListener('input', () => {
@@ -6082,7 +6240,7 @@
     });
 
     function updateRentFormPreview() {
-      const n = id => Math.abs(parseFloat(document.getElementById(id)?.value) || 0);
+      const n = id => Math.abs(parseKhmerNum(document.getElementById(id)?.value));
       const cash = n('rentWC') + n('rentEC') + n('rentRC') + n('rentDC');
       const aba = n('rentWA') + n('rentEA') + n('rentRA') + n('rentDA');
       document.getElementById('rentPrevCash').textContent = fmtUsd(cash);
@@ -6090,7 +6248,13 @@
       document.getElementById('rentPrevTot').textContent = fmtUsd(cash + aba);
     }
     ['rentWC','rentWA','rentEC','rentEA','rentRC','rentRA','rentDC','rentDA'].forEach(id => {
-      document.getElementById(id)?.addEventListener('input', updateRentFormPreview);
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        const norm = normalizeKhmerDigitsStr(el.value);
+        if (norm !== el.value) el.value = norm;
+        updateRentFormPreview();
+      });
     });
     document.getElementById('rentName')?.addEventListener('change', () => {
       const nm = document.getElementById('rentName').value.trim();
@@ -6150,8 +6314,9 @@
       if (dl) dl.innerHTML = uniqueNames.map(n => `<option value="${esc(n)}"></option>`).join('');
       if (typeof renderTenantDirectory === 'function') renderTenantDirectory();
       renderActiveTenantQuickPicker();
-      syncUtilityRatesInputs();
+      syncUtilityRatesInputs(false);
       renderOpenBillsQueue(list);
+      renderActiveMonthRevenuePreview(list);
       const fm = document.getElementById('rentFilterMonth');
       const curFm = fm ? fm.value : '';
       if (fm) {
@@ -6268,7 +6433,7 @@
       const mk = document.getElementById('rentMonth').value.trim();
       const name = document.getElementById('rentName').value.trim();
       const room = document.getElementById('rentRoom').value.trim();
-      const num = id => Math.round(Math.abs(parseFloat(document.getElementById(id)?.value) || 0) * 100) / 100;
+      const num = id => Math.round(Math.abs(parseKhmerNum(document.getElementById(id)?.value)) * 100) / 100;
       const m = recalcUtilityMeters(false);
       return {
         id: 'RNT-' + Date.now(), mk, date: document.getElementById('rentDate').value || (mk + '-01'),
