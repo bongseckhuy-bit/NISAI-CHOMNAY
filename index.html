@@ -345,7 +345,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v5.0</strong> · ⚡ n8n រួម · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល + Preview ខែថ្មី + Auto-Send «ផ្ទះជួល» · 📊 P&amp;L · ⚙️ កំណត់រួម
+            Cloud POS Suite <strong>v5.1</strong> · ⚡ n8n រួម · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល (80mm + Logo + QR) · 📊 P&amp;L · ⚙️ កំណត់រួម
           </div>
         </div>
       </div>
@@ -1186,23 +1186,44 @@
         </div>
       </div>
 
-      <!-- BRANDING: CUSTOM LOGO & 3 DIGITAL SIGNATURES -->
+      <!-- BRANDING: CUSTOM LOGO, PAYMENT QR CODE (80MM RECEIPT) & 3 DIGITAL SIGNATURES -->
       <div class="card" id="brandingCard">
-        <h2 style="font-size: 16px; margin-bottom: 8px;">🏛️ ដាក់ Logo ផ្ទះសំណាក់ &amp; ហត្ថលេខាផ្លូវការ (សម្រាប់បិទបញ្ជី &amp; វិក្កយបត្រ)</h2>
-        <div class="muted" style="margin-bottom: 12px;">រូប Logo និងហត្ថលេខាដែលដាក់ទីនេះ នឹងបង្ហាញដោយស្វ័យប្រវត្តិលើ <strong>របាយការណ៍បិទបញ្ជីប្រចាំខែ (A4)</strong> និង <strong>វិក្កយបត្រផ្លូវការ</strong> គ្រប់សន្លឹក!</div>
+        <h2 style="font-size: 16px; margin-bottom: 8px;">🏛️ ដាក់ Logo, QR Code បង់ប្រាក់ (វិក្កយបត្រ 80mm) &amp; ហត្ថលេខាផ្លូវការ</h2>
+        <div class="muted" style="margin-bottom: 12px;">រូប Logo (ខាងលើ) និង <strong>QR Code បង់ប្រាក់ (ខាងក្រោម · ទំហំធំស្កែនងាយ)</strong> ដែលដាក់ទីនេះ នឹងភ្ជាប់ដោយស្វ័យប្រវត្តិលើ <strong>វិក្កយបត្របន្ទប់ជួល 80mm Thermal</strong> និងរបាយការណ៍គ្រប់សន្លឹក!</div>
 
-        <div class="subcard" style="margin-bottom: 12px;">
-          <div class="row between" style="margin-bottom: 8px;">
-            <strong>🖼️ ឡូហ្គោផ្ទះសំណាក់ (Business Logo)</strong>
-            <div class="row">
-              <input id="logoFileInput" type="file" accept="image/*" class="hidden" />
-              <button type="button" class="btn-primary btn-sm" id="uploadLogoBtn">📤 Upload Logo</button>
-              <button type="button" class="btn-sm" id="removeLogoBtn" style="color:var(--danger);">🗑️ លុប</button>
+        <div class="grid-2" style="margin-bottom: 12px;">
+          <div class="subcard">
+            <div class="row between" style="margin-bottom: 8px;">
+              <strong>🖼️ ឡូហ្គោផ្ទះសំណាក់ (ខាងលើវិក្កយបត្រ)</strong>
+              <div class="row" style="gap:5px;">
+                <input id="logoFileInput" type="file" accept="image/*" class="hidden" />
+                <button type="button" class="btn-primary btn-sm" id="uploadLogoBtn">📤 Upload Logo</button>
+                <button type="button" class="btn-sm" id="removeLogoBtn" style="color:var(--danger);">🗑️</button>
+              </div>
+            </div>
+            <div id="logoPreviewWrap" style="text-align:center; padding:6px;">
+              <img id="logoPreviewImg" class="hidden" style="max-height:80px; max-width:210px; object-fit:contain; border-radius:6px; background:#fff; padding:4px;" />
+              <div id="logoEmptyHint" class="muted">មិនទាន់បានដាក់ Logo ទេ (គាំទ្រ PNG / JPG)</div>
             </div>
           </div>
-          <div id="logoPreviewWrap" style="text-align:center; padding:6px;">
-            <img id="logoPreviewImg" class="hidden" style="max-height:70px; max-width:200px; object-fit:contain; border-radius:6px; background:#fff; padding:4px;" />
-            <div id="logoEmptyHint" class="muted">មិនទាន់បានដាក់ Logo ទេ (គាំទ្រ PNG / JPG)</div>
+
+          <div class="subcard" style="border-color: rgba(16,185,129,0.5);">
+            <div class="row between" style="margin-bottom: 8px;">
+              <strong>📲 រូប QR Code បង់ប្រាក់ (ខាងក្រោមវិក្កយបត្រ 80mm)</strong>
+              <div class="row" style="gap:5px;">
+                <input id="qrFileInput" type="file" accept="image/*" class="hidden" />
+                <button type="button" class="btn-success btn-sm" id="uploadQrBtn">📤 ដាក់រូប QR</button>
+                <button type="button" class="btn-sm" id="removeQrBtn" style="color:var(--danger);">🗑️</button>
+              </div>
+            </div>
+            <div id="qrPreviewWrap" style="text-align:center; padding:6px;">
+              <img id="qrPreviewImg" class="hidden" style="max-height:140px; max-width:140px; object-fit:contain; border-radius:8px; background:#fff; padding:4px; border:1px solid var(--border);" />
+              <div id="qrEmptyHint" class="muted">មិនទាន់បានដាក់រូប QR ទេ — Upload រូប ABA / KHQR ដើម្បីជាប់លើវិក្កយបត្រ 80mm អូតូ!</div>
+            </div>
+            <div class="row" style="margin-top:6px; gap:6px;">
+              <input id="qrCaptionInput" type="text" placeholder="ចំណងជើងលើ QR (ឧ. ស្កែន ABA / KHQR ដើម្បីបង់ប្រាក់)" style="flex:1; font-size:12px;" />
+              <button type="button" class="btn-sm btn-primary" id="saveQrCaptionBtn">💾 រក្សាទុក</button>
+            </div>
           </div>
         </div>
 
@@ -1269,6 +1290,7 @@
             <div class="muted">កត់ត្រាថ្លៃទឹក · ភ្លើង · បន្ទប់ · កក់/ចំណត (CASH &amp; ABA) · រាប់លេខរៀង 1, 2, 3... អូតូតាមខែ · ភ្ជាប់ Google Sheet ស្តង់ដារ</div>
           </div>
           <div class="row">
+            <button type="button" class="btn-sm btn-primary" id="rentOpenLogoQrBtn" title="ដាក់រូប Logo ខាងលើ និង QR Code បង់ប្រាក់ខាងក្រោមវិក្កយបត្រ 80mm">📲 ដាក់ Logo &amp; QR វិក្កយបត្រ</button>
             <a href="https://web.telegram.org/a/#-1002773979018" target="_blank" class="badge" style="text-decoration:none; color:var(--success); border-color:rgba(34,197,94,0.45);" title="រាល់ពេល Close បន្ទប់ ផ្ញើវិក្កយបត្រស្វ័យប្រវត្តិចូលគ្រុប «ផ្ទះជួល»">✈️ Auto-Send ផ្ទះជួល (@NissaiRental_bot)</a>
             <a href="https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit#gid=1131052969" target="_blank" class="btn-sm" style="text-decoration:none; color:var(--text);">📊 បើក Google Sheet បន្ទប់ជួល</a>
             <button type="button" class="btn-sm" id="rentCopyTsvBtn">📋 Copy ដាក់ Google Sheet</button>
@@ -2132,13 +2154,15 @@
     let isCloudBusy = false;
     let pendingRestoreData = null;
 
-    // ===== BRANDING (LOGO + 3 DIGITAL SIGNATURES) =====
+    // ===== BRANDING (LOGO + PAYMENT QR CODE + 3 DIGITAL SIGNATURES) =====
     const BRANDING_KEY = 'nissay_branding_v1';
     function getBranding() {
       try {
         const raw = JSON.parse(localStorage.getItem(BRANDING_KEY) || '{}');
         return {
           logo: raw.logo || '',
+          paymentQr: raw.paymentQr || '',
+          paymentQrCaption: raw.paymentQrCaption || '📲 ស្កែន QR ដើម្បីបង់ប្រាក់ (ABA / KHQR)',
           preparedSig: raw.preparedSig || '',
           preparedName: raw.preparedName || 'អ្នករៀបចំបញ្ជី',
           reviewedSig: raw.reviewedSig || '',
@@ -2147,7 +2171,7 @@
           approvedName: raw.approvedName || 'VOEURN SEAKHUY'
         };
       } catch {
-        return { logo: '', preparedSig: '', preparedName: 'អ្នករៀបចំបញ្ជី', reviewedSig: '', reviewedName: 'អ្នកត្រួតពិនិត្យ', approvedSig: '', approvedName: 'VOEURN SEAKHUY' };
+        return { logo: '', paymentQr: '', paymentQrCaption: '📲 ស្កែន QR ដើម្បីបង់ប្រាក់ (ABA / KHQR)', preparedSig: '', preparedName: 'អ្នករៀបចំបញ្ជី', reviewedSig: '', reviewedName: 'អ្នកត្រួតពិនិត្យ', approvedSig: '', approvedName: 'VOEURN SEAKHUY' };
       }
     }
     function setBranding(b) {
@@ -2169,6 +2193,19 @@
         prevLogo.classList.add('hidden');
         emptyLogo.classList.remove('hidden');
       }
+      const prevQr = document.getElementById('qrPreviewImg');
+      const emptyQr = document.getElementById('qrEmptyHint');
+      const capQr = document.getElementById('qrCaptionInput');
+      if (prevQr && emptyQr) {
+        if (b.paymentQr) {
+          prevQr.src = b.paymentQr; prevQr.classList.remove('hidden');
+          emptyQr.classList.add('hidden');
+        } else {
+          prevQr.classList.add('hidden');
+          emptyQr.classList.remove('hidden');
+        }
+      }
+      if (capQr && document.activeElement !== capQr) capQr.value = b.paymentQrCaption || '📲 ស្កែន QR ដើម្បីបង់ប្រាក់ (ABA / KHQR)';
       document.getElementById('sigPreparedName').value = b.preparedName || '';
       document.getElementById('sigReviewedName').value = b.reviewedName || '';
       document.getElementById('sigApprovedName').value = b.approvedName || 'VOEURN SEAKHUY';
@@ -4409,6 +4446,31 @@
       const b = getBranding(); b.logo = ''; setBranding(b);
       showToast('🗑️ បានដក Logo ចេញ!');
     });
+    document.getElementById('uploadQrBtn')?.addEventListener('click', () => document.getElementById('qrFileInput')?.click());
+    document.getElementById('qrFileInput')?.addEventListener('change', async e => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const url = await compressImageToDataUrl(f, 520, 520, true);
+      const b = getBranding(); b.paymentQr = url; setBranding(b);
+      e.target.value = '';
+      showToast('📲 បានដាក់រូប QR Code បង់ប្រាក់ជោគជ័យ! (នឹងជាប់ខាងក្រោមវិក្កយបត្រ 80mm អូតូ!)');
+    });
+    document.getElementById('removeQrBtn')?.addEventListener('click', () => {
+      const b = getBranding(); b.paymentQr = ''; setBranding(b);
+      showToast('🗑️ បានដករូប QR Code ចេញ!');
+    });
+    document.getElementById('saveQrCaptionBtn')?.addEventListener('click', () => {
+      const b = getBranding();
+      b.paymentQrCaption = (document.getElementById('qrCaptionInput')?.value || '').trim() || '📲 ស្កែន QR ដើម្បីបង់ប្រាក់ (ABA / KHQR)';
+      setBranding(b);
+      showToast('💾 បានរក្សាទុកចំណងជើង QR Code រួចរាល់!');
+    });
+    document.getElementById('rentOpenLogoQrBtn')?.addEventListener('click', () => {
+      switchWorkspace('settings');
+      setTimeout(() => {
+        document.getElementById('brandingCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 140);
+    });
     document.getElementById('saveBrandingNamesBtn').addEventListener('click', () => {
       const b = getBranding();
       b.preparedName = document.getElementById('sigPreparedName').value.trim() || 'អ្នករៀបចំបញ្ជី';
@@ -6137,11 +6199,18 @@
 
       const chipsEl = document.getElementById('rmPrevPaidChips');
       if (chipsEl) {
-        if (paidRecs.length) {
-          chipsEl.innerHTML = `<span class="muted" style="font-weight:700;">✅ បន្ទប់បាន Close ក្នុងខែ ${esc(curMk)}៖</span>` +
-            paidRecs.map(r => {
+        const paidWithIdx = all.map((r, origIdx) => ({ r, origIdx })).filter(x => x.r.mk === curMk && isRentalPaid(x.r));
+        if (paidWithIdx.length) {
+          chipsEl.innerHTML = `<span class="muted" style="font-weight:700;">✅ បន្ទប់បាន Close ក្នុងខែ ${esc(curMk)} (អាចកែ / បើកវិញ / លុបធ្វើថ្មីបាន)៖</span>` +
+            paidWithIdx.map(({ r, origIdx }) => {
               const t = Number(r.wC||0)+Number(r.eC||0)+Number(r.rC||0)+Number(r.dC||0)+Number(r.wA||0)+Number(r.eA||0)+Number(r.rA||0)+Number(r.dA||0);
-              return `<span class="badge" style="border-color:rgba(34,197,94,0.45); color:var(--success);">✅ បន្ទប់ ${esc(r.room)} · ${esc(r.name)} (<strong>${fmtUsd(t)}</strong>)</span>`;
+              return `<span class="badge" style="border-color:rgba(34,197,94,0.45); color:var(--success); gap:5px; padding:4px 8px;">
+                <span>✅ បន្ទប់ <strong>${esc(r.room)}</strong> · ${esc(r.name)} (<strong>${fmtUsd(t)}</strong>)</span>
+                <button type="button" class="btn-sm" onclick="printTenantReceipt(${origIdx})" style="padding:1px 5px; font-size:11px;" title="ព្រីន 80mm">🖨️</button>
+                <button type="button" class="btn-sm" onclick="editRentalRow(${origIdx})" style="padding:1px 5px; font-size:11px;" title="កែសម្រួល">✏️</button>
+                <button type="button" class="btn-sm" onclick="reopenRentalRow(${origIdx})" style="padding:1px 5px; font-size:11px; color:#f59e0b;" title="បើកវិញជាមិនទាន់បង់ (Undo Close)">↩️</button>
+                <button type="button" class="btn-sm" onclick="deleteRentalRow(${origIdx})" style="padding:1px 5px; font-size:11px; color:var(--danger);" title="លុបចេញវិញដើម្បីធ្វើឡើងវិញ">🗑️</button>
+              </span>`;
             }).join('');
         } else {
           chipsEl.innerHTML = `<span class="muted">📅 ខែ ${esc(curMk)} មិនទាន់មានបន្ទប់ Close ទទួលលុយនៅឡើយទេ — ពេលចុច <strong>«✅ ២. Close &amp; ចេញវិក្កយបត្រ 80mm»</strong> ចំណូលខែនេះនឹងលោតឡើងភ្លាមៗ!</span>`;
@@ -6385,7 +6454,7 @@
           <td style="color:${stCol}; font-weight:700;">${esc(r.status)}</td>
           <td class="muted">${esc(r.remark)}</td>
           <td class="text-right" style="white-space:nowrap;">
-            ${!paid ? `<button type="button" class="btn-sm btn-success" onclick="markRentalPaid(${r._origIdx}, false)" title="Close វិក្កយបត្រ (ទទួលលុយហើយ) — កត់ចូលចំណូលបន្ទប់ជួល">✅ Close ចូលចំណូល</button>` : ''}
+            ${!paid ? `<button type="button" class="btn-sm btn-success" onclick="markRentalPaid(${r._origIdx}, false)" title="Close វិក្កយបត្រ (ទទួលលុយហើយ) — កត់ចូលចំណូលបន្ទប់ជួល">✅ Close ចូលចំណូល</button>` : `<button type="button" class="btn-sm" onclick="reopenRentalRow(${r._origIdx})" style="color:#f59e0b;" title="បើកវិញជាមិនទាន់បង់ (Undo Close ដើម្បីកែឡើងវិញ)">↩️ បើកវិញ</button>`}
             <button type="button" class="btn-sm" onclick="printTenantReceipt(${r._origIdx})" title="ព្រីនវិក្កយបត្រ 80mm Thermal">🖨️ 80mm</button>
             <button type="button" class="btn-sm" onclick="editRentalRow(${r._origIdx})" title="កែសម្រួល">✏️</button>
             <button type="button" class="btn-sm" onclick="deleteRentalRow(${r._origIdx})" style="color:var(--danger);" title="លុប">🗑️</button>
@@ -6594,6 +6663,17 @@
       document.getElementById('rentCancelEditBtn').classList.add('hidden');
       document.getElementById('rentSaveBtn').textContent = '💾 រក្សាទុកចំណូល';
     });
+    window.reopenRentalRow = function(idx) {
+      const list = getRentalRecords();
+      const r = list[idx];
+      if (!r) return;
+      requireAdminPin(`↩️ បញ្ចូល Admin PIN ដើម្បីបើកវិក្កយបត្របន្ទប់ ${r.room} (${r.name} · ខែ ${r.mk}) ត្រឡប់ជា «មិនទាន់បង់» វិញ (ដកចេញពីចំណូលសិន ដើម្បីកែឡើងវិញ)៖`, () => {
+        r.status = 'មិនទាន់បង់';
+        saveRentalRecords(list);
+        showToast(`↩️ បានបើកវិក្កយបត្របន្ទប់ ${r.room} (${r.name}) ត្រឡប់មកតារាងរង់ចាំ Close វិញ — អាចកែ ឬលុបធ្វើថ្មីបាន!`);
+      });
+    };
+
     window.deleteRentalRow = function(idx) {
       const list = getRentalRecords();
       const r = list[idx];
@@ -6642,7 +6722,10 @@
         .toolbar button.sec { background: #fff; color: #0f172a; }
         .slip { width: 72mm; background: #fff; padding: 4mm 3mm; color: #000; font-size: 11.5px; line-height: 1.45; box-shadow: 0 4px 16px rgba(0,0,0,0.14); }
         .center { text-align: center; }
-        .logo { max-height: 44px; max-width: 58mm; margin-bottom: 4px; }
+        .logo { max-height: 60px; max-width: 60mm; object-fit: contain; display: block; margin: 0 auto 5px; }
+        .qr-wrap { margin-top: 8px; text-align: center; }
+        .qr-cap { font-size: 11px; font-weight: 700; margin-bottom: 4px; }
+        .qr-img { width: 56mm; max-width: 64mm; height: auto; display: block; margin: 0 auto; border: 1.5px solid #000; border-radius: 6px; padding: 3px; background: #fff; image-rendering: crisp-edges; }
         .biz { font-size: 14px; font-weight: 800; }
         .title { font-size: 12.5px; font-weight: 700; margin: 3px 0; }
         .dash { border-top: 1px dashed #000; margin: 6px 0; }
@@ -6697,6 +6780,7 @@
         <div class="sub" style="text-align:right;">(អត្រា 1$ = ${rate.toLocaleString('en-US')} ៛)</div>
         <div class="st-box">${paid ? '✅ បានបង់ប្រាក់រួចរាល់ (PAID)' : '⏳ វិក្កយបត្ររង់ចាំបង់ប្រាក់ (UNPAID)'}</div>
         ${r.remark ? `<div class="sub" style="margin-top:5px;">កំណត់ចំណាំ៖ ${esc(r.remark)}</div>` : ''}
+        ${brand.paymentQr ? `<div class="dash"></div><div class="qr-wrap"><div class="qr-cap">${esc(brand.paymentQrCaption || '📲 ស្កែន QR ដើម្បីបង់ប្រាក់ (ABA / KHQR)')}</div><img class="qr-img" src="${brand.paymentQr}" alt="Payment QR" /></div>` : ''}
         <div class="dash"></div>
         <div class="center sub">សូមអរគុណដែលបានស្នាក់នៅជាមួយ<br><strong>${esc(biz)}</strong></div>
       </div>
