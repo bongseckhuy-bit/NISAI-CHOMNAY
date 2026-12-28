@@ -154,7 +154,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Edition · Google Sheets Database + Google Drive Slips · 24/7 គ្រប់ទីកន្លែង
+            Cloud POS Edition <strong>v2.6</strong> · Auto-KHR (÷4,000) · Graphic Data · Google Sheets &amp; Drive 24/7
           </div>
         </div>
       </div>
@@ -2019,8 +2019,8 @@
         .replace(/，/g, ',').replace(/．/g, '.').replace(/（/g, '(').replace(/）/g, ')')
         .replace(/(\d)\s*,\s*(\d)/g, '$1,$2').replace(/(\d)\s*,\s*(\d)/g, '$1,$2')
         .replace(/(\d)\s*[\.·•]\s*(\d{2})\b/g, '$1.$2');
-      const mExplicitKhr = normFull.match(/(?:original\s*amount|原始金额|amount|total|received)[^0-9\n]{0,18}([\d,]+(?:\.\d{1,2})?)\s*(?:khr|riel|៛|រៀល)/i)
-        || normFull.match(/[-+·•]?\s*([\d,]+(?:\.\d{1,2})?)\s*(?:khr|riel|៛|រៀល)/i);
+      const mExplicitKhr = normFull.match(/(?:original\s*amount|原始金额|amount|total|received)[^0-9\n]{0,18}([\d,]+(?:\.\d{1,2})?)\s*(?:kh[rpban]|riel|៛|រៀល|\(\s*\)h\s*r)/i)
+        || normFull.match(/[-+·•]?\s*([\d,]+(?:\.\d{1,2})?)\s*(?:kh[rpban]|riel|៛|រៀល)/i);
       const mExplicitUsd = normFull.match(/(?:original\s*amount|原始金额)[^0-9\n]{0,16}([\d,]+\.\d{2})\s*USD\b/i)
         || normFull.match(/[-+]?\s*([\d,]+\.\d{2})\s*USD\b/i);
       if (mExplicitKhr) {
@@ -2031,16 +2031,24 @@
           res.amountUsd = Number((khr / rate).toFixed(2));
         }
       } else if (mExplicitUsd) {
-        res.amountUsd = parseFloat(mExplicitUsd[1].replace(/,/g, '')) || 0;
-        res.amountRaw = res.amountUsd;
-        res.currency = 'USD';
+        const uVal = parseFloat(mExplicitUsd[1].replace(/,/g, '')) || 0;
+        if (uVal >= 100000) {
+          res.amountRaw = uVal; res.currency = 'KHR'; res.amountUsd = Number((uVal / rate).toFixed(2));
+        } else {
+          res.amountUsd = uVal; res.amountRaw = uVal; res.currency = 'USD';
+        }
       } else {
-        const hasKhrHint = /khr|aba_cashier|រៀល|៛/i.test(normFull);
-        const mFallbackKhr = hasKhrHint ? normFull.match(/(?:^|\n)\s*[-+·•]?\s*(\d{1,3}(?:,\d{3})+)(?:\.\d{2})?\s*[^\d\n]{0,4}(?:$|\n)/) : null;
+        const hasKhrHint = /kh[rpban]|aba_cashier|រៀល|៛/i.test(normFull);
+        const mFallbackKhr = normFull.match(/(?:original\s*amount|原始金额|amount|total)[^0-9\n]{0,16}(\d{1,3}(?:,\d{3})+)(?:\.\d{2})?/i)
+          || (hasKhrHint ? normFull.match(/(?:^|\n)\s*[-+·•]?\s*(\d{1,3}(?:,\d{3})+)(?:\.\d{2})?\s*[^\d\n]{0,4}(?:$|\n)/) : null);
         const mDollar = normFull.match(/\$\s*([\d,]+(?:\.\d{1,2})?)/);
         if (mFallbackKhr) {
-          const khr = parseFloat(mFallbackKhr[1].replace(/,/g, '')) || 0;
-          if (khr >= 100) { res.amountRaw = khr; res.currency = 'KHR'; res.amountUsd = Number((khr / rate).toFixed(2)); }
+          const val = parseFloat(mFallbackKhr[1].replace(/,/g, '')) || 0;
+          if (hasKhrHint || val >= 50000) {
+            res.amountRaw = val; res.currency = 'KHR'; res.amountUsd = Number((val / rate).toFixed(2));
+          } else if (val > 0) {
+            res.amountUsd = val; res.amountRaw = val; res.currency = 'USD';
+          }
         } else if (mDollar) {
           const val = parseFloat(mDollar[1].replace(/,/g, '')) || 0;
           if (hasKhrHint || val >= 50000) {
@@ -2098,12 +2106,16 @@
         } else if (/original\s*amount|fee|charge|金\s*额|手\s*续\s*费|status|completed/i.test(r.left)) {
           lastField = '';
         } else if (lastField && (lastField === 'fromName' || lastField === 'recipientName' || lastField === 'bankRemark')) {
-          if ((r.minX > r.maxX * 0.25 || /^\d{3}\s+\d{3}\)?$/.test(r.text)) && !/^(completed|success|free|0\.00|original|reference|transaction)/i.test(r.text)) {
+          if ((r.minX > r.maxX * 0.25 || /^\d{3}\s+\d{3}\)?$/.test(r.text)) && !/^(completed|success|free|0\.00|original|reference|transaction)|aba['’]?\s*bank|national\s*bank|canada\s*group|memes/i.test(r.text)) {
             res[lastField] = (res[lastField] ? res[lastField] + ' ' : '') + r.text;
           } else {
             lastField = '';
           }
         }
+      }
+
+      if (!topRecipientName && !res.recipientName && /electricite\s+du\s+cambodge|\bedc\b|ppwsa/i.test(normFull)) {
+        res.recipientName = /edc|electricite/i.test(normFull) ? 'ELECTRICITE DU CAMBODGE (EDC)' : 'PPWSA (Water Supply)';
       }
 
       // Combine topRecipientName (e.g. YIN CHANCHIVA) + To account (e.g. 000 272 985) -> "YIN CHANCHIVA (000 272 985)"
@@ -2338,9 +2350,22 @@
       btn.disabled = false; btn.textContent = '✅ កត់ត្រាចំណាយ & Sync ទៅ Google Sheet';
     });
 
-    // Submit Deposit / Budget (Cumulative Multi-Deposit: NEVER Overwrites Previous Deposits!)
+    // Submit Deposit / Budget (Cumulative Multi-Deposit + Auto-KHR safety guard!)
     document.getElementById('saveBudgetBtn').addEventListener('click', async () => {
-      const amountUsd = parseFloat(document.getElementById('budgetAmount').value);
+      const rate = Number((appState && appState.config && appState.config.exchangeRate) || 4000);
+      let amountUsd = parseFloat(document.getElementById('budgetAmount').value);
+      const khrTyped = parseFloat(document.getElementById('budgetAmountKhr')?.value) || 0;
+      if ((!amountUsd || amountUsd <= 0) && khrTyped > 0) {
+        amountUsd = Number((khrTyped / rate).toFixed(2));
+        document.getElementById('budgetAmount').value = amountUsd;
+      }
+      if (amountUsd >= 50000) {
+        const convUsd = Number((amountUsd / rate).toFixed(2));
+        if (confirm(`⚠️ ចំនួនទឹកប្រាក់ ${amountUsd.toLocaleString('en-US')} មើលទៅដូចជាលុយរៀលខ្មែរ (KHR)!\nតើចង់បំប្លែង ÷ ${rate.toLocaleString('en-US')} ទៅជា $${convUsd.toFixed(2)} USD ទេ?`)) {
+          amountUsd = convUsd;
+          document.getElementById('budgetAmount').value = amountUsd;
+        }
+      }
       if (isNaN(amountUsd) || amountUsd <= 0) { document.getElementById('budgetAmount').focus(); return; }
       const btn = document.getElementById('saveBudgetBtn');
       btn.disabled = true; btn.textContent = '⏳ កំពុងបញ្ចូលប្រាក់ & ផ្ញើ Telegram...';
