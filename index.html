@@ -207,13 +207,13 @@
   </style>
 </head>
 <body>
-  <!-- N8N ANIMATED ENTRY & ADMIN/USER PIN LOCK POP-UP (Default PIN: 1111) -->
+  <!-- N8N ANIMATED ENTRY & ADMIN/USER PIN LOCK POP-UP (PIN hidden from screen for security!) -->
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#38bdf8; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS · V2.8</div>
+        <div style="font-size:11.5px; color:#38bdf8; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS · V2.9</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
-        <div class="muted" style="margin-top:3px;">ជ្រើសរើសអ្នកប្រើប្រាស់ និងបញ្ចូលលេខកូដ ៤ ខ្ទង់ (លេខកូដដំបូង៖ <strong style="color:var(--primary);">1111</strong>)</div>
+        <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
           <button type="button" class="btn-sm" data-lang-pick="km">🇰🇭 ខ្មែរ</button>
           <button type="button" class="btn-sm" data-lang-pick="en">🇬🇧 EN</button>
@@ -222,12 +222,15 @@
         </div>
       </div>
 
-      <div class="n8n-mini-flow">
-        <span class="n8n-mini-pill">✈️ Telegram</span>
-        <span class="sync-wire flowing" style="width:22px;"></span>
-        <span class="n8n-mini-pill">⚡ n8n Cloud</span>
-        <span class="sync-wire flowing" style="width:22px;"></span>
-        <span class="n8n-mini-pill">📊 Sheet + POS</span>
+      <div class="n8n-mini-flow" style="flex-direction:column; gap:6px;">
+        <div style="display:flex; align-items:center; justify-content:center; gap:6px; width:100%;">
+          <span class="n8n-mini-pill">✈️ Telegram</span>
+          <span class="sync-wire flowing" style="width:24px;"></span>
+          <span class="n8n-mini-pill">⚡ n8n Cloud</span>
+          <span class="sync-wire flowing" style="width:24px;"></span>
+          <span class="n8n-mini-pill">📊 Sheet + POS</span>
+        </div>
+        <div style="font-size:10.5px; color:#94a3b8;">🔒 ប្រព័ន្ធសុវត្ថិភាព Admin &amp; User Access Control · 24/7 Live Sync</div>
       </div>
 
       <div style="margin-bottom:10px;">
@@ -236,10 +239,10 @@
       </div>
 
       <div style="margin-bottom:6px;">
-        <label class="muted">🔐 លេខកូដសម្ងាត់ ៤ ខ្ទង់ (Default: 1111)</label>
-        <input id="lockPinInput" type="password" maxlength="4" inputmode="numeric" placeholder="••••" style="width:100%; margin-top:4px; font-size:24px; text-align:center; letter-spacing:12px; font-weight:700; padding:9px;" />
+        <label class="muted">🔐 លេខកូដសម្ងាត់ ៤ ខ្ទង់ (PIN)</label>
+        <input id="lockPinInput" type="password" maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="off" style="width:100%; margin-top:4px; font-size:24px; text-align:center; letter-spacing:12px; font-weight:700; padding:9px;" />
       </div>
-      <div id="lockPinError" class="muted hidden" style="color:var(--danger); text-align:center; margin-bottom:6px; font-weight:600;">❌ លេខកូដ PIN មិនត្រឹមត្រូវទេ! (Default: 1111)</div>
+      <div id="lockPinError" class="muted hidden" style="color:var(--danger); text-align:center; margin-bottom:6px; font-weight:600;">❌ លេខកូដ PIN មិនត្រឹមត្រូវទេ! សូមព្យាយាមម្ដងទៀត</div>
 
       <div class="pin-keypad">
         <button type="button" class="pin-key" data-pk="1">1</button>
@@ -288,7 +291,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Edition <strong>v2.8</strong> · ⚡ n8n Interactive Flow · 👥 Admin/User PIN · Auto-KHR (÷4,000)
+            Cloud POS Edition <strong>v2.9</strong> · ⚡ n8n Interactive Flow · 🔒 Secure PIN · Auto-KHR (÷4,000)
           </div>
         </div>
       </div>
@@ -877,9 +880,9 @@
         </div>
         <div class="subcard" style="border-color: var(--danger); margin-bottom: 12px;">
           <div style="font-weight:600; margin-bottom:6px;">🔐 សុវត្ថិភាព Admin PIN (៤ ខ្ទង់) &amp; Reset All ($0.00)</div>
-          <div class="muted" style="margin-bottom:8px;">លេខសម្ងាត់ Admin ជាប់ប្រព័ន្ធ (Default៖ <strong>1111</strong>) ប្រើសម្រាប់លុបវិក្កយបត្រ បិទបញ្ជី និង <strong>Reset All ទៅ $0.00</strong> ពេលតេស្តរួច។</div>
+          <div class="muted" style="margin-bottom:8px;">លេខសម្ងាត់ Admin ប្រើសម្រាប់លុបវិក្កយបត្រ បិទបញ្ជី និង <strong>Reset All ទៅ $0.00</strong> ពេលតេស្តរួច។</div>
           <div class="row" style="margin-bottom:8px;">
-            <input id="oldPinInput" type="password" maxlength="4" inputmode="numeric" placeholder="PIN ចាស់ (1111)" style="width:130px;" />
+            <input id="oldPinInput" type="password" maxlength="4" inputmode="numeric" placeholder="PIN ចាស់" style="width:130px;" />
             <input id="newPinInput" type="password" maxlength="4" inputmode="numeric" placeholder="PIN ថ្មី (៤ ខ្ទង់)" style="width:140px;" />
             <button type="button" class="btn-sm" id="changePinBtn">🔑 ប្ដូរ PIN</button>
           </div>
@@ -889,10 +892,10 @@
         <!-- ADMIN USER ACCESS CONTROL -->
         <div class="subcard" style="border-color: var(--primary);">
           <div class="row between" style="margin-bottom:6px;">
-            <strong>👥 គ្រប់គ្រង Admin &amp; User Access (លេខកូដដំបូង៖ 1111)</strong>
+            <strong>👥 គ្រប់គ្រង Admin &amp; User Access</strong>
             <button type="button" class="btn-sm" id="lockNowSettingsBtn">🔒 ចាក់សោភ្លាម</button>
           </div>
-          <div class="muted" style="margin-bottom:8px;">បន្ថែម ឬគ្រប់គ្រងគណនីបុគ្គលិកសម្រាប់ចូលកត់ត្រាទិន្នន័យ (គ្រប់ User ថ្មីប្រើ PIN ដំបូង <strong>1111</strong> ឬកំណត់លេខ ៤ ខ្ទង់ផ្ទាល់ខ្លួន)៖</div>
+          <div class="muted" style="margin-bottom:8px;">បន្ថែម ឬគ្រប់គ្រងគណនីបុគ្គលិកសម្រាប់ចូលកត់ត្រាទិន្នន័យ (កំណត់លេខកូដ PIN ៤ ខ្ទង់ផ្ទាល់ខ្លួនសម្រាប់ User ម្នាក់ៗ)៖</div>
           <div class="row" style="margin-bottom:8px;">
             <input id="newUserName" type="text" placeholder="ឈ្មោះ User (ឧ. Sok Malin)" style="flex:1; min-width:130px;" />
             <select id="newUserRole" style="width:130px;">
@@ -900,7 +903,7 @@
               <option value="admin">👑 Admin</option>
               <option value="viewer">👁️ មើលតែប៉ុណ្ណោះ</option>
             </select>
-            <input id="newUserPin" type="text" maxlength="4" inputmode="numeric" value="1111" placeholder="PIN (1111)" style="width:82px; text-align:center;" />
+            <input id="newUserPin" type="password" maxlength="4" inputmode="numeric" placeholder="PIN ៤ ខ្ទង់" style="width:92px; text-align:center;" />
             <button type="button" class="btn-primary btn-sm" id="addUserBtn">+ បន្ថែម</button>
           </div>
           <div id="usersListWrap" style="display:flex; flex-direction:column; gap:6px;"></div>
@@ -1642,6 +1645,7 @@
       renderDeposits(topups || []);
       renderLedger(summary, transactions || []);
       renderStatement(config, summary, transactions || [], topups || []);
+      if (typeof applyUiLanguage === 'function' && getUiLang() !== 'km') applyUiLanguage(getUiLang());
     }
 
     // ===== PRINT PREVIEW CUSTOMIZATION =====
@@ -1958,7 +1962,7 @@
       }));
 
       tbody.querySelectorAll('[data-dep-del]').forEach(btn => btn.addEventListener('click', () => {
-        requireAdminPin('🔒 បញ្ចូល Admin PIN (1111) ដើម្បីលុបវិក្កយបត្រទទួលប្រាក់នេះ៖', async () => {
+        requireAdminPin('🔒 បញ្ចូល Admin PIN ដើម្បីលុបវិក្កយបត្រទទួលប្រាក់នេះ៖', async () => {
           const curDeps = ((appState && appState.topups) || []).filter(x => x.id !== btn.dataset.depDel && x.receiptNo !== btn.dataset.depDel);
           const startBal = Number((appState && appState.summary && appState.summary.startingBalance) || 0);
           await syncDepositsToSheetAndCloud(curDeps, startBal, false);
@@ -2057,7 +2061,7 @@
       }));
 
       tbody.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
-        requireAdminPin('🔒 បញ្ចូល Admin PIN (1111) ដើម្បីលុបវិក្កយបត្រចំណាយនេះចេញពី Google Sheet៖', async () => {
+        requireAdminPin('🔒 បញ្ចូល Admin PIN ដើម្បីលុបវិក្កយបត្រចំណាយនេះចេញពី Google Sheet៖', async () => {
           const d = await cloudPost({ action: 'deleteExpense', id: btn.dataset.del });
           if (d.ok) {
             const curDeps = JSON.parse(JSON.stringify((appState && appState.topups) || []));
@@ -2730,7 +2734,7 @@
 
     // Reset All ($0.00) — Admin PIN Protected (Default 1111)
     function triggerAdminResetAll() {
-      requireAdminPin(`🔄 បញ្ចូល Admin PIN (1111) ដើម្បី Reset All បញ្ជីខែ ${selectedMonth} ទៅ $0.00 (លុបទិន្នន័យតេស្តទាំងអស់ ហើយចាប់ផ្ដើមថ្មី)៖`, async () => {
+      requireAdminPin(`🔄 បញ្ចូល Admin PIN ដើម្បី Reset All បញ្ជីខែ ${selectedMonth} ទៅ $0.00 (លុបទិន្នន័យតេស្តទាំងអស់ ហើយចាប់ផ្ដើមថ្មី)៖`, async () => {
         await cloudPost({ action: 'resetMonth' });
         await syncDepositsToSheetAndCloud([], 0, true);
         showToast('🔄 បាន Reset All ប្រព័ន្ធទៅ $0.00 ជោគជ័យ!');
@@ -2778,13 +2782,13 @@
 
     // Close / Reopen Month (Admin PIN Protected)
     document.getElementById('closeMonthBtn').addEventListener('click', () => {
-      requireAdminPin(`🔒 បញ្ចូល Admin PIN (1111) ដើម្បីបិទបញ្ជីប្រចាំខែ ${selectedMonth}៖`, async () => {
+      requireAdminPin(`🔒 បញ្ចូល Admin PIN ដើម្បីបិទបញ្ជីប្រចាំខែ ${selectedMonth}៖`, async () => {
         const d = await cloudPost({ action: 'closeMonth', closedBy: document.getElementById('closeByInput').value.trim(), closingNote: document.getElementById('closeNoteInput').value.trim() });
         if (d.ok) showToast('🔒 បានបិទបញ្ជីប្រចាំខែរួចរាល់!');
       });
     });
     document.getElementById('reopenMonthBtn').addEventListener('click', () => {
-      requireAdminPin(`🔓 បញ្ចូល Admin PIN (1111) ដើម្បីបើកបញ្ជីខែ ${selectedMonth} ឡើងវិញ៖`, async () => {
+      requireAdminPin(`🔓 បញ្ចូល Admin PIN ដើម្បីបើកបញ្ជីខែ ${selectedMonth} ឡើងវិញ៖`, async () => {
         const d = await cloudPost({ action: 'reopenMonth' });
         if (d.ok) showToast('🔓 បានបើកបញ្ជីឡើងវិញ!');
       });
@@ -2930,7 +2934,7 @@
     document.getElementById('confirmRestoreBtn').addEventListener('click', () => {
       if (!pendingRestoreData) return;
       const bk = pendingRestoreData;
-      requireAdminPin(`♻️ បញ្ចូល Admin PIN (1111) ដើម្បី Restore ទិន្នន័យ Backup ខែ ${bk.monthKey || selectedMonth} ចូល Cloud POS & Google Sheet៖`, async () => {
+      requireAdminPin(`♻️ បញ្ចូល Admin PIN ដើម្បី Restore ទិន្នន័យ Backup ខែ ${bk.monthKey || selectedMonth} ចូល Cloud POS & Google Sheet៖`, async () => {
         if (bk.monthKey) selectedMonth = bk.monthKey;
         if (bk.branding) setBranding({ ...getBranding(), ...bk.branding });
         if (Array.isArray(bk.customCategories)) bk.customCategories.forEach(c => saveLocalCustomCategory(c));
@@ -3311,7 +3315,7 @@
           </div>`).join('');
         wrap.querySelectorAll('[data-user-pin]').forEach(b => b.addEventListener('click', () => {
           requireAdminPin('🔐 បញ្ចូល Admin PIN ដើម្បីប្ដូរលេខកូដ User នេះ៖', () => {
-            const np = (prompt('វាយលេខកូដ PIN ថ្មី ៤ ខ្ទង់ (Default: 1111)៖', '1111') || '').trim();
+            const np = (prompt('វាយលេខកូដ PIN ថ្មី ៤ ខ្ទង់៖', '') || '').trim();
             if (!/^\d{4}$/.test(np)) { showToast('❌ PIN ត្រូវតែជាលេខ ៤ ខ្ទង់!'); return; }
             const list = getPosUsers().map(x => x.id === b.dataset.userPin ? { ...x, pin: np } : x);
             if (b.dataset.userPin === 'admin_1') localStorage.setItem('nissay_admin_pin', np);
@@ -3374,8 +3378,8 @@
         list.push({ id: 'u_' + Date.now(), name, role, pin });
         savePosUsers(list);
         document.getElementById('newUserName').value = '';
-        document.getElementById('newUserPin').value = '1111';
-        showToast(`✅ បានបង្កើត User ថ្មី៖ ${name} (PIN: ${pin})`);
+        document.getElementById('newUserPin').value = '';
+        showToast(`✅ បានបង្កើត User ថ្មី៖ ${name} ជោគជ័យ!`);
       });
     });
 
@@ -3431,96 +3435,209 @@
       if (!n8nDidDrag) openN8nNodeInspector(el.dataset.n8nNode);
     }));
 
-    // ===== 4-LANGUAGE MULTILINGUAL ENGINE (Default: Khmer 'km', English 'en', Mandarin 'zh', Cantonese 'yue') =====
-    const I18N = {
-      km: {
-        kpiPoolTitle: 'ថវិកាសរុបប្រចាំខែ (Pool)',
-        kpiSpentTitle: 'ចំណាយសរុបខែនេះ',
-        kpiRemainTitle: 'សមតុល្យនៅសល់',
-        kpiForecastTitle: 'ព្យាករណ៍ចុងខែ',
-        tabPos: '🧾 កត់ត្រាចំណាយ (Cloud POS)',
-        tabLedger: '📑 បញ្ជីចំណូល-ចំណាយ & វិក្កយបត្រ',
-        tabAnalytics: '📊 ក្រាហ្វិកវិភាគ (Graphic Data)',
-        tabWorkflow: '⚡ ប្រព័ន្ធ n8n Flow',
-        tabStatement: '🖨️ របាយការណ៍បិទបញ្ជីប្រចាំខែ (A4)',
-        tabSettings: '⚙️ ការកំណត់ Cloud, Backup & Logo',
-        openBudgetBtn: '+ ដាក់ថវិកា',
-        posSubmitBtn: '✅ កត់ត្រាចំណាយ & Sync ទៅ Google Sheet',
-        saveBudgetBtn: '💾 បញ្ចូលប្រាក់ & Sync Google Sheet + Telegram',
-        lockUnlockBtn: '🔓 ចូលប្រើប្រាស់ប្រព័ន្ធ Cloud POS',
-        runN8nFlowBtn: '▶ ដំណើរការ Flow (Live Sync)',
-        closeMonthBtn: '🔒 បិទបញ្ជីប្រចាំខែ'
-      },
-      en: {
-        kpiPoolTitle: 'Monthly Total Budget (Pool)',
-        kpiSpentTitle: 'Total Expenses This Month',
-        kpiRemainTitle: 'Remaining Balance',
-        kpiForecastTitle: 'Month-End Forecast',
-        tabPos: '🧾 Record Expense (POS)',
-        tabLedger: '📑 Income & Expense Ledger',
-        tabAnalytics: '📊 Graphic Data Charts',
-        tabWorkflow: '⚡ n8n Live Workflow',
-        tabStatement: '🖨️ Monthly Closing Report (A4)',
-        tabSettings: '⚙️ Settings, Backup & Logo',
-        openBudgetBtn: '+ Add Budget',
-        posSubmitBtn: '✅ Record Expense & Sync Google Sheet',
-        saveBudgetBtn: '💾 Save Deposit & Sync Sheet + Telegram',
-        lockUnlockBtn: '🔓 Unlock Cloud POS System',
-        runN8nFlowBtn: '▶ Run Flow (Live Sync)',
-        closeMonthBtn: '🔒 Close Month'
-      },
-      zh: {
-        kpiPoolTitle: '本月总预算资金 (Pool)',
-        kpiSpentTitle: '本月总支出',
-        kpiRemainTitle: '当前剩余余额',
-        kpiForecastTitle: '月底结余预测',
-        tabPos: '🧾 记录支出 (云端 POS)',
-        tabLedger: '📑 收支明细与凭证',
-        tabAnalytics: '📊 图形数据分析 (图表)',
-        tabWorkflow: '⚡ n8n 实时工作流',
-        tabStatement: '🖨️ 月结财务报表 (A4打印)',
-        tabSettings: '⚙️ 云端设置、备份与Logo',
-        openBudgetBtn: '+ 存入预算',
-        posSubmitBtn: '✅ 保存支出并同步至 Google 表格',
-        saveBudgetBtn: '💾 存入资金并同步表格 + Telegram',
-        lockUnlockBtn: '🔓 登录进入云端 POS 系统',
-        runN8nFlowBtn: '▶ 运行工作流 (实时同步)',
-        closeMonthBtn: '🔒 月底结账'
-      },
-      yue: {
-        kpiPoolTitle: '今個月總預算 (Pool)',
-        kpiSpentTitle: '今個月總支出',
-        kpiRemainTitle: '而家剩餘結餘',
-        kpiForecastTitle: '月尾結餘預測',
-        tabPos: '🧾 記低支出 (雲端 POS)',
-        tabLedger: '📑 收支明細同單據',
-        tabAnalytics: '📊 圖表數據分析',
-        tabWorkflow: '⚡ n8n 即時工作流',
-        tabStatement: '🖨️ 月結財務報表 (A4列印)',
-        tabSettings: '⚙️ 雲端設定、備份同Logo',
-        openBudgetBtn: '+ 存入預算',
-        posSubmitBtn: '✅ 記低支出並同步去 Google 試算表',
-        saveBudgetBtn: '💾 存入資金並同步試算表 + Telegram',
-        lockUnlockBtn: '🔓 登入雲端 POS 系統',
-        runN8nFlowBtn: '▶ 執行工作流 (即時同步)',
-        closeMonthBtn: '🔒 月尾埋數'
-      }
+    // ===== FULL-APP 4-LANGUAGE ENGINE (100% UI Translation: Default Khmer 'km' · English 'en' · Mandarin 'zh' · Cantonese 'yue') =====
+    const I18N_CAT_LABELS = {
+      food_kitchen:     { en: 'Food & Kitchen',             zh: '食品与厨房',       yue: '食品同廚房' },
+      drinks_minibar:   { en: 'Drinks & Mini Bar',          zh: '饮料与迷你吧',     yue: '飲品同迷你吧' },
+      room_cleaning:    { en: 'Room Supplies & Cleaning',   zh: '客房用品与清洁',   yue: '客房用品同清潔' },
+      linen_bedding:    { en: 'Towels, Bedding & Linen',    zh: '毛巾与床上用品',   yue: '毛巾同床品' },
+      laundry:          { en: 'Laundry Service',            zh: '洗衣服务',         yue: '洗衣服務' },
+      delivery:         { en: 'Delivery & Fuel',            zh: '运费与油费',       yue: '運費同油費' },
+      maintenance:      { en: 'Repair & AC/MEP Tech',       zh: '维修与空调水电',   yue: '維修同冷氣水電' },
+      construction:     { en: 'Construction & Renovation',  zh: '建筑与装修',       yue: '建築同裝修' },
+      utilities_it:     { en: 'Electricity, Water & Wi-Fi', zh: '水电与网络 IT',    yue: '水電同網絡 IT' },
+      staff_payroll:    { en: 'Staff Salary & Advances',    zh: '员工工资与预支',   yue: '員工人工同預支' },
+      marketing_print:  { en: 'Marketing, Print & Hiring',  zh: '推广印刷与招聘',   yue: '宣傳印刷同請人' },
+      china_import:     { en: 'China / Foreign Imports',    zh: '中国及海外采购',   yue: '中國同海外入貨' },
+      office_reception: { en: 'Office & Reception',         zh: '办公与前台用品',   yue: '寫字樓同前台' },
+      tax_rent_license: { en: 'Tax, Rent & Licenses',       zh: '税费房租与执照',   yue: '稅費租金同牌照' },
+      security_medical: { en: 'Security, CCTV & Medical',   zh: '安保监控与医药',   yue: '保安監控同醫藥' },
+      furniture_other:  { en: 'Furniture & Miscellaneous',  zh: '家具与其他支出',   yue: '傢俬同其他開支' }
     };
+
+    const I18N_DICT = [
+      // Login Screen & Header
+      ['ផ្ទះសំណាក់ និស្ស័យប៊ូទិក', 'Nissay Boutique Guesthouse', '尼赛精品宾馆 (Nissay Boutique)', '尼賽精品賓館 (Nissay Boutique)'],
+      ['ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ', 'Select your account and enter 4-digit PIN to sign in', '选择账号并输入4位安全密码进入系统', '揀選戶口同輸入4位安全密碼登入系統'],
+      ['🔒 ប្រព័ន្ធសុវត្ថិភាព Admin & User Access Control · 24/7 Live Sync', '🔒 Admin & User Access Control · 24/7 Live Sync', '🔒 管理员与员工权限控制 · 24/7 实时同步', '🔒 管理員同員工權限控制 · 24/7 即時同步'],
+      ['👤 ជ្រើសគណនីចូលប្រើប្រាស់ (Admin / User)', '👤 Select Account (Admin / User)', '👤 选择登录账号 (管理员 / 员工)', '👤 揀選登入戶口 (管理員 / 員工)'],
+      ['🔐 លេខកូដសម្ងាត់ ៤ ខ្ទង់ (PIN)', '🔐 4-Digit Secret PIN', '🔐 4位安全密码 (PIN)', '🔐 4位安全密碼 (PIN)'],
+      ['❌ លេខកូដ PIN មិនត្រឹមត្រូវទេ! សូមព្យាយាមម្ដងទៀត', '❌ Incorrect PIN! Please try again', '❌ 密码错误！请重试', '❌ 密碼唔啱！請再試多次'],
+      ['🔓 ចូលប្រើប្រាស់ប្រព័ន្ធ Cloud POS', '🔓 Sign In to Cloud POS', '🔓 登录云端 POS 系统', '🔓 登入雲端 POS 系統'],
+      ['🟢 បញ្ជីកំពុងបើក', '🟢 Ledger Open', '🟢 账本开放中', '🟢 數簿開放緊'],
+      ['🔒 បានបិទបញ្ជី', '🔒 Month Closed', '🔒 本月已结账', '🔒 今個月已埋數'],
+      ['✅ Cloud Synced (Google Sheet)', '✅ Cloud Synced (Google Sheet)', '✅ 已同步至云端表格', '✅ 已同步到雲端試算表'],
+      ['+ ដាក់ថវិកា', '+ Add Budget', '+ 存入预算', '+ 存入預算'],
+      ['ថវិកាសរុបប្រចាំខែ (Pool)', 'Monthly Total Budget (Pool)', '本月总预算资金 (Pool)', '今個月總預算 (Pool)'],
+      ['ចំណាយសរុបខែនេះ', 'Total Expenses This Month', '本月总支出', '今個月總支出'],
+      ['សមតុល្យនៅសល់', 'Remaining Balance', '当前剩余余额', '而家剩餘結餘'],
+      ['ព្យាករណ៍ចុងខែ', 'Month-End Forecast', '月底结余预测', '月尾結餘預測'],
+      ['សុវត្ថិភាព', 'Healthy', '资金充足', '資金充足'],
+      ['សមតុល្យទាប', 'Low Balance', '余额偏低', '餘額偏低'],
+      ['លើសថវិកា!', 'Over Budget!', '已超预算！', '已經超支！'],
+      // Tabs
+      ['🧾 កត់ត្រាចំណាយ (Cloud POS)', '🧾 Record Expense (POS)', '🧾 记录支出 (云端 POS)', '🧾 記低支出 (雲端 POS)'],
+      ['📑 បញ្ជីចំណូល-ចំណាយ & វិក្កយបត្រ', '📑 Income & Expense Ledger', '📑 收支明细与凭证', '📑 收支明細同單據'],
+      ['📊 ក្រាហ្វិកវិភាគ (Graphic Data)', '📊 Graphic Data Charts', '📊 图形数据分析 (图表)', '📊 圖表數據分析'],
+      ['⚡ ប្រព័ន្ធ n8n Flow', '⚡ n8n Live Workflow', '⚡ n8n 实时工作流', '⚡ n8n 即時工作流'],
+      ['🖨️ របាយការណ៍បិទបញ្ជីប្រចាំខែ (A4)', '🖨️ Monthly Closing Report (A4)', '🖨️ 月结财务报表 (A4打印)', '🖨️ 月結財務報表 (A4列印)'],
+      ['⚙️ ការកំណត់ Cloud, Backup & Logo', '⚙️ Settings, Backup & Logo', '⚙️ 云端设置、备份与Logo', '⚙️ 雲端設定、備份同Logo'],
+      // Deposit Panel
+      ['💵 ដាក់ប្រាក់ចូល / ថវិកាបន្ថែម (Auto-Scan ស្លីប ឬ វាយដៃ — បូកបន្ថែមបានច្រើនដង!)', '💵 Add Deposit / Budget Top-Up (Auto-Scan Slip or Manual — Cumulative!)', '💵 存入资金 / 追加预算 (自动扫描回单或手动录入 — 累计叠加!)', '💵 存入資金 / 加碼預算 (自動掃描入數紙或者手寫 — 累計疊加!)'],
+      ['✕ បិទ', '✕ Close', '✕ 关闭', '✕ 關閉'],
+      ['ប្រភេទដាក់ប្រាក់', 'Deposit Type', '存款类型', '存款類型'],
+      ['➕ បន្ថែមប្រាក់ចូល (បូកថែមរហូត · មិនលុបអាចាស់)', '➕ Add Top-Up (Cumulative · Keep History)', '➕ 追加资金 (累计叠加 · 保留记录)', '➕ 加碼資金 (累計疊加 · 保留舊數)'],
+      ['🎯 កំណត់សមតុល្យដើមខែ (Starting Balance)', '🎯 Set Starting Balance', '🎯 设置月初余额', '🎯 設定月頭餘額'],
+      ['ចំនួនទឹកប្រាក់ (USD) *', 'Amount (USD) *', '金额 (美元 USD) *', '金額 (美金 USD) *'],
+      ['ឬវាយលុយខ្មែរ (៛) → អូតូដូរ USD (÷4,000)', 'Or enter KHR (៛) → Auto USD (÷4,000)', '或输入瑞尔 (៛) → 自动换算美元 (÷4,000)', '或者入瑞爾 (៛) → 自動轉美金 (÷4,000)'],
+      ['ធនាគារ / វិធីដាក់ប្រាក់', 'Bank / Method', '银行 / 方式', '銀行 / 方式'],
+      ['កាលបរិច្ឆេទ & ម៉ោងស្លីប', 'Slip Date & Time', '回单日期与时间', '單據日期同時間'],
+      ['អ្នកផ្ញើ / ទទួលពី (Sender)', 'Sender / Received From', '汇款人 (Sender)', '過數人 (Sender)'],
+      ['អ្នកទទួល / ចូលគណនី (Recipient)', 'Recipient Account', '收款账户 (Recipient)', '收款戶口 (Recipient)'],
+      ['លេខយោង ABA/ACLEDA (Ref / Trx ID)', 'Reference / Trx ID', '银行交易单号 (Ref / Trx ID)', '銀行交易編號 (Ref / Trx ID)'],
+      ['បរិយាយ / Remark ក្នុងស្លីប', 'Description / Bank Remark', '备注说明 (Remark)', '備註說明 (Remark)'],
+      ['បើកទុកដើម្បីបញ្ចូលច្រើនដង', 'Keep open for multiple entries', '保持打开以连续录入多笔', '保持打開方便連續入多筆'],
+      ['💾 បញ្ចូលប្រាក់ & Sync Google Sheet + Telegram', '💾 Save Deposit & Sync Sheet + Telegram', '💾 存入资金并同步表格 + Telegram', '💾 存入資金並同步試算表 + Telegram'],
+      // POS Expense Form
+      ['🧾 កត់ត្រាចំណាយថ្មី (Sync ទៅ Google Sheet ភ្លាមៗ)', '🧾 Record New Expense (Instant Google Sheet Sync)', '🧾 记录新支出 (实时同步至 Google 表格)', '🧾 記低新支出 (即時同步去 Google 試算表)'],
+      ['ចំនួនទឹកប្រាក់ចំណាយ (USD) *', 'Expense Amount (USD) *', '支出金额 (美元 USD) *', '支出金額 (美金 USD) *'],
+      ['ធនាគារ / វិធីទូទាត់', 'Bank / Payment Method', '付款银行 / 方式', '付款銀行 / 方式'],
+      ['ប្រភេទចំណាយ (១៦ ប្រភេទស្តង់ដារផ្ទះសំណាក់ + បន្ថែមថ្មីបាន)', 'Expense Category (16 Standard Categories + Custom)', '支出分类 (16项酒店标准分类 + 可自定义)', '支出分類 (16項酒店標準分類 + 可自訂)'],
+      ['អ្នកផ្ញើ / អ្នកចំណាយ (Sender)', 'Payer / Sender', '付款人 (Sender)', '俾錢人 (Sender)'],
+      ['ផ្ញើទៅឈ្មោះ (Recipient)', 'Recipient / Vendor', '收款人 / 商家', '收款人 / 商戶'],
+      ['Remark ក្នុងស្លីបធនាគារ', 'Bank Slip Remark', '银行回单备注', '銀行單據備註'],
+      ['លេខយោង ABA / ACLEDA Ref', 'ABA / ACLEDA Ref #', '银行参考号 (Ref)', '銀行參考編號 (Ref)'],
+      ['បរិយាយស្តង់ដារ (សម្រាប់របាយការណ៍ចុងខែ)', 'Description (for Monthly Report)', '支出明细说明 (用于月结报表)', '支出明細說明 (月結報表用)'],
+      ['✅ កត់ត្រាចំណាយ & Sync ទៅ Google Sheet', '✅ Record Expense & Sync Google Sheet', '✅ 保存支出并同步至 Google 表格', '✅ 記低支出並同步去 Google 試算表'],
+      ['📊 សង្ខេបចំណាយតាមប្រភេទ', '📊 Expense Breakdown by Category', '📊 分类支出汇总', '📊 分類支出匯總'],
+      // Ledger
+      ['💵 តារាងវិក្កយបត្រទទួលប្រាក់ចូល (Deposits / Top-Ups)', '💵 Deposit Receipts (Top-Ups)', '💵 资金存入记录 (Deposits)', '💵 資金存入紀錄 (Deposits)'],
+      ['📑 បញ្ជីវិក្កយបត្រចំណាយលម្អិត (អាចដូរ Category ផ្ទាល់ក្នុងតារាង!)', '📑 Detailed Expense Ledger (Edit Category Inline!)', '📑 详细支出凭证列表 (支持直接修改分类!)', '📑 詳細支出單據表 (可以直接喺表度改分類!)'],
+      ['លេខវិក្កយបត្រ', 'Voucher #', '凭证编号', '單據編號'],
+      ['កាលបរិច្ឆេទ', 'Date', '日期', '日期'],
+      ['ទទួលពី', 'From', '来源', '來源'],
+      ['ធនាគារ & Ref', 'Bank & Ref', '银行与单号', '銀行同單號'],
+      ['បរិយាយ', 'Description', '明细说明', '明細說明'],
+      ['ទឹកប្រាក់ចូល', 'Amount In', '存入金额', '存入金額'],
+      ['សកម្មភាព', 'Actions', '操作', '操作'],
+      ['អ្នកផ្ញើ → អ្នកទទួល', 'Sender → Recipient', '付款方 → 收款方', '付款方 → 收款方'],
+      ['ធនាគារ & Remark', 'Bank & Remark', '银行与备注', '銀行同備註'],
+      ['ប្រភេទចំណាយ (Category)', 'Category', '支出分类', '支出分類'],
+      ['ចំណាយ', 'Expense', '支出', '支出'],
+      ['សល់', 'Balance', '余额', '餘額'],
+      ['+ Category ថ្មី', '+ New Category', '+ 新增分类', '+ 加新分類'],
+      ['🔍 ស្វែងរកវិក្កយបត្រ / ឈ្មោះ / Remark...', '🔍 Search voucher / name / remark...', '🔍 搜索单号 / 姓名 / 备注...', '🔍 搵單號 / 名 / 備註...'],
+      // Analytics
+      ['🍩 ក្រាហ្វិកចំណាយតាមប្រភេទ (Category Donut)', '🍩 Expenses by Category (Donut Chart)', '🍩 分类支出占比图 (环形图)', '🍩 分類支出佔比圖 (圓環圖)'],
+      ['💰 ក្រាហ្វិកលំហូរសាច់ប្រាក់ប្រចាំខែ (Cashflow)', '💰 Monthly Cashflow Overview', '💰 本月资金流向图', '💰 今個月資金流向圖'],
+      ['📈 ក្រាហ្វិកចំណាយតាមថ្ងៃក្នុងខែ (Daily Expense Trend)', '📈 Daily Expense Trend Chart', '📈 每日支出趋势柱状图', '📈 每日支出趨勢柱狀圖'],
+      ['🏆 ចំណាយធំបំផុតទាំង ៥ ក្នុងខែ (Top 5 Expenses)', '🏆 Top 5 Largest Expenses', '🏆 本月前 5 大支出', '🏆 今個月頭 5 大支出'],
+      // n8n Flow
+      ['⚡ ប្រព័ន្ធស្វ័យប្រវត្តិកម្ម n8n Live Workflow — ផ្ទះសំណាក់ និស្ស័យប៊ូទិក', '⚡ n8n Live Automation Workflow — Nissay Boutique', '⚡ n8n 实时自动化工作流 — 尼赛精品宾馆', '⚡ n8n 即時自動化工作流 — 尼賽精品賓館'],
+      ['↺ រៀប Node ដើម', '↺ Reset Layout', '↺ 重置节点位置', '↺ 重置節點位置'],
+      ['▶ ដំណើរការ Flow (Live Sync)', '▶ Run Flow (Live Sync)', '▶ 运行工作流 (实时同步)', '▶ 執行工作流 (即時同步)'],
+      ['📜 កំណត់ត្រាដំណើរការ Flow ចុងក្រោយ (Live Execution Log)', '📜 Recent Live Execution Log', '📜 最新实时运行日志', '📜 最新即時執行紀錄'],
+      // Statement / Customize Print
+      ['🔒 បិទបញ្ជីប្រចាំខែ', '🔒 Close Month', '🔒 月底结账', '🔒 月尾埋數'],
+      ['🔓 បើកបញ្ជីខែនេះឡើងវិញ', '🔓 Reopen Month', '🔓 重新打开本月账本', '🔓 重新打開今個月數簿'],
+      ['🎛️ កែទម្រង់ Preview / Margin / Header', '🎛️ Customize Print Layout', '🎛️ 自定义打印排版', '🎛️ 自訂列印排版'],
+      ['+ បន្ថែម Category', '+ Add Category', '+ 添加分类', '+ 加分類'],
+      ['🏛️ ដាក់ Logo & ហត្ថលេខា', '🏛️ Logo & Signatures', '🏛️ 设置 Logo 与签名', '🏛️ 設定 Logo 同簽名'],
+      ['🖨️ បោះពុម្ពរបាយការណ៍ (A4)', '🖨️ Print Report (A4)', '🖨️ 打印月结报表 (A4)', '🖨️ 列印月結報表 (A4)'],
+      ['🎛️ កែសម្រួលទម្រង់ Preview & Print A4 (Header · Footer · Margin · តារាងព្រាល · ក្រាហ្វិក)', '🎛️ Customize A4 Preview & Print (Header · Footer · Margin · Grid · Charts)', '🎛️ 自定义 A4 打印预览 (页眉 · 页脚 · 页边距 · 表格线 · 图表)', '🎛️ 自訂 A4 列印預覽 (頁眉 · 頁腳 · 邊距 · 格線 · 圖表)'],
+      ['📊 បង្ហាញក្រាហ្វិក (Charts)', '📊 Show Charts', '📊 显示图表', '📊 顯示圖表'],
+      ['💵 បង្ហាញតារាងប្រាក់ចូល', '💵 Show Deposits Table', '💵 显示存款表', '💵 顯示存款表'],
+      ['✍️ បង្ហាញហត្ថលេខា ៣ កន្លែង', '✍️ Show 3 Signatures', '✍️ 显示三方签名栏', '✍️ 顯示三方簽名欄'],
+      ['↺ ដាក់ទម្រង់ដើម', '↺ Reset Defaults', '↺ 恢复默认设置', '↺ 恢復預設'],
+      // Settings / Backup / Branding / Users
+      ['☁️ ការកំណត់ Google Cloud & Telegram', '☁️ Google Cloud & Telegram Settings', '☁️ Google 云端与 Telegram 设置', '☁️ Google 雲端同 Telegram 設定'],
+      ['ឈ្មោះអាជីវកម្ម', 'Business Name', '商家名称', '商號名稱'],
+      ['អត្រាប្ដូរប្រាក់ (៛ / $)', 'Exchange Rate (KHR / $)', '汇率 (瑞尔 / 美元)', '匯率 (瑞爾 / 美金)'],
+      ['💾 រក្សាទុកការកំណត់ Cloud', '💾 Save Cloud Settings', '💾 保存云端设置', '💾 儲存雲端設定'],
+      ['📨 សាកល្បងផ្ញើ Telegram ពី Cloud', '📨 Test Telegram Notification', '📨 测试发送 Telegram 通知', '📨 測試發送 Telegram 通知'],
+      ['🎨 រចនាប័ទ្ម Boutique Theme & ប្រភេទចំណាយ', '🎨 Boutique Theme & Categories', '🎨 主题风格与分类管理', '🎨 主題風格同分類管理'],
+      ['ហ្វុនអក្សរ (Font)', 'Font Family', '字体设置', '字體設定'],
+      ['ពណ៌ប៊ូតុង (Accent)', 'Accent Color', '主题强调色', '主題主色'],
+      ['➕ បន្ថែមប្រភេទចំណាយផ្ទាល់ខ្លួន', '➕ Add Custom Category', '➕ 添加自定义分类', '➕ 添加自訂分類'],
+      ['+ បន្ថែម', '+ Add', '+ 添加', '+ 新增'],
+      ['🔐 សុវត្ថិភាព Admin PIN (៤ ខ្ទង់) & Reset All ($0.00)', '🔐 Admin PIN Security & Reset All ($0.00)', '🔐 管理员 PIN 安全与重置清零 ($0.00)', '🔐 管理員 PIN 安全同清零重置 ($0.00)'],
+      ['🔑 ប្ដូរ PIN', '🔑 Change PIN', '🔑 修改密码', '🔑 改密碼'],
+      ['🔄 Reset All System ទៅ $0.00 (ទាមទារ Admin PIN)', '🔄 Reset Month to $0.00 (Admin PIN)', '🔄 清零重置本月数据 (需管理员密码)', '🔄 清零重置今個月數據 (需管理員密碼)'],
+      ['👥 គ្រប់គ្រង Admin & User Access', '👥 Admin & User Access Control', '👥 管理员与员工账号权限', '👥 管理員同員工戶口權限'],
+      ['🔒 ចាក់សោភ្លាម', '🔒 Lock Now', '🔒 立即锁定', '🔒 即刻鎖定'],
+      ['💾 បម្រុងទុក & ស្តារទិន្នន័យ (Backup & Restore .JSON)', '💾 Backup & Restore Data (.JSON)', '💾 数据备份与恢复 (.JSON)', '💾 數據備份同還原 (.JSON)'],
+      ['⬇️ ទាញយក Backup (.JSON)', '⬇️ Download Backup (.JSON)', '⬇️ 下载完整备份 (.JSON)', '⬇️ 下載完整備份 (.JSON)'],
+      ['♻️ ស្តារ Auto-Backup ចុងក្រោយ', '♻️ Restore Latest Auto-Backup', '♻️ 恢复最近自动备份', '♻️ 還原最新自動備份'],
+      ['🏛️ ដាក់ Logo ផ្ទះសំណាក់ & ហត្ថលេខាផ្លូវការ (សម្រាប់បិទបញ្ជី & វិក្កយបត្រ)', '🏛️ Business Logo & Official Signatures (for A4 & Vouchers)', '🏛️ 商家 Logo 与电子签名 (用于月结报表与凭证)', '🏛️ 商號 Logo 同電子簽名 (月結報表同單據用)'],
+      ['🖼️ ឡូហ្គោផ្ទះសំណាក់ (Business Logo)', '🖼️ Business Logo', '🖼️ 商家 Logo', '🖼️ 商號 Logo'],
+      ['📤 Upload Logo', '📤 Upload Logo', '📤 上传 Logo', '📤 上載 Logo'],
+      ['🗑️ លុប', '🗑️ Remove', '🗑️ 删除', '🗑️ 刪除'],
+      ['✍️ ស៊ីញេផ្ទាល់', '✍️ Draw Sign', '✍️ 手写签名', '✍️ 手寫簽名'],
+      ['📤 Upload រូប', '📤 Upload Image', '📤 上传图片', '📤 上載圖片'],
+      ['💾 រក្សាទុកឈ្មោះ Logo & ហត្ថលេខា', '💾 Save Logo & Signer Names', '💾 保存签名人姓名', '💾 儲存簽名人姓名'],
+      // Dynamic sub-labels
+      ['ដើមខែ', 'Start', '月初', '月頭'],
+      ['ដាក់ចូល', 'Deposits', '存入', '存入'],
+      ['វិក្កយបត្រ', 'vouchers', '张凭证', '張單據'],
+      ['នៃថវិកា', 'of budget', '预算占比', '預算佔比'],
+      ['ថ្ងៃទី', 'Day', '第', '第'],
+      ['មធ្យម', 'Avg', '日均', '日均'],
+      ['ថ្ងៃ', 'day', '天', '日'],
+      ['ទ្រាំបាន', 'runway', '预计可用', '預計夠用'],
+      ['សន្លឹក', 'items', '笔', '張'],
+      ['រូប', 'slips', '张', '張'],
+      ['នៅសល់ក្រោយកាត់៖', 'After expense:', '扣除后余额：', '扣數後餘額：'],
+      ['ប្រាក់ដាក់ចូល', 'Deposits', '存入资金', '存入資金'],
+      ['ចំណាយសរុប', 'Total Spent', '总支出', '總支出'],
+      ['ស្ថានភាព', 'Status', '状态', '狀態'],
+      ['ប្រភេទ', 'Categories', '分类', '分類'],
+      ['រូបភាព', 'Images', '图片', '圖片']
+    ];
     const POS_LANG_KEY = 'nissay_ui_lang_v1';
+    const ORIG_TEXT_MAP = new WeakMap();
+    const ORIG_PH_MAP = new WeakMap();
     function getUiLang() { return localStorage.getItem(POS_LANG_KEY) || 'km'; }
+    function translateStringByLang(src, lang) {
+      if (lang === 'km' || !src) return src;
+      const idx = lang === 'en' ? 1 : (lang === 'zh' ? 2 : 3);
+      let out = src;
+      for (const row of I18N_DICT) {
+        if (out.includes(row[0])) out = out.split(row[0]).join(row[idx]);
+      }
+      // Also translate built-in category labels if present
+      for (const bc of BUILTIN_CATEGORIES) {
+        const map = I18N_CAT_LABELS[bc.id];
+        if (map && map[lang] && out.includes(bc.label)) {
+          out = out.split(bc.label).join(map[lang]);
+        }
+      }
+      return out;
+    }
     function applyUiLanguage(lang) {
-      const l = I18N[lang] ? lang : 'km';
+      const l = ['km','en','zh','yue'].includes(lang) ? lang : 'km';
       localStorage.setItem(POS_LANG_KEY, l);
-      const dict = I18N[l];
       const sel = document.getElementById('langSelect');
       if (sel) sel.value = l;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const k = el.dataset.i18n;
-        if (dict[k]) el.textContent = dict[k];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const p = node.parentElement;
+          if (!p) return NodeFilter.FILTER_REJECT;
+          const tag = p.tagName;
+          if (tag === 'SCRIPT' || tag === 'STYLE' || p.id === 'langSelect' || p.closest('#langSelect') || p.closest('[data-lang-pick]')) return NodeFilter.FILTER_REJECT;
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
       });
-      ['openBudgetBtn','posSubmitBtn','saveBudgetBtn','lockUnlockBtn','runN8nFlowBtn','closeMonthBtn'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el && dict[id]) el.textContent = dict[id];
+      let n;
+      while ((n = walker.nextNode())) {
+        if (!ORIG_TEXT_MAP.has(n)) ORIG_TEXT_MAP.set(n, n.nodeValue);
+        const orig = ORIG_TEXT_MAP.get(n);
+        const translated = translateStringByLang(orig, l);
+        if (n.nodeValue !== translated) n.nodeValue = translated;
+      }
+      document.querySelectorAll('input[placeholder]').forEach(inp => {
+        if (!ORIG_PH_MAP.has(inp)) ORIG_PH_MAP.set(inp, inp.placeholder);
+        inp.placeholder = translateStringByLang(ORIG_PH_MAP.get(inp), l);
       });
     }
     document.getElementById('langSelect')?.addEventListener('change', e => {
@@ -3532,7 +3649,7 @@
       applyUiLanguage(btn.dataset.langPick);
     }));
 
-    // Boot (Safe auto-refresh + n8n Animated Login Lock Screen with default PIN 1111 + Default Khmer language!)
+    // Boot (Safe auto-refresh + n8n Animated Login Lock Screen + Default Khmer 4-language engine!)
     applyUiLanguage(getUiLang());
     renderBrandingPreviews();
     renderPosUsersUI();
