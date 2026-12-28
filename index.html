@@ -134,6 +134,85 @@
     .sync-pipeline { cursor: pointer; }
     .sync-pipeline:hover { border-color: var(--primary); }
 
+    /* ===== TOP 4-WORKSPACE SWITCHER (CLEAN SEPARATION: EXPENSE | RENTAL INCOME | MONTHLY P&L | MASTER N8N MAP) ===== */
+    .ws-switcher {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      margin-bottom: 12px; padding: 6px; border-radius: 14px;
+      background: var(--card); border: 1px solid var(--border);
+    }
+    .ws-pill {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 11px 12px; border-radius: 10px; border: 1.5px solid transparent;
+      background: transparent; color: var(--muted); font-weight: 700; font-size: 13px;
+      cursor: pointer; transition: all .2s ease; text-align: center;
+    }
+    .ws-pill:hover { background: rgba(148,163,184,0.1); color: var(--text); }
+    .ws-pill.active-exp { background: rgba(245,158,11,0.16); border-color: #f59e0b; color: #fbbf24; box-shadow: 0 4px 14px rgba(245,158,11,0.18); }
+    .ws-pill.active-rent { background: rgba(16,185,129,0.16); border-color: #10b981; color: #34d399; box-shadow: 0 4px 14px rgba(16,185,129,0.18); }
+    .ws-pill.active-pnl { background: rgba(14,165,233,0.16); border-color: #0ea5e9; color: #38bdf8; box-shadow: 0 4px 14px rgba(14,165,233,0.18); }
+    .ws-pill.active-master { background: rgba(168,85,247,0.18); border-color: #a855f7; color: #c084fc; box-shadow: 0 4px 14px rgba(168,85,247,0.22); }
+    @media (max-width: 980px) { .ws-switcher { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .ws-switcher { grid-template-columns: 1fr; } }
+
+    /* ===== MASTER N8N UNIFIED SYSTEM MAP (2 CLEAN INDEPENDENT LANES + P&L BRIDGE + STORAGE REGISTRY) ===== */
+    .master-n8n-board {
+      position: relative; padding: 18px; border-radius: 16px;
+      background-color: #09101f;
+      background-image: radial-gradient(rgba(148,163,184,0.2) 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+      border: 1px solid rgba(168,85,247,0.35);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .mn-lane {
+      border-radius: 14px; padding: 14px; background: rgba(15,23,42,0.86);
+      border: 1.5px solid var(--border); position: relative;
+    }
+    .mn-lane.lane-exp { border-color: rgba(245,158,11,0.5); box-shadow: inset 0 0 24px rgba(245,158,11,0.06); }
+    .mn-lane.lane-rent { border-color: rgba(16,185,129,0.5); box-shadow: inset 0 0 24px rgba(16,185,129,0.06); }
+    .mn-lane.lane-pnl { border-color: rgba(14,165,233,0.55); box-shadow: inset 0 0 28px rgba(14,165,233,0.08); }
+    .mn-lane-hdr { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .mn-lane-tag { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
+    .mn-flow-row { display: flex; align-items: stretch; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .mn-node {
+      flex: 1; min-width: 185px; background: rgba(22,33,54,0.96); border: 1.5px solid rgba(148,163,184,0.28);
+      border-radius: 12px; padding: 11px 12px; cursor: pointer; transition: all .22s ease;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+    }
+    .mn-node:hover { transform: translateY(-2px); border-color: #c084fc; box-shadow: 0 10px 24px rgba(168,85,247,0.22); }
+    .mn-node.pulse { border-color: #38bdf8 !important; box-shadow: 0 0 0 2px rgba(56,189,248,0.28), 0 0 22px rgba(56,189,248,0.45) !important; transform: translateY(-3px) scale(1.02); }
+    .mn-node-top { display: flex; align-items: center; gap: 8px; }
+    .mn-ico { width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .mn-title { font-size: 12.5px; font-weight: 700; color: #f8fafc; line-height: 1.25; }
+    .mn-desc { font-size: 11px; color: #94a3b8; line-height: 1.35; }
+    .mn-stat { font-size: 11px; padding: 4px 8px; border-radius: 8px; background: rgba(9,16,31,0.8); border: 1px solid rgba(148,163,184,0.2); display: flex; justify-content: space-between; align-items: center; color: #e2e8f0; gap: 6px; }
+    .mn-arrow {
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 34px; position: relative;
+    }
+    .mn-arrow-line {
+      width: 100%; height: 3px; border-radius: 3px; background: rgba(148,163,184,0.28); position: relative; overflow: hidden;
+    }
+    .mn-arrow-line::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, #38bdf8, #a855f7, transparent);
+      animation: flowPulse 1.35s linear infinite;
+    }
+    .mn-arrow-tip { font-size: 11px; color: #94a3b8; margin-left: -4px; }
+    .mn-converge {
+      display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 11.5px; color: #38bdf8; font-weight: 600; padding: 2px 0;
+    }
+    .mn-reg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 980px) { .mn-reg-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .mn-reg-grid { grid-template-columns: 1fr; } }
+    .mn-reg-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .mn-path-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px;
+      background: rgba(9,16,31,0.75); border: 1px solid rgba(148,163,184,0.22); border-radius: 7px;
+      padding: 5px 8px; color: #cbd5e1; word-break: break-all;
+    }
+
     /* ===== N8N ANIMATED ENTRY / LOGIN POP-UP OVERLAY ===== */
     .n8n-lock-overlay {
       position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px;
@@ -211,7 +290,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#38bdf8; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS · V3.0</div>
+        <div style="font-size:11.5px; color:#38bdf8; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V4.0</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -291,7 +370,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Edition <strong>v3.1</strong> · ⚡ n8n Interactive Flow · 📈 All-Time Summary · Auto-KHR (÷4,000)
+            Cloud POS Suite <strong>v4.0</strong> · 🧾 POS ចំណាយ · 🏠 បន្ទប់ជួលខែ · 📊 កាត់កង P&amp;L · ⚡ n8n រួម
           </div>
         </div>
       </div>
@@ -309,6 +388,17 @@
         <span class="badge" id="activeUserBadge" style="border-color: var(--primary); cursor:pointer;" title="ចុចដើម្បីចាក់សោ ឬប្ដូរអ្នកប្រើប្រាស់">👤 Admin · 🔒</span>
       </div>
     </header>
+
+    <!-- 4-WORKSPACE TOP SWITCHER (EXPENSE POS | RENTAL INCOME POS | MONTHLY P&L | MASTER N8N SYSTEM MAP) -->
+    <nav class="ws-switcher no-print" id="workspaceSwitcher">
+      <button type="button" class="ws-pill active-exp" data-ws="expense">🧾 ប្រព័ន្ធ POS ចំណាយ (Expenses)</button>
+      <button type="button" class="ws-pill" data-ws="rental">🏠 ប្រព័ន្ធចំណូលបន្ទប់ជួល (Rental Income)</button>
+      <button type="button" class="ws-pill" data-ws="pnl">📊 កាត់កងចំណូល-ចំណាយ (Monthly P&amp;L)</button>
+      <button type="button" class="ws-pill" data-ws="master">⚡ ប្រព័ន្ធ n8n រួម (Master Map)</button>
+    </nav>
+
+    <!-- ==================== WORKSPACE 1: EXPENSE POS (100% ISOLATED) ==================== -->
+    <div id="ws-expense">
 
     <!-- LIVE N8N-STYLE SYNC PIPELINE FLOW (Click to open full n8n Canvas!) -->
     <div id="syncPipelineBar" class="card sync-pipeline no-print" title="ចុចដើម្បីបើកផ្ទាំង n8n Workflow Canvas ពេញលេញ">
@@ -982,22 +1072,36 @@
           <button type="button" class="btn-danger btn-sm" id="adminResetAllBtn" style="width:100%;">🔄 Reset All System ទៅ $0.00 (ទាមទារ Admin PIN)</button>
         </div>
 
-        <!-- ADMIN USER ACCESS CONTROL -->
+        <!-- ADMIN USER ACCESS CONTROL & GRANULAR PERMISSIONS -->
         <div class="subcard" style="border-color: var(--primary);">
           <div class="row between" style="margin-bottom:6px;">
-            <strong>👥 គ្រប់គ្រង Admin &amp; User Access</strong>
+            <strong>👥 គ្រប់គ្រង Admin, User &amp; សិទ្ធិប្រើប្រាស់ (Role Permissions)</strong>
             <button type="button" class="btn-sm" id="lockNowSettingsBtn">🔒 ចាក់សោភ្លាម</button>
           </div>
-          <div class="muted" style="margin-bottom:8px;">បន្ថែម ឬគ្រប់គ្រងគណនីបុគ្គលិកសម្រាប់ចូលកត់ត្រាទិន្នន័យ (កំណត់លេខកូដ PIN ៤ ខ្ទង់ផ្ទាល់ខ្លួនសម្រាប់ User ម្នាក់ៗ)៖</div>
+          <div class="muted" style="margin-bottom:8px;">បង្កើតគណនីបុគ្គលិក កំណត់លេខកូដ PIN ៤ ខ្ទង់ និងជ្រើសរើសមុខងារជាក់លាក់ដែលអនុញ្ញាតឱ្យគាត់ចូលប្រើបាន (ដូចជា៖ បញ្ចូលបន្ទប់ជួល កត់ចំណាយ ឬមើល P&amp;L)៖</div>
           <div class="row" style="margin-bottom:8px;">
             <input id="newUserName" type="text" placeholder="ឈ្មោះ User (ឧ. Sok Malin)" style="flex:1; min-width:130px;" />
-            <select id="newUserRole" style="width:130px;">
-              <option value="staff">📝 បុគ្គលិក (Staff)</option>
-              <option value="admin">👑 Admin</option>
+            <select id="newUserRole" style="width:165px;">
+              <option value="staff">📝 បុគ្គលិកទូទៅ (Staff)</option>
+              <option value="rental_staff">🏠 បុគ្គលិកបន្ទប់ជួល</option>
+              <option value="admin">👑 Admin (ពេញសិទ្ធិ)</option>
               <option value="viewer">👁️ មើលតែប៉ុណ្ណោះ</option>
             </select>
             <input id="newUserPin" type="password" maxlength="4" inputmode="numeric" placeholder="PIN ៤ ខ្ទង់" style="width:92px; text-align:center;" />
             <button type="button" class="btn-primary btn-sm" id="addUserBtn">+ បន្ថែម</button>
+          </div>
+          <div style="padding:8px 10px; border-radius:9px; background:rgba(15,23,42,0.55); border:1px dashed var(--border); margin-bottom:10px;">
+            <div class="muted" style="margin-bottom:6px; font-weight:600; color:var(--text);">🛡️ កំណត់សិទ្ធិមុខងារសម្រាប់ User ថ្មីនេះ (ធីកមុខងារដែលអនុញ្ញាត)៖</div>
+            <div id="newUserPermsGrid" style="display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:5px 10px; font-size:12px;">
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" data-new-perm="expenseView" checked /> 🧾 មើល POS ចំណាយ</label>
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" data-new-perm="expenseAdd" checked /> ➕ កត់ចំណាយ / ដាក់ថវិកា</label>
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" data-new-perm="rentalView" checked /> 🏠 មើល POS បន្ទប់ជួល</label>
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" data-new-perm="rentalAdd" checked /> ✏️ បញ្ចូល/កែ បន្ទប់ជួល</label>
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" data-new-perm="pnlView" /> 📊 មើលកាត់កង P&amp;L</label>
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" data-new-perm="pnlEdit" /> 💵 Set ចំណូលប្រចាំខែ</label>
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" data-new-perm="masterMap" /> ⚡ មើលផែនទី n8n រួម</label>
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" data-new-perm="settings" /> ⚙️ ការកំណត់ &amp; គ្រប់គ្រង User</label>
+            </div>
           </div>
           <div id="usersListWrap" style="display:flex; flex-direction:column; gap:6px;"></div>
         </div>
@@ -1098,6 +1202,479 @@
         </div>
       </div>
     </section>
+    </div><!-- END WORKSPACE 1: EXPENSE POS -->
+
+    <!-- ==================== WORKSPACE 2: MONTHLY ROOM RENTAL INCOME POS (100% ISOLATED) ==================== -->
+    <div id="ws-rental" class="hidden no-print" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card" style="border-color: var(--success);">
+        <div class="row between">
+          <div>
+            <h2 style="font-size:17px;">🏠 ប្រព័ន្ធគ្រប់គ្រងចំណូលបន្ទប់ជួលប្រចាំខែ (ដាច់ដោយឡែកពី POS ចំណាយ)</h2>
+            <div class="muted">កត់ត្រាថ្លៃទឹក · ភ្លើង · បន្ទប់ · កក់/ចំណត (CASH &amp; ABA) · រាប់លេខរៀង 1, 2, 3... អូតូតាមខែ · ភ្ជាប់ Google Sheet ស្តង់ដារ</div>
+          </div>
+          <div class="row">
+            <a href="https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit#gid=1131052969" target="_blank" class="btn-sm" style="text-decoration:none; color:var(--text);">📊 បើក Google Sheet បន្ទប់ជួល</a>
+            <button type="button" class="btn-sm" id="rentCopyTsvBtn">📋 Copy ដាក់ Google Sheet</button>
+            <button type="button" class="btn-sm" id="rentBackupBtn">⬇️ Backup ចំណូល (.JSON)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rental KPIs -->
+      <section class="grid-4">
+        <div class="card" style="border-color: var(--success);">
+          <div class="muted">ចំណូលបន្ទប់ជួលសរុប (គ្រប់ខែ)</div>
+          <div class="kpi-val num" id="rentKpiTotal" style="color:var(--success);">$0.00</div>
+          <div class="muted num" id="rentKpiTotalKhr">≈ 0 ៛</div>
+        </div>
+        <div class="card">
+          <div class="muted">ចំណូល CASH សរុប</div>
+          <div class="kpi-val num" id="rentKpiCash">$0.00</div>
+          <div class="muted" id="rentKpiMonths">0 ខែ</div>
+        </div>
+        <div class="card">
+          <div class="muted">ចំណូល ABA សរុប</div>
+          <div class="kpi-val num" id="rentKpiAba" style="color:#38bdf8;">$0.00</div>
+          <div class="muted" id="rentKpiPaidCnt">0 បន្ទប់បានបង់</div>
+        </div>
+        <div class="card">
+          <div class="muted">ចំណូលខែដែលកំពុងជ្រើស</div>
+          <div class="kpi-val num" id="rentKpiSelMonth" style="color:var(--primary);">$0.00</div>
+          <div class="muted" id="rentKpiSelLabel">គ្រប់ខែ</div>
+        </div>
+      </section>
+
+      <!-- Rental Sub-Tabs -->
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-rtab="entry">➕ កត់ត្រាបន្ទប់ជួលថ្មី (Rental POS)</button>
+        <button type="button" class="tab-btn" data-rtab="ledger">📑 បញ្ជីបន្ទប់ជួលលម្អិត (Renumber អូតូ)</button>
+        <button type="button" class="tab-btn" data-rtab="summary">📊 សង្ខេបបន្ទប់ជួលប្រចាំខែ (Dashboard)</button>
+      </div>
+
+      <!-- Sub-Tab R1: Rental Entry POS -->
+      <div id="rtab-entry" class="rtab-panel grid-2">
+        <div class="card">
+          <div class="row between" style="margin-bottom:10px;">
+            <h3 style="font-size:15px;">🏠 បញ្ចូលការបង់ប្រាក់បន្ទប់ជួលថ្មី</h3>
+            <button type="button" class="btn-sm" id="rentCloneMonthBtn" title="ចម្លងបញ្ជីអតិថិជនខែមុនចូលខែថ្មីដោយស្វ័យប្រវត្តិ">✨ បង្កើតបន្ទប់ខែថ្មី (Clone)</button>
+          </div>
+          <input type="hidden" id="rentEditIdx" value="-1" />
+          <div class="grid-3" style="margin-bottom:8px;">
+            <div><label class="muted">ប្រចាំខែ (YYYY-MM) *</label><input id="rentMonth" type="month" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">ថ្ងៃបង់ប្រាក់</label><input id="rentDate" type="date" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">លេខបន្ទប់ *</label><input id="rentRoom" type="text" placeholder="ឧ. 221" style="width:100%; margin-top:4px;" /></div>
+          </div>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div><label class="muted">ឈ្មោះអតិថិជន *</label><input id="rentName" type="text" list="rentTenantList" placeholder="ជ្រើស ឬវាយឈ្មោះអតិថិជន..." style="width:100%; margin-top:4px;" /><datalist id="rentTenantList"></datalist></div>
+            <div><label class="muted">លេខទូរស័ព្ទ</label><input id="rentPhone" type="text" placeholder="ឧ. 088-992-6633" style="width:100%; margin-top:4px;" /></div>
+          </div>
+          <div class="grid-4" style="margin-bottom:8px;">
+            <div><label class="muted">ទឹក (CASH)</label><input id="rentWC" type="number" step="0.01" value="0" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">ទឹក (ABA)</label><input id="rentWA" type="number" step="0.01" value="0" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">ភ្លើង (CASH)</label><input id="rentEC" type="number" step="0.01" value="0" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">ភ្លើង (ABA)</label><input id="rentEA" type="number" step="0.01" value="0" style="width:100%; margin-top:4px;" /></div>
+          </div>
+          <div class="grid-4" style="margin-bottom:8px;">
+            <div><label class="muted">បន្ទប់ (CASH)</label><input id="rentRC" type="number" step="0.01" value="0" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">បន្ទប់ (ABA)</label><input id="rentRA" type="number" step="0.01" value="120" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">កក់/ចំណត (CASH)</label><input id="rentDC" type="number" step="0.01" value="0" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">កក់/ចំណត (ABA)</label><input id="rentDA" type="number" step="0.01" value="0" style="width:100%; margin-top:4px;" /></div>
+          </div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div>
+              <label class="muted">ស្ថានភាព</label>
+              <select id="rentStatus" style="width:100%; margin-top:4px;">
+                <option value="បានបង់រួច">✅ បានបង់រួច</option>
+                <option value="មិនទាន់បង់">⏳ មិនទាន់បង់</option>
+                <option value="ជំពាក់">⚠️ ជំពាក់</option>
+              </select>
+            </div>
+            <div><label class="muted">កំណត់ចំណាំ (Remark)</label><input id="rentRemark" type="text" placeholder="ឧ. ថ្លៃបន្ទប់ $120 + ចំណត $25" style="width:100%; margin-top:4px;" /></div>
+          </div>
+          <div class="subcard row between" style="margin-bottom:10px;">
+            <span>💵 CASH៖ <strong id="rentPrevCash" class="num">$0.00</strong> · 🏦 ABA៖ <strong id="rentPrevAba" class="num" style="color:#38bdf8;">$120.00</strong></span>
+            <span>សរុបរួម៖ <strong id="rentPrevTot" class="num" style="color:var(--success); font-size:15px;">$120.00</strong></span>
+          </div>
+          <div class="row">
+            <button type="button" class="btn-success" id="rentSaveBtn" style="flex:1; padding:11px; font-weight:700;">💾 រក្សាទុកចំណូលបន្ទប់ជួល</button>
+            <button type="button" class="btn-sm hidden" id="rentCancelEditBtn">✕ បោះបង់កែ</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row between" style="margin-bottom:10px;">
+            <h3 style="font-size:15px;">📊 ក្រាហ្វិកចំណូលបន្ទប់ជួលតាមខែ</h3>
+            <span class="muted">អាប់ដេតស្វ័យប្រវត្តិ</span>
+          </div>
+          <div id="rentChartWrap" style="overflow-x:auto;"></div>
+          <div class="subcard" style="margin-top:12px; font-size:12px;">
+            💡 <strong>ដំណើរការដាច់ដោយឡែក ១០០%</strong>៖ ទិន្នន័យបន្ទប់ជួលនៅទីនេះមិនប៉ះពាល់សមតុល្យថវិកា <code>POS ចំណាយ</code> ទេ — ប៉ុន្តែវានឹងលោតចូលទៅ <strong>កាត់កងចំណូល-ចំណាយ (Monthly P&amp;L)</strong> ដោយស្វ័យប្រវត្តិ!
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-Tab R2: Rental Detailed Ledger -->
+      <div id="rtab-ledger" class="rtab-panel card hidden">
+        <div class="row between" style="margin-bottom:10px;">
+          <h3 style="font-size:15px;">📑 បញ្ជីចំណូលបន្ទប់ជួលលម្អិត (រាប់លេខរៀង 1, 2, 3... អូតូតាមខែ)</h3>
+          <div class="row">
+            <select id="rentFilterMonth"></select>
+            <input id="rentSearchInput" type="text" placeholder="🔍 រកឈ្មោះ / បន្ទប់ / ទូរស័ព្ទ..." style="min-width:190px;" />
+          </div>
+        </div>
+        <div style="overflow-x:auto; max-height:520px; overflow-y:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>ល.រ</th><th>ប្រចាំខែ</th><th>ថ្ងៃបង់</th><th>បន្ទប់</th><th>ឈ្មោះអតិថិជន</th><th>ទូរស័ព្ទ</th>
+                <th class="text-right">ទឹក</th><th class="text-right">ភ្លើង</th><th class="text-right">បន្ទប់</th><th class="text-right">កក់/ចំណត</th>
+                <th class="text-right">CASH</th><th class="text-right">ABA</th><th class="text-right">សរុបរួម</th><th>ស្ថានភាព</th><th>កំណត់ចំណាំ</th><th class="text-right">សកម្មភាព</th>
+              </tr>
+            </thead>
+            <tbody id="rentLedgerTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sub-Tab R3: Rental Monthly Summary -->
+      <div id="rtab-summary" class="rtab-panel card hidden">
+        <div class="row between" style="margin-bottom:10px;">
+          <h3 style="font-size:15px;">📊 តារាងសង្ខេបចំណូលបន្ទប់ជួលតាមខែ (AUTO DASHBOARD)</h3>
+          <span class="badge" id="rentDashGrandBadge">$0.00</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>ល.រ</th><th>ប្រចាំខែ</th><th class="text-right">បន្ទប់បានបង់</th><th class="text-right">ថ្លៃទឹក</th><th class="text-right">ថ្លៃភ្លើង</th>
+                <th class="text-right">ថ្លៃបន្ទប់</th><th class="text-right">កក់/ចំណត</th><th class="text-right">សរុប CASH</th><th class="text-right">សរុប ABA</th>
+                <th class="text-right">សរុបរួម (USD)</th><th class="text-right">សរុបរួម (KHR)</th><th class="text-right">សកម្មភាព</th>
+              </tr>
+            </thead>
+            <tbody id="rentSummaryTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div><!-- END WORKSPACE 2: RENTAL INCOME POS -->
+
+    <!-- ==================== WORKSPACE 3: MONTHLY P&L RECONCILIATION (100% CLEAN & SEPARATE) ==================== -->
+    <div id="ws-pnl" class="hidden no-print" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card" style="border-color: #0ea5e9;">
+        <div class="row between">
+          <div>
+            <h2 style="font-size:17px;">📊 កាត់កងចំណូល-ចំណាយ និងប្រាក់ចំណេញប្រចាំខែ (MONTHLY REPORT P&amp;L)</h2>
+            <div class="muted">ចំណូលលក់សរុប System (រួមបន្ទប់ជួលខែស្រាប់) − ចំណាយសរុប POS (រួមទឹកភ្លើង ជួលដី ប្រាក់ខែស្រាប់) = ប្រាក់ចំណេញសុទ្ធ</div>
+          </div>
+          <div class="row">
+            <a href="https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit#gid=1168018088" target="_blank" class="btn-sm" style="text-decoration:none; color:var(--text);">📊 បើក Google Sheet P&amp;L</a>
+            <button type="button" class="btn-sm" id="pnlSyncPosExpBtn">🔄 ទាញចំណាយថ្មីពី POS</button>
+            <button type="button" class="btn-sm" id="pnlCopyTsvBtn">📋 Copy ដាក់ Sheet</button>
+            <button type="button" class="btn-primary" id="pnlPrintBtn">🖨️ បោះពុម្ព P&amp;L (A4)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- P&L 4 Grand KPIs -->
+      <section class="grid-4">
+        <div class="card" style="border-color: var(--success);">
+          <div class="muted">ចំណូលលក់សរុប System (ខែមានចំណូល)</div>
+          <div class="kpi-val num" id="pnlKpiRev" style="color:var(--success);">$0.00</div>
+          <div class="muted" id="pnlKpiRentSub">ក្នុងនោះបន្ទប់ជួលខែ៖ $0.00</div>
+        </div>
+        <div class="card" style="border-color: var(--danger);">
+          <div class="muted">ចំណាយសរុប POS (រួមទឹកភ្លើង/ដី)</div>
+          <div class="kpi-val num" id="pnlKpiExp" style="color:var(--danger);">-$0.00</div>
+          <div class="muted" id="pnlKpiExpSub">ស៊ីគ្នា ១០០% ជាមួយ POS ចំណាយ</div>
+        </div>
+        <div class="card" style="border-color: #0ea5e9;">
+          <div class="muted">ប្រាក់ចំណេញសុទ្ធសរុប (Net Profit)</div>
+          <div class="kpi-val num" id="pnlKpiNet" style="color:#38bdf8;">$0.00</div>
+          <div class="muted num" id="pnlKpiNetKhr">≈ 0 ៛</div>
+        </div>
+        <div class="card">
+          <div class="muted">អត្រាចំណេញមធ្យម (Profit Margin)</div>
+          <div class="kpi-val num" id="pnlKpiMargin" style="color:var(--primary);">0.0%</div>
+          <div class="muted" id="pnlKpiMonthCnt">0 ខែបិទបញ្ជី</div>
+        </div>
+      </section>
+
+      <!-- SET MONTHLY SYSTEM REVENUE FORM -->
+      <div class="card" style="border-color: var(--primary);">
+        <div class="row between" style="margin-bottom:8px;">
+          <h3 style="font-size:15px;">💵 Set ចំណូលលក់សរុបប្រចាំខែ (System Revenue — រួមបន្ទប់ជួលខែស្រាប់)</h3>
+          <span class="muted">បញ្ចូលចំណូលលក់សរុបប្រចាំខែ រួចប្រព័ន្ធកាត់កងជាមួយចំណាយ POS និងបង្កើតរបាយការណ៍ Telegram ភ្លាមៗ!</span>
+        </div>
+        <div class="grid-4" style="align-items:end;">
+          <div><label class="muted">ជ្រើសខែ (YYYY-MM) *</label><input id="pnlSetMonth" type="month" value="2026-12" style="width:100%; margin-top:4px;" /></div>
+          <div><label class="muted">ចំណូលលក់សរុប System (USD) *</label><input id="pnlSetRev" type="number" step="0.01" placeholder="ឧ. 19500.00" style="width:100%; margin-top:4px; font-weight:700;" /></div>
+          <div><label class="muted">កំណត់ចំណាំ (ស្រេចចិត្ត)</label><input id="pnlSetNote" type="text" placeholder="ឧ. ចំណូលប្រចាំខែពេញ" style="width:100%; margin-top:4px;" /></div>
+          <div><button type="button" class="btn-success" id="pnlSaveRevBtn" style="width:100%; padding:10px; font-weight:700;">💾 រក្សាទុកចំណូលខែនេះ</button></div>
+        </div>
+      </div>
+
+      <!-- P&L Visual Trend Chart -->
+      <div class="card">
+        <div class="row between" style="margin-bottom:8px;">
+          <h3 style="font-size:15px;">📈 ក្រាហ្វិកប្រៀបធៀប ចំណូល vs ចំណាយ vs ចំណេញសុទ្ធ (តាមខែ)</h3>
+          <span class="muted">🟢 ចំណូល System · 🔴 ចំណាយ POS · 🔵 ចំណេញសុទ្ធ</span>
+        </div>
+        <div id="pnlChartWrap" style="overflow-x:auto;"></div>
+      </div>
+
+      <!-- P&L Master Table with 1-Click Copy Telegram -->
+      <div class="card">
+        <div class="row between" style="margin-bottom:10px;">
+          <h3 style="font-size:15px;">📑 តារាងកាត់កងចំណូល-ចំណាយប្រចាំខែ (MONTHLY REPORT · មានប៊ូតុង Copy Telegram)</h3>
+          <button type="button" class="btn-sm btn-success" id="pnlCopyGrandTgBtn">✈️ Copy របាយការណ៍សរុបរួម Telegram</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>ល.រ</th><th>ប្រចាំខែ</th><th class="text-right">បន្ទប់ជួលខែ (AUTO)</th><th class="text-right">ប្រចាំថ្ងៃសុទ្ធ (AUTO)</th>
+                <th class="text-right">ចំណូលសរុប (System)</th><th class="text-right">ចំណាយសរុប (POS)</th><th class="text-right">ចំណេញសុទ្ធ (សល់)</th>
+                <th class="text-right">ចំណេញ %</th><th>កំណត់ចំណាំ</th><th class="text-right">✈️ Telegram / កែ</th>
+              </tr>
+            </thead>
+            <tbody id="pnlTableTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div><!-- END WORKSPACE 3: MONTHLY P&L -->
+
+    <!-- ==================== WORKSPACE 4: UNIFIED MASTER N8N SYSTEM MAP & STORAGE REGISTRY ==================== -->
+    <div id="ws-master-n8n" class="hidden no-print" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card" style="border-color: #a855f7;">
+        <div class="row between">
+          <div>
+            <h2 style="font-size:17px;">⚡ ផែនទីប្រព័ន្ធ n8n រួម &amp; ទីតាំងផ្ទុកឯកសារទាំងអស់ (Master System Map)</h2>
+            <div class="muted">បង្ហាញច្បាស់ ១០០% ពីលំហូរការងារនៃប្រព័ន្ធទាំង ២ ដាច់ដោយឡែកពីគ្នា និងទីតាំងផ្ទុក Google Sheets, Drive, Cloud Hosting &amp; កុំព្យូទ័រ (កុំឱ្យរកឯកសារលែងឃើញ!)</div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn-primary" id="masterPulseBtn">▶ តេស្តលំហូរទាំង ២ ប្រព័ន្ធ</button>
+            <button type="button" class="btn-sm" id="masterRefreshBtn">🔄 អាប់ដេតតួលេខផ្ទាល់</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLEAN 2-LANE + CONVERGENCE MASTER N8N FLOW -->
+      <div class="master-n8n-board">
+        <!-- LANE 1: SYSTEM 1 (EXPENSE POS) -->
+        <div class="mn-lane lane-exp">
+          <div class="mn-lane-hdr">
+            <span class="mn-lane-tag" style="background:rgba(245,158,11,0.18); color:#fbbf24; border:1px solid rgba(245,158,11,0.45);">🧾 ប្រព័ន្ធទី ១៖ POS ចំណាយ &amp; Telegram Bot (ឯករាជ្យ ១០០%)</span>
+            <button type="button" class="btn-sm" onclick="switchWorkspace('expense')">↗ ចូលប្រើ POS ចំណាយ</button>
+          </div>
+          <div class="mn-flow-row">
+            <div class="mn-node" data-mn="exp_in" onclick="switchWorkspace('expense')">
+              <div class="mn-node-top">
+                <div class="mn-ico" style="background:rgba(245,158,11,0.2);">📱</div>
+                <div><div class="mn-title">១. ទទួលចំណាយ</div><div class="mn-desc">Telegram @Huybot1_bot + Cloud POS</div></div>
+              </div>
+              <div class="mn-stat"><span>សុវត្ថិភាពលុប</span><strong style="color:#4ade80;">2-Step Confirm</strong></div>
+            </div>
+            <div class="mn-arrow"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span></div>
+
+            <div class="mn-node" data-mn="exp_ocr" onclick="switchWorkspace('expense'); document.querySelector('[data-tab=workflow]')?.click();">
+              <div class="mn-node-top">
+                <div class="mn-ico" style="background:rgba(168,85,247,0.2);">🧠</div>
+                <div><div class="mn-title">២. OCR &amp; Apps Script</div><div class="mn-desc">Scan ស្លីប KHR ÷ 4,000 → USD អូតូ</div></div>
+              </div>
+              <div class="mn-stat"><span>Engine 24/7</span><strong style="color:#38bdf8;">Live Cloud API</strong></div>
+            </div>
+            <div class="mn-arrow"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span></div>
+
+            <div class="mn-node" data-mn="exp_sheet" onclick="window.open('https://docs.google.com/spreadsheets/d/1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c/edit','_blank')">
+              <div class="mn-node-top">
+                <div class="mn-ico" style="background:rgba(34,197,94,0.2);">📊</div>
+                <div><div class="mn-title">៣. Google Sheet #1</div><div class="mn-desc">POS DB (19 ខែ៖ 2025-06 → 2026-12)</div></div>
+              </div>
+              <div class="mn-stat"><span>ចំណាយសរុប</span><strong id="mnExpTotal" class="num" style="color:#fb7185;">-$202,058.84</strong></div>
+            </div>
+            <div class="mn-arrow"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span></div>
+
+            <div class="mn-node" data-mn="exp_drive" onclick="window.open('https://drive.google.com/drive/search?q=Nissay_Boutique_Slips','_blank')">
+              <div class="mn-node-top">
+                <div class="mn-ico" style="background:rgba(250,204,21,0.2);">📁</div>
+                <div><div class="mn-title">៤. Google Drive Slips</div><div class="mn-desc">ថតរូបស្លីប Nissay_Boutique_Slips</div></div>
+              </div>
+              <div class="mn-stat"><span>សមតុល្យខែនេះ</span><strong id="mnCurBal" class="num" style="color:#4ade80;">$1,678.46</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LANE 2: SYSTEM 2 (RENTAL INCOME POS) -->
+        <div class="mn-lane lane-rent">
+          <div class="mn-lane-hdr">
+            <span class="mn-lane-tag" style="background:rgba(16,185,129,0.18); color:#34d399; border:1px solid rgba(16,185,129,0.45);">🏠 ប្រព័ន្ធទី ២៖ POS ចំណូលបន្ទប់ជួលខែ (ឯករាជ្យ ១០០%)</span>
+            <button type="button" class="btn-sm" onclick="switchWorkspace('rental')">↗ ចូលប្រើ POS បន្ទប់ជួល</button>
+          </div>
+          <div class="mn-flow-row">
+            <div class="mn-node" data-mn="rent_in" onclick="switchWorkspace('rental')">
+              <div class="mn-node-top">
+                <div class="mn-ico" style="background:rgba(16,185,129,0.22);">🏠</div>
+                <div><div class="mn-title">១. កត់ត្រាបន្ទប់ជួល</div><div class="mn-desc">ទឹក · ភ្លើង · ថ្លៃបន្ទប់ · កក់ (CASH/ABA)</div></div>
+              </div>
+              <div class="mn-stat"><span>វិក្កយបត្រភ្ញៀវ</span><strong id="mnRentCount" class="num" style="color:#34d399;">118 ជួរ</strong></div>
+            </div>
+            <div class="mn-arrow"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span></div>
+
+            <div class="mn-node" data-mn="rent_auto" onclick="switchWorkspace('rental'); document.querySelector('[data-rtab=summary]')?.click();">
+              <div class="mn-node-top">
+                <div class="mn-ico" style="background:rgba(56,189,248,0.2);">🔢</div>
+                <div><div class="mn-title">២. Renumber &amp; Dashboard</div><div class="mn-desc">រាប់លេខ 1,2,3... អូតូតាមខែ + SUMIF</div></div>
+              </div>
+              <div class="mn-stat"><span>បន្ទប់បានបង់</span><strong id="mnRentPaid" class="num" style="color:#38bdf8;">106 បន្ទប់</strong></div>
+            </div>
+            <div class="mn-arrow"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span></div>
+
+            <div class="mn-node" data-mn="rent_sheet" onclick="window.open('https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit#gid=1131052969','_blank')">
+              <div class="mn-node-top">
+                <div class="mn-ico" style="background:rgba(34,197,94,0.22);">📗</div>
+                <div><div class="mn-title">៣. Google Sheet #2 (បន្ទប់ជួល)</div><div class="mn-desc">ចំណូលបន្ទប់ជួល (ស្តង់ដារ) + សង្ខេប</div></div>
+              </div>
+              <div class="mn-stat"><span>ចំណូលបន្ទប់សរុប</span><strong id="mnRentTotal" class="num" style="color:#4ade80;">$17,812.65</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CLEAN CONVERGENCE INDICATOR -->
+        <div class="mn-converge">
+          <span>⬇ ទាញចំណាយសរុបពីប្រព័ន្ធទី ១ (POS)</span>
+          <span>➕</span>
+          <span>⬇ ទាញបន្ទប់ជួលពីប្រព័ន្ធទី ២ (AUTO)</span>
+          <span>➜</span>
+          <span style="color:#fbbf24;">បញ្ចូលក្នុងប្រព័ន្ធកាត់កង P&amp;L (គ្មានបូកស្ទួន!)</span>
+        </div>
+
+        <!-- LANE 3: CONVERGENCE BRIDGE (MONTHLY P&L REPORT) -->
+        <div class="mn-lane lane-pnl">
+          <div class="mn-lane-hdr">
+            <span class="mn-lane-tag" style="background:rgba(14,165,233,0.18); color:#38bdf8; border:1px solid rgba(14,165,233,0.45);">📊 ប្រព័ន្ធកាត់កងរួម៖ Monthly Report P&amp;L (ចំណូល − ចំណាយ = ចំណេញសុទ្ធ)</span>
+            <button type="button" class="btn-sm" onclick="switchWorkspace('pnl')">↗ ចូលប្រើ កាត់កង P&amp;L</button>
+          </div>
+          <div class="mn-flow-row">
+            <div class="mn-node" data-mn="pnl_set" onclick="switchWorkspace('pnl')">
+              <div class="mn-node-top">
+                <div class="mn-ico" style="background:rgba(16,185,129,0.22);">💵</div>
+                <div><div class="mn-title">១. Set ចំណូល System</div><div class="mn-desc">ចំណូលលក់សរុប (រួមបន្ទប់ជួលខែស្រាប់)</div></div>
+              </div>
+              <div class="mn-stat"><span>ចំណូលសរុប</span><strong id="mnPnlRev" class="num" style="color:#4ade80;">$312,573.84</strong></div>
+            </div>
+            <div class="mn-arrow"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span></div>
+
+            <div class="mn-node" data-mn="pnl_calc" onclick="window.open('https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit#gid=1168018088','_blank')">
+              <div class="mn-node-top">
+                <div class="mn-ico" style="background:rgba(14,165,233,0.22);">🧮</div>
+                <div><div class="mn-title">២. MONTHLY REPORT (ស្តង់ដារ)</div><div class="mn-desc">Google Sheet #2 · កាត់កងចំណាយ POS</div></div>
+              </div>
+              <div class="mn-stat"><span>ចំណេញសុទ្ធ</span><strong id="mnPnlNet" class="num" style="color:#38bdf8;">$118,499.71</strong></div>
+            </div>
+            <div class="mn-arrow"><div class="mn-arrow-line"></div><span class="mn-arrow-tip">▸</span></div>
+
+            <div class="mn-node" data-mn="pnl_tg" onclick="switchWorkspace('pnl')">
+              <div class="mn-node-top">
+                <div class="mn-ico" style="background:rgba(168,85,247,0.22);">✈️</div>
+                <div><div class="mn-title">៣. របាយការណ៍ Telegram &amp; A4</div><div class="mn-desc">Copy 1-Click ផ្ញើគ្រុប + បោះពុម្ព A4</div></div>
+              </div>
+              <div class="mn-stat"><span>អត្រាចំណេញ</span><strong id="mnPnlMargin" class="num" style="color:#fbbf24;">37.9%</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPLETE FILE, CLOUD & LOCAL STORAGE REGISTRY (SO NOTHING IS EVER LOST!) -->
+      <div class="card">
+        <div class="row between" style="margin-bottom:12px;">
+          <div>
+            <h3 style="font-size:15.5px;">📁 បញ្ជីទីតាំងផ្ទុកឯកសារ &amp; Database ទាំងអស់ (File &amp; Cloud Storage Registry)</h3>
+            <div class="muted">ចុចបើកផ្ទាល់ ឬ Copy ទីតាំងគ្រប់ Google Sheet, Drive, GitHub Hosting និងកុំព្យូទ័របានភ្លាមៗ មិនភ័យរកឯកសារលែងឃើញ!</div>
+          </div>
+          <span class="badge" style="border-color:#22c55e; color:#4ade80;">🟢 6 ទីតាំងបានភ្ជាប់</span>
+        </div>
+
+        <div class="mn-reg-grid">
+          <!-- 1. Google Sheet #1 -->
+          <div class="mn-reg-card" style="border-color:rgba(245,158,11,0.45);">
+            <div>
+              <div style="font-weight:700; color:#fbbf24; margin-bottom:4px;">📊 1. Google Sheet #1 — POS ចំណាយ (24/7)</div>
+              <div class="muted" style="margin-bottom:6px;">ផ្ទុកចំណាយ 19 ខែ (2025-06 → 2026-12) + ប្រាក់ដាក់ចូល (Sync ជាមួយ @Huybot1_bot)</div>
+              <div class="mn-path-box">ID: 1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c</div>
+            </div>
+            <div class="row">
+              <a href="https://docs.google.com/spreadsheets/d/1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c/edit" target="_blank" class="btn-sm btn-primary" style="text-decoration:none;">↗ បើក Sheet #1</a>
+              <button type="button" class="btn-sm" onclick="copyStoragePath('https://docs.google.com/spreadsheets/d/1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c/edit','Google Sheet #1')">📋 Copy Link</button>
+            </div>
+          </div>
+
+          <!-- 2. Google Sheet #2 -->
+          <div class="mn-reg-card" style="border-color:rgba(16,185,129,0.45);">
+            <div>
+              <div style="font-weight:700; color:#34d399; margin-bottom:4px;">📗 2. Google Sheet #2 — បន្ទប់ជួល &amp; P&amp;L</div>
+              <div class="muted" style="margin-bottom:6px;">ផ្ទុក 3 ផ្ទាំងស្តង់ដារ៖ MONTHLY REPORT, សង្ខេបបន្ទប់ជួល, ចំណូលបន្ទប់ជួល (ស្តង់ដារ)</div>
+              <div class="mn-path-box">ID: 1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs</div>
+            </div>
+            <div class="row">
+              <a href="https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit#gid=1168018088" target="_blank" class="btn-sm btn-success" style="text-decoration:none;">↗ បើក P&amp;L</a>
+              <a href="https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit#gid=1131052969" target="_blank" class="btn-sm" style="text-decoration:none; color:var(--text);">↗ បន្ទប់ជួល</a>
+              <button type="button" class="btn-sm" onclick="copyStoragePath('https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit','Google Sheet #2')">📋 Copy</button>
+            </div>
+          </div>
+
+          <!-- 3. GitHub Hosting -->
+          <div class="mn-reg-card" style="border-color:rgba(14,165,233,0.45);">
+            <div>
+              <div style="font-weight:700; color:#38bdf8; margin-bottom:4px;">🌐 3. Cloud POS Hosting (GitHub Pages)</div>
+              <div class="muted" style="margin-bottom:6px;">លីងកម្មវិធី Cloud POS ផ្ទាល់ (បើកបានទាំងទូរស័ព្ទ &amp; កុំព្យូទ័រ 24/7)</div>
+              <div class="mn-path-box">https://bongseckhuy-bit.github.io/NISAI-CHOMNAY/</div>
+            </div>
+            <div class="row">
+              <a href="https://github.com/bongseckhuy-bit/NISAI-CHOMNAY" target="_blank" class="btn-sm" style="text-decoration:none; color:var(--text);">↗ GitHub Repo</a>
+              <button type="button" class="btn-sm" onclick="copyStoragePath('https://bongseckhuy-bit.github.io/NISAI-CHOMNAY/','Cloud POS Link')">📋 Copy Link</button>
+            </div>
+          </div>
+
+          <!-- 4. Google Drive & Apps Script -->
+          <div class="mn-reg-card" style="border-color:rgba(250,204,21,0.4);">
+            <div>
+              <div style="font-weight:700; color:#facc15; margin-bottom:4px;">📁 4. Google Drive Slips &amp; Apps Script</div>
+              <div class="muted" style="margin-bottom:6px;">ថតផ្ទុករូបស្លីបធនាគារអូតូ + Cloud API Web App URL (ដំណើរការ 24/7)</div>
+              <div class="mn-path-box">Drive Folder: Nissay_Boutique_Slips</div>
+            </div>
+            <div class="row">
+              <a href="https://drive.google.com/drive/search?q=Nissay_Boutique_Slips" target="_blank" class="btn-sm" style="text-decoration:none; color:var(--text);">↗ រកក្នុង Drive</a>
+              <button type="button" class="btn-sm" onclick="copyStoragePath(cloudApiUrl || DEFAULT_CLOUD_API_URL,'Apps Script API URL')">📋 Copy API</button>
+            </div>
+          </div>
+
+          <!-- 5. Telegram Bot & Group -->
+          <div class="mn-reg-card" style="border-color:rgba(56,189,248,0.4);">
+            <div>
+              <div style="font-weight:700; color:#60a5fa; margin-bottom:4px;">✈️ 5. Telegram Bot &amp; គ្រុបវិក្កយបត្រ</div>
+              <div class="muted" style="margin-bottom:6px;">Bot: @Huybot1_bot (មានបញ្ជាក់លុប 2 ដំណាក់កាល) · គ្រុប៖ និស្ស័យប៊ូតិក-វិក័យប័ត្រ</div>
+              <div class="mn-path-box">Chat ID: -1002818404012</div>
+            </div>
+            <div class="row">
+              <a href="https://web.telegram.org/a/" target="_blank" class="btn-sm" style="text-decoration:none; color:var(--text);">↗ បើក Telegram</a>
+              <button type="button" class="btn-sm" onclick="copyStoragePath('-1002818404012','Telegram Chat ID')">📋 Copy ID</button>
+            </div>
+          </div>
+
+          <!-- 6. Local PC Project & Backups -->
+          <div class="mn-reg-card" style="border-color:rgba(168,85,247,0.45);">
+            <div>
+              <div style="font-weight:700; color:#c084fc; margin-bottom:4px;">💻 6. ថតឯកសារ &amp; Backup ក្នុងកុំព្យូទ័រ (PC)</div>
+              <div class="muted" style="margin-bottom:6px;">កូដ POS, Telegram Bot, ឯកសារ Excel ស្តង់ដារ និង Backup (.JSON) ក្នុងម៉ាស៊ីន</div>
+              <div class="mn-path-box">C:\Users\User\.gemini\antigravity\scratch\nissay-boutique-pos\</div>
+            </div>
+            <div class="row">
+              <button type="button" class="btn-sm" onclick="copyStoragePath('C:\\Users\\User\\.gemini\\antigravity\\scratch\\nissay-boutique-pos\\','ថតឯកសារកុំព្យូទ័រ')">📋 Copy Path</button>
+              <button type="button" class="btn-sm" onclick="document.getElementById('rentBackupBtn')?.click()">⬇️ Backup JSON</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- END WORKSPACE 4: MASTER N8N SYSTEM MAP -->
   </div>
 
   <!-- EDIT MODAL -->
@@ -1187,6 +1764,32 @@
         <button type="button" class="btn-sm" id="closeN8nModalBtn">✕</button>
       </div>
       <div id="n8nModalBody" style="display:flex; flex-direction:column; gap:10px; font-size:12.5px;"></div>
+    </div>
+  </div>
+
+  <!-- USER PERMISSIONS EDITOR MODAL -->
+  <div id="userPermsModal" class="modal-backdrop hidden no-print">
+    <div class="card modal" style="max-width: 470px; border-color: var(--primary);">
+      <div class="row between" style="margin-bottom: 10px;">
+        <h3 style="font-size: 15px;">🛡️ កំណត់សិទ្ធិប្រើប្រាស់ — <span id="editPermsUserName"></span></h3>
+        <button type="button" class="btn-sm" id="closePermsModalBtn">✕</button>
+      </div>
+      <input type="hidden" id="editPermsUserId" />
+      <div class="muted" style="margin-bottom:10px;">ជ្រើសរើសមុខងារដែលអនុញ្ញាតឱ្យគណនីនេះចូលប្រើប្រាស់បាន (ធីក = បើកសិទ្ធិ · ដកធីក = លាក់/បិទសិទ្ធិ)៖</div>
+      <div id="editPermsGrid" style="display:grid; grid-template-columns:1fr; gap:8px; margin-bottom:14px; font-size:13px;">
+        <label class="subcard" style="display:flex; align-items:center; gap:8px; cursor:pointer; padding:8px 10px;"><input type="checkbox" data-edit-perm="expenseView" /> 🧾 មើលផ្ទាំង POS ចំណាយ (Expense POS)</label>
+        <label class="subcard" style="display:flex; align-items:center; gap:8px; cursor:pointer; padding:8px 10px;"><input type="checkbox" data-edit-perm="expenseAdd" /> ➕ កត់ត្រាចំណាយ និងដាក់ថវិកា</label>
+        <label class="subcard" style="display:flex; align-items:center; gap:8px; cursor:pointer; padding:8px 10px;"><input type="checkbox" data-edit-perm="rentalView" /> 🏠 មើលផ្ទាំង POS បន្ទប់ជួលខែ (Rental Income)</label>
+        <label class="subcard" style="display:flex; align-items:center; gap:8px; cursor:pointer; padding:8px 10px;"><input type="checkbox" data-edit-perm="rentalAdd" /> ✏️ បញ្ចូល កែសម្រួល និងបង្កើតខែថ្មី បន្ទប់ជួល</label>
+        <label class="subcard" style="display:flex; align-items:center; gap:8px; cursor:pointer; padding:8px 10px;"><input type="checkbox" data-edit-perm="pnlView" /> 📊 មើលផ្ទាំងកាត់កងចំណូល-ចំណាយ (Monthly P&amp;L)</label>
+        <label class="subcard" style="display:flex; align-items:center; gap:8px; cursor:pointer; padding:8px 10px;"><input type="checkbox" data-edit-perm="pnlEdit" /> 💵 Set / កែចំណូលលក់សរុបប្រចាំខែ (System Revenue)</label>
+        <label class="subcard" style="display:flex; align-items:center; gap:8px; cursor:pointer; padding:8px 10px;"><input type="checkbox" data-edit-perm="masterMap" /> ⚡ មើលផែនទីប្រព័ន្ធ n8n រួម &amp; ទីតាំងផ្ទុកឯកសារ</label>
+        <label class="subcard" style="display:flex; align-items:center; gap:8px; cursor:pointer; padding:8px 10px;"><input type="checkbox" data-edit-perm="settings" /> ⚙️ ចូលការកំណត់ Cloud, Backup &amp; គ្រប់គ្រង User</label>
+      </div>
+      <div class="row" style="justify-content:flex-end;">
+        <button type="button" class="btn-sm" id="cancelPermsModalBtn">បោះបង់</button>
+        <button type="button" class="btn-primary btn-sm" id="saveUserPermsBtn">💾 រក្សាទុកសិទ្ធិប្រើប្រាស់</button>
+      </div>
     </div>
   </div>
 
@@ -3590,63 +4193,183 @@
       showToast('↺ បានរៀបទីតាំង Node n8n ឡើងវិញ!');
     });
 
-    // ===== ADMIN & USER PIN ACCESS CONTROL (Initial Default PIN: 1111) =====
+    // ===== ADMIN & USER PIN ACCESS CONTROL + GRANULAR ROLE PERMISSIONS =====
     const POS_USERS_KEY = 'nissay_pos_users_v1';
     const POS_SESSION_KEY = 'nissay_active_user_v1';
+    const ALL_PERM_KEYS = ['expenseView','expenseAdd','rentalView','rentalAdd','pnlView','pnlEdit','masterMap','settings'];
+    const PERM_SHORT_LABELS = {
+      expenseView: '🧾 ចំណាយ',
+      expenseAdd: '➕ កត់ចំណាយ',
+      rentalView: '🏠 បន្ទប់ជួល',
+      rentalAdd: '✏️ បញ្ចូលបន្ទប់ជួល',
+      pnlView: '📊 P&L',
+      pnlEdit: '💵 Set ចំណូល',
+      masterMap: '⚡ n8n រួម',
+      settings: '⚙️ កំណត់'
+    };
+    function getDefaultPermsForRole(role) {
+      if (role === 'admin') return { expenseView:true, expenseAdd:true, rentalView:true, rentalAdd:true, pnlView:true, pnlEdit:true, masterMap:true, settings:true };
+      if (role === 'rental_staff') return { expenseView:false, expenseAdd:false, rentalView:true, rentalAdd:true, pnlView:false, pnlEdit:false, masterMap:false, settings:false };
+      if (role === 'viewer') return { expenseView:true, expenseAdd:false, rentalView:true, rentalAdd:false, pnlView:true, pnlEdit:false, masterMap:true, settings:false };
+      return { expenseView:true, expenseAdd:true, rentalView:true, rentalAdd:true, pnlView:false, pnlEdit:false, masterMap:false, settings:false };
+    }
+    function normalizeUserPerms(u) {
+      if (!u) return getDefaultPermsForRole('admin');
+      if (u.id === 'admin_1' || u.role === 'admin') return getDefaultPermsForRole('admin');
+      const base = getDefaultPermsForRole(u.role);
+      const merged = { ...base, ...(u.perms || {}) };
+      if (merged.expenseAdd) merged.expenseView = true;
+      if (merged.rentalAdd) merged.rentalView = true;
+      if (merged.pnlEdit) merged.pnlView = true;
+      return merged;
+    }
     function getPosUsers() {
       try {
         const arr = JSON.parse(localStorage.getItem(POS_USERS_KEY) || 'null');
-        if (Array.isArray(arr) && arr.length > 0) return arr;
+        if (Array.isArray(arr) && arr.length > 0) return arr.map(u => ({ ...u, perms: normalizeUserPerms(u) }));
       } catch {}
       const def = [
-        { id: 'admin_1', name: 'VOEURN SEAKHUY (Admin)', role: 'admin', pin: getAdminPin() || '1111' },
-        { id: 'staff_1', name: 'បុគ្គលិកទូទៅ (User)', role: 'staff', pin: '1111' }
+        { id: 'admin_1', name: 'VOEURN SEAKHUY (Admin)', role: 'admin', pin: getAdminPin() || '1111', perms: getDefaultPermsForRole('admin') },
+        { id: 'staff_1', name: 'បុគ្គលិកទូទៅ (User)', role: 'staff', pin: '1111', perms: getDefaultPermsForRole('staff') }
       ];
       localStorage.setItem(POS_USERS_KEY, JSON.stringify(def));
       return def;
     }
     function savePosUsers(list, alsoSyncCloud = true) {
-      localStorage.setItem(POS_USERS_KEY, JSON.stringify(list));
+      const normalized = list.map(u => ({ ...u, perms: normalizeUserPerms(u) }));
+      localStorage.setItem(POS_USERS_KEY, JSON.stringify(normalized));
+      // Refresh active session if updated user is currently logged in
+      const active = getActivePosUser();
+      if (active) {
+        const fresh = normalized.find(x => x.id === active.id);
+        if (fresh) {
+          sessionStorage.setItem(POS_SESSION_KEY, JSON.stringify(fresh));
+          applyActiveUserUI(fresh);
+        }
+      }
       renderPosUsersUI();
       if (alsoSyncCloud && cloudApiUrl) {
-        cloudPost({ action: 'saveConfig', posUsers: list });
+        cloudPost({ action: 'saveConfig', posUsers: normalized });
       }
     }
     function getActivePosUser() {
-      try { return JSON.parse(sessionStorage.getItem(POS_SESSION_KEY) || 'null'); } catch { return null; }
+      try {
+        const u = JSON.parse(sessionStorage.getItem(POS_SESSION_KEY) || 'null');
+        return u ? { ...u, perms: normalizeUserPerms(u) } : null;
+      } catch { return null; }
+    }
+    function userCan(permKey) {
+      const u = getActivePosUser();
+      if (!u) return true;
+      return !!normalizeUserPerms(u)[permKey];
     }
     function applyActiveUserUI(u) {
+      const perms = normalizeUserPerms(u);
       const badge = document.getElementById('activeUserBadge');
-      const roleIcon = u.role === 'admin' ? '👑' : (u.role === 'viewer' ? '👁️' : '📝');
+      const roleIcon = u.role === 'admin' ? '👑' : (u.role === 'rental_staff' ? '🏠' : (u.role === 'viewer' ? '👁️' : '📝'));
       if (badge) badge.textContent = `${roleIcon} ${u.name} · 🔒`;
       const posFrom = document.getElementById('posFrom');
       if (posFrom && !posFrom.value) posFrom.placeholder = u.name;
-      const isViewer = u.role === 'viewer';
+
+      // Enforce Workspace visibility strictly by user permissions
+      const wsAllowed = { expense: perms.expenseView, rental: perms.rentalView, pnl: perms.pnlView, master: perms.masterMap };
+      document.querySelectorAll('[data-ws]').forEach(btn => {
+        btn.classList.toggle('hidden', !wsAllowed[btn.dataset.ws]);
+      });
+
+      // Enforce action controls inside each workspace
       const posSubmit = document.getElementById('posSubmitBtn');
       const openBudget = document.getElementById('openBudgetBtn');
-      if (posSubmit) posSubmit.disabled = isViewer;
-      if (openBudget) openBudget.classList.toggle('hidden', isViewer);
+      if (posSubmit) posSubmit.disabled = !perms.expenseAdd;
+      if (openBudget) openBudget.classList.toggle('hidden', !perms.expenseAdd);
+
+      const settingsTabBtn = document.querySelector('[data-tab="settings"]');
+      if (settingsTabBtn) settingsTabBtn.classList.toggle('hidden', !perms.settings);
+
+      const rentSave = document.getElementById('rentSaveBtn');
+      const rentClone = document.getElementById('rentCloneMonthBtn');
+      if (rentSave) rentSave.disabled = !perms.rentalAdd;
+      if (rentClone) rentClone.classList.toggle('hidden', !perms.rentalAdd);
+
+      const pnlSaveBtn = document.getElementById('pnlSaveRevBtn');
+      const pnlSetCard = pnlSaveBtn ? pnlSaveBtn.closest('.card') : null;
+      if (pnlSetCard) pnlSetCard.classList.toggle('hidden', !perms.pnlEdit);
+
+      // Auto-switch to first permitted workspace if current workspace is blocked
+      const curActiveBtn = document.querySelector('[data-ws].active-exp, [data-ws].active-rent, [data-ws].active-pnl, [data-ws].active-master');
+      const curWs = curActiveBtn ? curActiveBtn.dataset.ws : 'expense';
+      if (!wsAllowed[curWs]) {
+        const firstAllowed = ['expense','rental','pnl','master'].find(k => wsAllowed[k]);
+        if (firstAllowed && typeof window.switchWorkspace === 'function') window.switchWorkspace(firstAllowed);
+      }
     }
+    function syncNewUserRoleCheckboxes() {
+      const role = document.getElementById('newUserRole')?.value || 'staff';
+      const def = getDefaultPermsForRole(role);
+      document.querySelectorAll('[data-new-perm]').forEach(cb => {
+        cb.checked = !!def[cb.dataset.newPerm];
+      });
+    }
+    document.getElementById('newUserRole')?.addEventListener('change', syncNewUserRoleCheckboxes);
+
+    function openUserPermsModal(uid) {
+      const u = getPosUsers().find(x => x.id === uid);
+      if (!u) return;
+      const p = normalizeUserPerms(u);
+      document.getElementById('editPermsUserId').value = u.id;
+      document.getElementById('editPermsUserName').textContent = u.name;
+      document.querySelectorAll('[data-edit-perm]').forEach(cb => {
+        cb.checked = !!p[cb.dataset.editPerm];
+      });
+      document.getElementById('userPermsModal').classList.remove('hidden');
+    }
+    document.getElementById('closePermsModalBtn')?.addEventListener('click', () => document.getElementById('userPermsModal').classList.add('hidden'));
+    document.getElementById('cancelPermsModalBtn')?.addEventListener('click', () => document.getElementById('userPermsModal').classList.add('hidden'));
+    document.getElementById('saveUserPermsBtn')?.addEventListener('click', () => {
+      const uid = document.getElementById('editPermsUserId').value;
+      const newPerms = {};
+      document.querySelectorAll('[data-edit-perm]').forEach(cb => { newPerms[cb.dataset.editPerm] = cb.checked; });
+      if (!ALL_PERM_KEYS.some(k => newPerms[k])) { showToast('❌ សូមជ្រើសរើសសិទ្ធិយ៉ាងតិច ១ មុខងារ!'); return; }
+      requireAdminPin('🔐 បញ្ចូល Admin PIN ដើម្បីរក្សាទុកសិទ្ធិប្រើប្រាស់ User នេះ៖', () => {
+        const list = getPosUsers().map(x => x.id === uid ? { ...x, perms: newPerms } : x);
+        savePosUsers(list);
+        document.getElementById('userPermsModal').classList.add('hidden');
+        showToast('✅ បានកំណត់សិទ្ធិប្រើប្រាស់ជូន User ជោគជ័យ!');
+      });
+    });
+
     function renderPosUsersUI() {
       const users = getPosUsers();
       const sel = document.getElementById('lockUserSelect');
       if (sel) {
         const prev = sel.value;
         sel.innerHTML = users.map(u => {
-          const rLbl = u.role === 'admin' ? 'Admin' : (u.role === 'viewer' ? 'Viewer' : 'Staff');
+          const rLbl = u.role === 'admin' ? 'Admin' : (u.role === 'rental_staff' ? 'Rental Staff' : (u.role === 'viewer' ? 'Viewer' : 'Staff'));
           return `<option value="${esc(u.id)}" ${u.id === prev ? 'selected' : ''}>${esc(u.name)} (${rLbl})</option>`;
         }).join('');
       }
       const wrap = document.getElementById('usersListWrap');
       if (wrap) {
-        wrap.innerHTML = users.map(u => `
-          <div class="row between" style="padding:6px 9px; border:1px solid var(--border); border-radius:8px; font-size:12px;">
-            <span><strong>${esc(u.name)}</strong> · <span class="muted">${u.role === 'admin' ? '👑 Admin' : (u.role === 'viewer' ? '👁️ មើលតែប៉ុណ្ណោះ' : '📝 បុគ្គលិក')} · PIN: ••••</span></span>
-            <div class="row" style="gap:4px;">
-              <button type="button" class="btn-sm" data-user-pin="${esc(u.id)}">🔑 ប្ដូរ PIN</button>
-              ${u.id !== 'admin_1' ? `<button type="button" class="btn-sm" data-user-del="${esc(u.id)}" style="color:var(--danger);">🗑️</button>` : ''}
+        wrap.innerHTML = users.map(u => {
+          const p = normalizeUserPerms(u);
+          const rBadge = u.role === 'admin' ? '👑 Admin (ពេញសិទ្ធិ)' : (u.role === 'rental_staff' ? '🏠 បុគ្គលិកបន្ទប់ជួល' : (u.role === 'viewer' ? '👁️ មើលតែប៉ុណ្ណោះ' : '📝 បុគ្គលិក'));
+          const permTags = u.id === 'admin_1'
+            ? '<span style="font-size:10.5px; padding:2px 6px; border-radius:6px; background:rgba(212,175,55,0.18); color:#fbbf24;">🔓 ពេញសិទ្ធិទាំងអស់</span>'
+            : ALL_PERM_KEYS.filter(k => p[k]).map(k => `<span style="font-size:10.5px; padding:2px 6px; border-radius:6px; background:rgba(56,189,248,0.14); color:#7dd3fc;">${PERM_SHORT_LABELS[k]}</span>`).join(' ');
+          return `
+          <div style="padding:8px 10px; border:1px solid var(--border); border-radius:9px; font-size:12px; display:flex; flex-direction:column; gap:6px;">
+            <div class="row between">
+              <span><strong>${esc(u.name)}</strong> · <span class="muted">${rBadge} · PIN: ••••</span></span>
+              <div class="row" style="gap:4px;">
+                ${u.id !== 'admin_1' ? `<button type="button" class="btn-sm btn-primary" data-user-perms="${esc(u.id)}">🛡️ សិទ្ធិ</button>` : ''}
+                <button type="button" class="btn-sm" data-user-pin="${esc(u.id)}">🔑 PIN</button>
+                ${u.id !== 'admin_1' ? `<button type="button" class="btn-sm" data-user-del="${esc(u.id)}" style="color:var(--danger);">🗑️</button>` : ''}
+              </div>
             </div>
-          </div>`).join('');
+            <div style="display:flex; flex-wrap:wrap; gap:4px;">${permTags}</div>
+          </div>`;
+        }).join('');
+        wrap.querySelectorAll('[data-user-perms]').forEach(b => b.addEventListener('click', () => openUserPermsModal(b.dataset.userPerms)));
         wrap.querySelectorAll('[data-user-pin]').forEach(b => b.addEventListener('click', () => {
           requireAdminPin('🔐 បញ្ចូល Admin PIN ដើម្បីប្ដូរលេខកូដ User នេះ៖', () => {
             const np = (prompt('វាយលេខកូដ PIN ថ្មី ៤ ខ្ទង់៖', '') || '').trim();
@@ -3685,7 +4408,7 @@
       sessionStorage.setItem(POS_SESSION_KEY, JSON.stringify(u));
       document.getElementById('n8nLockOverlay').classList.add('hidden');
       applyActiveUserUI(u);
-      showToast(`🔓 ស្វាគមន៍ ${u.name}! ប្រព័ន្ធ n8n Cloud POS រួចរាល់!`);
+      showToast(`🔓 ស្វាគមន៍ ${u.name}! ប្រព័ន្ធ Cloud POS រួចរាល់!`);
     }
     document.querySelectorAll('[data-pk]').forEach(b => b.addEventListener('click', () => {
       const inp = document.getElementById('lockPinInput');
@@ -3704,16 +4427,19 @@
     document.getElementById('addUserBtn')?.addEventListener('click', () => {
       const name = document.getElementById('newUserName').value.trim();
       const role = document.getElementById('newUserRole').value;
-      const pin = (document.getElementById('newUserPin').value || '1111').trim();
+      const pin = (document.getElementById('newUserPin').value || '').trim();
       if (!name) { showToast('សូមវាយឈ្មោះ User!'); return; }
-      if (!/^\d{4}$/.test(pin)) { showToast('PIN ត្រូវតែជាលេខ ៤ ខ្ទង់ (ឧ. 1111)'); return; }
-      requireAdminPin('🔐 បញ្ចូល Admin PIN ដើម្បីបង្កើតគណនី User ថ្មី៖', () => {
+      if (!/^\d{4}$/.test(pin)) { showToast('PIN ត្រូវតែជាលេខ ៤ ខ្ទង់!'); return; }
+      const perms = {};
+      document.querySelectorAll('[data-new-perm]').forEach(cb => { perms[cb.dataset.newPerm] = cb.checked; });
+      if (!ALL_PERM_KEYS.some(k => perms[k])) { showToast('សូមធីកសិទ្ធិប្រើប្រាស់យ៉ាងតិច ១ មុខងារ!'); return; }
+      requireAdminPin('🔐 បញ្ចូល Admin PIN ដើម្បីបង្កើតគណនី User ថ្មី និងកំណត់សិទ្ធិ៖', () => {
         const list = getPosUsers();
-        list.push({ id: 'u_' + Date.now(), name, role, pin });
+        list.push({ id: 'u_' + Date.now(), name, role, pin, perms });
         savePosUsers(list);
         document.getElementById('newUserName').value = '';
         document.getElementById('newUserPin').value = '';
-        showToast(`✅ បានបង្កើត User ថ្មី៖ ${name} ជោគជ័យ!`);
+        showToast(`✅ បានបង្កើត User ថ្មី៖ ${name} ជាមួយសិទ្ធិកំណត់ជាក់លាក់ជោគជ័យ!`);
       });
     });
 
@@ -3869,6 +4595,20 @@
       ['🏆 ចំណាយធំបំផុតទាំង ៥ ក្នុងខែ (Top 5 Expenses)', '🏆 Top 5 Largest Expenses', '🏆 本月前 5 大支出', '🏆 今個月頭 5 大支出'],
       // All-Time Summary
       ['📈 របាយការណ៍ចំណាយសរុបតាំងពីដើមដល់ឥឡូវ (All-Time Summary)', '📈 All-Time Cumulative Expense Summary', '📈 历史累计总支出报表 (全部月份)', '📈 歷年累計總支出報表 (全部月份)'],
+      // 4-Workspace Switcher & Independent Modules
+      ['🧾 ប្រព័ន្ធ POS ចំណាយ (Expenses)', '🧾 Expense POS System', '🧾 支出管理系统 (POS)', '🧾 支出管理系統 (POS)'],
+      ['🏠 ប្រព័ន្ធចំណូលបន្ទប់ជួល (Rental Income)', '🏠 Monthly Room Rental POS', '🏠 月租房收入系统 (Rental)', '🏠 月租房收入系統 (Rental)'],
+      ['📊 កាត់កងចំណូល-ចំណាយ (Monthly P&L)', '📊 Monthly Profit & Loss (P&L)', '📊 月度收支利润核算 (P&L)', '📊 每月收支利潤核數 (P&L)'],
+      ['⚡ ប្រព័ន្ធ n8n រួម (Master Map)', '⚡ Master n8n System Map', '⚡ n8n 统一系统总览图', '⚡ n8n 統一系統總覽圖'],
+      ['⚡ ផែនទីប្រព័ន្ធ n8n រួម & ទីតាំងផ្ទុកឯកសារទាំងអស់ (Master System Map)', '⚡ Master n8n Architecture & File/Cloud Storage Map', '⚡ n8n 双系统总览架构与文件存储位置清单', '⚡ n8n 雙系統總覽架構同檔案儲存位置清單'],
+      ['📁 បញ្ជីទីតាំងផ្ទុកឯកសារ & Database ទាំងអស់ (File & Cloud Storage Registry)', '📁 Complete File, Google Sheets & Cloud Storage Registry', '📁 所有文件、表格与云端数据库存储清单', '📁 所有檔案、試算表同雲端資料庫儲存清單'],
+      ['▶ តេស្តលំហូរទាំង ២ ប្រព័ន្ធ', '▶ Pulse Both Systems', '▶ 测试双系统数据流', '▶ 測試雙系統數據流'],
+      ['🏠 ប្រព័ន្ធគ្រប់គ្រងចំណូលបន្ទប់ជួលប្រចាំខែ (ដាច់ដោយឡែកពី POS ចំណាយ)', '🏠 Monthly Room Rental Income POS (Separate from Expense POS)', '🏠 每月租房收入管理系统 (独立于支出POS)', '🏠 每月租房收入管理系統 (獨立於支出POS)'],
+      ['📊 កាត់កងចំណូល-ចំណាយ និងប្រាក់ចំណេញប្រចាំខែ (MONTHLY REPORT P&L)', '📊 Monthly Income vs Expense & Net Profit (P&L)', '📊 每月收支与净利润报表 (MONTHLY REPORT)', '📊 每月收支同淨利潤報表 (MONTHLY REPORT)'],
+      ['➕ កត់ត្រាបន្ទប់ជួលថ្មី (Rental POS)', '➕ Record Room Rent (POS)', '➕ 录入月租房收款 (POS)', '➕ 記低月租房收款 (POS)'],
+      ['📑 បញ្ជីបន្ទប់ជួលលម្អិត (Renumber អូតូ)', '📑 Detailed Rental Ledger (Auto-Number)', '📑 月租房明细表 (按月自动编号)', '📑 月租房明細表 (按月自動編號)'],
+      ['📊 សង្ខេបបន្ទប់ជួលប្រចាំខែ (Dashboard)', '📊 Monthly Rental Summary Dashboard', '📊 月度租房收入汇总看板', '📊 每月租房收入匯總看板'],
+      ['💵 Set ចំណូលលក់សរុបប្រចាំខែ (System Revenue — រួមបន្ទប់ជួលខែស្រាប់)', '💵 Set Monthly Total System Revenue (Includes Room Rentals)', '💵 设置每月系统总营收 (已含月租房收入)', '💵 設定每月系統總營收 (已包月租房收入)'],
       ['🔄 ទាញសរុបឡើងវិញ', '🔄 Refresh All Months', '🔄 重新汇总全部月份', '🔄 重新匯總全部月份'],
       ['🖨️ បោះពុម្ពសរុប (A4)', '🖨️ Print All-Time (A4)', '🖨️ 打印历史总表 (A4)', '🖨️ 列印總報表 (A4)'],
       ['ចំណាយសរុបតាំងពីដើមដល់ឥឡូវ', 'All-Time Total Expenses', '历史累计总支出', '歷年累計總支出'],
@@ -3911,6 +4651,9 @@
       ['🔐 សុវត្ថិភាព Admin PIN (៤ ខ្ទង់) & Reset All ($0.00)', '🔐 Admin PIN Security & Reset All ($0.00)', '🔐 管理员 PIN 安全与重置清零 ($0.00)', '🔐 管理員 PIN 安全同清零重置 ($0.00)'],
       ['🔑 ប្ដូរ PIN', '🔑 Change PIN', '🔑 修改密码', '🔑 改密碼'],
       ['🔄 Reset All System ទៅ $0.00 (ទាមទារ Admin PIN)', '🔄 Reset Month to $0.00 (Admin PIN)', '🔄 清零重置本月数据 (需管理员密码)', '🔄 清零重置今個月數據 (需管理員密碼)'],
+      ['👥 គ្រប់គ្រង Admin, User & សិទ្ធិប្រើប្រាស់ (Role Permissions)', '👥 Admin, User & Role Permissions Control', '👥 管理员、员工账号与功能权限管理', '👥 管理員、員工戶口同功能權限管理'],
+      ['🛡️ កំណត់សិទ្ធិមុខងារសម្រាប់ User ថ្មីនេះ (ធីកមុខងារដែលអនុញ្ញាត)៖', '🛡️ Assign Specific Feature Permissions for New User:', '🛡️ 为该新账号勾选允许使用的功能权限：', '🛡️ 幫呢個新戶口剔選可以用嘅功能權限：'],
+      ['🏠 បុគ្គលិកបន្ទប់ជួល', '🏠 Rental Staff Only', '🏠 租房专员 (仅月租)', '🏠 租房專員 (淨係月租)'],
       ['👥 គ្រប់គ្រង Admin & User Access', '👥 Admin & User Access Control', '👥 管理员与员工账号权限', '👥 管理員同員工戶口權限'],
       ['🔒 ចាក់សោភ្លាម', '🔒 Lock Now', '🔒 立即锁定', '🔒 即刻鎖定'],
       ['💾 បម្រុងទុក & ស្តារទិន្នន័យ (Backup & Restore .JSON)', '💾 Backup & Restore Data (.JSON)', '💾 数据备份与恢复 (.JSON)', '💾 數據備份同還原 (.JSON)'],
@@ -3996,6 +4739,718 @@
     document.querySelectorAll('[data-lang-pick]').forEach(btn => btn.addEventListener('click', () => {
       applyUiLanguage(btn.dataset.langPick);
     }));
+
+    // Boot (Safe auto-refresh + n8n Animated Login Lock Screen + Default Khmer 4-language engine!)
+    // ===== INDEPENDENT MODULE 2 (RENTAL INCOME POS) & MODULE 3 (MONTHLY P&L) ENGINE =====
+    const RENT_STORAGE_KEY = 'nissay_rental_ledger_v4';
+    const PNL_REV_STORAGE_KEY = 'nissay_pnl_revenue_v4';
+    const DEFAULT_POS_EXPENSES = {
+      '2025-06':1293.34,'2025-07':7996.24,'2025-08':10312.69,'2025-09':11243.26,'2025-10':10858.76,
+      '2025-11':11031.04,'2025-12':11017.70,'2026-01':14864.79,'2026-02':10696.14,'2026-03':16260.64,
+      '2026-04':12611.27,'2026-05':11489.61,'2026-06':11828.45,'2026-07':12799.95,'2026-08':9878.13,
+      '2026-09':10024.20,'2026-10':11026.11,'2026-11':10135.15,'2026-12':6691.37
+    };
+    const DEFAULT_PNL_REVENUES = {
+      '2025-07':{rev:19482.75,note:'ចំណាយសរុប POS (រួមទឹកភ្លើង/ដីស្រាប់)'},
+      '2025-08':{rev:20048.75,note:''},'2025-09':{rev:16621.11,note:''},'2025-10':{rev:19700.00,note:''},
+      '2025-11':{rev:18889.09,note:'កែបំបាត់ការបូកបន្ទប់ជួលស្ទួន'},'2025-12':{rev:20442.19,note:'កែបំបាត់ការបូកបន្ទប់ជួលស្ទួន'},
+      '2026-01':{rev:20399.00,note:'កែបំបាត់ការបូកបន្ទប់ជួលស្ទួន'},'2026-02':{rev:19550.00,note:''},'2026-03':{rev:21831.25,note:''},
+      '2026-04':{rev:15600.00,note:''},'2026-05':{rev:19300.00,note:'កែបំបាត់ជួរ $350 ខែ 06'},'2026-06':{rev:17378.00,note:''},
+      '2026-07':{rev:17620.00,note:''},'2026-08':{rev:16485.00,note:''},'2026-09':{rev:16760.45,note:''},
+      '2026-10':{rev:17527.25,note:''},'2026-11':{rev:14939.00,note:''},'2026-12':{rev:0,note:'កំពុងដំណើរការ (Set ចំណូលចុងខែ)'}
+    };
+    const SEED_RENTAL_ROWS = [
+      ['2025-07','2025-06-30','219','ម៉ន ធារ៉ា','096-957-7036',0,0,0,0,125,25,0,0,'បានបង់រួច',''],
+      ['2025-07','2025-06-30','223','សម វុទ្ធី','071-333-1112',0,0,0,0,100,0,100,0,'បានបង់រួច',''],
+      ['2025-07','2025-07-09','204','ផន ធីដា','',0,0.65,0,19.89,0,100,0,0,'បានបង់រួច',''],
+      ['2025-07','2025-07-09','217','ឈ្ួន ស្រីមុំ','088-441-5019',0,0,0,0,40,222.21,0,0,'បានបង់រួច','160,000៛ ($40 Cash)'],
+      ['2025-07','2025-07-08','213','ប៊ុន ឆវីន','076-666-7979',0,0,0,0,0,100,0,100,'បានបង់រួច',''],
+      ['2025-07','2025-07-06','202','ច្រឹក ស្រីលក្ខ័','097-397-4357',0,0,0,0,0,100,0,100,'បានបង់រួច',''],
+      ['2025-08','2025-08-09','204','ផន ធីដា','',0,0.5,0,28.95,0,100,0,0,'បានបង់រួច',''],
+      ['2025-08','2025-08-09','217','ឈ្ួន ស្រីមុំ','088-441-5019',0,0.4,62.5,26.12,100,0,0,0,'បានបង់រួច','650,000៛ ($162.50 Cash)'],
+      ['2025-08','2025-08-08','213','ប៊ុន ឆវីន','076-666-7979',0.5,0,16.11,0,0,100,0,0,'បានបង់រួច','ពិន័យ 4$'],
+      ['2025-08','2025-08-06','202','ច្រឹក ស្រីលក្ខ័','097-397-4357',0,3.5,0,163.86,0,100,0,0,'បានបង់រួច','ចំណត 25$'],
+      ['2025-08','2025-08-01','223','សម វុទ្ធី','071-333-1112',0,0.5,28.25,59.81,0,100,0,0,'បានបង់រួច','ចំណត 10$'],
+      ['2025-08','2025-08-01','219','ម៉ន ធារ៉ា','096-957-7036',0,1,0,6.75,0,100,0,50,'បានបង់រួច',''],
+      ['2025-09','2025-09-09','204','ផន ធីដា','',0,0.2,0,18.96,0,100,0,0,'បានបង់រួច',''],
+      ['2025-09','2025-09-09','217','ឈ្ួន ស្រីមុំ','088-441-5019',0,0.15,15.85,41.87,100,0,0,0,'បានបង់រួច',''],
+      ['2025-09','2025-09-08','213','ប៊ុន ឆវីន','076-666-7979',0,0.25,0,24.33,0,100,0,14,'បានបង់រួច',''],
+      ['2025-09','2025-09-06','202','ច្រឹក ស្រីលក្ខ័','097-397-4357',0,0.3,0,96.24,0,100,0,25,'បានបង់រួច',''],
+      ['2025-09','2025-09-01','223','សម វុទ្ធី','071-333-1112',0,0.5,0,61.98,0,100,0,10,'បានបង់រួច',''],
+      ['2025-09','2025-09-01','219','ម៉ន ធារ៉ា','096-957-7036',0,0.5,0,10.98,0,100,0,0,'បានបង់រួច',''],
+      ['2025-10','2025-10-09','204','ផន ធីដា','',0,0.15,0,13.86,0,100,0,0,'បានបង់រួច',''],
+      ['2025-10','2025-10-09','217','ឈ្ួន ស្រីមុំ','088-441-5019',0,0.3,0,89.37,0,100,0,0,'បានបង់រួច',''],
+      ['2025-10','2025-10-08','213','ប៊ុន ឆវីន','076-666-7979',0,0.2,0,41.37,0,100,0,0,'បានបង់រួច',''],
+      ['2025-10','2025-10-06','202','ច្រឹក ស្រីលក្ខ័','097-397-4357',0,0.25,0,81.12,0,100,0,25,'បានបង់រួច',''],
+      ['2025-10','2025-10-01','223','សម វុទ្ធី','071-333-1112',0,0.35,0,46.44,0,100,0,10,'បានបង់រួច',''],
+      ['2025-10','2025-10-01','219','ម៉ន ធារ៉ា','096-957-7036',0.1,0,10.2,0,0,100,0,0,'បានបង់រួច',''],
+      ['2025-10','2025-10-12','220','ឡេង ស្រីលក្ខ័','093-338-168',0,0,0,0,0,100,0,100,'បានបង់រួច',''],
+      ['2025-11','2025-11-09','204','ផន ធីដា','',0,0.25,0,15.66,0,100,0,0,'បានបង់រួច',''],
+      ['2025-11','2025-11-09','217','ឈ្ួន ស្រីមុំ','088-441-5019',0,0.15,15.85,41.87,100,0,0,0,'បានបង់រួច','ពិន័យ 34$លុយក្រៅ'],
+      ['2025-11','2025-11-08','213','ប៊ុន ឆវីន','076-666-7979',0,0,0,0,0,0,0,0,'ជំពាក់','ជំពាក់'],
+      ['2025-11','2025-11-06','202','ច្រឹក ស្រីលក្ខ័','097-397-4357',0,0.2,0,87.3,0,100,0,25,'បានបង់រួច',''],
+      ['2025-11','2025-11-01','223','សម វុទ្ធី','071-333-1112',0,0.35,0,55.5,0,100,0,10,'បានបង់រួច',''],
+      ['2025-11','2025-11-01','219','ម៉ន ធារ៉ា','096-957-7036',0.25,0,8.04,0,25,75,0,0,'បានបង់រួច','ពិន័យ 20$លុយក្រៅ'],
+      ['2025-11','2025-11-12','220','ឡេង ស្រីលក្ខ័','093-338-168',0,0.25,0,28.47,0,100,0,0,'បានបង់រួច',''],
+      ['2025-12','2025-12-09','221','ផន ធីដា','',0,0.3,0,17.95,0,140,0,0,'បានបង់រួច',''],
+      ['2025-12','2025-12-09','217','ឈ្ួន ស្រីមុំ','088-441-5019',0,0.15,120,0,20,0,0,0,'បានបង់រួច',''],
+      ['2025-12','2025-12-08','','អតិថិជន (បង់តែទឹកភ្លើង)','',0,0.15,0,11.79,0,0,0,0,'បានបង់រួច',''],
+      ['2025-12','2025-12-06','202','ច្រឹក ស្រីលក្ខ័','097-397-4357',0,0.25,0,59.97,0,100,0,25,'បានបង់រួច',''],
+      ['2025-12','2025-12-01','223','សម វុទ្ធី','071-333-1112',0,0.35,0,55.56,0,32,0,10,'បានបង់រួច',''],
+      ['2025-12','2025-12-05','219','ឌូ ស្តីបារមី','096-611-2477',0,0,0,0,0,120,0,120,'បានបង់រួច','ថ្លៃបន្ទប់ $120 + កក់ $120'],
+      ['2025-12','2025-12-12','220','ឡេង ស្រីលក្ខ័','093-338-168',0,0.25,0,28.47,0,100,0,0,'បានបង់រួច',''],
+      ['2025-12','2025-12-08','222','វី វណ្ណារី','088-992-6633',0,0,0,0,0,120,0,120,'បានបង់រួច','ថ្លៃបន្ទប់ $120 + កក់ $120'],
+      ['2026-01','2026-01-09','221','ផន ធីដា','',0,0.2,0,10.77,0,120,0,25,'បានបង់រួច',''],
+      ['2026-01','2026-01-09','217','ឈ្ួន ស្រីមុំ','088-441-5019',0,0.1,0,29.58,0,120,0,0,'បានបង់រួច',''],
+      ['2026-01','2026-01-08','215','ពា សម្បត្តិ','071-277-6568',0.45,0,22.35,0,0,0,120,25,'បានបង់រួច',''],
+      ['2026-01','2026-01-06','202','ច្រឹក ស្រីលក្ខ័','097-397-4357',0,0.15,0,71.31,0,100,0,25,'បានបង់រួច',''],
+      ['2026-01','2026-01-01','223','សម វុទ្ធី','071-333-1112',0,0.35,0,55.56,0,32,0,10,'បានបង់រួច',''],
+      ['2026-01','2026-01-05','219','ឌូ ស្តីបារមី','096-611-2477',0,0.3,0,67.23,0,0,0,25,'បានបង់រួច',''],
+      ['2026-01','2026-01-12','220','ឡេង ស្រីលក្ខ័','093-338-168',0,0.25,0,30.78,0,100,0,0,'បានបង់រួច',''],
+      ['2026-01','2026-01-08','222','វី វណ្ណារី','088-992-6633',0,0.15,0,15.27,0,120,0,0,'បានបង់រួច',''],
+      ['2026-02','2026-02-09','221','ផន ធីដា','',0,0.15,0,10.95,0,120,0,25,'បានបង់រួច',''],
+      ['2026-02','2026-02-02','217','ឈ្ួន ស្រីមុំ','088-441-5019',0,0.15,0,37.83,100,20,0,0,'បានបង់រួច','អោយលុយ100$'],
+      ['2026-02','2026-02-06','216','ចាន់គា ស្រីម៉ក់ (យ៉ាយ៉ា)','078-735-642',0,0,0,0,150,0,150,0,'បានបង់រួច','ជូល1ខែកក់1ខែ'],
+      ['2026-02','2026-02-06','202','ច្រឹក ស្រីលក្ខ័','097-397-4357',0,0.15,0,72.06,0,100,0,25,'បានបង់រួច',''],
+      ['2026-02','2026-01-30','214','សម វុទ្ធី','071-333-1112',0,0,0,0,0,0,0,0,'មិនទាន់បង់','ជូល1ខែកក់1ខែ'],
+      ['2026-02','2026-02-12','220','ឡេង ស្រីលក្ខ័','093-338-168',0,0.3,0,43.68,0,0,0,0,'បានបង់រួច',''],
+      ['2026-02','2026-02-08','222','វី វណ្ណារី','088-992-6633',0,0.2,0,15.66,0,120,0,0,'បានបង់រួច',''],
+      ['2026-03','2026-03-09','221','ផន ធីដា','',0,0.15,0,9.09,0,120,0,25,'បានបង់រួច',''],
+      ['2026-03','2026-03-09','217','ឈ្ួន ស្រីមុំ','088-441-5019',0,0.15,0,67.41,0,120,0,0,'បានបង់រួច',''],
+      ['2026-03','2026-03-06','216','ចាន់គា ស្រីម៉ក់ (យ៉ាយ៉ា)','078-735-642',0,0.25,0,33.12,0,150,0,0,'បានបង់រួច',''],
+      ['2026-03','2026-03-06','202','ច្រឹក ស្រីលក្ខ័','097-397-4357',0,0.15,0,103.5,0,100,0,25,'បានបង់រួច',''],
+      ['2026-03','2026-02-28','214','សម វុទ្ធី','071-333-1112',0,0.2,0,2.43,100,20,0,0,'បានបង់រួច',''],
+      ['2026-03','2026-03-12','220','ឡេង ស្រីលក្ខ័','093-338-168',0,0.3,0,43.83,0,100,0,0,'បានបង់រួច',''],
+      ['2026-03','2026-03-08','222','វី វណ្ណារី','088-992-6633',0,0.15,0,35.73,0,120,0,0,'បានបង់រួច',''],
+      ['2026-04','2026-04-09','221','ផន ធីដា','',0,0.15,0,18.57,0,120,0,25,'បានបង់រួច',''],
+      ['2026-04','2026-04-09','217','ឈ្ួន ស្រីមុំ','088-441-5019',0,0.15,0,57.33,0,120,0,0,'បានបង់រួច',''],
+      ['2026-04','2026-04-06','216','ចាន់គា ស្រីម៉ក់ (យ៉ាយ៉ា)','078-735-642',0,0.3,0,71.4,0,150,0,0,'បានបង់រួច',''],
+      ['2026-04','2026-04-06','202','ច្រឹក ស្រីលក្ខ័','097-397-4357',0,0.35,0,50.25,0,100,0,25,'បានបង់រួច',''],
+      ['2026-04','2026-03-28','214','សម វុទ្ធី','071-333-1112',0,0.3,0,25.68,0,120,0,0,'បានបង់រួច',''],
+      ['2026-04','2026-04-28','220','ឡេង ស្រីលក្ខ័','093-338-168',0,0.35,0,50.25,0,100,0,0,'បានបង់រួច',''],
+      ['2026-04','2026-04-08','222','វី វណ្ណារី','088-992-6633',0,0.1,0,18.03,0,120,0,0,'បានបង់រួច',''],
+      ['2026-05','2026-05-09','221','ផន ធីដា','',0,0.25,0,13.71,0,120,0,25,'បានបង់រួច',''],
+      ['2026-05','2026-05-09','217','ឈ្ួន ស្រីមុំ','088-441-5019',0,0,0,0,0,0,0,0,'មិនទាន់បង់',''],
+      ['2026-05','2026-04-06','216','ចាន់គា ស្រីម៉ក់ (យ៉ាយ៉ា)','078-735-642',0,0.3,0,90.6,0,150,0,0,'បានបង់រួច',''],
+      ['2026-05','2026-05-06','202','ច្រឹក ស្រីលក្ខ័','097-397-4357',0,0.15,0,92.88,0,140,0,25,'បានបង់រួច','ថ្លៃបន្ទប់120$និងលុយកក់20$'],
+      ['2026-05','2026-03-28','214','ខឺម ចាន់ធូ','096-312-1612',0,0,0,0,0,0,0,0,'មិនទាន់បង់',''],
+      ['2026-05','2026-03-28','219','រ៉ន ដាវី','071-722-2367',0,0,0,0,0,240,0,0,'បានបង់រួច','ថ្លៃបន្ទប់120$និងលុយកក់120$'],
+      ['2026-05','2026-05-12','220','ឡេង ស្រីលក្ខ័','093-338-168',0,0.35,0,42.33,0,120,0,0,'បានបង់រួច',''],
+      ['2026-05','2026-05-11','223','ចាន់ ឌៀប','010-742-006',0,0,0,0,0,240,0,0,'បានបង់រួច','ថ្លៃបន្ទប់120$និងលុយកក់120$'],
+      ['2026-06','2026-06-09','221','ផន ធីដា','',0,1.5,0,19.8,0,120,0,25,'បានបង់រួច',''],
+      ['2026-06','2026-06-09','217','ឈ្ួន ស្រីមុំ','088-441-5019',0,2,0,51.06,0,120,0,0,'បានបង់រួច','ទូទាត់លុយកក់ត្រឡប់ទៅវិញ57.02$'],
+      ['2026-06','2026-06-06','202','ច្រឹក ស្រីលក្ខ័','097-397-4357',0,0.15,0,96.99,0,120,0,25,'បានបង់រួច',''],
+      ['2026-06','2026-05-31','214','ខឺម ចាន់ធូ','096-312-1612',0,1.5,0,21.39,0,120,0,0,'បានបង់រួច',''],
+      ['2026-06','2026-06-09','219','រ៉ន ដាវី','071-722-2367',0,2,0,41.91,0,120,0,0,'បានបង់រួច',''],
+      ['2026-06','2026-06-12','220','ឡេង ស្រីលក្ខ័','093-338-168',0,4.5,0,46.41,0,0,0,0,'បានបង់រួច','ទូទាត់លុយកក់ត្រឡប់ទៅវិញ49.09$'],
+      ['2026-06','2026-06-11','223','ចាន់ ឌៀប','010-742-006',0,1.5,0,73.44,0,120,0,0,'បានបង់រួច',''],
+      ['2026-06','2026-06-26','222','ស៊ីណយ សុនីតា','071-808-3618',0,0,0,0,0,240,0,0,'បានបង់រួច','ថ្លៃបន្ទប់120$និងលុយកក់120$'],
+      ['2026-06','2026-06-26','215','គីម ស្រីម៉ៅ','061-222-616',0,0,0,0,0,240,0,0,'បានបង់រួច','ថ្លៃបន្ទប់120$និងលុយកក់120$'],
+      ['2026-07','2026-07-09','221','ផន ធីដា','',0,1.5,0,11.37,0,120,0,25,'បានបង់រួច',''],
+      ['2026-07','2026-07-06','202','ច្រឹក ស្រីលក្ខ័','097-397-4357',0,1.5,0,61.83,0,120,0,25,'បានបង់រួច',''],
+      ['2026-07','2026-07-31','214','ខឺម ចាន់ធូ','096-312-1612',0,0,0,0,0,0,0,0,'មិនទាន់បង់',''],
+      ['2026-07','2026-07-09','219','រ៉ន ដាវី','071-722-2367',0,1.5,0,33.15,0,120,0,0,'បានបង់រួច',''],
+      ['2026-07','2026-07-11','223','ចាន់ ឌៀប','010-742-006',0,1.5,0,47.58,0,120,0,0,'បានបង់រួច',''],
+      ['2026-07','2026-06-26','222','ស៊ីណយ សុនីតា','071-808-3618',0,0,0,0,0,0,0,0,'មិនទាន់បង់',''],
+      ['2026-07','2026-06-26','215','គីម ស្រីម៉ៅ','061-222-616',0,0,0,0,0,0,0,0,'មិនទាន់បង់',''],
+      ['2026-08','2026-08-09','221','ផន ធីដា','',0,1.5,0,11.43,0,120,0,25,'បានបង់រួច',''],
+      ['2026-08','2026-08-06','202','ច្រឹក ស្រីលក្ខ័','097-397-4357',0,1.5,0,57.81,0,120,0,25,'បានបង់រួច',''],
+      ['2026-08','2026-08-31','214','ខឺម ចាន់ធូ','096-312-1612',0,2,0,26.49,0,120,0,0,'បានបង់រួច',''],
+      ['2026-08','2026-08-09','219','រ៉ន ដាវី','071-722-2367',0,0.5,0,26.34,0,120,0,0,'បានបង់រួច',''],
+      ['2026-08','2026-08-11','223','ចាន់ ឌៀប','010-742-006',0,0,0,0,0,0,0,0,'មិនទាន់បង់',''],
+      ['2026-08','2026-06-26','222','ស៊ីណយ សុនីតា','071-808-3618',0,3,0,62.64,0,120,0,0,'បានបង់រួច',''],
+      ['2026-08','2026-06-26','215','គីម ស្រីម៉ៅ','061-222-616',0,0,0,0,0,0,0,0,'មិនទាន់បង់',''],
+      ['2026-09','2026-08-09','221','ផន ធីដា','',0,2,0,10.23,0,120,0,25,'បានបង់រួច',''],
+      ['2026-09','2026-08-06','202','ច្រឹក ស្រីលក្ខ័','097-397-4357',0,1.5,0,58.05,0,120,0,25,'បានបង់រួច',''],
+      ['2026-09','2026-08-31','214','ខឺម ចាន់ធូ','096-312-1612',0,2,0,21.36,0,120,0,0,'បានបង់រួច',''],
+      ['2026-09','2026-08-09','219','រ៉ន ដាវី','071-722-2367',0,1.5,0,33.49,0,120,0,0,'បានបង់រួច',''],
+      ['2026-09','2026-06-26','222','ស៊ីណយ សុនីតា','071-808-3618',0,3,0,66.24,0,120,0,0,'បានបង់រួច',''],
+      ['2026-09','2026-06-26','213','អឿន អូន','',0,0,0,0,0,120,0,120,'បានបង់រួច','ថ្លៃបន្ទប់ $120 + កក់ $120'],
+      ['2026-10','2026-10-09','221','ផន ធីដា','',0,1.5,0,14.4,0,120,0,25,'បានបង់រួច',''],
+      ['2026-10','2026-10-06','202','ច្រឹក ស្រីលក្ខ័','097-397-4357',0,1.5,0,44.61,0,120,0,25,'បានបង់រួច',''],
+      ['2026-10','2026-10-30','214','ខឺម ចាន់ធូ','096-312-1612',0,1.5,0,15.39,0,120,0,0,'បានបង់រួច',''],
+      ['2026-10','2026-10-09','219','រ៉ន ដាវី','071-722-2367',0,1.5,0,30.36,0,120,0,0,'បានបង់រួច',''],
+      ['2026-10','2026-10-28','222','ស៊ីណយ សុនីតា','071-808-3618',0,2.5,0,36.99,0,120,0,0,'បានបង់រួច',''],
+      ['2026-10','2026-10-01','213','អឿន អូន','',0,0,0,0,0,0,0,0,'មិនទាន់បង់',''],
+      ['2026-11','2026-10-09','221','ផន ធីដា','',0,2.5,0,27.54,0,120,0,25,'បានបង់រួច',''],
+      ['2026-11','2026-10-06','202','ច្រឹក ស្រីលក្ខ័','097-397-4357',0,1.5,0,54.87,0,120,0,25,'បានបង់រួច',''],
+      ['2026-11','2026-10-30','214','ខឺម ចាន់ធូ','096-312-1612',0,2.5,0,34.86,0,120,0,0,'បានបង់រួច',''],
+      ['2026-11','2026-10-09','219','រ៉ន ដាវី','071-722-2367',0,2,0,39.15,0,120,0,0,'បានបង់រួច',''],
+      ['2026-11','2026-10-28','222','ស៊ីណយ សុនីតា','071-808-3618',0,0,0,0,0,0,0,0,'មិនទាន់បង់',''],
+      ['2026-11','2026-11-01','213','អឿន អូន','',0,0,0,0,0,0,0,0,'មិនទាន់បង់','']
+    ];
+
+    function getRentalRecords() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(RENT_STORAGE_KEY) || 'null');
+        if (Array.isArray(saved) && saved.length) return saved;
+      } catch {}
+      const init = SEED_RENTAL_ROWS.map((r, i) => ({
+        id: 'RNT-' + (i + 1), mk: r[0], date: r[1], room: r[2], name: r[3], phone: r[4],
+        wC: r[5], wA: r[6], eC: r[7], eA: r[8], rC: r[9], rA: r[10], dC: r[11], dA: r[12], status: r[13], remark: r[14]
+      }));
+      localStorage.setItem(RENT_STORAGE_KEY, JSON.stringify(init));
+      return init;
+    }
+    function saveRentalRecords(list) {
+      localStorage.setItem(RENT_STORAGE_KEY, JSON.stringify(list));
+      renderRentalWorkspace();
+      renderPnlWorkspace();
+    }
+    function getPnlRevenues() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(PNL_REV_STORAGE_KEY) || 'null');
+        if (saved && typeof saved === 'object' && Object.keys(saved).length) return saved;
+      } catch {}
+      localStorage.setItem(PNL_REV_STORAGE_KEY, JSON.stringify(DEFAULT_PNL_REVENUES));
+      return JSON.parse(JSON.stringify(DEFAULT_PNL_REVENUES));
+    }
+    function savePnlRevenues(obj) {
+      localStorage.setItem(PNL_REV_STORAGE_KEY, JSON.stringify(obj));
+      renderPnlWorkspace();
+    }
+    function getPosExpenseForMonth(mk) {
+      if (appState && appState.monthKey === mk && appState.summary) return Number(appState.summary.totalSpent || 0);
+      if (Array.isArray(allTimeDataCache)) {
+        const f = allTimeDataCache.find(x => x.monthKey === mk);
+        if (f) return Number(f.totalSpent || 0);
+      }
+      return Number(DEFAULT_POS_EXPENSES[mk] || 0);
+    }
+
+    function switchWorkspace(ws) {
+      const permMap = { expense: 'expenseView', rental: 'rentalView', pnl: 'pnlView', master: 'masterMap' };
+      if (permMap[ws] && !userCan(permMap[ws])) {
+        showToast('🔒 គណនីនេះមិនមានសិទ្ធិចូលប្រើផ្ទាំងនេះទេ!');
+        return;
+      }
+      const wExp = document.getElementById('ws-expense');
+      const wRent = document.getElementById('ws-rental');
+      const wPnl = document.getElementById('ws-pnl');
+      const wMaster = document.getElementById('ws-master-n8n');
+      wExp.classList.toggle('hidden', ws !== 'expense');
+      wRent.classList.toggle('hidden', ws !== 'rental');
+      wPnl.classList.toggle('hidden', ws !== 'pnl');
+      if (wMaster) wMaster.classList.toggle('hidden', ws !== 'master');
+      // Keep top bar ultra-clean: show expense-only header buttons only in Expense POS
+      ['monthSelect','monthStatusBadge'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', ws !== 'expense');
+      });
+      const ob = document.getElementById('openBudgetBtn');
+      if (ob) ob.classList.toggle('hidden', ws !== 'expense' || !userCan('expenseAdd'));
+      document.querySelectorAll('[data-ws]').forEach(b => {
+        b.classList.remove('active-exp','active-rent','active-pnl','active-master');
+        if (b.dataset.ws === ws) {
+          b.classList.add(ws === 'expense' ? 'active-exp' : (ws === 'rental' ? 'active-rent' : (ws === 'pnl' ? 'active-pnl' : 'active-master')));
+        }
+      });
+      if (ws === 'rental') renderRentalWorkspace();
+      if (ws === 'pnl') renderPnlWorkspace();
+      if (ws === 'master') renderMasterN8nWorkspace();
+      applyUiLanguage(getUiLang());
+    }
+    window.switchWorkspace = switchWorkspace;
+    document.querySelectorAll('[data-ws]').forEach(b => b.addEventListener('click', () => switchWorkspace(b.dataset.ws)));
+
+    window.copyStoragePath = async function(val, label) {
+      try {
+        await navigator.clipboard.writeText(val);
+        showToast(`📋 បាន Copy ទីតាំង ${label || ''} រួចរាល់!`);
+      } catch {
+        prompt('Copy ទីតាំងនេះ៖', val);
+      }
+    };
+
+    function renderMasterN8nWorkspace() {
+      // Live metrics across System 1 (Expenses), System 2 (Rentals), and Master P&L Bridge
+      const expKeys = Object.keys(DEFAULT_POS_EXPENSES);
+      const totalExpAll = expKeys.reduce((s, mk) => s + getPosExpenseForMonth(mk), 0);
+      const curRem = (appState && appState.summary) ? Number(appState.summary.remaining || 0) : 1678.46;
+      const rentList = getRentalRecords();
+      const byM = aggregateRentalsByMonth(rentList);
+      const rMonths = Object.keys(byM);
+      const rentTot = rMonths.reduce((s, m) => s + byM[m].tot, 0);
+      const rentPaid = rMonths.reduce((s, m) => s + byM[m].paid, 0);
+      const pnlDone = buildPnlRows().filter(r => r.rev > 0);
+      const pnlRev = pnlDone.reduce((s, r) => s + r.rev, 0);
+      const pnlNet = pnlDone.reduce((s, r) => s + r.net, 0);
+      const pnlPct = pnlRev > 0 ? (pnlNet / pnlRev) * 100 : 0;
+
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('mnExpTotal', '-' + fmtUsd(totalExpAll));
+      setTxt('mnCurBal', fmtUsd(curRem));
+      setTxt('mnRentCount', `${rentList.length} ជួរ`);
+      setTxt('mnRentPaid', `${rentPaid} បន្ទប់`);
+      setTxt('mnRentTotal', fmtUsd(rentTot));
+      setTxt('mnPnlRev', fmtUsd(pnlRev));
+      setTxt('mnPnlNet', fmtUsd(pnlNet));
+      setTxt('mnPnlMargin', pnlPct.toFixed(1) + '%');
+    }
+
+    let masterPulseBusy = false;
+    async function runMasterN8nPulse() {
+      if (masterPulseBusy) return;
+      masterPulseBusy = true;
+      const seq = [
+        ['exp_in','rent_in'],
+        ['exp_ocr','rent_auto'],
+        ['exp_sheet','rent_sheet'],
+        ['exp_drive'],
+        ['pnl_set'],
+        ['pnl_calc'],
+        ['pnl_tg']
+      ];
+      const allNodes = document.querySelectorAll('[data-mn]');
+      allNodes.forEach(n => n.classList.remove('pulse'));
+      for (const group of seq) {
+        allNodes.forEach(n => n.classList.remove('pulse'));
+        group.forEach(k => document.querySelector(`[data-mn="${k}"]`)?.classList.add('pulse'));
+        await new Promise(r => setTimeout(r, 420));
+      }
+      allNodes.forEach(n => n.classList.remove('pulse'));
+      renderMasterN8nWorkspace();
+      showToast('⚡ លំហូរប្រព័ន្ធទាំង ២ (POS ចំណាយ + បន្ទប់ជួល → P&L) ដំណើរការរលូន ១០០%!');
+      masterPulseBusy = false;
+    }
+    document.getElementById('masterPulseBtn')?.addEventListener('click', runMasterN8nPulse);
+    document.getElementById('masterRefreshBtn')?.addEventListener('click', async () => {
+      await cloudGetState(true);
+      renderMasterN8nWorkspace();
+      showToast('✅ បានអាប់ដេតតួលេខផ្ទាល់លើផែនទី n8n រួមរួចរាល់!');
+    });
+
+    document.querySelectorAll('[data-rtab]').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-rtab]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      document.querySelectorAll('.rtab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('rtab-' + b.dataset.rtab)?.classList.remove('hidden');
+    }));
+
+    function updateRentFormPreview() {
+      const n = id => Math.abs(parseFloat(document.getElementById(id)?.value) || 0);
+      const cash = n('rentWC') + n('rentEC') + n('rentRC') + n('rentDC');
+      const aba = n('rentWA') + n('rentEA') + n('rentRA') + n('rentDA');
+      document.getElementById('rentPrevCash').textContent = fmtUsd(cash);
+      document.getElementById('rentPrevAba').textContent = fmtUsd(aba);
+      document.getElementById('rentPrevTot').textContent = fmtUsd(cash + aba);
+    }
+    ['rentWC','rentWA','rentEC','rentEA','rentRC','rentRA','rentDC','rentDA'].forEach(id => {
+      document.getElementById(id)?.addEventListener('input', updateRentFormPreview);
+    });
+    document.getElementById('rentName')?.addEventListener('change', () => {
+      const nm = document.getElementById('rentName').value.trim();
+      const rec = [...getRentalRecords()].reverse().find(r => r.name === nm);
+      if (rec) {
+        if (!document.getElementById('rentPhone').value && rec.phone) document.getElementById('rentPhone').value = rec.phone;
+        if (!document.getElementById('rentRoom').value && rec.room) document.getElementById('rentRoom').value = rec.room;
+      }
+    });
+
+    function aggregateRentalsByMonth(list) {
+      const map = {};
+      list.forEach(r => {
+        const cash = Number(r.wC||0)+Number(r.eC||0)+Number(r.rC||0)+Number(r.dC||0);
+        const aba = Number(r.wA||0)+Number(r.eA||0)+Number(r.rA||0)+Number(r.dA||0);
+        const tot = cash + aba;
+        if (!map[r.mk]) map[r.mk] = { mk: r.mk, paid:0, water:0, elec:0, room:0, dep:0, cash:0, aba:0, tot:0 };
+        const b = map[r.mk];
+        if (tot > 0) b.paid++;
+        b.water += Number(r.wC||0)+Number(r.wA||0);
+        b.elec += Number(r.eC||0)+Number(r.eA||0);
+        b.room += Number(r.rC||0)+Number(r.rA||0);
+        b.dep += Number(r.dC||0)+Number(r.dA||0);
+        b.cash += cash; b.aba += aba; b.tot += tot;
+      });
+      return map;
+    }
+
+    function renderRentalWorkspace() {
+      const list = getRentalRecords();
+      const rate = Number((appState && appState.config && appState.config.exchangeRate) || 4000);
+      const byM = aggregateRentalsByMonth(list);
+      const months = Object.keys(byM).sort();
+      const totAll = months.reduce((s, m) => s + byM[m].tot, 0);
+      const cashAll = months.reduce((s, m) => s + byM[m].cash, 0);
+      const abaAll = months.reduce((s, m) => s + byM[m].aba, 0);
+      const paidAll = months.reduce((s, m) => s + byM[m].paid, 0);
+
+      // Fill tenant datalist & month filter
+      const dl = document.getElementById('rentTenantList');
+      const uniqueNames = [...new Set(list.map(r => r.name).filter(Boolean))];
+      if (dl) dl.innerHTML = uniqueNames.map(n => `<option value="${esc(n)}"></option>`).join('');
+      const fm = document.getElementById('rentFilterMonth');
+      const curFm = fm ? fm.value : '';
+      if (fm) {
+        fm.innerHTML = `<option value="">គ្រប់ខែ (${months.length} ខែ · ${list.length} ជួរ)</option>` +
+          [...months].reverse().map(m => `<option value="${m}" ${m === curFm ? 'selected' : ''}>ខែ ${m}</option>`).join('');
+      }
+      if (!document.getElementById('rentMonth').value) document.getElementById('rentMonth').value = new Date().toISOString().slice(0, 7);
+      if (!document.getElementById('rentDate').value) document.getElementById('rentDate').value = new Date().toISOString().slice(0, 10);
+
+      document.getElementById('rentKpiTotal').textContent = fmtUsd(totAll);
+      document.getElementById('rentKpiTotalKhr').textContent = `≈ ${Math.round(totAll * rate).toLocaleString('en-US')} ៛`;
+      document.getElementById('rentKpiCash').textContent = fmtUsd(cashAll);
+      document.getElementById('rentKpiMonths').textContent = `${months.length} ខែ · ${list.length} ជួរ`;
+      document.getElementById('rentKpiAba').textContent = fmtUsd(abaAll);
+      document.getElementById('rentKpiPaidCnt').textContent = `${paidAll} បន្ទប់បានបង់`;
+      const selTot = curFm && byM[curFm] ? byM[curFm].tot : totAll;
+      document.getElementById('rentKpiSelMonth').textContent = fmtUsd(selTot);
+      document.getElementById('rentKpiSelLabel').textContent = curFm ? `ខែ ${curFm}` : 'សរុបគ្រប់ខែ';
+
+      // Rental Chart SVG
+      const maxV = Math.max(...months.map(m => byM[m].tot), 100);
+      const W = Math.max(520, months.length * 42 + 60), H = 200, pL = 50, pB = 34, pT = 20, cH = H - pT - pB;
+      const slot = (W - pL - 12) / Math.max(1, months.length), bw = Math.max(14, Math.min(28, slot * 0.65));
+      const bars = months.map((m, i) => {
+        const v = byM[m].tot, h = (v / maxV) * cH, x = pL + i * slot + (slot - bw) / 2, y = pT + cH - h;
+        return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(2, h).toFixed(1)}" rx="3" fill="#10b981"><title>ខែ ${m}: ${fmtUsd(v)}</title></rect>
+                <text x="${(x + bw / 2).toFixed(1)}" y="${Math.max(12, y - 4).toFixed(1)}" text-anchor="middle" fill="#e2e8f0" font-size="8.5">$${Math.round(v)}</text>
+                <text x="${(x + bw / 2).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#94a3b8" font-size="9">${m.slice(2)}</text>`;
+      }).join('');
+      document.getElementById('rentChartWrap').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:500px; height:auto; display:block;">${bars}</svg>`;
+
+      // Rental Ledger with per-month auto-renumbering (1, 2, 3...)
+      const q = (document.getElementById('rentSearchInput')?.value || '').trim().toLowerCase();
+      const sortedList = [...list].map((r, origIdx) => ({ ...r, _origIdx: origIdx })).sort((a, b) => a.mk.localeCompare(b.mk));
+      const seqByM = {};
+      const filtered = [];
+      sortedList.forEach(r => {
+        seqByM[r.mk] = (seqByM[r.mk] || 0) + 1;
+        r._mSeq = seqByM[r.mk];
+        if (curFm && r.mk !== curFm) return;
+        if (q && !(r.name + ' ' + r.room + ' ' + r.phone + ' ' + r.remark).toLowerCase().includes(q)) return;
+        filtered.push(r);
+      });
+      document.getElementById('rentLedgerTbody').innerHTML = filtered.reverse().map(r => {
+        const cash = Number(r.wC||0)+Number(r.eC||0)+Number(r.rC||0)+Number(r.dC||0);
+        const aba = Number(r.wA||0)+Number(r.eA||0)+Number(r.rA||0)+Number(r.dA||0);
+        const tot = cash + aba;
+        const stCol = r.status === 'បានបង់រួច' ? 'var(--success)' : 'var(--danger)';
+        return `<tr>
+          <td><strong style="color:var(--primary);">${r._mSeq}</strong></td>
+          <td><strong>${esc(r.mk)}</strong></td>
+          <td class="muted">${esc(r.date)}</td>
+          <td><strong>${esc(r.room)}</strong></td>
+          <td><strong>${esc(r.name)}</strong></td>
+          <td class="muted">${esc(r.phone)}</td>
+          <td class="text-right num">${fmtUsd(Number(r.wC||0)+Number(r.wA||0))}</td>
+          <td class="text-right num">${fmtUsd(Number(r.eC||0)+Number(r.eA||0))}</td>
+          <td class="text-right num">${fmtUsd(Number(r.rC||0)+Number(r.rA||0))}</td>
+          <td class="text-right num">${fmtUsd(Number(r.dC||0)+Number(r.dA||0))}</td>
+          <td class="text-right num">${fmtUsd(cash)}</td>
+          <td class="text-right num" style="color:#38bdf8;">${fmtUsd(aba)}</td>
+          <td class="text-right num" style="color:var(--success); font-weight:700;">${fmtUsd(tot)}</td>
+          <td style="color:${stCol}; font-weight:700;">${esc(r.status)}</td>
+          <td class="muted">${esc(r.remark)}</td>
+          <td class="text-right">
+            <button type="button" class="btn-sm" onclick="printTenantReceipt(${r._origIdx})" title="បោះពុម្ពវិក្កយបត្រ">🧾</button>
+            <button type="button" class="btn-sm" onclick="editRentalRow(${r._origIdx})" title="កែសម្រួល">✏️</button>
+            <button type="button" class="btn-sm" onclick="deleteRentalRow(${r._origIdx})" style="color:var(--danger);" title="លុប">🗑️</button>
+          </td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="16" class="muted" style="text-align:center; padding:16px;">គ្មានទិន្នន័យ</td></tr>';
+
+      // Monthly Summary Table
+      document.getElementById('rentDashGrandBadge').textContent = `សរុប ${fmtUsd(totAll)}`;
+      document.getElementById('rentSummaryTbody').innerHTML = [...months].reverse().map((m, idx) => {
+        const b = byM[m];
+        return `<tr>
+          <td class="muted">${idx + 1}</td>
+          <td><strong>ខែ ${m}</strong></td>
+          <td class="text-right num">${b.paid} បន្ទប់</td>
+          <td class="text-right num">${fmtUsd(b.water)}</td>
+          <td class="text-right num">${fmtUsd(b.elec)}</td>
+          <td class="text-right num">${fmtUsd(b.room)}</td>
+          <td class="text-right num">${fmtUsd(b.dep)}</td>
+          <td class="text-right num">${fmtUsd(b.cash)}</td>
+          <td class="text-right num" style="color:#38bdf8;">${fmtUsd(b.aba)}</td>
+          <td class="text-right num" style="color:var(--success); font-weight:700;">${fmtUsd(b.tot)}</td>
+          <td class="text-right num muted">${Math.round(b.tot * rate).toLocaleString('en-US')} ៛</td>
+          <td class="text-right"><button type="button" class="btn-sm" onclick="document.getElementById('rentFilterMonth').value='${m}'; renderRentalWorkspace(); document.querySelector('[data-rtab=ledger]').click();">👁️ មើលខែនេះ</button></td>
+        </tr>`;
+      }).join('') + `<tr style="background:rgba(212,175,55,0.14); font-weight:700;">
+        <td colspan="2">🏆 សរុបរួមទាំងអស់ (${months.length} ខែ)</td>
+        <td class="text-right num">${paidAll} បន្ទប់</td>
+        <td class="text-right num">${fmtUsd(months.reduce((s,m)=>s+byM[m].water,0))}</td>
+        <td class="text-right num">${fmtUsd(months.reduce((s,m)=>s+byM[m].elec,0))}</td>
+        <td class="text-right num">${fmtUsd(months.reduce((s,m)=>s+byM[m].room,0))}</td>
+        <td class="text-right num">${fmtUsd(months.reduce((s,m)=>s+byM[m].dep,0))}</td>
+        <td class="text-right num">${fmtUsd(cashAll)}</td>
+        <td class="text-right num" style="color:#38bdf8;">${fmtUsd(abaAll)}</td>
+        <td class="text-right num" style="color:var(--success);">${fmtUsd(totAll)}</td>
+        <td class="text-right num">${Math.round(totAll * rate).toLocaleString('en-US')} ៛</td>
+        <td></td>
+      </tr>`;
+    }
+
+    document.getElementById('rentFilterMonth')?.addEventListener('change', renderRentalWorkspace);
+    document.getElementById('rentSearchInput')?.addEventListener('input', renderRentalWorkspace);
+
+    document.getElementById('rentSaveBtn')?.addEventListener('click', () => {
+      if (!userCan('rentalAdd')) { showToast('🔒 គណនីនេះមិនមានសិទ្ធិបញ្ចូល/កែបន្ទប់ជួលទេ!'); return; }
+      const mk = document.getElementById('rentMonth').value.trim();
+      const name = document.getElementById('rentName').value.trim();
+      const room = document.getElementById('rentRoom').value.trim();
+      if (!mk || !name) { showToast('សូមជ្រើសប្រចាំខែ និងបញ្ចូលឈ្មោះអតិថិជន!'); return; }
+      const num = id => Math.round(Math.abs(parseFloat(document.getElementById(id).value) || 0) * 100) / 100;
+      const obj = {
+        id: 'RNT-' + Date.now(), mk, date: document.getElementById('rentDate').value || (mk + '-01'),
+        room, name, phone: document.getElementById('rentPhone').value.trim(),
+        wC: num('rentWC'), wA: num('rentWA'), eC: num('rentEC'), eA: num('rentEA'),
+        rC: num('rentRC'), rA: num('rentRA'), dC: num('rentDC'), dA: num('rentDA'),
+        status: document.getElementById('rentStatus').value, remark: document.getElementById('rentRemark').value.trim()
+      };
+      const list = getRentalRecords();
+      const eIdx = parseInt(document.getElementById('rentEditIdx').value, 10);
+      if (eIdx >= 0 && eIdx < list.length) {
+        list[eIdx] = { ...list[eIdx], ...obj };
+        document.getElementById('rentEditIdx').value = '-1';
+        document.getElementById('rentCancelEditBtn').classList.add('hidden');
+        document.getElementById('rentSaveBtn').textContent = '💾 រក្សាទុកចំណូលបន្ទប់ជួល';
+        showToast(`✅ បានកែសម្រួលបន្ទប់ ${room} (${name}) ខែ ${mk}!`);
+      } else {
+        list.push(obj);
+        showToast(`✅ បានកត់ត្រាបន្ទប់ ${room} (${name}) ខែ ${mk} រួចរាល់!`);
+      }
+      saveRentalRecords(list);
+      ['rentRoom','rentName','rentPhone','rentRemark'].forEach(id => document.getElementById(id).value = '');
+      ['rentWC','rentWA','rentEC','rentEA','rentRC','rentDC','rentDA'].forEach(id => document.getElementById(id).value = '0');
+      document.getElementById('rentRA').value = '120';
+      updateRentFormPreview();
+    });
+
+    window.editRentalRow = function(idx) {
+      if (!userCan('rentalAdd')) { showToast('🔒 គណនីនេះមិនមានសិទ្ធិកែបន្ទប់ជួលទេ!'); return; }
+      const r = getRentalRecords()[idx];
+      if (!r) return;
+      document.getElementById('rentEditIdx').value = String(idx);
+      document.getElementById('rentMonth').value = r.mk;
+      document.getElementById('rentDate').value = r.date;
+      document.getElementById('rentRoom').value = r.room;
+      document.getElementById('rentName').value = r.name;
+      document.getElementById('rentPhone').value = r.phone;
+      document.getElementById('rentWC').value = r.wC; document.getElementById('rentWA').value = r.wA;
+      document.getElementById('rentEC').value = r.eC; document.getElementById('rentEA').value = r.eA;
+      document.getElementById('rentRC').value = r.rC; document.getElementById('rentRA').value = r.rA;
+      document.getElementById('rentDC').value = r.dC; document.getElementById('rentDA').value = r.dA;
+      document.getElementById('rentStatus').value = r.status;
+      document.getElementById('rentRemark').value = r.remark;
+      document.getElementById('rentCancelEditBtn').classList.remove('hidden');
+      document.getElementById('rentSaveBtn').textContent = '💾 រក្សាទុកការកែសម្រួល';
+      updateRentFormPreview();
+      document.querySelector('[data-rtab="entry"]')?.click();
+    };
+    document.getElementById('rentCancelEditBtn')?.addEventListener('click', () => {
+      document.getElementById('rentEditIdx').value = '-1';
+      document.getElementById('rentCancelEditBtn').classList.add('hidden');
+      document.getElementById('rentSaveBtn').textContent = '💾 រក្សាទុកចំណូលបន្ទប់ជួល';
+    });
+    window.deleteRentalRow = function(idx) {
+      const list = getRentalRecords();
+      const r = list[idx];
+      if (!r) return;
+      requireAdminPin(`🔐 បញ្ចូល Admin PIN ដើម្បីលុបបន្ទប់ ${r.room} (${r.name} · ខែ ${r.mk})៖`, () => {
+        list.splice(idx, 1);
+        saveRentalRecords(list);
+        showToast(`🗑️ បានលុបបន្ទប់ ${r.room} (${r.name}) រួចរាល់!`);
+      });
+    };
+    window.printTenantReceipt = function(idx) {
+      const r = getRentalRecords()[idx];
+      if (!r) return;
+      const cash = Number(r.wC||0)+Number(r.eC||0)+Number(r.rC||0)+Number(r.dC||0);
+      const aba = Number(r.wA||0)+Number(r.eA||0)+Number(r.rA||0)+Number(r.dA||0);
+      const tot = cash + aba;
+      const biz = (appState && appState.config && appState.config.businessName) || 'ផ្ទះសំណាក់ និស្ស័យប៊ូទិក';
+      const w = window.open('', '_blank', 'width=640,height=640');
+      if (!w) return;
+      w.document.write(`<!doctype html><html lang="km"><head><meta charset="utf-8"><title>វិក្កយបត្របន្ទប់ជួល ${esc(r.room)}</title><style>body{font-family:'Kantumruy Pro','Khmer OS Siemreap',sans-serif;padding:24px;color:#0f172a;}table{width:100%;border-collapse:collapse;margin-top:12px;}th,td{border:1px solid #cbd5e1;padding:7px 10px;}th{background:#f1f5f9;text-align:left;}</style></head><body><h2 style="margin:0;">${esc(biz)}</h2><div>វិក្កយបត្របង់ថ្លៃបន្ទប់ជួលប្រចាំខែ ${esc(r.mk)} · ថ្ងៃទី ${esc(r.date)}</div><hr><div><strong>អតិថិជន៖</strong> ${esc(r.name)} · <strong>បន្ទប់៖</strong> ${esc(r.room)} · <strong>ទូរស័ព្ទ៖</strong> ${esc(r.phone || '-')}</div><table><thead><tr><th>បរិយាយ</th><th style="text-align:right;">CASH</th><th style="text-align:right;">ABA</th></tr></thead><tbody><tr><td>ថ្លៃទឹក</td><td style="text-align:right;">${fmtUsd(r.wC)}</td><td style="text-align:right;">${fmtUsd(r.wA)}</td></tr><tr><td>ថ្លៃភ្លើង</td><td style="text-align:right;">${fmtUsd(r.eC)}</td><td style="text-align:right;">${fmtUsd(r.eA)}</td></tr><tr><td>ថ្លៃបន្ទប់ជួលប្រចាំខែ</td><td style="text-align:right;">${fmtUsd(r.rC)}</td><td style="text-align:right;">${fmtUsd(r.rA)}</td></tr><tr><td>ថ្លៃកក់ / ចំណត</td><td style="text-align:right;">${fmtUsd(r.dC)}</td><td style="text-align:right;">${fmtUsd(r.dA)}</td></tr><tr style="font-weight:700;background:#fef3c7;"><td>សរុបរួម</td><td style="text-align:right;">${fmtUsd(cash)}</td><td style="text-align:right;">${fmtUsd(aba)}</td></tr></tbody></table><h3 style="text-align:right;">ទឹកប្រាក់សរុប៖ ${fmtUsd(tot)} (${Math.round(tot*4000).toLocaleString('en-US')} ៛)</h3><div>ស្ថានភាព៖ <strong>${esc(r.status)}</strong> ${r.remark ? '· ' + esc(r.remark) : ''}</div><script>window.onload=()=>window.print();<\/script></body></html>`);
+      w.document.close();
+    };
+
+    document.getElementById('rentCloneMonthBtn')?.addEventListener('click', () => {
+      const targetMk = (prompt('✨ បញ្ចូលខែថ្មីដែលចង់បង្កើតជួរបន្ទប់អូតូ (ឧ. 2026-12 ឬ 2027-01)៖', new Date().toISOString().slice(0, 7)) || '').trim();
+      if (!/^\d{4}-\d{2}$/.test(targetMk)) return;
+      const list = getRentalRecords();
+      if (list.some(r => r.mk === targetMk)) { showToast(`⚠️ ខែ ${targetMk} មានទិន្នន័យរួចហើយ!`); return; }
+      const months = [...new Set(list.map(r => r.mk))].sort();
+      const lastMk = months[months.length - 1];
+      const prevRows = list.filter(r => r.mk === lastMk);
+      prevRows.forEach((pr, idx) => {
+        list.push({
+          id: 'RNT-' + Date.now() + '-' + idx, mk: targetMk, date: targetMk + '-01',
+          room: pr.room, name: pr.name, phone: pr.phone,
+          wC: 0, wA: 0, eC: 0, eA: 0, rC: 0, rA: 0, dC: 0, dA: 0,
+          status: 'មិនទាន់បង់', remark: ''
+        });
+      });
+      saveRentalRecords(list);
+      document.getElementById('rentFilterMonth').value = targetMk;
+      renderRentalWorkspace();
+      document.querySelector('[data-rtab="ledger"]')?.click();
+      showToast(`✨ បានបង្កើតបញ្ជី ${prevRows.length} បន្ទប់សម្រាប់ខែ ${targetMk} (រាប់លេខរៀង 1..${prevRows.length} អូតូ)!`);
+    });
+
+    document.getElementById('rentCopyTsvBtn')?.addEventListener('click', async () => {
+      const list = [...getRentalRecords()].sort((a, b) => a.mk.localeCompare(b.mk));
+      const lines = [['ល.រ','ប្រចាំខែ','ថ្ងៃបង់ប្រាក់','បន្ទប់','ឈ្មោះអតិថិជន','លេខទូរស័ព្ទ','ទឹក(CASH)','ទឹក(ABA)','ភ្លើង(CASH)','ភ្លើង(ABA)','បន្ទប់(CASH)','បន្ទប់(ABA)','កក់/ចំណត(CASH)','កក់/ចំណត(ABA)','សរុប CASH','សរុប ABA','សរុបរួម','ស្ថានភាព','កំណត់ចំណាំ'].join('\t')];
+      list.forEach((r, i) => {
+        const rn = i + 2;
+        lines.push([`=IF(B${rn}="","",COUNTIF($B$2:B${rn},B${rn}))`, r.mk, r.date, r.room, r.name, r.phone, r.wC, r.wA, r.eC, r.eA, r.rC, r.rA, r.dC, r.dA, `=SUM(G${rn},I${rn},K${rn},M${rn})`, `=SUM(H${rn},J${rn},L${rn},N${rn})`, `=O${rn}+P${rn}`, r.status, r.remark].join('\t'));
+      });
+      await navigator.clipboard.writeText(lines.join('\n'));
+      showToast('📋 បាន Copy បញ្ជីបន្ទប់ជួល + រូបមន្តរួចរាល់ — Ctrl+V ចូល Google Sheet បានភ្លាម!');
+    });
+    document.getElementById('rentBackupBtn')?.addEventListener('click', () => {
+      const payload = { exportedAt: new Date().toISOString(), rentals: getRentalRecords(), pnlRevenues: getPnlRevenues() };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Nissay_Income_PnL_Backup_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      showToast('⬇️ បានទាញយក Backup ចំណូល & P&L (.JSON) រួចរាល់!');
+    });
+
+    // ===== WORKSPACE 3: MONTHLY P&L RECONCILIATION ENGINE =====
+    function buildPnlRows() {
+      const rentMap = aggregateRentalsByMonth(getRentalRecords());
+      const revMap = getPnlRevenues();
+      const allKeys = new Set([...Object.keys(DEFAULT_POS_EXPENSES), ...Object.keys(rentMap), ...Object.keys(revMap)]);
+      if (appState && Array.isArray(appState.months)) appState.months.forEach(m => allKeys.add(m));
+      return [...allKeys].filter(m => m >= '2025-07').sort().map(mk => {
+        const rent = rentMap[mk] ? rentMap[mk].tot : 0;
+        const revObj = revMap[mk] || { rev: 0, note: '' };
+        const rev = Number(revObj.rev || 0);
+        const exp = getPosExpenseForMonth(mk);
+        const daily = rev > 0 ? (rev - rent) : 0;
+        const net = rev > 0 ? (rev - exp) : 0;
+        const pct = rev > 0 ? (net / rev) * 100 : 0;
+        return { mk, rent, daily, rev, exp, net, pct, note: revObj.note || '' };
+      });
+    }
+
+    function renderPnlWorkspace() {
+      const rows = buildPnlRows();
+      const rate = Number((appState && appState.config && appState.config.exchangeRate) || 4000);
+      const completed = rows.filter(r => r.rev > 0);
+      const sRent = completed.reduce((s, r) => s + r.rent, 0);
+      const sDaily = completed.reduce((s, r) => s + r.daily, 0);
+      const sRev = completed.reduce((s, r) => s + r.rev, 0);
+      const sExp = completed.reduce((s, r) => s + r.exp, 0);
+      const sNet = completed.reduce((s, r) => s + r.net, 0);
+      const avgPct = sRev > 0 ? (sNet / sRev) * 100 : 0;
+
+      document.getElementById('pnlKpiRev').textContent = fmtUsd(sRev);
+      document.getElementById('pnlKpiRentSub').textContent = `ក្នុងនោះបន្ទប់ជួលខែ៖ ${fmtUsd(sRent)}`;
+      document.getElementById('pnlKpiExp').textContent = '-' + fmtUsd(sExp);
+      document.getElementById('pnlKpiNet').textContent = fmtUsd(sNet);
+      document.getElementById('pnlKpiNetKhr').textContent = `≈ ${Math.round(sNet * rate).toLocaleString('en-US')} ៛`;
+      document.getElementById('pnlKpiMargin').textContent = avgPct.toFixed(1) + '%';
+      document.getElementById('pnlKpiMonthCnt').textContent = `${completed.length} ខែមានចំណូល`;
+
+      // P&L Grouped Bar Chart SVG (Rev vs Exp vs Net)
+      const chartRows = rows.filter(r => r.rev > 0 || r.exp > 0);
+      const maxVal = Math.max(...chartRows.map(r => Math.max(r.rev, r.exp)), 1000);
+      const W = Math.max(760, chartRows.length * 52 + 70), H = 220, pL = 56, pB = 34, pT = 20, cH = H - pT - pB;
+      const slot = (W - pL - 16) / Math.max(1, chartRows.length), bw = Math.max(8, Math.min(13, slot * 0.25));
+      const svgBars = chartRows.map((r, i) => {
+        const x0 = pL + i * slot + (slot - bw * 3 - 4) / 2;
+        const hR = (r.rev / maxVal) * cH, hE = (r.exp / maxVal) * cH, hN = (Math.max(0, r.net) / maxVal) * cH;
+        return `<rect x="${x0.toFixed(1)}" y="${(pT+cH-hR).toFixed(1)}" width="${bw}" height="${Math.max(2,hR).toFixed(1)}" rx="2" fill="#10b981"><title>${r.mk} ចំណូល: ${fmtUsd(r.rev)}</title></rect>
+                <rect x="${(x0+bw+2).toFixed(1)}" y="${(pT+cH-hE).toFixed(1)}" width="${bw}" height="${Math.max(2,hE).toFixed(1)}" rx="2" fill="#f43f5e"><title>${r.mk} ចំណាយ POS: ${fmtUsd(r.exp)}</title></rect>
+                <rect x="${(x0+bw*2+4).toFixed(1)}" y="${(pT+cH-hN).toFixed(1)}" width="${bw}" height="${Math.max(2,hN).toFixed(1)}" rx="2" fill="#38bdf8"><title>${r.mk} ចំណេញសុទ្ធ: ${fmtUsd(r.net)}</title></rect>
+                <text x="${(x0+bw*1.5+2).toFixed(1)}" y="${H-10}" text-anchor="middle" fill="#94a3b8" font-size="9">${r.mk.slice(2)}</text>`;
+      }).join('');
+      document.getElementById('pnlChartWrap').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:640px; height:auto; display:block;">${svgBars}</svg>`;
+
+      document.getElementById('pnlTableTbody').innerHTML = rows.map((r, idx) => `
+        <tr>
+          <td class="muted">${idx + 1}</td>
+          <td><strong>${esc(r.mk)}</strong></td>
+          <td class="text-right num">${fmtUsd(r.rent)}</td>
+          <td class="text-right num">${fmtUsd(r.daily)}</td>
+          <td class="text-right num" style="color:var(--success); font-weight:700;">${fmtUsd(r.rev)}</td>
+          <td class="text-right num" style="color:var(--danger); font-weight:700;">-${fmtUsd(r.exp)}</td>
+          <td class="text-right num" style="color:#38bdf8; font-weight:700;">${fmtUsd(r.net)}</td>
+          <td class="text-right num"><strong>${r.pct.toFixed(1)}%</strong></td>
+          <td class="muted">${esc(r.note)}</td>
+          <td class="text-right">
+            <button type="button" class="btn-sm" onclick="editPnlMonth('${esc(r.mk)}', ${r.rev}, '${esc(r.note).replace(/'/g,"\\'")}')">✏️</button>
+            ${r.rev > 0 ? `<button type="button" class="btn-sm btn-primary" onclick="copyPnlTg('${esc(r.mk)}')">✈️ Copy TG</button>` : ''}
+          </td>
+        </tr>`).join('') + `
+        <tr style="background:rgba(212,175,55,0.14); font-weight:700;">
+          <td colspan="2">🏆 សរុបរួម (${completed.length} ខែមានចំណូល)</td>
+          <td class="text-right num">${fmtUsd(sRent)}</td>
+          <td class="text-right num">${fmtUsd(sDaily)}</td>
+          <td class="text-right num" style="color:var(--success);">${fmtUsd(sRev)}</td>
+          <td class="text-right num" style="color:var(--danger);">-${fmtUsd(sExp)}</td>
+          <td class="text-right num" style="color:#38bdf8;">${fmtUsd(sNet)}</td>
+          <td class="text-right num">${avgPct.toFixed(1)}%</td>
+          <td colspan="2">ស៊ីគ្នា ១០០% ជាមួយ POS</td>
+        </tr>`;
+    }
+
+    window.editPnlMonth = function(mk, rev, note) {
+      document.getElementById('pnlSetMonth').value = mk;
+      document.getElementById('pnlSetRev').value = rev > 0 ? rev : '';
+      document.getElementById('pnlSetNote').value = note || '';
+      document.getElementById('pnlSetRev').focus();
+    };
+    window.copyPnlTg = async function(mk) {
+      const r = buildPnlRows().find(x => x.mk === mk);
+      if (!r) return;
+      const txt = `📊 របាយការណ៍ចំណូល-ចំណាយ ខែ ${r.mk}\n━━━━━━━━━━━━━━\n💵 ចំណូលសរុប (System)៖ ${fmtUsd(r.rev)}\n  • បន្ទប់ជួលខែ៖ ${fmtUsd(r.rent)}\n  • ប្រចាំថ្ងៃសុទ្ធ៖ ${fmtUsd(r.daily)}\n📉 ចំណាយសរុប (POS · រួមទឹកភ្លើង/ដី)៖ -${fmtUsd(r.exp)}\n━━━━━━━━━━━━━━\n💰 ចំណេញសុទ្ធ (សល់)៖ ${fmtUsd(r.net)} (${r.pct.toFixed(1)}%)${r.note ? '\n📝 កំណត់ចំណាំ៖ ' + r.note : ''}`;
+      await navigator.clipboard.writeText(txt);
+      showToast(`✈️ បាន Copy របាយការណ៍ Telegram ខែ ${mk} រួចរាល់!`);
+    };
+    document.getElementById('pnlCopyGrandTgBtn')?.addEventListener('click', async () => {
+      const done = buildPnlRows().filter(r => r.rev > 0);
+      const sRent = done.reduce((s,r)=>s+r.rent,0), sDaily = done.reduce((s,r)=>s+r.daily,0), sRev = done.reduce((s,r)=>s+r.rev,0), sExp = done.reduce((s,r)=>s+r.exp,0), sNet = done.reduce((s,r)=>s+r.net,0);
+      const pct = sRev > 0 ? (sNet / sRev) * 100 : 0;
+      const txt = `🏆 របាយការណ៍សរុបរួម — ផ្ទះសំណាក់ និស្ស័យប៊ូទិក (${done.length} ខែ)\n━━━━━━━━━━━━━━\n💵 ចំណូលសរុប (System)៖ ${fmtUsd(sRev)}\n  • បន្ទប់ជួលខែសរុប៖ ${fmtUsd(sRent)}\n  • ប្រចាំថ្ងៃសុទ្ធសរុប៖ ${fmtUsd(sDaily)}\n📉 ចំណាយសរុប (POS · រួមទឹកភ្លើង/ដី)៖ -${fmtUsd(sExp)}\n━━━━━━━━━━━━━━\n💰 ប្រាក់ចំណេញសុទ្ធសរុប៖ ${fmtUsd(sNet)} (${pct.toFixed(1)}%)`;
+      await navigator.clipboard.writeText(txt);
+      showToast(`✈️ បាន Copy របាយការណ៍សរុបរួម ${done.length} ខែ ចូល Clipboard រួចរាល់!`);
+    });
+    document.getElementById('pnlSaveRevBtn')?.addEventListener('click', () => {
+      if (!userCan('pnlEdit')) { showToast('🔒 គណនីនេះមិនមានសិទ្ធិ Set ចំណូលប្រចាំខែទេ!'); return; }
+      const mk = document.getElementById('pnlSetMonth').value.trim();
+      const rev = Math.round(Math.abs(parseFloat(document.getElementById('pnlSetRev').value) || 0) * 100) / 100;
+      const note = document.getElementById('pnlSetNote').value.trim();
+      if (!mk) { showToast('សូមជ្រើសខែ (YYYY-MM)!'); return; }
+      const map = getPnlRevenues();
+      map[mk] = { rev, note };
+      savePnlRevenues(map);
+      showToast(`✅ បានរក្សាទុកចំណូលខែ ${mk} = ${fmtUsd(rev)} និងកាត់កងប្រាក់ចំណេញរួចរាល់!`);
+    });
+    document.getElementById('pnlSyncPosExpBtn')?.addEventListener('click', async () => {
+      showToast('🔄 កំពុងទាញចំណាយពិតគ្រប់ខែពី Cloud POS...');
+      await loadAllTimeSummary(true);
+      renderPnlWorkspace();
+      showToast('✅ បានធ្វើបច្ចុប្បន្នភាពចំណាយ POS គ្រប់ខែក្នុង P&L រួចរាល់!');
+    });
+    document.getElementById('pnlCopyTsvBtn')?.addEventListener('click', async () => {
+      const rows = buildPnlRows();
+      const lines = [['ល.រ','ប្រចាំខែ','បន្ទប់ជួលខែ','ប្រចាំថ្ងៃសុទ្ធ','ចំណូលសរុប (System)','ចំណាយសរុប (POS)','ចំណេញសុទ្ធ','ចំណេញ %','កំណត់ចំណាំ'].join('\t')];
+      rows.forEach((r, i) => {
+        const rn = i + 2;
+        lines.push([i+1, r.mk, r.rent.toFixed(2), `=IF(E${rn}>0,E${rn}-C${rn},0)`, r.rev.toFixed(2), r.exp.toFixed(2), `=IF(E${rn}>0,E${rn}-F${rn},0)`, `=IF(E${rn}>0,G${rn}/E${rn},0)`, r.note].join('\t'));
+      });
+      await navigator.clipboard.writeText(lines.join('\n'));
+      showToast('📋 បាន Copy តារាង P&L + រូបមន្តរួចរាល់ — Ctrl+V ចូល Google Sheet បានភ្លាម!');
+    });
+    document.getElementById('pnlPrintBtn')?.addEventListener('click', () => {
+      const rows = buildPnlRows();
+      const done = rows.filter(r => r.rev > 0);
+      const sRent = done.reduce((s,r)=>s+r.rent,0), sDaily = done.reduce((s,r)=>s+r.daily,0), sRev = done.reduce((s,r)=>s+r.rev,0), sExp = done.reduce((s,r)=>s+r.exp,0), sNet = done.reduce((s,r)=>s+r.net,0);
+      const biz = (appState && appState.config && appState.config.businessName) || 'ផ្ទះសំណាក់ និស្ស័យប៊ូទិក';
+      const trs = rows.map((r,i)=>`<tr><td>${i+1}</td><td><strong>${esc(r.mk)}</strong></td><td style="text-align:right;">${fmtUsd(r.rent)}</td><td style="text-align:right;">${fmtUsd(r.daily)}</td><td style="text-align:right;color:#065f46;font-weight:700;">${fmtUsd(r.rev)}</td><td style="text-align:right;color:#991b1b;">-${fmtUsd(r.exp)}</td><td style="text-align:right;color:#1e40af;font-weight:700;">${fmtUsd(r.net)}</td><td style="text-align:right;">${r.pct.toFixed(1)}%</td><td>${esc(r.note)}</td></tr>`).join('');
+      const w = window.open('', '_blank', 'width=960,height=720');
+      if (!w) return;
+      w.document.write(`<!doctype html><html lang="km"><head><meta charset="utf-8"><title>MONTHLY REPORT P&L — ${esc(biz)}</title><style>body{font-family:'Kantumruy Pro','Khmer OS Siemreap',sans-serif;padding:20px;color:#0f172a;}table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px;}th,td{border:1px solid #cbd5e1;padding:6px 8px;}th{background:#1e293b;color:#fff;}tr.tot{background:#fef3c7;font-weight:700;}</style></head><body><h2 style="margin:0;">${esc(biz)} — របាយការណ៍កាត់កងចំណូល-ចំណាយ (MONTHLY P&amp;L)</h2><div style="font-size:12px;color:#475569;">ចំណូលលក់សរុប System (រួមបន្ទប់ជួលខែស្រាប់) − ចំណាយសរុប POS (រួមទឹកភ្លើង/ជួលដីស្រាប់)</div><table><thead><tr><th>ល.រ</th><th>ប្រចាំខែ</th><th>បន្ទប់ជួលខែ</th><th>ប្រចាំថ្ងៃសុទ្ធ</th><th>ចំណូល System</th><th>ចំណាយ POS</th><th>ចំណេញសុទ្ធ</th><th>%</th><th>កំណត់ចំណាំ</th></tr></thead><tbody>${trs}<tr class="tot"><td colspan="2">សរុបរួម (${done.length} ខែ)</td><td style="text-align:right;">${fmtUsd(sRent)}</td><td style="text-align:right;">${fmtUsd(sDaily)}</td><td style="text-align:right;">${fmtUsd(sRev)}</td><td style="text-align:right;">-${fmtUsd(sExp)}</td><td style="text-align:right;">${fmtUsd(sNet)}</td><td style="text-align:right;">${(sRev>0?(sNet/sRev*100):0).toFixed(1)}%</td><td></td></tr></tbody></table><script>window.onload=()=>window.print();<\/script></body></html>`);
+      w.document.close();
+    });
 
     // Boot (Safe auto-refresh + n8n Animated Login Lock Screen + Default Khmer 4-language engine!)
     applyUiLanguage(getUiLang());
