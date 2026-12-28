@@ -22,6 +22,7 @@
       --warning: #f59e0b;
       --danger: #ef4444;
       --app-font: 'Khmer OS Siemreap', 'Siemreap', 'Kantumruy Pro', system-ui, sans-serif;
+      --card-blur: 10px;
     }
     body.theme-emerald {
       --bg: #052e2b; --surface: rgba(6, 78, 59, 0.9); --surface-2: rgba(4, 47, 46, 0.88);
@@ -42,8 +43,8 @@
     * { box-sizing: border-box; font-family: var(--app-font) !important; }
     body { margin: 0; background: var(--bg); color: var(--text); font-size: 13px; line-height: 1.55; min-height: 100vh; }
     .container { max-width: 1260px; margin: 0 auto; padding: 14px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: 0 8px 28px rgba(0,0,0,0.18); }
-    .subcard { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 12px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: 0 8px 28px rgba(0,0,0,0.18); backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur)); }
+    .subcard { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 12px; backdrop-filter: blur(calc(var(--card-blur) * 0.75)); -webkit-backdrop-filter: blur(calc(var(--card-blur) * 0.75)); }
     .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .between { justify-content: space-between; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -154,6 +155,14 @@
     .ws-pill.active-set { background: rgba(148,163,184,0.2); border-color: #94a3b8; color: #f8fafc; box-shadow: 0 4px 14px rgba(148,163,184,0.2); }
     body.theme-ivory .ws-pill.active-set { background: rgba(180,83,9,0.14); border-color: #b45309; color: #78350f; }
     body.has-custom-bg { background-size: cover !important; background-position: center !important; background-attachment: fixed !important; }
+    .id-scan-zone { border: 2px dashed rgba(16,185,129,0.55); border-radius: 14px; padding: 14px; text-align: center; cursor: pointer; background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(14,165,233,0.08)); transition: all .2s ease; }
+    .id-scan-zone:hover, .id-scan-zone.dragover { border-color: #10b981; background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(14,165,233,0.16)); transform: translateY(-1px); }
+    .id-scan-zone.scanning { border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,0.25); }
+    .tn-pill { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+    .tn-pill.active { background: rgba(34,197,94,0.16); color: #4ade80; border: 1px solid rgba(34,197,94,0.35); }
+    .tn-pill.out { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.35); }
+    body.theme-ivory .tn-pill.active { color: #15803d; }
+    body.theme-ivory .tn-pill.out { color: #b91c1c; }
     @media (max-width: 1060px) { .ws-switcher { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 680px) { .ws-switcher { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 480px) { .ws-switcher { grid-template-columns: 1fr; } }
@@ -331,7 +340,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v4.5</strong> · ⚡ n8n រួម · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល · 📊 កាត់កង P&amp;L · ⚙️ កំណត់រួម
+            Cloud POS Suite <strong>v4.6</strong> · ⚡ n8n រួម · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល + ស្កែនអត្តសញ្ញាណប័ណ្ណ · 📊 កាត់កង P&amp;L · ⚙️ កំណត់រួម &amp; Glass UI
           </div>
         </div>
       </div>
@@ -1013,6 +1022,18 @@
             <a id="openSheetBtn" href="https://docs.google.com/spreadsheets/d/1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c/edit" target="_blank" style="text-decoration:none;"><button type="button" class="btn-sm">📊 បើក Google Sheet</button></a>
             <button type="button" class="btn-sm" id="curToggleBtn">💱 USD ($)</button>
           </div>
+          <div class="subcard" style="margin-top:4px; border-color: rgba(16,185,129,0.45);">
+            <div class="row between" style="margin-bottom:6px;">
+              <strong style="font-size:12.5px;">🪪 ម៉ាស៊ីន AI ស្កែនអត្តសញ្ញាណប័ណ្ណខ្មែរ (Gemini Vision API Key)</strong>
+              <span id="geminiKeyStatusBadge" class="badge" style="font-size:11px;">🔍 Built-in Khmer+MRZ OCR</span>
+            </div>
+            <div class="muted" style="margin-bottom:8px;">បើមាន <strong>Gemini API Key</strong> (ឥតគិតថ្លៃពី Google AI Studio) ដាក់នៅទីនេះ ដើម្បីស្កែនឈ្មោះខ្មែរ + ឈ្មោះឡាតាំង + អាសយដ្ឋាន ពីអត្តសញ្ញាណប័ណ្ណខ្មែរបាន <strong>៩៩%–១០០% ច្បាស់លាស់</strong>! (រក្សាទុកតែលើឧបករណ៍អ្នកប៉ុណ្ណោះ មិនបង្ហោះឡើង GitHub ឡើយ)</div>
+            <div class="row">
+              <input id="cfgGeminiKey" type="password" placeholder="AIzaSy... (ជម្រើសបន្ថែម)" style="flex:1; min-width:170px;" />
+              <button type="button" class="btn-success btn-sm" id="saveGeminiKeyBtn">💾 រក្សាទុក AI Key</button>
+              <button type="button" class="btn-sm" id="clearGeminiKeyBtn" style="color:var(--danger);">✕ ដកចេញ</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1038,6 +1059,26 @@
             <label class="muted">កម្រិតភាពងងឹតលើរូប៖</label>
             <input id="bgDimRange" type="range" min="35" max="92" value="76" style="flex:1; padding:0;" />
             <span id="bgDimVal" class="muted num">76%</span>
+          </div>
+        </div>
+        <div class="subcard" style="margin-bottom: 12px; border-color: rgba(168,85,247,0.45);">
+          <div class="row between" style="margin-bottom:6px;">
+            <strong style="font-size:12.5px;">🪟 ភាពថ្លាប្រអប់ UI &amp; កញ្ចក់ (Transparent / Glassmorphism UI)</strong>
+            <div class="row" style="gap:4px;">
+              <button type="button" class="btn-sm" id="presetGlassBtn">✨ Glass (62%)</button>
+              <button type="button" class="btn-sm" id="presetClearBtn">🪟 ថ្លាខ្លាំង (45%)</button>
+              <button type="button" class="btn-sm" id="presetSolidBtn">🔄 ស្តង់ដារ (94%)</button>
+            </div>
+          </div>
+          <div class="row" style="gap:10px; font-size:12px; margin-bottom:6px;">
+            <label class="muted" style="min-width:128px;">ភាពថ្លាប្រអប់ (Opacity)៖</label>
+            <input id="cardOpacityRange" type="range" min="35" max="100" value="94" style="flex:1; padding:0;" />
+            <span id="cardOpacityVal" class="muted num" style="min-width:38px; text-align:right;">94%</span>
+          </div>
+          <div class="row" style="gap:10px; font-size:12px;">
+            <label class="muted" style="min-width:128px;">ភាពព្រិលកញ្ចក់ (Blur)៖</label>
+            <input id="cardBlurRange" type="range" min="0" max="24" value="10" style="flex:1; padding:0;" />
+            <span id="cardBlurVal" class="muted num" style="min-width:38px; text-align:right;">10px</span>
           </div>
         </div>
         <div class="grid-2" style="margin-bottom: 14px;">
@@ -1246,6 +1287,7 @@
       <!-- Rental Sub-Tabs -->
       <div class="tabs">
         <button type="button" class="tab-btn active" data-rtab="entry">➕ កត់ត្រាបន្ទប់ជួលថ្មី (Rental POS)</button>
+        <button type="button" class="tab-btn" data-rtab="tenants">👥 បញ្ជីអ្នកជួល &amp; ស្កែនអត្តសញ្ញាណប័ណ្ណ (ID OCR)</button>
         <button type="button" class="tab-btn" data-rtab="ledger">📑 បញ្ជីបន្ទប់ជួលលម្អិត (Renumber អូតូ)</button>
         <button type="button" class="tab-btn" data-rtab="summary">📊 សង្ខេបបន្ទប់ជួលប្រចាំខែ (Dashboard)</button>
       </div>
@@ -1308,6 +1350,132 @@
           <div id="rentChartWrap" style="overflow-x:auto;"></div>
           <div class="subcard" style="margin-top:12px; font-size:12px;">
             💡 <strong>ដំណើរការដាច់ដោយឡែក ១០០%</strong>៖ ទិន្នន័យបន្ទប់ជួលនៅទីនេះមិនប៉ះពាល់សមតុល្យថវិកា <code>POS ចំណាយ</code> ទេ — ប៉ុន្តែវានឹងលោតចូលទៅ <strong>កាត់កងចំណូល-ចំណាយ (Monthly P&amp;L)</strong> ដោយស្វ័យប្រវត្តិ!
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-Tab R1.5: Active Tenant Directory & Cambodian National ID AI Scanner -->
+      <div id="rtab-tenants" class="rtab-panel grid-2 hidden">
+        <!-- Left: Add/Edit Tenant + Cambodian ID OCR Scanner -->
+        <div class="card" style="border-color: rgba(16,185,129,0.55);">
+          <div class="row between" style="margin-bottom:10px;">
+            <h3 style="font-size:15px;">🪪 ចុះឈ្មោះអ្នកជួលថ្មី &amp; ស្កែនអត្តសញ្ញាណប័ណ្ណខ្មែរ</h3>
+            <div class="row" style="gap:5px;">
+              <span id="idOcrEngineBadge" class="badge" style="font-size:11px;">🔍 Khmer+MRZ OCR</span>
+              <button type="button" class="btn-sm" id="openGeminiKeyCfgBtn" title="កំណត់ Gemini AI Key ដើម្បីស្កែនអក្សរខ្មែរ ៩៩%–១០០%">🤖 AI Key</button>
+            </div>
+          </div>
+
+          <!-- Cambodian ID Card Scanner Dropzone -->
+          <div id="tenantIdDropZone" class="id-scan-zone" style="margin-bottom:10px;">
+            <input id="tenantIdFileInput" type="file" accept="image/*" class="hidden" />
+            <input id="tenantIdCamInput" type="file" accept="image/*" capture="environment" class="hidden" />
+            <div style="font-weight:700; font-size:13.5px; margin-bottom:4px;">📷 អូសទម្លាក់ · ថតរូប · ឬ Ctrl+V រូបអត្តសញ្ញាណប័ណ្ណខ្មែរ</div>
+            <div class="muted" style="margin-bottom:8px;">ស្កែនអូតូយក៖ <strong>ឈ្មោះខ្មែរ · ឈ្មោះឡាតាំង · លេខអត្តសញ្ញាណប័ណ្ណ · ថ្ងៃកំណើត · ភេទ · អាសយដ្ឋាន</strong></div>
+            <div class="row" style="justify-content:center; gap:8px;">
+              <button type="button" class="btn-primary btn-sm" id="tenantIdUploadBtn">📂 ជ្រើសរូបអត្តសញ្ញាណប័ណ្ណ</button>
+              <button type="button" class="btn-success btn-sm" id="tenantIdCamBtn">📸 ថតផ្ទាល់ (Camera)</button>
+              <button type="button" class="btn-sm hidden" id="tenantIdRescanBtn">🔄 ស្កែនម្ដងទៀត</button>
+              <button type="button" class="btn-sm hidden" id="tenantIdClearImgBtn" style="color:var(--danger);">✕ ដករូប</button>
+            </div>
+            <div id="idOcrStatus" class="muted" style="margin-top:8px; font-weight:600;"></div>
+            <div id="tenantIdPreviewWrap" class="hidden" style="margin-top:8px;">
+              <img id="tenantIdPreviewImg" alt="ID Card Preview" style="max-height:150px; max-width:100%; border-radius:10px; border:1px solid var(--border); box-shadow:0 4px 14px rgba(0,0,0,0.3);" />
+            </div>
+          </div>
+
+          <input type="hidden" id="tnEditId" value="" />
+          <div class="grid-3" style="margin-bottom:8px;">
+            <div><label class="muted">លេខបន្ទប់ *</label><input id="tnRoom" type="text" placeholder="ឧ. 221" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">ថ្លៃបន្ទប់/ខែ ($)</label><input id="tnBaseRent" type="number" step="0.01" value="120" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">លុយកក់ ($)</label><input id="tnDeposit" type="number" step="0.01" value="0" style="width:100%; margin-top:4px;" /></div>
+          </div>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div><label class="muted">ឈ្មោះខ្មែរ (ពីអត្តសញ្ញាណប័ណ្ណ) *</label><input id="tnKhmerName" type="text" placeholder="ឧ. សុខ ចាន់ដារ៉ា" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">ឈ្មោះឡាតាំង (Latin Name)</label><input id="tnLatinName" type="text" placeholder="ឧ. SOK CHANDARA" style="width:100%; margin-top:4px;" /></div>
+          </div>
+          <div class="grid-3" style="margin-bottom:8px;">
+            <div><label class="muted">លេខអត្តសញ្ញាណប័ណ្ណ</label><input id="tnIdNumber" type="text" placeholder="ឧ. 010928374" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">ថ្ងៃខែឆ្នាំកំណើត</label><input id="tnDob" type="date" style="width:100%; margin-top:4px;" /></div>
+            <div>
+              <label class="muted">ភេទ</label>
+              <select id="tnGender" style="width:100%; margin-top:4px;">
+                <option value="">-- ជ្រើស --</option>
+                <option value="ប្រុស">ប្រុស (M)</option>
+                <option value="ស្រី">ស្រី (F)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div><label class="muted">លេខទូរស័ព្ទ</label><input id="tnPhone" type="text" placeholder="ឧ. 012-345-678" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">ថ្ងៃចូលស្នាក់នៅ</label><input id="tnCheckIn" type="date" style="width:100%; margin-top:4px;" /></div>
+          </div>
+          <div style="margin-bottom:8px;">
+            <label class="muted">អាសយដ្ឋានស្នាក់នៅ (ពីអត្តសញ្ញាណប័ណ្ណ)</label>
+            <input id="tnAddress" type="text" placeholder="ភូមិ... ឃុំ/សង្កាត់... ស្រុក/ខណ្ឌ... រាជធានី/ខេត្ត..." style="width:100%; margin-top:4px;" />
+          </div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div>
+              <label class="muted">ស្ថានភាពស្នាក់នៅ</label>
+              <select id="tnStatus" style="width:100%; margin-top:4px;">
+                <option value="active">✅ កំពុងស្នាក់នៅ (Active)</option>
+                <option value="moved_out">🚪 ឈប់ជួលហើយ (Moved Out)</option>
+              </select>
+            </div>
+            <div><label class="muted">កំណត់ចំណាំ</label><input id="tnNote" type="text" placeholder="ឧ. មានចំណតឡាន +$25" style="width:100%; margin-top:4px;" /></div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn-success" id="tnSaveBtn" style="flex:1; padding:10px; font-weight:700;">💾 រក្សាទុកអ្នកជួល</button>
+            <button type="button" class="btn-sm hidden" id="tnCancelBtn">✕ បោះបង់កែ</button>
+            <button type="button" class="btn-sm" id="tnResetBtn">🧹 សម្អាត</button>
+          </div>
+        </div>
+
+        <!-- Right: Active & Moved-Out Tenant Directory -->
+        <div class="card">
+          <div class="row between" style="margin-bottom:10px;">
+            <div>
+              <h3 style="font-size:15px;">👥 បញ្ជីឈ្មោះអ្នកជួលប្រចាំបន្ទប់</h3>
+              <div class="muted">បន្ថែមអ្នកចូលថ្មី · ដកអ្នកឈប់ជួល · ចុច ១ ដងបង្កើតបញ្ជីប្រចាំខែថ្មី</div>
+            </div>
+            <button type="button" class="btn-primary btn-sm" id="tnGenerateMonthBtn">✨ បង្កើតបញ្ជីខែថ្មី (Active)</button>
+          </div>
+          <div class="grid-3" style="margin-bottom:10px;">
+            <div class="subcard" style="padding:8px 10px;">
+              <div class="muted">កំពុងស្នាក់នៅ</div>
+              <div id="tnActiveCnt" class="num" style="font-size:18px; font-weight:700; color:var(--success);">0 បន្ទប់</div>
+            </div>
+            <div class="subcard" style="padding:8px 10px;">
+              <div class="muted">ឈប់ជួលហើយ</div>
+              <div id="tnOutCnt" class="num" style="font-size:18px; font-weight:700; color:var(--muted);">0 នាក់</div>
+            </div>
+            <div class="subcard" style="padding:8px 10px;">
+              <div class="muted">ថ្លៃបន្ទប់សរុប/ខែ</div>
+              <div id="tnActiveRentSum" class="num" style="font-size:18px; font-weight:700; color:var(--primary);">$0.00</div>
+            </div>
+          </div>
+          <div class="row between" style="margin-bottom:8px;">
+            <div class="row" style="gap:5px;">
+              <button type="button" class="btn-sm btn-primary" data-tn-filter="active">✅ ស្នាក់នៅ</button>
+              <button type="button" class="btn-sm" data-tn-filter="moved_out">🚪 ឈប់ជួល</button>
+              <button type="button" class="btn-sm" data-tn-filter="all">📋 ទាំងអស់</button>
+            </div>
+            <input id="tnSearchInput" type="text" placeholder="🔍 រកបន្ទប់ / ឈ្មោះ / លេខ ID..." style="flex:1; min-width:140px;" />
+          </div>
+          <div style="overflow-x:auto; max-height:475px; overflow-y:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>បន្ទប់</th>
+                  <th>ឈ្មោះអ្នកជួល &amp; អត្តសញ្ញាណប័ណ្ណ</th>
+                  <th>ទូរស័ព្ទ &amp; អាសយដ្ឋាន</th>
+                  <th class="text-right">ថ្លៃ/ខែ</th>
+                  <th>ស្ថានភាព</th>
+                  <th class="text-right">សកម្មភាព</th>
+                </tr>
+              </thead>
+              <tbody id="tenantTableBody"></tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -2252,6 +2420,7 @@
       document.documentElement.style.setProperty('--app-font', stack);
       document.getElementById('cfgAccentColor').value = cfg.accentColor || '#d4af37';
       document.getElementById('cfgFontPref').value = fontName;
+      if (typeof applyCustomBgPrefs === 'function') applyCustomBgPrefs();
     }
 
     function renderAll() {
@@ -3836,18 +4005,45 @@
       showToast('↺ បានដាក់ទម្រង់ Preview ទៅស្តង់ដារដើម!');
     });
 
-    // ===== CUSTOM BACKGROUND WALLPAPER & QUICK LIGHT/DARK SWITCH =====
+    // ===== CUSTOM BACKGROUND WALLPAPER, GLASSMORPHISM TRANSPARENCY & GEMINI AI KEY =====
     const CUSTOM_BG_KEY = 'nissay_custom_bg_v1';
+    const GEMINI_API_KEY_STORAGE = 'nissai_gemini_api_key';
     function getCustomBgPrefs() {
       try { return JSON.parse(localStorage.getItem(CUSTOM_BG_KEY) || '{}'); } catch { return {}; }
     }
+    function getThemeSurfaceRgb() {
+      const cl = document.body.classList;
+      if (cl.contains('theme-ivory')) return { s1: '255, 255, 255', s2: '248, 250, 252' };
+      if (cl.contains('theme-emerald')) return { s1: '6, 78, 59', s2: '4, 47, 46' };
+      if (cl.contains('theme-midnight')) return { s1: '30, 41, 59', s2: '22, 32, 51' };
+      if (cl.contains('theme-rosewood')) return { s1: '56, 20, 36', s2: '38, 13, 24' };
+      return { s1: '20, 30, 52', s2: '15, 23, 42' };
+    }
     function applyCustomBgPrefs() {
       const p = getCustomBgPrefs();
-      const dim = Number(p.dim || 76);
+      const dim = Number(p.dim ?? 76);
+      const cardOpacity = Number(p.cardOpacity ?? 94);
+      const cardBlur = Number(p.cardBlur ?? 10);
       const rng = document.getElementById('bgDimRange');
       const lbl = document.getElementById('bgDimVal');
       if (rng) rng.value = String(dim);
       if (lbl) lbl.textContent = dim + '%';
+      const opRng = document.getElementById('cardOpacityRange');
+      const opLbl = document.getElementById('cardOpacityVal');
+      const blRng = document.getElementById('cardBlurRange');
+      const blLbl = document.getElementById('cardBlurVal');
+      if (opRng) opRng.value = String(cardOpacity);
+      if (opLbl) opLbl.textContent = cardOpacity + '%';
+      if (blRng) blRng.value = String(cardBlur);
+      if (blLbl) blLbl.textContent = cardBlur + 'px';
+
+      const rgb = getThemeSurfaceRgb();
+      const a1 = Math.max(0.25, Math.min(1, cardOpacity / 100));
+      const a2 = Math.max(0.22, Math.min(0.98, a1 - 0.05));
+      document.documentElement.style.setProperty('--surface', `rgba(${rgb.s1}, ${a1.toFixed(2)})`);
+      document.documentElement.style.setProperty('--surface-2', `rgba(${rgb.s2}, ${a2.toFixed(2)})`);
+      document.documentElement.style.setProperty('--card-blur', cardBlur + 'px');
+
       if (p.dataUrl) {
         const isLight = document.body.classList.contains('theme-ivory');
         const ov = isLight ? `rgba(248,246,240,${(dim/100).toFixed(2)})` : `rgba(11,17,32,${(dim/100).toFixed(2)})`;
@@ -3858,6 +4054,64 @@
         document.body.style.backgroundImage = '';
       }
     }
+    function saveCardGlassPrefs(cardOpacity, cardBlur) {
+      const p = getCustomBgPrefs();
+      p.cardOpacity = cardOpacity;
+      p.cardBlur = cardBlur;
+      localStorage.setItem(CUSTOM_BG_KEY, JSON.stringify(p));
+      applyCustomBgPrefs();
+    }
+    document.getElementById('cardOpacityRange')?.addEventListener('input', e => {
+      const p = getCustomBgPrefs();
+      saveCardGlassPrefs(Number(e.target.value || 94), Number(p.cardBlur ?? 10));
+    });
+    document.getElementById('cardBlurRange')?.addEventListener('input', e => {
+      const p = getCustomBgPrefs();
+      saveCardGlassPrefs(Number(p.cardOpacity ?? 94), Number(e.target.value ?? 10));
+    });
+    document.getElementById('presetGlassBtn')?.addEventListener('click', () => {
+      saveCardGlassPrefs(62, 16);
+      showToast('✨ បានបើក Glass Mode (ប្រអប់ថ្លា 62% · កញ្ចក់ព្រិល 16px)!');
+    });
+    document.getElementById('presetClearBtn')?.addEventListener('click', () => {
+      saveCardGlassPrefs(45, 20);
+      showToast('🪟 បានបើក Ultra Clear Mode (ប្រអប់ថ្លាខ្លាំង 45% · កញ្ចក់ព្រិល 20px)!');
+    });
+    document.getElementById('presetSolidBtn')?.addEventListener('click', () => {
+      saveCardGlassPrefs(94, 10);
+      showToast('🔄 បានត្រឡប់ភាពថ្លាប្រអប់ទៅស្តង់ដារដើម (94%)!');
+    });
+    function refreshGeminiKeyUi() {
+      const hasKey = !!(localStorage.getItem(GEMINI_API_KEY_STORAGE) || '').trim();
+      const inp = document.getElementById('cfgGeminiKey');
+      if (inp && !inp.value && hasKey) inp.placeholder = '•••••••••••• (បានរក្សាទុករួច)';
+      const b1 = document.getElementById('geminiKeyStatusBadge');
+      const b2 = document.getElementById('idOcrEngineBadge');
+      const txt = hasKey ? '🤖 Gemini AI 2.5 Vision (99%)' : '🔍 Built-in Khmer+MRZ OCR';
+      [b1, b2].forEach(el => {
+        if (!el) return;
+        el.textContent = txt;
+        el.style.borderColor = hasKey ? 'var(--success)' : 'var(--border)';
+        el.style.color = hasKey ? 'var(--success)' : 'var(--muted)';
+      });
+    }
+    document.getElementById('saveGeminiKeyBtn')?.addEventListener('click', () => {
+      const val = (document.getElementById('cfgGeminiKey')?.value || '').trim();
+      if (!val) { showToast('សូមបញ្ចូល Gemini API Key ជាមុនសិន!'); return; }
+      localStorage.setItem(GEMINI_API_KEY_STORAGE, val);
+      document.getElementById('cfgGeminiKey').value = '';
+      refreshGeminiKeyUi();
+      showToast('🤖 បានរក្សាទុក Gemini AI Key សម្រាប់ស្កែនអត្តសញ្ញាណប័ណ្ណខ្មែរ ៩៩%–១០០% រួចរាល់!');
+    });
+    document.getElementById('clearGeminiKeyBtn')?.addEventListener('click', () => {
+      localStorage.removeItem(GEMINI_API_KEY_STORAGE);
+      const inp = document.getElementById('cfgGeminiKey');
+      if (inp) { inp.value = ''; inp.placeholder = 'AIzaSy... (ជម្រើសបន្ថែម)'; }
+      refreshGeminiKeyUi();
+      showToast('🗑️ បានដក Gemini AI Key ចេញ — ប្រើ Built-in Khmer+MRZ OCR!');
+    });
+    refreshGeminiKeyUi();
+
     document.getElementById('uploadBgBtn')?.addEventListener('click', () => document.getElementById('bgFileInput')?.click());
     document.getElementById('bgFileInput')?.addEventListener('change', async e => {
       const f = e.target.files && e.target.files[0];
@@ -3877,7 +4131,9 @@
       applyCustomBgPrefs();
     });
     document.getElementById('clearBgBtn')?.addEventListener('click', () => {
-      localStorage.removeItem(CUSTOM_BG_KEY);
+      const p = getCustomBgPrefs();
+      delete p.dataUrl;
+      localStorage.setItem(CUSTOM_BG_KEY, JSON.stringify(p));
       applyCustomBgPrefs();
       showToast('🗑️ បានដករូប Background ចេញវិញ!');
     });
@@ -3905,6 +4161,7 @@
         topups: appState.topups || [],
         transactions: appState.transactions || [],
         rentals: getRentalRecords(),
+        tenants: typeof getTenants === 'function' ? getTenants() : [],
         pnlRevenues: getPnlRevenues(),
         posUsers: getPosUsers(),
         customCategories: getLocalCustomCategories(),
@@ -3971,6 +4228,7 @@
         if (bk.customBg) { localStorage.setItem(CUSTOM_BG_KEY, JSON.stringify(bk.customBg)); applyCustomBgPrefs(); }
         if (Array.isArray(bk.customCategories)) bk.customCategories.forEach(c => saveLocalCustomCategory(c));
         if (Array.isArray(bk.rentals) && bk.rentals.length) saveRentalRecords(bk.rentals, true);
+        if (Array.isArray(bk.tenants) && bk.tenants.length && typeof saveTenants === 'function') saveTenants(bk.tenants);
         if (bk.pnlRevenues && Object.keys(bk.pnlRevenues).length) savePnlRevenues(bk.pnlRevenues, true);
         if (Array.isArray(bk.posUsers) && bk.posUsers.length) savePosUsers(bk.posUsers, true);
         if (Array.isArray(bk.transactions) || Array.isArray(bk.topups)) {
@@ -5199,7 +5457,7 @@
       if (ws === 'rental') { renderRentalWorkspace(); pullCloudRentalAndPnl(true); }
       if (ws === 'pnl') { renderPnlWorkspace(); pullCloudRentalAndPnl(true); }
       if (ws === 'master') { renderMasterN8nWorkspace(); pullCloudRentalAndPnl(true); }
-      if (ws === 'settings') { renderPosUsersUI(); renderBrandingPreviews(); applyCustomBgPrefs(); }
+      if (ws === 'settings') { renderPosUsersUI(); renderBrandingPreviews(); applyCustomBgPrefs(); refreshGeminiKeyUi(); }
       applyUiLanguage(getUiLang());
     }
     window.switchWorkspace = switchWorkspace;
@@ -5523,6 +5781,13 @@
     });
     document.getElementById('rentName')?.addEventListener('change', () => {
       const nm = document.getElementById('rentName').value.trim();
+      const tn = (typeof getTenants === 'function' ? getTenants() : []).find(t => t.khmerName === nm || t.latinName === nm || (t.khmerName + ' (' + t.latinName + ')') === nm);
+      if (tn) {
+        if (tn.room) document.getElementById('rentRoom').value = tn.room;
+        if (tn.phone) document.getElementById('rentPhone').value = tn.phone;
+        if (tn.baseRent > 0) { document.getElementById('rentRA').value = String(tn.baseRent); updateRentFormPreview(); }
+        return;
+      }
       const rec = [...getRentalRecords()].reverse().find(r => r.name === nm);
       if (rec) {
         if (!document.getElementById('rentPhone').value && rec.phone) document.getElementById('rentPhone').value = rec.phone;
@@ -5560,8 +5825,10 @@
 
       // Fill tenant datalist & month filter
       const dl = document.getElementById('rentTenantList');
-      const uniqueNames = [...new Set(list.map(r => r.name).filter(Boolean))];
+      const activeNames = (typeof getTenants === 'function' ? getTenants().filter(t => t.status === 'active').map(t => t.khmerName || t.latinName) : []);
+      const uniqueNames = [...new Set([...activeNames, ...list.map(r => r.name)].filter(Boolean))];
       if (dl) dl.innerHTML = uniqueNames.map(n => `<option value="${esc(n)}"></option>`).join('');
+      if (typeof renderTenantDirectory === 'function') renderTenantDirectory();
       const fm = document.getElementById('rentFilterMonth');
       const curFm = fm ? fm.value : '';
       if (fm) {
@@ -5752,28 +6019,569 @@
       w.document.close();
     };
 
-    document.getElementById('rentCloneMonthBtn')?.addEventListener('click', () => {
+    function generateNewMonthFromActiveTenants() {
       const targetMk = (prompt('✨ បញ្ចូលខែថ្មីដែលចង់បង្កើតជួរបន្ទប់អូតូ (ឧ. 2026-12 ឬ 2027-01)៖', new Date().toISOString().slice(0, 7)) || '').trim();
       if (!/^\d{4}-\d{2}$/.test(targetMk)) return;
       const list = getRentalRecords();
       if (list.some(r => r.mk === targetMk)) { showToast(`⚠️ ខែ ${targetMk} មានទិន្នន័យរួចហើយ!`); return; }
-      const months = [...new Set(list.map(r => r.mk))].sort();
-      const lastMk = months[months.length - 1];
-      const prevRows = list.filter(r => r.mk === lastMk);
-      prevRows.forEach((pr, idx) => {
-        list.push({
-          id: 'RNT-' + Date.now() + '-' + idx, mk: targetMk, date: targetMk + '-01',
-          room: pr.room, name: pr.name, phone: pr.phone,
-          wC: 0, wA: 0, eC: 0, eA: 0, rC: 0, rA: 0, dC: 0, dA: 0,
-          status: 'មិនទាន់បង់', remark: ''
+      const activeTenants = getTenants().filter(t => t.status === 'active');
+      let count = 0;
+      if (activeTenants.length) {
+        activeTenants.forEach((tn, idx) => {
+          list.push({
+            id: 'RNT-' + Date.now() + '-' + idx, mk: targetMk, date: targetMk + '-01',
+            room: tn.room, name: tn.khmerName || tn.latinName, phone: tn.phone || '',
+            wC: 0, wA: 0, eC: 0, eA: 0, rC: 0, rA: Number(tn.baseRent || 0), dC: 0, dA: 0,
+            status: 'មិនទាន់បង់', remark: tn.note || ''
+          });
         });
-      });
+        count = activeTenants.length;
+      } else {
+        const months = [...new Set(list.map(r => r.mk))].sort();
+        const lastMk = months[months.length - 1];
+        const prevRows = list.filter(r => r.mk === lastMk);
+        prevRows.forEach((pr, idx) => {
+          list.push({
+            id: 'RNT-' + Date.now() + '-' + idx, mk: targetMk, date: targetMk + '-01',
+            room: pr.room, name: pr.name, phone: pr.phone,
+            wC: 0, wA: 0, eC: 0, eA: 0, rC: 0, rA: 0, dC: 0, dA: 0,
+            status: 'មិនទាន់បង់', remark: ''
+          });
+        });
+        count = prevRows.length;
+      }
       saveRentalRecords(list);
       document.getElementById('rentFilterMonth').value = targetMk;
       renderRentalWorkspace();
       document.querySelector('[data-rtab="ledger"]')?.click();
-      showToast(`✨ បានបង្កើតបញ្ជី ${prevRows.length} បន្ទប់សម្រាប់ខែ ${targetMk} (រាប់លេខរៀង 1..${prevRows.length} អូតូ)!`);
+      showToast(`✨ បានបង្កើតបញ្ជី ${count} បន្ទប់ (អ្នកកំពុងស្នាក់នៅ Active) សម្រាប់ខែ ${targetMk}!`);
+    }
+    document.getElementById('rentCloneMonthBtn')?.addEventListener('click', generateNewMonthFromActiveTenants);
+    document.getElementById('tnGenerateMonthBtn')?.addEventListener('click', generateNewMonthFromActiveTenants);
+
+    // ===== ACTIVE TENANT DIRECTORY & DUAL-ENGINE CAMBODIAN NATIONAL ID SCANNER (GEMINI AI VISION + TESSERACT KHM+MRZ) =====
+    const TENANTS_STORAGE_KEY = 'nissay_tenants_v1';
+    let tnFilterMode = 'active';
+    let currentTenantIdPhoto = '';
+    let lastTenantIdFile = null;
+
+    function seedTenantsFromRentals() {
+      const list = getRentalRecords();
+      if (!list.length) return [];
+      const months = [...new Set(list.map(r => r.mk).filter(Boolean))].sort();
+      const latestMk = months[months.length - 1];
+      const latestRows = list.filter(r => r.mk === latestMk);
+      const seen = new Set();
+      const out = [];
+      latestRows.forEach((r, idx) => {
+        const key = (r.room + '|' + r.name).toLowerCase();
+        if (seen.has(key) || !r.name) return;
+        seen.add(key);
+        const firstRec = list.find(x => x.name === r.name && x.room === r.room);
+        const rentAmt = (Number(r.rC || 0) + Number(r.rA || 0)) || 120;
+        const isKhmer = /[\u1780-\u17FF]/.test(r.name);
+        out.push({
+          id: 'TN-' + (idx + 1) + '-' + (r.room || '000'),
+          room: r.room || '',
+          khmerName: isKhmer ? r.name : r.name,
+          latinName: isKhmer ? '' : r.name.toUpperCase(),
+          idNumber: '',
+          dob: '',
+          gender: '',
+          phone: r.phone || '',
+          address: '',
+          baseRent: Math.round(rentAmt * 100) / 100,
+          deposit: 0,
+          checkIn: firstRec ? (firstRec.date || (firstRec.mk + '-01')) : (latestMk + '-01'),
+          moveOut: '',
+          status: 'active',
+          note: r.remark || '',
+          idPhoto: ''
+        });
+      });
+      return out;
+    }
+
+    function getTenants() {
+      try {
+        const raw = localStorage.getItem(TENANTS_STORAGE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return arr;
+        }
+      } catch {}
+      const seeded = seedTenantsFromRentals();
+      localStorage.setItem(TENANTS_STORAGE_KEY, JSON.stringify(seeded));
+      return seeded;
+    }
+
+    function saveTenants(arr) {
+      localStorage.setItem(TENANTS_STORAGE_KEY, JSON.stringify(arr));
+      renderTenantDirectory();
+      const dl = document.getElementById('rentTenantList');
+      if (dl) {
+        const names = [...new Set([...arr.filter(t => t.status === 'active').map(t => t.khmerName || t.latinName), ...getRentalRecords().map(r => r.name)].filter(Boolean))];
+        dl.innerHTML = names.map(n => `<option value="${esc(n)}"></option>`).join('');
+      }
+    }
+
+    function resetTenantForm() {
+      document.getElementById('tnEditId').value = '';
+      ['tnRoom','tnKhmerName','tnLatinName','tnIdNumber','tnDob','tnPhone','tnAddress','tnNote'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.value = '';
+      });
+      document.getElementById('tnBaseRent').value = '120';
+      document.getElementById('tnDeposit').value = '0';
+      document.getElementById('tnGender').value = '';
+      document.getElementById('tnStatus').value = 'active';
+      document.getElementById('tnCheckIn').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('tnSaveBtn').textContent = '💾 រក្សាទុកអ្នកជួល';
+      document.getElementById('tnCancelBtn').classList.add('hidden');
+      currentTenantIdPhoto = '';
+      lastTenantIdFile = null;
+      document.getElementById('tenantIdPreviewWrap').classList.add('hidden');
+      document.getElementById('tenantIdPreviewImg').src = '';
+      document.getElementById('tenantIdRescanBtn').classList.add('hidden');
+      document.getElementById('tenantIdClearImgBtn').classList.add('hidden');
+      document.getElementById('idOcrStatus').textContent = '';
+    }
+
+    function renderTenantDirectory() {
+      const all = getTenants();
+      const active = all.filter(t => t.status === 'active');
+      const movedOut = all.filter(t => t.status !== 'active');
+      const rentSum = active.reduce((s, t) => s + (Number(t.baseRent) || 0), 0);
+
+      const cAct = document.getElementById('tnActiveCnt');
+      const cOut = document.getElementById('tnOutCnt');
+      const cSum = document.getElementById('tnActiveRentSum');
+      if (cAct) cAct.textContent = `${active.length} បន្ទប់`;
+      if (cOut) cOut.textContent = `${movedOut.length} នាក់`;
+      if (cSum) cSum.textContent = fmtUsd(rentSum);
+
+      const q = (document.getElementById('tnSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = all.filter(t => {
+        if (tnFilterMode === 'active' && t.status !== 'active') return false;
+        if (tnFilterMode === 'moved_out' && t.status === 'active') return false;
+        if (q) {
+          const hay = [t.room, t.khmerName, t.latinName, t.idNumber, t.phone, t.address, t.note].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => String(a.room || '').localeCompare(String(b.room || ''), undefined, { numeric: true }));
+
+      const tb = document.getElementById('tenantTableBody');
+      if (!tb) return;
+      tb.innerHTML = filtered.map(t => {
+        const isAct = t.status === 'active';
+        const pill = isAct
+          ? '<span class="tn-pill active">✅ ស្នាក់នៅ</span>'
+          : `<span class="tn-pill out">🚪 ឈប់ជួល${t.moveOut ? ' (' + esc(t.moveOut) + ')' : ''}</span>`;
+        const idLine = [t.idNumber ? '🪪 ' + esc(t.idNumber) : '', t.gender ? esc(t.gender) : '', t.dob ? '🎂 ' + esc(t.dob) : ''].filter(Boolean).join(' · ');
+        const addrShort = t.address ? (t.address.length > 44 ? t.address.slice(0, 44) + '…' : t.address) : '';
+        return `<tr>
+          <td><strong style="color:var(--primary); font-size:13.5px;">${esc(t.room || '-')}</strong></td>
+          <td>
+            <div><strong>${esc(t.khmerName || t.latinName)}</strong>${t.latinName && t.latinName !== t.khmerName ? ` <span class="muted">(${esc(t.latinName)})</span>` : ''}</div>
+            ${idLine ? `<div class="muted" style="font-size:11px;">${idLine}</div>` : ''}
+          </td>
+          <td>
+            <div>${esc(t.phone || '-')}</div>
+            ${addrShort ? `<div class="muted" style="font-size:11px;" title="${esc(t.address)}">📍 ${esc(addrShort)}</div>` : ''}
+          </td>
+          <td class="text-right num"><strong>${fmtUsd(t.baseRent || 0)}</strong>${t.deposit > 0 ? `<div class="muted" style="font-size:11px;">កក់ ${fmtUsd(t.deposit)}</div>` : ''}</td>
+          <td>${pill}<div class="muted" style="font-size:10.5px;">ចូល៖ ${esc(t.checkIn || '-')}</div></td>
+          <td class="text-right" style="white-space:nowrap;">
+            ${isAct ? `<button type="button" class="btn-sm btn-success" onclick="prefillRentFromTenant('${esc(t.id)}')" title="កត់ត្រាបង់ថ្លៃខែនេះ">💵</button>` : ''}
+            ${t.idPhoto ? `<button type="button" class="btn-sm" onclick="viewTenantIdCard('${esc(t.id)}')" title="មើលរូបអត្តសញ្ញាណប័ណ្ណ">🪪</button>` : ''}
+            <button type="button" class="btn-sm" onclick="editTenant('${esc(t.id)}')" title="កែព័ត៌មាន">✏️</button>
+            <button type="button" class="btn-sm" onclick="toggleTenantStatus('${esc(t.id)}')" title="${isAct ? 'ដកចេញ / ឈប់ជួល' : 'ចូលស្នាក់នៅវិញ'}">${isAct ? '🚪' : '✅'}</button>
+            <button type="button" class="btn-sm" onclick="deleteTenant('${esc(t.id)}')" style="color:var(--danger);" title="លុបចេញពីបញ្ជី">🗑️</button>
+          </td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="6" class="muted" style="text-align:center; padding:18px;">មិនទាន់មានទិន្នន័យអ្នកជួលក្នុងក្រុមនេះទេ</td></tr>';
+      refreshGeminiKeyUi();
+    }
+
+    document.querySelectorAll('[data-tn-filter]').forEach(btn => btn.addEventListener('click', () => {
+      tnFilterMode = btn.dataset.tnFilter;
+      document.querySelectorAll('[data-tn-filter]').forEach(b => b.classList.toggle('btn-primary', b === btn));
+      renderTenantDirectory();
+    }));
+    document.getElementById('tnSearchInput')?.addEventListener('input', renderTenantDirectory);
+    document.getElementById('tnResetBtn')?.addEventListener('click', resetTenantForm);
+    document.getElementById('tnCancelBtn')?.addEventListener('click', resetTenantForm);
+    document.getElementById('openGeminiKeyCfgBtn')?.addEventListener('click', () => {
+      switchWorkspace('settings');
+      setTimeout(() => {
+        const el = document.getElementById('cfgGeminiKey');
+        if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus(); }
+      }, 150);
     });
+
+    document.getElementById('tnSaveBtn')?.addEventListener('click', () => {
+      if (!userCan('rentalAdd')) { showToast('🔒 គណនីនេះមិនមានសិទ្ធិគ្រប់គ្រងអ្នកជួលទេ!'); return; }
+      const room = document.getElementById('tnRoom').value.trim();
+      const khmerName = document.getElementById('tnKhmerName').value.trim();
+      const latinName = document.getElementById('tnLatinName').value.trim();
+      if (!room || (!khmerName && !latinName)) {
+        showToast('⚠️ សូមបញ្ចូលលេខបន្ទប់ និងឈ្មោះអ្នកជួលជាមុនសិន!');
+        return;
+      }
+      const list = getTenants();
+      const editId = document.getElementById('tnEditId').value.trim();
+      const status = document.getElementById('tnStatus').value || 'active';
+      const existing = editId ? list.find(t => t.id === editId) : null;
+      const obj = {
+        id: editId || ('TN-' + Date.now()),
+        room,
+        khmerName: khmerName || latinName,
+        latinName: latinName.toUpperCase(),
+        idNumber: document.getElementById('tnIdNumber').value.trim(),
+        dob: document.getElementById('tnDob').value.trim(),
+        gender: document.getElementById('tnGender').value,
+        phone: document.getElementById('tnPhone').value.trim(),
+        address: document.getElementById('tnAddress').value.trim(),
+        baseRent: Math.round(Math.abs(parseFloat(document.getElementById('tnBaseRent').value) || 0) * 100) / 100,
+        deposit: Math.round(Math.abs(parseFloat(document.getElementById('tnDeposit').value) || 0) * 100) / 100,
+        checkIn: document.getElementById('tnCheckIn').value || new Date().toISOString().slice(0, 10),
+        moveOut: status === 'moved_out' ? (existing?.moveOut || new Date().toISOString().slice(0, 10)) : '',
+        status,
+        note: document.getElementById('tnNote').value.trim(),
+        idPhoto: currentTenantIdPhoto || (existing ? existing.idPhoto : '')
+      };
+      if (editId) {
+        const idx = list.findIndex(t => t.id === editId);
+        if (idx >= 0) list[idx] = obj; else list.push(obj);
+        showToast(`✅ បានកែព័ត៌មានអ្នកជួលបន្ទប់ ${room} (${obj.khmerName}) រួចរាល់!`);
+      } else {
+        list.push(obj);
+        showToast(`✅ បានបន្ថែមអ្នកជួលថ្មីបន្ទប់ ${room} (${obj.khmerName}) ជោគជ័យ!`);
+      }
+      saveTenants(list);
+      resetTenantForm();
+    });
+
+    window.editTenant = function(id) {
+      if (!userCan('rentalAdd')) { showToast('🔒 គណនីនេះមិនមានសិទ្ធិកែព័ត៌មានអ្នកជួលទេ!'); return; }
+      const t = getTenants().find(x => x.id === id);
+      if (!t) return;
+      document.getElementById('tnEditId').value = t.id;
+      document.getElementById('tnRoom').value = t.room || '';
+      document.getElementById('tnBaseRent').value = String(t.baseRent ?? 120);
+      document.getElementById('tnDeposit').value = String(t.deposit ?? 0);
+      document.getElementById('tnKhmerName').value = t.khmerName || '';
+      document.getElementById('tnLatinName').value = t.latinName || '';
+      document.getElementById('tnIdNumber').value = t.idNumber || '';
+      document.getElementById('tnDob').value = t.dob || '';
+      document.getElementById('tnGender').value = t.gender || '';
+      document.getElementById('tnPhone').value = t.phone || '';
+      document.getElementById('tnCheckIn').value = t.checkIn || '';
+      document.getElementById('tnAddress').value = t.address || '';
+      document.getElementById('tnStatus').value = t.status || 'active';
+      document.getElementById('tnNote').value = t.note || '';
+      currentTenantIdPhoto = t.idPhoto || '';
+      if (currentTenantIdPhoto) {
+        document.getElementById('tenantIdPreviewImg').src = currentTenantIdPhoto;
+        document.getElementById('tenantIdPreviewWrap').classList.remove('hidden');
+        document.getElementById('tenantIdClearImgBtn').classList.remove('hidden');
+      } else {
+        document.getElementById('tenantIdPreviewWrap').classList.add('hidden');
+        document.getElementById('tenantIdClearImgBtn').classList.add('hidden');
+      }
+      document.getElementById('tnSaveBtn').textContent = '💾 រក្សាទុកការកែសម្រួល';
+      document.getElementById('tnCancelBtn').classList.remove('hidden');
+      document.getElementById('tnRoom').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    window.toggleTenantStatus = function(id) {
+      if (!userCan('rentalAdd')) { showToast('🔒 គណនីនេះមិនមានសិទ្ធិកែស្ថានភាពអ្នកជួលទេ!'); return; }
+      const list = getTenants();
+      const t = list.find(x => x.id === id);
+      if (!t) return;
+      if (t.status === 'active') {
+        t.status = 'moved_out';
+        t.moveOut = new Date().toISOString().slice(0, 10);
+        showToast(`🚪 បានប្តូរបន្ទប់ ${t.room} (${t.khmerName}) ទៅជា «ឈប់ជួលហើយ» — នឹងមិន Clone ចូលខែថ្មីទេ!`);
+      } else {
+        t.status = 'active';
+        t.moveOut = '';
+        showToast(`✅ បានប្តូរបន្ទប់ ${t.room} (${t.khmerName}) មកជា «កំពុងស្នាក់នៅ» វិញ!`);
+      }
+      saveTenants(list);
+    };
+
+    window.deleteTenant = function(id) {
+      const list = getTenants();
+      const idx = list.findIndex(x => x.id === id);
+      if (idx < 0) return;
+      const t = list[idx];
+      requireAdminPin(`🔐 បញ្ចូល Admin PIN ដើម្បីលុបឈ្មោះអ្នកជួលបន្ទប់ ${t.room} (${t.khmerName}) ចេញពីបញ្ជី៖`, () => {
+        list.splice(idx, 1);
+        saveTenants(list);
+        showToast(`🗑️ បានលុបអ្នកជួលបន្ទប់ ${t.room} (${t.khmerName}) រួចរាល់!`);
+      });
+    };
+
+    window.prefillRentFromTenant = function(id) {
+      const t = getTenants().find(x => x.id === id);
+      if (!t) return;
+      document.getElementById('rentEditIdx').value = '-1';
+      document.getElementById('rentCancelEditBtn').classList.add('hidden');
+      document.getElementById('rentSaveBtn').textContent = '💾 រក្សាទុកចំណូលបន្ទប់ជួល';
+      document.getElementById('rentMonth').value = new Date().toISOString().slice(0, 7);
+      document.getElementById('rentDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('rentRoom').value = t.room || '';
+      document.getElementById('rentName').value = t.khmerName || t.latinName || '';
+      document.getElementById('rentPhone').value = t.phone || '';
+      document.getElementById('rentRA').value = String(t.baseRent || 120);
+      document.getElementById('rentRemark').value = t.note || '';
+      updateRentFormPreview();
+      document.querySelector('[data-rtab="entry"]')?.click();
+      showToast(`💵 បានបំពេញព័ត៌មានបន្ទប់ ${t.room} (${t.khmerName}) រួចស្រេច — បញ្ចូលទឹកភ្លើងរួចចុចរក្សាទុក!`);
+    };
+
+    window.viewTenantIdCard = function(id) {
+      const t = getTenants().find(x => x.id === id);
+      if (!t || !t.idPhoto) return;
+      const modal = document.getElementById('imgModal');
+      const img = document.getElementById('imgModalImg');
+      if (modal && img) {
+        img.src = t.idPhoto;
+        modal.classList.remove('hidden');
+      }
+    };
+
+    // --- Cambodian National ID Parser (ICAO TD1 MRZ + Khmer Fields) ---
+    function parseCambodianIdText(rawText) {
+      const text = String(rawText || '').replace(/\r/g, '\n');
+      const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+      const res = { khmerName: '', latinName: '', idNumber: '', dob: '', gender: '', address: '' };
+
+      // 1. Parse 3-line TD1 MRZ (ultra-reliable for Latin Name, ID Number, DOB, Gender!)
+      const mrzCandidates = lines.map(l => l.replace(/\s+/g, '').toUpperCase()).filter(l => l.length >= 22 && /^[A-Z0-9<]+$/.test(l));
+      const l1 = mrzCandidates.find(l => l.startsWith('IDKHM') || l.includes('KHM'));
+      if (l1) {
+        const idM = l1.match(/IDKHM0*(\d{8,12})/) || l1.match(/(\d{9,10})/);
+        if (idM) res.idNumber = idM[1];
+      }
+      const l2 = mrzCandidates.find(l => /^\d{6}\d?[MF<]\d{6}/.test(l));
+      if (l2) {
+        const m2 = l2.match(/^(\d{2})(\d{2})(\d{2})\d?([MF<])/);
+        if (m2) {
+          const yy = parseInt(m2[1], 10);
+          const yyyy = yy > 28 ? (1900 + yy) : (2000 + yy);
+          res.dob = `${yyyy}-${m2[2]}-${m2[3]}`;
+          if (m2[4] === 'M') res.gender = 'ប្រុស';
+          else if (m2[4] === 'F') res.gender = 'ស្រី';
+        }
+      }
+      const l3 = mrzCandidates.find(l => l.includes('<<') && !l.startsWith('IDKHM') && !/^\d{6}/.test(l));
+      if (l3) {
+        const cleanName = l3.replace(/<+/g, ' ').replace(/[^A-Z ]/g, '').trim();
+        if (cleanName.length >= 3) res.latinName = cleanName;
+      }
+
+      // 2. Fallback ID number from full text (9+ digits)
+      if (!res.idNumber) {
+        const numM = text.match(/\b(\d{9,10})\b/);
+        if (numM) res.idNumber = numM[1];
+      }
+
+      // 3. Fallback Gender from Khmer keywords
+      if (!res.gender) {
+        if (/ប្រុស|\bM\b/i.test(text)) res.gender = 'ប្រុស';
+        else if (/ស្រី|\bF\b/i.test(text)) res.gender = 'ស្រី';
+      }
+
+      // 4. Fallback DOB dd/mm/yyyy or dd.mm.yyyy
+      if (!res.dob) {
+        const dm = text.match(/(\d{2})[\/.\-](\d{2})[\/.\-](19\d{2}|20\d{2})/);
+        if (dm) res.dob = `${dm[3]}-${dm[2]}-${dm[1]}`;
+      }
+
+      // 5. Khmer Name extraction (after គោត្តនាម និងនាម or standalone Khmer name line)
+      const khNameRegex = /(?:គោត្តនាម\s*និង\s*នាម|គោត្តនាម|នាម)[:：\s]*([\u1780-\u17FF\s]{3,40})/;
+      const khM = text.match(khNameRegex);
+      if (khM) {
+        res.khmerName = khM[1].replace(/\n.*/s, '').replace(/\s+/g, ' ').trim();
+      } else {
+        const ignoreRe = /ព្រះរាជាណាចក្រ|កម្ពុជា|ជាតិ|សាសនា|ព្រះមហាក្សត្រ|អត្តសញ្ញាណប័ណ្ណ|សញ្ជាតិខ្មែរ|ថ្ងៃខែឆ្នាំ|ភេទ|កម្ពស់|ទីកន្លែង|អាសយដ្ឋាន|សុពលភាព|ភូមិ|ឃុំ|សង្កាត់|ស្រុក|ខណ្ឌ|ខេត្ត|រាជធានី/;
+        const khCand = lines.find(l => /[\u1780-\u17FF]{2,}\s+[\u1780-\u17FF]{2,}/.test(l) && !ignoreRe.test(l) && l.length <= 42);
+        if (khCand) res.khmerName = khCand.replace(/[^ \u1780-\u17FF]/g, '').replace(/\s+/g, ' ').trim();
+      }
+
+      // 6. Latin Name fallback (ALL CAPS 2+ words above MRZ)
+      if (!res.latinName) {
+        const latCand = lines.find(l => /^[A-Z]{2,}(?:\s+[A-Z]{2,}){1,3}$/.test(l) && !/KINGDOM|CAMBODIA|IDENTITY|CARD|NATIONAL/.test(l));
+        if (latCand) res.latinName = latCand;
+      }
+
+      // 7. Khmer Address extraction (អាសយដ្ឋាន / ភូមិ / ឃុំ / សង្កាត់ / ស្រុក / ខណ្ឌ / ខេត្ត / រាជធានី)
+      const addrIdx = lines.findIndex(l => /អាសយដ្ឋាន|ភូមិ|សង្កាត់|ឃុំ/.test(l));
+      if (addrIdx >= 0) {
+        const addrChunk = [lines[addrIdx], lines[addrIdx + 1] || '']
+          .join(' ')
+          .replace(/^.*?(?:អាសយដ្ឋាន[:：\s]*)/, '')
+          .replace(/សុពលភាព.*$/s, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (addrChunk.length >= 6) res.address = addrChunk;
+      }
+      return res;
+    }
+
+    async function callGeminiVisionIdOcr(file, apiKey) {
+      const hiResDataUrl = await compressImageToDataUrl(file, 1400, 1000, false);
+      const base64 = hiResDataUrl.split(',')[1];
+      const prompt = 'You are an expert Cambodian National Identity Card (អត្តសញ្ញាណប័ណ្ណសញ្ជាតិខ្មែរ) OCR extractor. Read this image with 100% accuracy and return ONLY a valid JSON object with these exact string keys: {"khmerName":"Full Khmer name in Unicode","latinName":"UPPERCASE Latin name","idNumber":"9 or 10 digit ID number","dob":"YYYY-MM-DD","gender":"ប្រុស or ស្រី","address":"Full current address in Khmer Unicode (ភូមិ ឃុំ/សង្កាត់ ស្រុក/ខណ្ឌ រាជធានី/ខេត្ត)","expiryDate":"YYYY-MM-DD"}. Leave any unreadable field as empty string "".';
+      const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: 'image/jpeg', data: base64 } }] }],
+          generationConfig: { responseMimeType: 'application/json', temperature: 0 }
+        })
+      });
+      if (!resp.ok) throw new Error('Gemini API HTTP ' + resp.status);
+      const data = await resp.json();
+      const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      const cleanJson = txt.replace(/^```json\s*|\s*```$/g, '').trim();
+      return JSON.parse(cleanJson);
+    }
+
+    async function preprocessIdImageForOcr(file) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const scale = Math.min(2.0, Math.max(1.2, 1600 / Math.max(img.width, 1)));
+          const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+          const cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          const ctx = cv.getContext('2d');
+          ctx.filter = 'grayscale(100%) contrast(135%) brightness(105%)';
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(cv);
+        };
+        img.onerror = e => { URL.revokeObjectURL(url); reject(e); };
+        img.src = url;
+      });
+    }
+
+    async function scanCambodianIdCard(file) {
+      if (!file) return;
+      lastTenantIdFile = file;
+      const dz = document.getElementById('tenantIdDropZone');
+      const st = document.getElementById('idOcrStatus');
+      dz.classList.add('scanning');
+      try {
+        // Save compressed preview thumbnail for tenant profile
+        currentTenantIdPhoto = await compressImageToDataUrl(file, 720, 480, false);
+        document.getElementById('tenantIdPreviewImg').src = currentTenantIdPhoto;
+        document.getElementById('tenantIdPreviewWrap').classList.remove('hidden');
+        document.getElementById('tenantIdRescanBtn').classList.remove('hidden');
+        document.getElementById('tenantIdClearImgBtn').classList.remove('hidden');
+
+        const apiKey = (localStorage.getItem(GEMINI_API_KEY_STORAGE) || '').trim();
+        let extracted = null;
+        let usedEngine = '';
+
+        if (apiKey) {
+          st.style.color = '#38bdf8';
+          st.textContent = '🤖 កំពុងស្កែនអត្តសញ្ញាណប័ណ្ណដោយ Gemini AI 2.5 Vision (Khmer + Latin + Address)...';
+          try {
+            extracted = await callGeminiVisionIdOcr(file, apiKey);
+            usedEngine = '🤖 Gemini AI 2.5 Vision';
+          } catch (gErr) {
+            st.style.color = '#f59e0b';
+            st.textContent = '⚠️ Gemini API មានបញ្ហា (' + gErr.message + ') — កំពុងប្ដូរទៅ Built-in Khmer+MRZ OCR...';
+          }
+        }
+
+        if (!extracted) {
+          if (typeof Tesseract === 'undefined') {
+            st.style.color = '#ef4444';
+            st.textContent = '❌ ម៉ាស៊ីន OCR កំពុងទាញយក — សូមរង់ចាំ ២ វិនាទីរួចចុច «ស្កែនម្ដងទៀត»!';
+            return;
+          }
+          st.style.color = '#f59e0b';
+          st.textContent = '🔍 កំពុងស្កែនអក្សរខ្មែរ + កូដ MRZ លើអត្តសញ្ញាណប័ណ្ណ (Tesseract khm+eng)...';
+          const prepCanvas = await preprocessIdImageForOcr(file);
+          const res = await Tesseract.recognize(prepCanvas, 'khm+eng', {
+            logger: m => {
+              if (m.status === 'recognizing text') {
+                st.textContent = `🔍 កំពុងអានអត្តសញ្ញាណប័ណ្ណខ្មែរ... ${Math.round((m.progress || 0) * 100)}%`;
+              }
+            }
+          });
+          extracted = parseCambodianIdText(res?.data?.text || '');
+          usedEngine = '🔍 Built-in Khmer+MRZ OCR';
+        }
+
+        let filledCnt = 0;
+        if (extracted.khmerName) { document.getElementById('tnKhmerName').value = extracted.khmerName; filledCnt++; }
+        if (extracted.latinName) { document.getElementById('tnLatinName').value = extracted.latinName.toUpperCase(); filledCnt++; }
+        if (extracted.idNumber) { document.getElementById('tnIdNumber').value = extracted.idNumber; filledCnt++; }
+        if (extracted.dob && /^\d{4}-\d{2}-\d{2}$/.test(extracted.dob)) { document.getElementById('tnDob').value = extracted.dob; filledCnt++; }
+        if (extracted.gender) {
+          const g = /ស្រី|F/i.test(extracted.gender) ? 'ស្រី' : (/ប្រុស|M/i.test(extracted.gender) ? 'ប្រុស' : '');
+          if (g) { document.getElementById('tnGender').value = g; filledCnt++; }
+        }
+        if (extracted.address) { document.getElementById('tnAddress').value = extracted.address; filledCnt++; }
+
+        st.style.color = filledCnt > 0 ? 'var(--success)' : '#f59e0b';
+        st.textContent = filledCnt > 0
+          ? `✅ ${usedEngine} ស្កែនបាន ${filledCnt} ប្រអប់! សូមពិនិត្យផ្ទៀងផ្ទាត់ ហើយបញ្ចូលលេខបន្ទប់រួចចុច «រក្សាទុក»`
+          : `⚠️ ស្កែនមិនទាន់ច្បាស់ — សូមថតរូបឱ្យភ្លឺច្បាស់ ឬដាក់ Gemini AI Key ក្នុង Settings ដើម្បីស្កែនខ្មែរ ៩៩%!`;
+        showToast(filledCnt > 0 ? `🪪 ស្កែនអត្តសញ្ញាណប័ណ្ណបាន ${filledCnt} ប្រអប់ (${usedEngine})!` : '⚠️ រូបអត្តសញ្ញាណប័ណ្ណមិនច្បាស់ — អាចវាយបំពេញបន្ថែមបាន!');
+      } catch (err) {
+        st.style.color = 'var(--danger)';
+        st.textContent = '❌ បញ្ហាស្កែន៖ ' + (err.message || err);
+      } finally {
+        dz.classList.remove('scanning');
+      }
+    }
+
+    document.getElementById('tenantIdUploadBtn')?.addEventListener('click', e => { e.stopPropagation(); document.getElementById('tenantIdFileInput')?.click(); });
+    document.getElementById('tenantIdCamBtn')?.addEventListener('click', e => { e.stopPropagation(); document.getElementById('tenantIdCamInput')?.click(); });
+    document.getElementById('tenantIdRescanBtn')?.addEventListener('click', e => { e.stopPropagation(); if (lastTenantIdFile) scanCambodianIdCard(lastTenantIdFile); });
+    document.getElementById('tenantIdClearImgBtn')?.addEventListener('click', e => {
+      e.stopPropagation();
+      currentTenantIdPhoto = ''; lastTenantIdFile = null;
+      document.getElementById('tenantIdPreviewWrap').classList.add('hidden');
+      document.getElementById('tenantIdPreviewImg').src = '';
+      document.getElementById('tenantIdRescanBtn').classList.add('hidden');
+      document.getElementById('tenantIdClearImgBtn').classList.add('hidden');
+      document.getElementById('idOcrStatus').textContent = '';
+    });
+    document.getElementById('tenantIdDropZone')?.addEventListener('click', () => document.getElementById('tenantIdFileInput')?.click());
+    document.getElementById('tenantIdFileInput')?.addEventListener('change', e => { const f = e.target.files?.[0]; if (f) scanCambodianIdCard(f); e.target.value = ''; });
+    document.getElementById('tenantIdCamInput')?.addEventListener('change', e => { const f = e.target.files?.[0]; if (f) scanCambodianIdCard(f); e.target.value = ''; });
+    const tnDz = document.getElementById('tenantIdDropZone');
+    if (tnDz) {
+      tnDz.addEventListener('dragover', e => { e.preventDefault(); tnDz.classList.add('dragover'); });
+      tnDz.addEventListener('dragleave', () => tnDz.classList.remove('dragover'));
+      tnDz.addEventListener('drop', e => {
+        e.preventDefault(); tnDz.classList.remove('dragover');
+        const f = e.dataTransfer?.files?.[0];
+        if (f && f.type.startsWith('image/')) scanCambodianIdCard(f);
+      });
+    }
+    document.addEventListener('paste', e => {
+      const wsRentVisible = !document.getElementById('ws-rental')?.classList.contains('hidden');
+      const rtabTenantsVisible = !document.getElementById('rtab-tenants')?.classList.contains('hidden');
+      if (!wsRentVisible || !rtabTenantsVisible) return;
+      const items = e.clipboardData?.items || [];
+      for (const it of items) {
+        if (it.type && it.type.startsWith('image/')) {
+          const f = it.getAsFile();
+          if (f) { e.preventDefault(); scanCambodianIdCard(f); break; }
+        }
+      }
+    });
+    if (document.getElementById('tnCheckIn')) document.getElementById('tnCheckIn').value = new Date().toISOString().slice(0, 10);
 
     document.getElementById('rentCopyTsvBtn')?.addEventListener('click', async () => {
       const list = [...getRentalRecords()].sort((a, b) => a.mk.localeCompare(b.mk));
