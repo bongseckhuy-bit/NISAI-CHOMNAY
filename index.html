@@ -86,7 +86,11 @@
     .modal { max-width: 600px; width: 100%; max-height: 92vh; overflow-y: auto; }
     .toast { position: fixed; bottom: 20px; right: 20px; z-index: 120; background: var(--surface); border: 1px solid var(--primary); padding: 10px 16px; border-radius: 10px; font-size: 13px; box-shadow: 0 10px 25px rgba(0,0,0,.38); }
     .voucher-sheet { background: #fff; color: #0f172a; border-radius: 10px; padding: 20px; border: 1px solid #cbd5e1; }
-    .voucher-sheet th, .voucher-sheet td { border-bottom: 1px solid #e2e8f0; color: #0f172a; }
+    .voucher-sheet table { width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1; }
+    .voucher-sheet thead th { background: #f1f5f9; color: #0f172a; font-weight: 700; border: 1px solid #cbd5e1; padding: 7px 8px; }
+    .voucher-sheet tbody td { border: 1px solid #d5dde7; color: #0f172a; padding: 6px 8px; }
+    .voucher-sheet tbody tr:nth-child(even) { background: #f8fafc; }
+    .voucher-sheet tbody tr:hover { background: #eff6ff; }
     .sig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; text-align: center; font-size: 12px; }
     .sig-box { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 92px; }
     .sig-img { max-height: 58px; max-width: 170px; object-fit: contain; margin: 4px auto 2px; display: block; }
@@ -98,11 +102,23 @@
     .voucher-sheet .cat-inline-select { background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; }
     .print-only { display: none; }
     .sig-pad-canvas { width: 100%; height: 190px; background: #ffffff; border: 2px dashed #94a3b8; border-radius: 10px; touch-action: none; cursor: crosshair; display: block; }
+    .sync-pipeline { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 12px; margin-bottom: 12px; overflow-x: auto; }
+    .sync-node { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); white-space: nowrap; transition: all .25s ease; }
+    .sync-node.active { border-color: var(--primary); color: var(--text); box-shadow: 0 0 12px rgba(212,175,55,0.45); transform: translateY(-1px); }
+    .sync-node.done { border-color: rgba(34,197,94,0.65); color: #86efac; }
+    .sync-wire { width: 26px; height: 2px; background: var(--border); position: relative; overflow: hidden; flex-shrink: 0; border-radius: 2px; }
+    .sync-wire.flowing::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, var(--primary), #22c55e, transparent); animation: flowPulse 0.9s linear infinite; }
+    .sync-wire.done { background: rgba(34,197,94,0.7); }
+    @keyframes flowPulse { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
     @media print {
       .no-print { display: none !important; }
       .print-only { display: inline !important; }
-      body { background: #fff !important; color: #000 !important; }
+      body { background: #fff !important; color: #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .card, .subcard { border: 1px solid #ccc !important; background: #fff !important; color: #000 !important; box-shadow: none !important; }
+      .voucher-sheet table { border: 1px solid #94a3b8 !important; }
+      .voucher-sheet thead th { background: #f1f5f9 !important; border: 1px solid #94a3b8 !important; }
+      .voucher-sheet tbody td { border: 1px solid #cbd5e1 !important; }
+      .voucher-sheet tbody tr:nth-child(even) { background: #f8fafc !important; }
       .modal-backdrop { position: static; background: #fff; padding: 0; }
       .modal { max-width: 100%; max-height: none; border: none; }
     }
@@ -155,6 +171,19 @@
       </div>
     </header>
 
+    <!-- LIVE N8N-STYLE SYNC PIPELINE FLOW -->
+    <div id="syncPipelineBar" class="card sync-pipeline no-print">
+      <span class="sync-node done" id="sn1">📱 POS / Telegram</span>
+      <span class="sync-wire done" id="sw1"></span>
+      <span class="sync-node done" id="sn2">🔍 OCR &amp; វិភាគ</span>
+      <span class="sync-wire done" id="sw2"></span>
+      <span class="sync-node done" id="sn3">☁️ Cloud Engine</span>
+      <span class="sync-wire done" id="sw3"></span>
+      <span class="sync-node done" id="sn4">📊 Google Sheet</span>
+      <span class="sync-wire done" id="sw4"></span>
+      <span class="sync-node done" id="sn5">✅ រួចរាល់ (Live)</span>
+    </div>
+
     <!-- MANUAL / AUTO-SCAN DEPOSIT PANEL -->
     <section id="budgetPanel" class="card hidden no-print" style="margin-bottom: 12px; border-color: var(--success);">
       <div class="row between" style="margin-bottom: 10px;">
@@ -184,14 +213,15 @@
         <div>
           <label class="muted">ចំនួនទឹកប្រាក់ (USD) *</label>
           <input id="budgetAmount" type="number" step="0.01" placeholder="ឧ. 2000" style="width:100%; margin-top:4px; font-weight:700;" />
+          <input id="budgetAmountKhr" type="number" step="100" placeholder="ឬវាយលុយខ្មែរ (៛) → អូតូដូរ USD (÷4,000)" style="width:100%; margin-top:4px; font-size:11.5px;" />
         </div>
         <div>
           <label class="muted">ធនាគារ / វិធីដាក់ប្រាក់</label>
           <select id="budgetBank" style="width:100%; margin-top:4px;">
             <option value="ABA Bank">ABA Bank</option>
             <option value="ACLEDA Bank">ACLEDA Bank</option>
-            <option value="Cash (សាច់ប្រាក់)">Cash (សាច់ប្រាក់)</option>
-            <option value="Wing / KHQR">Wing / KHQR</option>
+            <option value="សាច់ប្រាក់">សាច់ប្រាក់ (Cash)</option>
+            <option value="Wing Bank">Wing Bank (KHQR)</option>
           </select>
         </div>
         <div>
@@ -261,6 +291,7 @@
     <nav class="tabs no-print">
       <button type="button" class="tab-btn active" data-tab="pos">🧾 កត់ត្រាចំណាយ (Cloud POS)</button>
       <button type="button" class="tab-btn" data-tab="ledger">📑 បញ្ជីចំណូល-ចំណាយ &amp; វិក្កយបត្រ</button>
+      <button type="button" class="tab-btn" data-tab="analytics">📊 ក្រាហ្វិកវិភាគ (Graphic Data)</button>
       <button type="button" class="tab-btn" data-tab="statement">🖨️ របាយការណ៍បិទបញ្ជីប្រចាំខែ (A4)</button>
       <button type="button" class="tab-btn" data-tab="settings">⚙️ ការកំណត់ Cloud, Backup &amp; Logo</button>
     </nav>
@@ -284,8 +315,8 @@
             <select id="posBank" style="width:100%; margin-top:4px;">
               <option value="ABA Bank">ABA Bank</option>
               <option value="ACLEDA Bank">ACLEDA Bank</option>
-              <option value="Cash (សាច់ប្រាក់)">Cash (សាច់ប្រាក់)</option>
-              <option value="Wing / KHQR">Wing / KHQR</option>
+              <option value="សាច់ប្រាក់">សាច់ប្រាក់ (Cash)</option>
+              <option value="Wing Bank">Wing Bank (KHQR)</option>
             </select>
             <div class="row" style="margin-top:6px; gap:4px;">
               <button type="button" class="btn-sm" data-amt="5">$5</button>
@@ -384,7 +415,7 @@
         <div style="overflow-x:auto;">
           <table>
             <thead>
-              <tr><th>លេខវិក្កយបត្រ</th><th>កាលបរិច្ឆេទ</th><th>អ្នកផ្ញើ → អ្នកទទួល</th><th>ធនាគារ &amp; Remark</th><th>ប្រភេទ &amp; បរិយាយ</th><th class="text-right">ចំណាយ</th><th class="text-right">សល់</th><th class="text-right">សកម្មភាព</th></tr>
+              <tr><th>លេខវិក្កយបត្រ</th><th>កាលបរិច្ឆេទ</th><th>អ្នកផ្ញើ → អ្នកទទួល</th><th>ធនាគារ &amp; Remark</th><th>បរិយាយ</th><th>ប្រភេទចំណាយ (Category)</th><th class="text-right">ចំណាយ</th><th class="text-right">សល់</th><th class="text-right">សកម្មភាព</th></tr>
             </thead>
             <tbody id="ledgerTbody"></tbody>
           </table>
@@ -392,10 +423,44 @@
       </div>
     </section>
 
+    <!-- TAB 3A: GRAPHIC DATA ANALYTICS -->
+    <section id="tab-analytics" class="tab-panel hidden no-print" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="grid-2">
+        <div class="card">
+          <div class="row between" style="margin-bottom: 10px;">
+            <h2 style="font-size: 16px;">🍩 ក្រាហ្វិកចំណាយតាមប្រភេទ (Category Donut)</h2>
+            <span class="badge" id="chartCatTotalBadge">$0.00</span>
+          </div>
+          <div id="analyticsDonutWrap" class="row" style="align-items:center; justify-content:space-around; gap:16px;"></div>
+        </div>
+        <div class="card">
+          <div class="row between" style="margin-bottom: 10px;">
+            <h2 style="font-size: 16px;">💰 ក្រាហ្វិកលំហូរសាច់ប្រាក់ប្រចាំខែ (Cashflow)</h2>
+            <span class="badge" id="chartCashPctBadge">0% ប្រើប្រាស់</span>
+          </div>
+          <div id="analyticsCashflowWrap"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row between" style="margin-bottom: 10px;">
+          <h2 style="font-size: 16px;">📈 ក្រាហ្វិកចំណាយតាមថ្ងៃក្នុងខែ (Daily Expense Trend)</h2>
+          <span class="muted" id="chartDailyAvgNote">មធ្យម $0.00/ថ្ងៃ</span>
+        </div>
+        <div id="analyticsDailyWrap" style="overflow-x:auto;"></div>
+      </div>
+      <div class="card">
+        <div class="row between" style="margin-bottom: 10px;">
+          <h2 style="font-size: 16px;">🏆 ចំណាយធំបំផុតទាំង ៥ ក្នុងខែ (Top 5 Expenses)</h2>
+          <span class="muted">ជួយតាមដានការចំណាយធំៗបានរហ័ស</span>
+        </div>
+        <div id="analyticsTop5Wrap" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+    </section>
+
     <!-- TAB 3: MONTH-END CLOSING STATEMENT -->
     <section id="tab-statement" class="tab-panel hidden">
       <div class="card no-print" style="margin-bottom: 12px;">
-        <div class="row between">
+        <div class="row between" style="margin-bottom: 10px;">
           <div class="row" id="closeControls">
             <input id="closeByInput" type="text" placeholder="អ្នកអនុម័ត (ឧ. VOEURN SEAKHUY)" value="VOEURN SEAKHUY" />
             <input id="closeNoteInput" type="text" placeholder="កំណត់ចំណាំបិទបញ្ជី..." />
@@ -403,12 +468,69 @@
           </div>
           <button type="button" class="btn-success hidden" id="reopenMonthBtn">🔓 បើកបញ្ជីខែនេះឡើងវិញ</button>
           <div class="row">
+            <button type="button" class="btn-sm" id="toggleCustomizePrintBtn">🎛️ កែទម្រង់ Preview / Margin / Header</button>
             <button type="button" class="btn-sm" id="quickAddCatStmtBtn">+ បន្ថែម Category</button>
             <button type="button" class="btn-sm" id="jumpBrandingBtn">🏛️ ដាក់ Logo &amp; ហត្ថលេខា</button>
             <button type="button" class="btn-primary" onclick="window.print()">🖨️ បោះពុម្ពរបាយការណ៍ (A4)</button>
           </div>
         </div>
-        <div class="muted" style="margin-top:6px;">💡 គន្លឹះ៖ អ្នកអាច <strong>ជ្រើសដូរ Category ផ្ទាល់នៅក្នុងតារាង Preview ខាងក្រោម</strong> បើ AI ចាត់ប្រភេទខុស — ប្រព័ន្ធនឹង Sync ទៅ Google Sheet ស្វ័យប្រវត្តិ ហើយពេល Print A4 នឹងបង្ហាញជាអក្សរស្អាត!</div>
+
+        <!-- CUSTOMIZE PREVIEW & PRINT PANEL -->
+        <div id="customizePrintPanel" class="subcard" style="margin-bottom: 8px; border-color: var(--primary);">
+          <div style="font-weight: 600; margin-bottom: 8px; font-size: 13px;">🎛️ កែសម្រួលទម្រង់ Preview &amp; Print A4 (Header · Footer · Margin · តារាងព្រាល · ក្រាហ្វិក)</div>
+          <div class="grid-3" style="margin-bottom: 8px;">
+            <div>
+              <label class="muted">ចំណងជើង Header (ទុកទទេយកឈ្មោះហាង)</label>
+              <input id="printHeaderTitle" type="text" placeholder="ផ្ទះសំណាក់ និស្ស័យប៊ូទិក" style="width:100%; margin-top:3px;" />
+            </div>
+            <div>
+              <label class="muted">ចំណងជើងរង Header Subtitle</label>
+              <input id="printHeaderSub" type="text" placeholder="របាយការណ៍បិទបញ្ជីចំណូល-ចំណាយប្រចាំខែ" style="width:100%; margin-top:3px;" />
+            </div>
+            <div>
+              <label class="muted">Footer ខាងក្រោមទំព័រ (អាសយដ្ឋាន / ទូរស័ព្ទ)</label>
+              <input id="printFooterNote" type="text" placeholder="ឧ. ផ្ទះសំណាក់ និស្ស័យប៊ូទិក · របាយការណ៍គណនេយ្យផ្លូវការ" style="width:100%; margin-top:3px;" />
+            </div>
+          </div>
+          <div class="grid-4" style="margin-bottom: 8px;">
+            <div>
+              <label class="muted">Margin ក្រដាស A4</label>
+              <select id="printMargin" style="width:100%; margin-top:3px;">
+                <option value="8">តូច (8mm — ដាក់បានច្រើន)</option>
+                <option value="12" selected>ស្តង់ដារ (12mm — ស្អាត)</option>
+                <option value="18">ធំមធ្យម (18mm)</option>
+                <option value="24">ធំទូលាយ (24mm)</option>
+              </select>
+            </div>
+            <div>
+              <label class="muted">ទំហំអក្សរតារាង (Font Size)</label>
+              <select id="printFontSize" style="width:100%; margin-top:3px;">
+                <option value="10.5">តូច (10.5px)</option>
+                <option value="11.5" selected>ស្តង់ដារ (11.5px)</option>
+                <option value="12.5">មធ្យម (12.5px)</option>
+                <option value="13.5">ធំច្បាស់ (13.5px)</option>
+              </select>
+            </div>
+            <div>
+              <label class="muted">បន្ទាត់តារាង (Gridlines)</label>
+              <select id="printGridStyle" style="width:100%; margin-top:3px;">
+                <option value="soft" selected>ព្រាលស្រាលស្អាត (Soft Grid)</option>
+                <option value="medium">ច្បាស់មាំ (Medium Grid)</option>
+                <option value="minimal">បន្ទាត់ផ្ដេកស្រាល (Minimal)</option>
+              </select>
+            </div>
+            <div style="display:flex; flex-direction:column; justify-content:flex-end;">
+              <button type="button" class="btn-sm" id="resetPrintPrefsBtn">↺ ដាក់ទម្រង់ដើម</button>
+            </div>
+          </div>
+          <div class="row" style="gap: 14px;">
+            <label class="row muted" style="gap:5px; cursor:pointer;"><input id="printShowCharts" type="checkbox" checked /> 📊 បង្ហាញក្រាហ្វិក (Charts)</label>
+            <label class="row muted" style="gap:5px; cursor:pointer;"><input id="printShowDeposits" type="checkbox" checked /> 💵 បង្ហាញតារាងប្រាក់ចូល</label>
+            <label class="row muted" style="gap:5px; cursor:pointer;"><input id="printShowSigs" type="checkbox" checked /> ✍️ បង្ហាញហត្ថលេខា ៣ កន្លែង</label>
+          </div>
+        </div>
+
+        <div class="muted">💡 គន្លឹះ៖ អ្នកអាច <strong>ជ្រើសដូរ Category ផ្ទាល់នៅក្នុងតារាង Preview ខាងក្រោម</strong> បើ AI ចាត់ប្រភេទខុស — ប្រព័ន្ធនឹង Sync ទៅ Google Sheet ស្វ័យប្រវត្តិ ហើយពេល Print A4 នឹងបង្ហាញជាអក្សរស្អាត!</div>
       </div>
       <div id="printableStatement" class="voucher-sheet"></div>
     </section>
@@ -872,18 +994,42 @@
       window._t = setTimeout(() => t.classList.add('hidden'), 3600);
     }
 
+    function setSyncPipelineStage(stage) {
+      const nodes = ['sn1','sn2','sn3','sn4','sn5'].map(id => document.getElementById(id));
+      const wires = ['sw1','sw2','sw3','sw4'].map(id => document.getElementById(id));
+      if (!nodes[0]) return;
+      nodes.forEach((n, idx) => {
+        n.classList.remove('active', 'done');
+        if (stage === 'done') n.classList.add('done');
+        else if (idx < stage) n.classList.add('done');
+        else if (idx === stage) n.classList.add('active');
+      });
+      wires.forEach((w, idx) => {
+        w.classList.remove('flowing', 'done');
+        if (stage === 'done') w.classList.add('done');
+        else if (idx < stage) w.classList.add('done');
+        else if (idx === stage) w.classList.add('flowing');
+      });
+    }
+    let _pipeTimer = null;
     function setCloudStatus(mode, text) {
       const dot = document.getElementById('cloudDot');
       dot.classList.remove('spinning');
+      clearInterval(_pipeTimer);
       if (mode === 'loading') {
         dot.classList.add('spinning');
         document.getElementById('cloudStatusText').textContent = text || 'កំពុង Sync...';
+        let st = 0;
+        setSyncPipelineStage(0);
+        _pipeTimer = setInterval(() => { st = (st + 1) % 4; setSyncPipelineStage(st); }, 420);
       } else if (mode === true || mode === 'ok') {
         dot.style.background = 'var(--success)';
         document.getElementById('cloudStatusText').textContent = text || '✅ Cloud Synced (Google Sheet)';
+        setSyncPipelineStage('done');
       } else {
         dot.style.background = 'var(--warning)';
         document.getElementById('cloudStatusText').textContent = text || 'រង់ចាំភ្ជាប់ Cloud';
+        setSyncPipelineStage(0);
       }
     }
 
@@ -926,11 +1072,38 @@
       } catch { el.textContent = 'Auto-Backup៖ មិនទាន់មាន'; }
     }
 
+    function normalizeSheetBank(b) {
+      const s = String(b || '').toLowerCase();
+      if (s.includes('acleda')) return 'ACLEDA Bank';
+      if (s.includes('wing')) return 'Wing Bank';
+      if (s.includes('សាច់ប្រាក់') || s.includes('cash') || s.includes('telegram')) return 'សាច់ប្រាក់';
+      return 'ABA Bank';
+    }
+    const SHEET_VALID_CAT_MAP = {
+      food_kitchen: 'ម្ហូបអាហារ & ផ្ទះបាយ', kitchen_food: 'ម្ហូបអាហារ & ផ្ទះបាយ',
+      drinks_minibar: 'ភេសជ្ជៈ & ទំនិញក្នុងបន្ទប់', minibar_retail: 'ភេសជ្ជៈ & ទំនិញក្នុងបន្ទប់',
+      room_cleaning: 'សម្ភារៈបន្ទប់ & សំអាត', room_supplies: 'សម្ភារៈបន្ទប់ & សំអាត', linen_bedding: 'សម្ភារៈបន្ទប់ & សំអាត',
+      laundry: 'សេវាបោកអ៊ុត (Laundry)',
+      delivery: 'ថ្លៃដឹកជញ្ជូន',
+      maintenance: 'ជួសជុល & ជាង (AC/MEP)', construction: 'ជួសជុល & ជាង (AC/MEP)',
+      utilities_it: 'ទឹកភ្លើង & Wi-Fi / IT',
+      staff_payroll: 'ប្រាក់ខែ & ខ្ចីប្រាក់ខែ', staff_salary: 'ប្រាក់ខែ & ខ្ចីប្រាក់ខែ',
+      marketing_print: 'ទីផ្សារ & បោះពុម្ព', office_reception: 'ទីផ្សារ & បោះពុម្ព',
+      china_import: 'គ្រឿងសង្ហារិម & ផ្សេងៗ', tax_rent_license: 'គ្រឿងសង្ហារិម & ផ្សេងៗ',
+      security_medical: 'គ្រឿងសង្ហារិម & ផ្សេងៗ', furniture_other: 'គ្រឿងសង្ហារិម & ផ្សេងៗ', equipment_other: 'គ្រឿងសង្ហារិម & ផ្សេងៗ'
+    };
+    function normalizeSheetCategory(catId, catLabel) {
+      const m = findMatchingCategory(catId, catLabel, BUILTIN_CATEGORIES);
+      if (m && SHEET_VALID_CAT_MAP[m.id]) return SHEET_VALID_CAT_MAP[m.id];
+      return SHEET_VALID_CAT_MAP[catId] || 'គ្រឿងសង្ហារិម & ផ្សេងៗ';
+    }
+
     function normalizeState(raw) {
       if (!raw || !raw.ok) return raw;
       const mk = raw.monthKey || selectedMonth;
       const cfg = raw.config || {};
       const meta = (cfg.monthMeta && cfg.monthMeta[mk]) || {};
+      const catOverrides = (meta && meta.catOverrides) || {};
       let deposits = Array.isArray(meta.deposits) ? meta.deposits : (raw.topups || []);
       let startBal = typeof meta.startingBalance === 'number' ? meta.startingBalance : Number((raw.summary && raw.summary.startingBalance) || 0);
 
@@ -948,11 +1121,14 @@
       const rawTxs = raw.transactions || [];
       const mergedCats = getMergedCategories(raw.categories, cfg.customCategories, rawTxs);
       const txs = rawTxs.map(t => {
-        const matched = findMatchingCategory(t.category, t.categoryLabel, mergedCats);
+        const ov = catOverrides[t.voucherNo] || catOverrides[t.id];
+        const effId = ov ? ov.id : t.category;
+        const effLbl = ov ? ov.label : t.categoryLabel;
+        const matched = findMatchingCategory(effId, effLbl, mergedCats);
         return {
           ...t,
-          category: matched ? matched.id : (t.category || 'furniture_other'),
-          categoryLabel: matched ? matched.label : (t.categoryLabel || getCatLabel(t.category))
+          category: matched ? matched.id : (effId || 'furniture_other'),
+          categoryLabel: matched ? matched.label : (effLbl || getCatLabel(effId))
         };
       });
 
@@ -992,21 +1168,27 @@
       const rate = Number((appState && appState.config && appState.config.exchangeRate) || 4000);
       const curMetaAll = JSON.parse(JSON.stringify((appState && appState.config && appState.config.monthMeta) || {}));
       const curM = curMetaAll[selectedMonth] || {};
-      curMetaAll[selectedMonth] = { ...curM, startingBalance: Number(startingBalance) || 0, deposits };
+      const txs = clearExpenses ? [] : (overrideTransactions !== null ? overrideTransactions : ((appState && appState.transactions) || []));
+      const catOverrides = clearExpenses ? {} : { ...(curM.catOverrides || {}) };
+      txs.forEach(t => {
+        if (t.voucherNo && t.category) {
+          catOverrides[t.voucherNo] = { id: t.category, label: t.categoryLabel || getCatLabel(t.category) };
+        }
+      });
+      curMetaAll[selectedMonth] = { ...curM, startingBalance: Number(startingBalance) || 0, deposits, catOverrides };
       savePoolCache(selectedMonth, deposits, Number(startingBalance) || 0);
       await cloudPost({ action: 'saveConfig', monthMeta: curMetaAll });
 
       const topupsTotal = deposits.reduce((s, d) => s + Math.abs(Number(d.amountUsd) || 0), 0);
       const pool = Number((Number(startingBalance || 0) + topupsTotal).toFixed(2));
-      const txs = clearExpenses ? [] : (overrideTransactions !== null ? overrideTransactions : ((appState && appState.transactions) || []));
       let run = pool;
       const expRows = txs.map(t => {
         const amt = Math.abs(Number(t.amountUsd) || 0);
         run = Number((run - amt).toFixed(2));
         return [
           t.voucherNo || '', t.timestamp || '', t.source || 'Cloud POS',
-          t.fromName || t.sender || '', t.recipientName || '', t.bankName || 'ABA Bank',
-          t.bankRemark || '', t.categoryLabel || getCatLabel(t.category), t.note || '',
+          t.fromName || t.sender || '', t.recipientName || '', normalizeSheetBank(t.bankName),
+          t.bankRemark || '', normalizeSheetCategory(t.category, t.categoryLabel), t.note || '',
           -amt, -Math.round(amt * rate), pool, run, t.abaRef || '', t.slipUrl || ''
         ];
       });
@@ -1014,10 +1196,13 @@
         const u = Math.abs(Number(tp.amountUsd) || 0);
         return [
           tp.receiptNo || tp.id || '', tp.timestamp || '', tp.sender || 'ម្ចាស់អាជីវកម្ម (Manual)',
-          tp.bankName || 'ABA Bank', tp.abaRef || '', u, Math.round(u * rate), tp.note || '', tp.slipUrl || ''
+          normalizeSheetBank(tp.bankName), tp.abaRef || '', u, Math.round(u * rate), tp.note || '', tp.slipUrl || ''
         ];
       });
-      await cloudPost({ action: 'sync_all', startingBalance: Number(startingBalance) || 0, rows: expRows, topups: topupRows });
+      const res = await cloudPost({ action: 'sync_all', startingBalance: Number(startingBalance) || 0, rows: expRows, topups: topupRows });
+      if (res && !res.ok && res.error) {
+        showToast('⚠️ Sync Google Sheet មានបញ្ហា៖ ' + res.error);
+      }
       await cloudGetState();
     }
 
@@ -1146,9 +1331,203 @@
       renderLedgerCatFilter();
       updatePosPreview();
       renderCatBars(summary, transactions);
+      renderAnalytics(summary, transactions || [], topups || []);
       renderDeposits(topups || []);
       renderLedger(summary, transactions || []);
       renderStatement(config, summary, transactions || [], topups || []);
+    }
+
+    // ===== PRINT PREVIEW CUSTOMIZATION =====
+    const PRINT_PREFS_KEY = 'nissay_print_prefs_v1';
+    function getPrintPrefs() {
+      try {
+        const p = JSON.parse(localStorage.getItem(PRINT_PREFS_KEY) || '{}');
+        return {
+          headerTitle: p.headerTitle || '',
+          headerSub: p.headerSub || '',
+          footerNote: p.footerNote || 'ផ្ទះសំណាក់ និស្ស័យប៊ូទិក · របាយការណ៍គណនេយ្យផ្លូវការ (Cloud POS)',
+          marginMm: String(p.marginMm || '12'),
+          fontSizePx: String(p.fontSizePx || '11.5'),
+          gridStyle: p.gridStyle || 'soft',
+          showCharts: p.showCharts !== false,
+          showDeposits: p.showDeposits !== false,
+          showSigs: p.showSigs !== false
+        };
+      } catch {
+        return { headerTitle: '', headerSub: '', footerNote: 'ផ្ទះសំណាក់ និស្ស័យប៊ូទិក · របាយការណ៍គណនេយ្យផ្លូវការ (Cloud POS)', marginMm: '12', fontSizePx: '11.5', gridStyle: 'soft', showCharts: true, showDeposits: true, showSigs: true };
+      }
+    }
+    function applyPrintPrefsUI(p) {
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
+      setVal('printHeaderTitle', p.headerTitle);
+      setVal('printHeaderSub', p.headerSub);
+      setVal('printFooterNote', p.footerNote);
+      setVal('printMargin', p.marginMm);
+      setVal('printFontSize', p.fontSizePx);
+      setVal('printGridStyle', p.gridStyle);
+      setChk('printShowCharts', p.showCharts);
+      setChk('printShowDeposits', p.showDeposits);
+      setChk('printShowSigs', p.showSigs);
+      let dyn = document.getElementById('dynamicPrintPageStyle');
+      if (!dyn) { dyn = document.createElement('style'); dyn.id = 'dynamicPrintPageStyle'; document.head.appendChild(dyn); }
+      const borderCol = p.gridStyle === 'medium' ? '#94a3b8' : (p.gridStyle === 'minimal' ? 'transparent' : '#dbe3ec');
+      const rowBottom = p.gridStyle === 'minimal' ? '#e2e8f0' : borderCol;
+      dyn.textContent = `@page { size: A4; margin: ${p.marginMm}mm; }
+        #printableStatement { padding: ${Math.max(12, Number(p.marginMm) * 1.4)}px; font-size: ${p.fontSizePx}px; }
+        #printableStatement table { font-size: ${p.fontSizePx}px; border-color: ${borderCol}; }
+        #printableStatement thead th { border-color: ${p.gridStyle === 'minimal' ? '#cbd5e1' : borderCol}; }
+        #printableStatement tbody td { border-left-color: ${borderCol}; border-right-color: ${borderCol}; border-top-color: ${rowBottom}; border-bottom-color: ${rowBottom}; }`;
+    }
+    function savePrintPrefsFromUI() {
+      const p = {
+        headerTitle: (document.getElementById('printHeaderTitle')?.value || '').trim(),
+        headerSub: (document.getElementById('printHeaderSub')?.value || '').trim(),
+        footerNote: (document.getElementById('printFooterNote')?.value || '').trim(),
+        marginMm: document.getElementById('printMargin')?.value || '12',
+        fontSizePx: document.getElementById('printFontSize')?.value || '11.5',
+        gridStyle: document.getElementById('printGridStyle')?.value || 'soft',
+        showCharts: !!document.getElementById('printShowCharts')?.checked,
+        showDeposits: !!document.getElementById('printShowDeposits')?.checked,
+        showSigs: !!document.getElementById('printShowSigs')?.checked
+      };
+      localStorage.setItem(PRINT_PREFS_KEY, JSON.stringify(p));
+      applyPrintPrefsUI(p);
+      if (appState) renderStatement(appState.config, appState.summary, appState.transactions || [], appState.topups || []);
+    }
+
+    // ===== GRAPHIC DATA VISUALIZATION (PURE SVG CHARTS — FAST & A4 PRINT-READY) =====
+    function buildDonutChartSvg(catSums, totalSpent, darkMode = true) {
+      const size = 186, r = 64, cx = 93, cy = 93, circ = 2 * Math.PI * r;
+      if (!catSums.length || totalSpent <= 0) {
+        return `<div class="muted" style="padding:20px; text-align:center;">មិនទាន់មានទិន្នន័យចំណាយសម្រាប់ក្រាហ្វិកទេ</div>`;
+      }
+      let offset = 0;
+      const slices = catSums.map(c => {
+        const frac = c.total / totalSpent;
+        const dash = frac * circ;
+        const seg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c.color}" stroke-width="26" stroke-dasharray="${dash.toFixed(2)} ${(circ - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"><title>${esc(c.label)}: ${fmtUsd(c.total)} (${(frac*100).toFixed(1)}%)</title></circle>`;
+        offset += dash;
+        return seg;
+      }).join('');
+      const txtMain = darkMode ? '#f8fafc' : '#0f172a';
+      const txtSub = darkMode ? '#94a3b8' : '#475569';
+      const svg = `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="flex-shrink:0;">
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${darkMode ? 'rgba(148,163,184,0.16)' : '#e2e8f0'}" stroke-width="26" />
+        ${slices}
+        <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="${txtSub}" font-size="10">ចំណាយសរុប</text>
+        <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="${txtMain}" font-size="14" font-weight="700">${fmtUsd(totalSpent)}</text>
+      </svg>`;
+      const legend = `<div style="flex:1; min-width:200px; display:flex; flex-direction:column; gap:5px; font-size:12px;">
+        ${catSums.slice(0, 8).map(c => {
+          const pct = ((c.total / totalSpent) * 100).toFixed(1);
+          return `<div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; border-radius:3px; background:${c.color}; display:inline-block; flex-shrink:0;"></span><span style="color:${txtMain};">${esc(c.label)}</span></span>
+            <span class="num" style="color:${txtSub}; white-space:nowrap;"><strong>${fmtUsd(c.total)}</strong> (${pct}%)</span>
+          </div>`;
+        }).join('')}
+      </div>`;
+      return svg + legend;
+    }
+
+    function buildDailyBarChartSvg(transactions, daysInMonth, darkMode = true) {
+      const byDay = {};
+      for (let d = 1; d <= daysInMonth; d++) byDay[d] = 0;
+      (transactions || []).forEach(t => {
+        const m = String(t.timestamp || '').match(/^\d{4}-\d{2}-(\d{2})/);
+        const day = m ? parseInt(m[1], 10) : (Number(t.day) || 1);
+        if (day >= 1 && day <= daysInMonth) byDay[day] += Math.abs(Number(t.amountUsd) || 0);
+      });
+      const vals = Object.values(byDay);
+      const maxVal = Math.max(...vals, 10);
+      const activeDays = vals.filter(v => v > 0);
+      const avgVal = activeDays.length ? (activeDays.reduce((a, b) => a + b, 0) / activeDays.length) : 0;
+      const W = 740, H = 185, padL = 44, padR = 12, padT = 22, padB = 26;
+      const chartW = W - padL - padR, chartH = H - padT - padB;
+      const slot = chartW / daysInMonth;
+      const barW = Math.max(8, slot - 5);
+      const gridCol = darkMode ? 'rgba(148,163,184,0.18)' : '#e2e8f0';
+      const txtCol = darkMode ? '#94a3b8' : '#475569';
+      const barCol = darkMode ? '#38bdf8' : '#2563eb';
+      const peakCol = '#f43f5e';
+      const yLines = [0, 0.25, 0.5, 0.75, 1].map(f => {
+        const y = padT + chartH * (1 - f);
+        const lbl = '$' + Math.round(maxVal * f).toLocaleString('en-US');
+        return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${gridCol}" stroke-dasharray="3,3" />
+                <text x="${padL - 6}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="${txtCol}" font-size="9.5">${lbl}</text>`;
+      }).join('');
+      const bars = [];
+      for (let d = 1; d <= daysInMonth; d++) {
+        const v = byDay[d] || 0;
+        const h = maxVal > 0 ? (v / maxVal) * chartH : 0;
+        const x = padL + (d - 1) * slot + (slot - barW) / 2;
+        const y = padT + chartH - h;
+        const fill = (v > 0 && v === maxVal) ? peakCol : barCol;
+        if (v > 0) {
+          bars.push(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(2, h).toFixed(1)}" rx="3" fill="${fill}"><title>ថ្ងៃទី ${d}: ${fmtUsd(v)}</title></rect>`);
+          if (v >= maxVal * 0.22 || v >= 100) {
+            bars.push(`<text x="${(x + barW / 2).toFixed(1)}" y="${Math.max(11, y - 4).toFixed(1)}" text-anchor="middle" fill="${darkMode ? '#f8fafc' : '#0f172a'}" font-size="8.5" font-weight="600">$${v >= 100 ? Math.round(v) : v.toFixed(0)}</text>`);
+          }
+        }
+        if (d === 1 || d % 2 === 0 || d === daysInMonth) {
+          bars.push(`<text x="${(x + barW / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="${txtCol}" font-size="9">${d}</text>`);
+        }
+      }
+      const avgY = padT + chartH * (1 - (avgVal / maxVal));
+      const avgLine = avgVal > 0 ? `<line x1="${padL}" y1="${avgY.toFixed(1)}" x2="${W - padR}" y2="${avgY.toFixed(1)}" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="5,4" />` : '';
+      return `<svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:540px; height:auto; display:block;">${yLines}${bars.join('')}${avgLine}</svg>`;
+    }
+
+    function renderAnalytics(summary, transactions, topups) {
+      const donutEl = document.getElementById('analyticsDonutWrap');
+      if (!donutEl || !appState) return;
+      const catSums = appState.categories.map(c => ({
+        id: c.id, label: c.label, color: CAT_COLORS[c.id] || '#94a3b8',
+        total: transactions.filter(t => t.category === c.id).reduce((s, t) => s + Math.abs(Number(t.amountUsd) || 0), 0)
+      })).filter(x => x.total > 0).sort((a, b) => b.total - a.total);
+
+      document.getElementById('chartCatTotalBadge').textContent = fmt(summary.totalSpent);
+      donutEl.innerHTML = buildDonutChartSvg(catSums, summary.totalSpent, true);
+
+      const pctUsed = summary.totalPool > 0 ? Math.min(100, (summary.totalSpent / summary.totalPool) * 100) : 0;
+      const pctRem = Math.max(0, 100 - pctUsed);
+      document.getElementById('chartCashPctBadge').textContent = `${pctUsed.toFixed(1)}% ប្រើប្រាស់`;
+      document.getElementById('analyticsCashflowWrap').innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <div class="row between" style="font-size:12.5px; margin-bottom:4px;"><span>💵 ថវិកាសរុប (Pool)</span><strong class="num" style="color:var(--primary);">${fmt(summary.totalPool)}</strong></div>
+            <div class="progress" style="height:12px; margin-top:0;"><div style="width:100%; background:var(--primary);"></div></div>
+          </div>
+          <div>
+            <div class="row between" style="font-size:12.5px; margin-bottom:4px;"><span>📉 ចំណាយសរុប (${summary.txCount} វិក្កយបត្រ)</span><strong class="num" style="color:var(--danger);">-${fmt(summary.totalSpent)} (${pctUsed.toFixed(1)}%)</strong></div>
+            <div class="progress" style="height:12px; margin-top:0;"><div style="width:${pctUsed.toFixed(1)}%; background:var(--danger);"></div></div>
+          </div>
+          <div>
+            <div class="row between" style="font-size:12.5px; margin-bottom:4px;"><span>💰 សមតុល្យនៅសល់</span><strong class="num" style="color:var(--success);">${fmt(summary.remaining)} (${pctRem.toFixed(1)}%)</strong></div>
+            <div class="progress" style="height:12px; margin-top:0;"><div style="width:${pctRem.toFixed(1)}%; background:var(--success);"></div></div>
+          </div>
+          <div class="subcard" style="font-size:12px;">
+            📊 ប្រាក់ដាក់ចូល <strong>${topups.length} ដង</strong> · វិក្កយបត្រចំណាយ <strong>${summary.txCount} សន្លឹក</strong> · មធ្យមចំណាយ <strong>${fmt(summary.dailyBurn)}/ថ្ងៃ</strong> · ព្យាករណ៍សល់ចុងខែ <strong>${fmt(summary.projectedEnd)}</strong>
+          </div>
+        </div>`;
+
+      document.getElementById('chartDailyAvgNote').textContent = `មធ្យម ${fmt(summary.dailyBurn)}/ថ្ងៃ · ពណ៌ក្រហម = ថ្ងៃចំណាយខ្ពស់បំផុត`;
+      document.getElementById('analyticsDailyWrap').innerHTML = buildDailyBarChartSvg(transactions, summary.daysInMonth || 31, true);
+
+      const top5 = [...transactions].sort((a, b) => Math.abs(Number(b.amountUsd) || 0) - Math.abs(Number(a.amountUsd) || 0)).slice(0, 5);
+      const maxTop = top5.length ? Math.abs(Number(top5[0].amountUsd) || 1) : 1;
+      document.getElementById('analyticsTop5Wrap').innerHTML = top5.length ? top5.map((t, i) => {
+        const amt = Math.abs(Number(t.amountUsd) || 0);
+        const w = (amt / maxTop) * 100;
+        const col = CAT_COLORS[t.category] || '#94a3b8';
+        return `<div>
+          <div class="row between" style="font-size:12.5px; margin-bottom:3px;">
+            <span><strong>#${i + 1}</strong> · ${esc(t.voucherNo)} · <span class="muted">${esc(t.timestamp)}</span> · <strong>${esc(t.note)}</strong> <span class="muted">(${esc(t.categoryLabel || getCatLabel(t.category))})</span></span>
+            <strong class="num" style="color:var(--danger);">-${fmt(amt)}</strong>
+          </div>
+          <div class="progress" style="margin-top:0; height:9px;"><div style="width:${w.toFixed(1)}%; background:${col};"></div></div>
+        </div>`;
+      }).join('') : `<div class="muted" style="text-align:center; padding:12px;">មិនទាន់មានចំណាយទេ</div>`;
     }
 
     function renderLedgerCatFilter() {
@@ -1293,7 +1672,7 @@
 
       const tbody = document.getElementById('ledgerTbody');
       if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="muted" style="text-align:center; padding:22px;">មិនទាន់មានវិក្កយបត្រចំណាយទេ</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="muted" style="text-align:center; padding:22px;">មិនទាន់មានវិក្កយបត្រចំណាយទេ</td></tr>`;
         return;
       }
       const catOptionsFor = curId => appState.categories.map(c => `<option value="${esc(c.id)}" ${c.id === curId ? 'selected' : ''}>${esc(c.label)}</option>`).join('');
@@ -1304,12 +1683,14 @@
           <td><strong>${esc(t.fromName || '-')}</strong>${t.recipientName ? `<div class="muted">→ ${esc(t.recipientName)}</div>` : ''}</td>
           <td>${esc(t.bankName)}${t.bankRemark ? `<div class="muted">💬 ${esc(t.bankRemark)}</div>` : ''}${t.abaRef ? `<div class="muted">Ref: ${esc(t.abaRef)}</div>` : ''}</td>
           <td>
-            <div style="margin-bottom:4px; display:flex; align-items:center; gap:5px;">
-              <span class="dot" style="background:${CAT_COLORS[t.category] || '#94a3b8'};"></span>
+            <div style="font-weight:500;">${esc(t.note)}</div>
+            ${t.slipUrl ? `<div><a href="${esc(t.slipUrl)}" target="_blank" style="color:var(--primary);">📎 មើលរូប Slip (Drive)</a></div>` : ''}
+          </td>
+          <td>
+            <div style="display:flex; align-items:center; gap:5px;">
+              <span class="dot" style="background:${CAT_COLORS[t.category] || '#94a3b8'}; flex-shrink:0;"></span>
               <select class="cat-inline-select" data-inline-cat="${esc(t.id)}">${catOptionsFor(t.category)}</select>
             </div>
-            <div>${esc(t.note)}</div>
-            ${t.slipUrl ? `<div><a href="${esc(t.slipUrl)}" target="_blank" style="color:var(--primary);">📎 មើលរូប Slip (Drive)</a></div>` : ''}
           </td>
           <td class="text-right num" style="color:var(--danger); font-weight:700;">-${fmt(t.amountUsd)}</td>
           <td class="text-right num">${fmt(t.balAfter)}</td>
@@ -1385,18 +1766,50 @@
       let run = summary.totalPool;
       const rows = transactions.map(t => { run -= Number(t.amountUsd); return { ...t, balAfter: run }; });
       const catSums = appState.categories.map(c => ({
+        id: c.id,
         label: c.label,
+        color: CAT_COLORS[c.id] || '#94a3b8',
         total: transactions.filter(t => t.category === c.id).reduce((s, t) => s + Number(t.amountUsd), 0)
-      })).filter(x => x.total > 0);
+      })).filter(x => x.total > 0).sort((a, b) => b.total - a.total);
       const b = getBranding();
+      const pp = getPrintPrefs();
+      applyPrintPrefsUI(pp);
       const catOptionsFor = curId => appState.categories.map(c => `<option value="${esc(c.id)}" ${c.id === curId ? 'selected' : ''}>${esc(c.label)}</option>`).join('');
+      const hdrTitle = pp.headerTitle || config.businessName;
+      const hdrSub = pp.headerSub || `របាយការណ៍បិទបញ្ជីចំណូល-ចំណាយប្រចាំខែ ${summary.monthKey}`;
+
+      const chartsBlock = pp.showCharts ? `
+        <div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; margin-bottom:14px; background:#fafcff;">
+          <div style="font-size:12.5px; font-weight:700; margin-bottom:8px; color:#0f172a;">📊 ក្រាហ្វិកវិភាគចំណាយប្រចាំខែ (Graphic Summary)</div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-bottom:8px;">
+            ${buildDonutChartSvg(catSums, summary.totalSpent, false)}
+          </div>
+          <div style="border-top:1px dashed #cbd5e1; padding-top:8px;">
+            ${buildDailyBarChartSvg(transactions, summary.daysInMonth || 31, false)}
+          </div>
+        </div>` : '';
+
+      const depBlock = pp.showDeposits ? `
+        <h3 style="font-size:13px; margin-bottom:6px;">២. វិក្កយបត្រទទួលប្រាក់ចូល</h3>
+        <table style="margin-bottom:14px;"><thead><tr><th>លេខ</th><th>កាលបរិច្ឆេទ</th><th>ទទួលពី</th><th>បរិយាយ</th><th class="text-right">ទឹកប្រាក់ចូល</th></tr></thead><tbody>
+          ${topups.length ? topups.map(tp => `<tr><td>${esc(tp.receiptNo)}</td><td>${esc(tp.timestamp)}</td><td>${esc(tp.sender)}</td><td>${esc(tp.note)}</td><td class="text-right num" style="color:#16a34a; font-weight:700;">+${fmtUsd(tp.amountUsd)}</td></tr>`).join('') : '<tr><td colspan="5" style="text-align:center;">គ្មានប្រាក់ដាក់ចូលបន្ថែម</td></tr>'}
+        </tbody></table>` : '';
+
+      const sigBlock = pp.showSigs ? `
+        <div class="sig-grid">
+          ${sigBoxHtml('អ្នករៀបចំបញ្ជី', b.preparedSig, b.preparedName || 'ហត្ថលេខា & កាលបរិច្ឆេទ')}
+          ${sigBoxHtml('អ្នកត្រួតពិនិត្យ', b.reviewedSig, b.reviewedName || 'ហត្ថលេខា & កាលបរិច្ឆេទ')}
+          ${sigBoxHtml('អនុម័តបិទបញ្ជី', b.approvedSig, summary.closedBy || b.approvedName || 'VOEURN SEAKHUY')}
+        </div>` : '';
+
+      const footerBlock = pp.footerNote ? `<div style="margin-top:18px; padding-top:8px; border-top:1px solid #cbd5e1; text-align:center; font-size:11px; color:#64748b;">${esc(pp.footerNote)} · បោះពុម្ពថ្ងៃ ${new Date().toISOString().slice(0, 10)}</div>` : '';
 
       const stmtEl = document.getElementById('printableStatement');
       stmtEl.innerHTML = `
         <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:12px; margin-bottom:14px;">
           ${docLogoHtml()}
-          <div style="font-size:20px; font-weight:700;">${esc(config.businessName)}</div>
-          <div style="font-size:15px; font-weight:600;">របាយការណ៍បិទបញ្ជីចំណូល-ចំណាយប្រចាំខែ ${esc(summary.monthKey)}</div>
+          <div style="font-size:20px; font-weight:700;">${esc(hdrTitle)}</div>
+          <div style="font-size:15px; font-weight:600;">${esc(hdrSub)}</div>
           <div style="font-size:12px; color:#475569;">គណនីម្ចាស់៖ <strong>VOEURN SEAKHUY (ABA 089 404 204)</strong> · ស្ថានភាព៖ <strong>${summary.status === 'closed' ? `🔒 បានបិទបញ្ជី (${esc(summary.closedAt)})` : '🟢 កំពុងដំណើរការ'}</strong></div>
         </div>
         <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px;">
@@ -1405,6 +1818,7 @@
           <div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px;"><div style="font-size:11px; color:#475569;">សមតុល្យសុទ្ធ</div><div style="font-size:16px; font-weight:700; color:#16a34a;">${fmtUsd(summary.remaining)}</div></div>
           <div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px;"><div style="font-size:11px; color:#475569;">ឯកសារសរុប</div><div style="font-size:16px; font-weight:700;">${topups.length} ទទួល · ${summary.txCount} ចំណាយ</div></div>
         </div>
+        ${chartsBlock}
         <h3 style="font-size:13px; margin-bottom:6px;">១. សង្ខេបចំណាយតាមប្រភេទ</h3>
         <table style="margin-bottom:14px;"><thead><tr><th>ប្រភេទចំណាយ</th><th class="text-right">USD</th><th class="text-right">KHR</th><th class="text-right">ភាគរយ</th></tr></thead><tbody>
           ${catSums.length ? catSums.map(c => {
@@ -1412,19 +1826,13 @@
             return `<tr><td>${esc(c.label)}</td><td class="text-right num">${fmtUsd(c.total)}</td><td class="text-right num">${fmtKhr(c.total)}</td><td class="text-right num">${pct}</td></tr>`;
           }).join('') : '<tr><td colspan="4" style="text-align:center;">គ្មានចំណាយ</td></tr>'}
         </tbody></table>
-        <h3 style="font-size:13px; margin-bottom:6px;">២. វិក្កយបត្រទទួលប្រាក់ចូល</h3>
-        <table style="margin-bottom:14px;"><thead><tr><th>លេខ</th><th>កាលបរិច្ឆេទ</th><th>ទទួលពី</th><th>បរិយាយ</th><th class="text-right">ទឹកប្រាក់ចូល</th></tr></thead><tbody>
-          ${topups.length ? topups.map(tp => `<tr><td>${esc(tp.receiptNo)}</td><td>${esc(tp.timestamp)}</td><td>${esc(tp.sender)}</td><td>${esc(tp.note)}</td><td class="text-right num" style="color:#16a34a; font-weight:700;">+${fmtUsd(tp.amountUsd)}</td></tr>`).join('') : '<tr><td colspan="5" style="text-align:center;">គ្មានប្រាក់ដាក់ចូលបន្ថែម</td></tr>'}
+        ${depBlock}
+        <h3 style="font-size:13px; margin-bottom:6px;">${pp.showDeposits ? '៣' : '២'}. វិក្កយបត្រចំណាយលម្អិត (បរិយាយនៅមុខ Category · អាចដូរ Category ផ្ទាល់មុន Print!)</h3>
+        <table><thead><tr><th>លេខ</th><th>កាលបរិច្ឆេទ</th><th>អ្នកផ្ញើ → អ្នកទទួល</th><th>បរិយាយ</th><th>ប្រភេទចំណាយ (Category)</th><th class="text-right">ចំណាយ</th><th class="text-right">សល់</th></tr></thead><tbody>
+          ${rows.length ? rows.map(t => `<tr><td>${esc(t.voucherNo)}</td><td>${esc(t.timestamp)}</td><td>${esc(t.fromName)}${t.recipientName ? ' → ' + esc(t.recipientName) : ''}</td><td>${esc(t.note)}</td><td><select class="cat-inline-select no-print" data-stmt-cat="${esc(t.id)}">${catOptionsFor(t.category)}</select><strong class="print-only">${esc(t.categoryLabel || getCatLabel(t.category))}</strong></td><td class="text-right num">-${fmtUsd(t.amountUsd)}</td><td class="text-right num">${fmtUsd(t.balAfter)}</td></tr>`).join('') : '<tr><td colspan="7" style="text-align:center;">គ្មានប្រតិបត្តិការ</td></tr>'}
         </tbody></table>
-        <h3 style="font-size:13px; margin-bottom:6px;">៣. វិក្កយបត្រចំណាយលម្អិត (អាចដូរប្រភេទ Category ផ្ទាល់នៅទីនេះមុន Print!)</h3>
-        <table><thead><tr><th>លេខ</th><th>កាលបរិច្ឆេទ</th><th>ប្រភេទចំណាយ (Category)</th><th>អ្នកផ្ញើ → អ្នកទទួល</th><th>បរិយាយ</th><th class="text-right">ចំណាយ</th><th class="text-right">សល់</th></tr></thead><tbody>
-          ${rows.length ? rows.map(t => `<tr><td>${esc(t.voucherNo)}</td><td>${esc(t.timestamp)}</td><td><select class="cat-inline-select no-print" data-stmt-cat="${esc(t.id)}">${catOptionsFor(t.category)}</select><strong class="print-only">${esc(t.categoryLabel || getCatLabel(t.category))}</strong></td><td>${esc(t.fromName)}${t.recipientName ? ' → ' + esc(t.recipientName) : ''}</td><td>${esc(t.note)}</td><td class="text-right num">-${fmtUsd(t.amountUsd)}</td><td class="text-right num">${fmtUsd(t.balAfter)}</td></tr>`).join('') : '<tr><td colspan="7" style="text-align:center;">គ្មានប្រតិបត្តិការ</td></tr>'}
-        </tbody></table>
-        <div class="sig-grid">
-          ${sigBoxHtml('អ្នករៀបចំបញ្ជី', b.preparedSig, b.preparedName || 'ហត្ថលេខា & កាលបរិច្ឆេទ')}
-          ${sigBoxHtml('អ្នកត្រួតពិនិត្យ', b.reviewedSig, b.reviewedName || 'ហត្ថលេខា & កាលបរិច្ឆេទ')}
-          ${sigBoxHtml('អនុម័តបិទបញ្ជី', b.approvedSig, summary.closedBy || b.approvedName || 'VOEURN SEAKHUY')}
-        </div>`;
+        ${sigBlock}
+        ${footerBlock}`;
 
       stmtEl.querySelectorAll('[data-stmt-cat]').forEach(sel => sel.addEventListener('change', () => {
         updateTransactionCategoryInline(sel.dataset.stmtCat, sel.value);
@@ -1456,7 +1864,16 @@
     });
     document.getElementById('openBudgetBtn').addEventListener('click', () => document.getElementById('budgetPanel').classList.toggle('hidden'));
     document.getElementById('closeBudgetBtn').addEventListener('click', () => document.getElementById('budgetPanel').classList.add('hidden'));
-    document.querySelectorAll('[data-set-pool]').forEach(b => b.addEventListener('click', () => document.getElementById('budgetAmount').value = b.dataset.setPool));
+    document.querySelectorAll('[data-set-pool]').forEach(b => b.addEventListener('click', () => {
+      document.getElementById('budgetAmount').value = b.dataset.setPool;
+      const khrInp = document.getElementById('budgetAmountKhr');
+      if (khrInp) khrInp.value = '';
+    }));
+    document.getElementById('budgetAmountKhr')?.addEventListener('input', e => {
+      const khr = parseFloat(e.target.value) || 0;
+      const rate = Number((appState && appState.config && appState.config.exchangeRate) || 4000);
+      if (khr > 0) document.getElementById('budgetAmount').value = Number((khr / rate).toFixed(2));
+    });
     document.getElementById('posAmount').addEventListener('input', updatePosPreview);
     document.querySelectorAll('[data-amt]').forEach(b => b.addEventListener('click', () => { document.getElementById('posAmount').value = b.dataset.amt; updatePosPreview(); }));
     document.getElementById('searchInput').addEventListener('input', () => { if (appState) renderLedger(appState.summary, appState.transactions); });
@@ -1590,23 +2007,47 @@
       const vRows = buildVisualRowsFromOcrData(ocrData);
       const lines = vRows.map(r => r.text);
       const full = lines.join('\n');
-      const res = { amountUsd: 0, bankName: 'ABA Bank', fromName: '', recipientName: '', abaRef: '', bankRemark: '', timestamp: '' };
+      const res = { amountUsd: 0, amountRaw: 0, currency: 'USD', bankName: 'ABA Bank', fromName: '', recipientName: '', abaRef: '', bankRemark: '', timestamp: '' };
 
       if (/acleda|bakong/i.test(full)) res.bankName = 'ACLEDA Bank';
-      else if (/wing/i.test(full)) res.bankName = 'Wing / KHQR';
+      else if (/wing/i.test(full)) res.bankName = 'Wing Bank';
       else if (/aba/i.test(full)) res.bankName = 'ABA Bank';
 
-      // Amount (USD first, then KHR converted)
-      let mAmt = full.match(/(?:original\s*amount|原始金额)[^0-9\n]{0,16}([\d,]+\.\d{2})\s*(?:usd|\$)?/i)
-        || full.match(/[-+]?\s*([\d,]+\.\d{2})\s*USD/i)
-        || full.match(/\$\s*([\d,]+(?:\.\d{1,2})?)/);
-      if (mAmt) {
-        res.amountUsd = parseFloat(mAmt[1].replace(/,/g, '')) || 0;
+      // Amount: check explicit KHR / Riel FIRST (and guard against OCR misreading ៛ as $ on KHR slips!) so Riel ALWAYS converts ÷ 4,000 to USD!
+      const normFull = full
+        .replace(/[០-៩]/g, ch => String(ch.charCodeAt(0) - 0x17E0))
+        .replace(/，/g, ',').replace(/．/g, '.').replace(/（/g, '(').replace(/）/g, ')')
+        .replace(/(\d)\s*,\s*(\d)/g, '$1,$2').replace(/(\d)\s*,\s*(\d)/g, '$1,$2')
+        .replace(/(\d)\s*[\.·•]\s*(\d{2})\b/g, '$1.$2');
+      const mExplicitKhr = normFull.match(/(?:original\s*amount|原始金额|amount|total|received)[^0-9\n]{0,18}([\d,]+(?:\.\d{1,2})?)\s*(?:khr|riel|៛|រៀល)/i)
+        || normFull.match(/[-+·•]?\s*([\d,]+(?:\.\d{1,2})?)\s*(?:khr|riel|៛|រៀល)/i);
+      const mExplicitUsd = normFull.match(/(?:original\s*amount|原始金额)[^0-9\n]{0,16}([\d,]+\.\d{2})\s*USD\b/i)
+        || normFull.match(/[-+]?\s*([\d,]+\.\d{2})\s*USD\b/i);
+      if (mExplicitKhr) {
+        const khr = parseFloat(mExplicitKhr[1].replace(/,/g, '')) || 0;
+        if (khr >= 100) {
+          res.amountRaw = khr;
+          res.currency = 'KHR';
+          res.amountUsd = Number((khr / rate).toFixed(2));
+        }
+      } else if (mExplicitUsd) {
+        res.amountUsd = parseFloat(mExplicitUsd[1].replace(/,/g, '')) || 0;
+        res.amountRaw = res.amountUsd;
+        res.currency = 'USD';
       } else {
-        const mKhr = full.match(/[-+]?\s*([\d,]{4,})(?:\.\d{2})?\s*(?:khr|riel|៛)/i);
-        if (mKhr) {
-          const khr = parseFloat(mKhr[1].replace(/,/g, '')) || 0;
-          if (khr >= 100) res.amountUsd = Number((khr / rate).toFixed(2));
+        const hasKhrHint = /khr|aba_cashier|រៀល|៛/i.test(normFull);
+        const mFallbackKhr = hasKhrHint ? normFull.match(/(?:^|\n)\s*[-+·•]?\s*(\d{1,3}(?:,\d{3})+)(?:\.\d{2})?\s*[^\d\n]{0,4}(?:$|\n)/) : null;
+        const mDollar = normFull.match(/\$\s*([\d,]+(?:\.\d{1,2})?)/);
+        if (mFallbackKhr) {
+          const khr = parseFloat(mFallbackKhr[1].replace(/,/g, '')) || 0;
+          if (khr >= 100) { res.amountRaw = khr; res.currency = 'KHR'; res.amountUsd = Number((khr / rate).toFixed(2)); }
+        } else if (mDollar) {
+          const val = parseFloat(mDollar[1].replace(/,/g, '')) || 0;
+          if (hasKhrHint || val >= 50000) {
+            res.amountRaw = val; res.currency = 'KHR'; res.amountUsd = Number((val / rate).toFixed(2));
+          } else {
+            res.amountUsd = val; res.amountRaw = val; res.currency = 'USD';
+          }
         }
       }
 
@@ -1734,8 +2175,13 @@
           });
         }
         const parsed = parseBankSlipData((out && out.data) || {});
+        const khrConvTag = parsed.currency === 'KHR' && parsed.amountRaw > 0
+          ? ` (បំប្លែងពី ${Math.round(parsed.amountRaw).toLocaleString('en-US')} ៛ ÷ ${(appState && appState.config && appState.config.exchangeRate) || 4000})`
+          : '';
         if (isDep) {
           if (parsed.amountUsd > 0) document.getElementById('budgetAmount').value = parsed.amountUsd;
+          const khrInp = document.getElementById('budgetAmountKhr');
+          if (khrInp) khrInp.value = parsed.currency === 'KHR' && parsed.amountRaw > 0 ? Math.round(parsed.amountRaw) : '';
           if (parsed.bankName) document.getElementById('budgetBank').value = parsed.bankName;
           if (parsed.fromName) document.getElementById('budgetSender').value = parsed.fromName;
           if (parsed.recipientName) document.getElementById('budgetRecipient').value = parsed.recipientName;
@@ -1747,7 +2193,7 @@
           const isOwnerRec = ownerKeys.some(k => k.trim() && recLow.includes(k.trim()));
           statusEl.style.color = 'var(--success)';
           statusEl.textContent = parsed.amountUsd > 0
-            ? `✅ Scan ជោគជ័យ៖ +$${parsed.amountUsd.toFixed(2)} · 📅 ${parsed.timestamp || 'កាលបរិច្ឆេទបច្ចុប្បន្ន'} · ពី ${parsed.fromName || '-'} → ${parsed.recipientName || '-'} ${parsed.bankRemark ? '· Remark: ' + parsed.bankRemark : ''} ${isOwnerRec ? '(✅ ត្រូវគណនីម្ចាស់!)' : ''}`
+            ? `✅ Scan ជោគជ័យ៖ +$${parsed.amountUsd.toFixed(2)} USD${khrConvTag} · 📅 ${parsed.timestamp || 'កាលបរិច្ឆេទបច្ចុប្បន្ន'} · ពី ${parsed.fromName || '-'} → ${parsed.recipientName || '-'} ${parsed.bankRemark ? '· Remark: ' + parsed.bankRemark : ''} ${isOwnerRec ? '(✅ ត្រូវគណនីម្ចាស់!)' : ''}`
             : '✅ បានភ្ជាប់រូបស្លីប (សូមពិនិត្យ ឬវាយបំពេញទឹកប្រាក់ដោយដៃ)';
         } else {
           if (parsed.amountUsd > 0) { document.getElementById('posAmount').value = parsed.amountUsd; updatePosPreview(); }
@@ -1764,7 +2210,7 @@
           if (autoCat) { selectedCategory = autoCat; renderCategoryGrid(); }
           statusEl.style.color = 'var(--success)';
           statusEl.textContent = parsed.amountUsd > 0
-            ? `✅ Scan ជោគជ័យ៖ -$${parsed.amountUsd.toFixed(2)} · 📅 ${parsed.timestamp || 'កាលបរិច្ឆេទបច្ចុប្បន្ន'} · ${parsed.fromName || '-'} → ${parsed.recipientName || '-'} ${parsed.bankRemark ? '· Remark: ' + parsed.bankRemark : ''}`
+            ? `✅ Scan ជោគជ័យ៖ -$${parsed.amountUsd.toFixed(2)} USD${khrConvTag} · 📅 ${parsed.timestamp || 'កាលបរិច្ឆេទបច្ចុប្បន្ន'} · ${parsed.fromName || '-'} → ${parsed.recipientName || '-'} ${parsed.bankRemark ? '· Remark: ' + parsed.bankRemark : ''}`
             : '✅ បានភ្ជាប់រូបស្លីប (សូមវាយបំពេញទឹកប្រាក់ដោយដៃ)';
         }
       } catch (err) {
@@ -1861,8 +2307,8 @@
       const d = await cloudPost({
         action: 'addExpense',
         amountUsd,
-        category: getCatLabel(selectedCategory),
-        bankName: document.getElementById('posBank').value,
+        category: normalizeSheetCategory(selectedCategory, getCatLabel(selectedCategory)),
+        bankName: normalizeSheetBank(document.getElementById('posBank').value),
         fromName: document.getElementById('posFrom').value.trim() || 'POS Admin',
         recipientName: document.getElementById('posRecipient').value.trim(),
         bankRemark: bankRem,
@@ -1934,7 +2380,7 @@
           await syncDepositsToSheetAndCloud(curDeps, curStart, false);
         }
         pendingDepSlipBase64 = '';
-        ['budgetAmount','budgetSender','budgetRecipient','budgetRef','budgetNote','budgetDate'].forEach(id => document.getElementById(id).value = '');
+        ['budgetAmount','budgetAmountKhr','budgetSender','budgetRecipient','budgetRef','budgetNote','budgetDate'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
         document.getElementById('depSlipInput').value = '';
         document.getElementById('depSlipPreview').classList.add('hidden');
         document.getElementById('depScanStatus').classList.add('hidden');
@@ -1978,10 +2424,10 @@
         action: 'editExpense',
         id: document.getElementById('editId').value,
         amountUsd: parseFloat(document.getElementById('editAmt').value),
-        category: getCatLabel(catId),
+        category: normalizeSheetCategory(catId, getCatLabel(catId)),
         fromName: document.getElementById('editFrom').value.trim(),
         recipientName: document.getElementById('editTo').value.trim(),
-        bankName: document.getElementById('editBank').value.trim(),
+        bankName: normalizeSheetBank(document.getElementById('editBank').value.trim()),
         bankRemark: document.getElementById('editBankRemark').value.trim(),
         note: document.getElementById('editNote').value.trim()
       });
@@ -2066,6 +2512,19 @@
     document.getElementById('jumpBrandingBtn').addEventListener('click', () => {
       document.querySelector('[data-tab="settings"]').click();
       setTimeout(() => document.getElementById('brandingCard').scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+    });
+    document.getElementById('toggleCustomizePrintBtn').addEventListener('click', () => {
+      document.getElementById('customizePrintPanel').classList.toggle('hidden');
+    });
+    ['printHeaderTitle','printHeaderSub','printFooterNote','printMargin','printFontSize','printGridStyle','printShowCharts','printShowDeposits','printShowSigs'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener(el.tagName === 'INPUT' && el.type === 'text' ? 'input' : 'change', savePrintPrefsFromUI);
+    });
+    document.getElementById('resetPrintPrefsBtn').addEventListener('click', () => {
+      localStorage.removeItem(PRINT_PREFS_KEY);
+      applyPrintPrefsUI(getPrintPrefs());
+      if (appState) renderStatement(appState.config, appState.summary, appState.transactions || [], appState.topups || []);
+      showToast('↺ បានដាក់ទម្រង់ Preview ទៅស្តង់ដារដើម!');
     });
 
     // ===== BACKUP (.JSON DOWNLOAD) & UPLOAD / RESTORE =====
