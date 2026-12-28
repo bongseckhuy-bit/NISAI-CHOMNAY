@@ -247,7 +247,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#38bdf8; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V4.3</div>
+        <div style="font-size:11.5px; color:#38bdf8; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V4.4</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -327,7 +327,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v4.3</strong> · ⚡ n8n រួម · 🧾 POS ចំណាយ · 🏠 បន្ទប់ជួលខែ · 📊 កាត់កង P&amp;L
+            Cloud POS Suite <strong>v4.4</strong> · ⚡ n8n រួម · 🧾 POS ចំណាយ · 🏠 បន្ទប់ជួលខែ · 📊 កាត់កង P&amp;L
           </div>
         </div>
       </div>
@@ -3803,7 +3803,7 @@
     function downloadFullBackupJson() {
       if (!appState) { showToast('សូមរង់ចាំប្រព័ន្ធ Sync រួចសិន!'); return; }
       const backupObj = {
-        app: 'Nissay Boutique Cloud POS',
+        app: 'Nissai Boutique Cloud POS',
         version: 2,
         exportedAt: new Date().toISOString(),
         monthKey: selectedMonth,
@@ -3819,7 +3819,7 @@
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-      a.download = `Nissay_POS_Backup_${selectedMonth}_${stamp}.json`;
+      a.download = `Nissai_POS_Backup_${selectedMonth}_${stamp}.json`;
       a.click();
       showToast(`💾 បានទាញយកឯកសារ Backup ខែ ${selectedMonth} (${backupObj.topups.length} ប្រាក់ចូល · ${backupObj.transactions.length} ចំណាយ)!`);
     }
@@ -3981,7 +3981,7 @@
       const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `Nissay_Boutique_${selectedMonth}.csv`;
+      a.download = `Nissai_Boutique_${selectedMonth}.csv`;
       a.click();
     });
 
@@ -4515,7 +4515,7 @@
 
     const I18N_DICT = [
       // Login Screen & Header
-      ['ផ្ទះសំណាក់ និស្ស័យប៊ូទិក', 'Nissay Boutique Guesthouse', '尼赛精品宾馆 (Nissay Boutique)', '尼賽精品賓館 (Nissay Boutique)'],
+      ['ផ្ទះសំណាក់ និស្ស័យប៊ូទិក', 'Nissai Boutique Guesthouse', '尼赛精品宾馆 (Nissai Boutique)', '尼賽精品賓館 (Nissai Boutique)'],
       ['ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ', 'Select your account and enter 4-digit PIN to sign in', '选择账号并输入4位安全密码进入系统', '揀選戶口同輸入4位安全密碼登入系統'],
       ['🔒 ប្រព័ន្ធសុវត្ថិភាព Admin & User Access Control · 24/7 Live Sync', '🔒 Admin & User Access Control · 24/7 Live Sync', '🔒 管理员与员工权限控制 · 24/7 实时同步', '🔒 管理員同員工權限控制 · 24/7 即時同步'],
       ['👤 ជ្រើសគណនីចូលប្រើប្រាស់ (Admin / User)', '👤 Select Account (Admin / User)', '👤 选择登录账号 (管理员 / 员工)', '👤 揀選登入戶口 (管理員 / 員工)'],
@@ -4619,7 +4619,7 @@
       ['📅 តារាងសង្ខេបចំណាយតាមខែនីមួយៗ (តាំងពីដើមដល់ឥឡូវ)', '📅 Month-by-Month Summary Table', '📅 各月支出明细汇总表', '📅 每月支出明細匯總表'],
       ['👁️ មើលខែនេះ', '👁️ View Month', '👁️ 查看本月', '👁️ 睇呢個月'],
       // n8n Flow
-      ['⚡ ប្រព័ន្ធស្វ័យប្រវត្តិកម្ម n8n Live Workflow — ផ្ទះសំណាក់ និស្ស័យប៊ូទិក', '⚡ n8n Live Automation Workflow — Nissay Boutique', '⚡ n8n 实时自动化工作流 — 尼赛精品宾馆', '⚡ n8n 即時自動化工作流 — 尼賽精品賓館'],
+      ['⚡ ប្រព័ន្ធស្វ័យប្រវត្តិកម្ម n8n Live Workflow — ផ្ទះសំណាក់ និស្ស័យប៊ូទិក', '⚡ n8n Live Automation Workflow — Nissai Boutique', '⚡ n8n 实时自动化工作流 — 尼赛精品宾馆', '⚡ n8n 即時自動化工作流 — 尼賽精品賓館'],
       ['↺ រៀប Node ដើម', '↺ Reset Layout', '↺ 重置节点位置', '↺ 重置節點位置'],
       ['▶ ដំណើរការ Flow (Live Sync)', '▶ Run Flow (Live Sync)', '▶ 运行工作流 (实时同步)', '▶ 執行工作流 (即時同步)'],
       ['📜 កំណត់ត្រាដំណើរការ Flow ចុងក្រោយ (Live Execution Log)', '📜 Recent Live Execution Log', '📜 最新实时运行日志', '📜 最新即時執行紀錄'],
@@ -4904,8 +4904,21 @@
       ];
     }
 
+    function parseCloudMonthKey(vNo, srcVal, tsVal) {
+      for (const c of [vNo, srcVal, tsVal]) {
+        const s = String(c || '').trim();
+        const m = s.match(/(\d{4}-\d{2})/);
+        if (m) return m[1];
+      }
+      const d = new Date(String(srcVal || ''));
+      if (!isNaN(d.getTime()) && d.getFullYear() >= 2020) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      }
+      return '';
+    }
+
     function decodeCloudRentalRow(r, idx) {
-      const mk = String(r.source || '').trim();
+      const mk = parseCloudMonthKey('', r.source, r.timestamp);
       if (!/^\d{4}-\d{2}$/.test(mk)) return null;
       const parts = String(r.categoryLabel || '').split('|').map(x => Number(x) || 0);
       const hasParts = parts.length === 8;
@@ -4986,11 +4999,12 @@
           const curRev = getPnlRevenues();
           let revHits = 0;
           pRes.rows.forEach(row => {
-            const mk = String(row.source || '').trim();
+            const mk = parseCloudMonthKey(row.voucherNo, row.source, row.timestamp);
             if (!/^\d{4}-\d{2}$/.test(mk)) return;
             const revVal = Number(row.amountUsd || 0);
             const expVal = Number(row.recipientName || 0);
-            curRev[mk] = { rev: revVal, note: String(row.note || '').trim() };
+            const prev = curRev[mk] || {};
+            curRev[mk] = { ...prev, rev: revVal, note: String(row.note || prev.note || '').trim() };
             if (expVal > 0) DEFAULT_POS_EXPENSES[mk] = expVal;
             revHits++;
           });
@@ -5673,7 +5687,7 @@
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `Nissay_Income_PnL_Backup_${new Date().toISOString().slice(0,10)}.json`;
+      a.download = `Nissai_Income_PnL_Backup_${new Date().toISOString().slice(0,10)}.json`;
       a.click();
       showToast('⬇️ បានទាញយក Backup ចំណូល & P&L (.JSON) រួចរាល់!');
     });
