@@ -247,7 +247,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#38bdf8; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V4.2</div>
+        <div style="font-size:11.5px; color:#38bdf8; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V4.3</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -327,7 +327,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v4.2</strong> · ⚡ n8n រួម · 🧾 POS ចំណាយ · 🏠 បន្ទប់ជួលខែ · 📊 កាត់កង P&amp;L
+            Cloud POS Suite <strong>v4.3</strong> · ⚡ n8n រួម · 🧾 POS ចំណាយ · 🏠 បន្ទប់ជួលខែ · 📊 កាត់កង P&amp;L
           </div>
         </div>
       </div>
@@ -1362,17 +1362,27 @@
         </div>
       </section>
 
-      <!-- SET MONTHLY SYSTEM REVENUE FORM -->
+      <!-- SET MONTHLY SYSTEM VS ACTUAL REVENUE + PIN-PROTECTED RECONCILIATION APPROVAL -->
       <div class="card" style="border-color: var(--primary);">
         <div class="row between" style="margin-bottom:8px;">
-          <h3 style="font-size:15px;">💵 Set ចំណូលលក់សរុបប្រចាំខែ (System Revenue — រួមបន្ទប់ជួលខែស្រាប់)</h3>
-          <span class="muted">បញ្ចូលចំណូលលក់សរុបប្រចាំខែ រួចប្រព័ន្ធកាត់កងជាមួយចំណាយ POS និងបង្កើតរបាយការណ៍ Telegram ភ្លាមៗ!</span>
+          <div>
+            <h3 style="font-size:15px;">💵 Set ចំណូល System &amp; លុយជាក់ស្ដែង (Actual) + អនុញ្ញាតកាត់កង (PIN)</h3>
+            <div class="muted">បញ្ចូលទាំងចំណូល <strong>System</strong> និង <strong>លុយជាក់ស្ដែងដែលទទួលបាន</strong> ដើម្បីឃើញលំអៀង (Diff) — <strong>ការកាត់កងផ្លូវការលុះត្រាមានការអនុញ្ញាតដោយ Admin PIN!</strong></div>
+          </div>
+          <span class="badge" id="pnlDiffPreviewBadge" style="border-color:#38bdf8;">លំអៀង៖ $0.00</span>
         </div>
-        <div class="grid-4" style="align-items:end;">
+        <div class="grid-4" style="align-items:end; margin-bottom:10px;">
           <div><label class="muted">ជ្រើសខែ (YYYY-MM) *</label><input id="pnlSetMonth" type="month" value="2026-12" style="width:100%; margin-top:4px;" /></div>
-          <div><label class="muted">ចំណូលលក់សរុប System (USD) *</label><input id="pnlSetRev" type="number" step="0.01" placeholder="ឧ. 19500.00" style="width:100%; margin-top:4px; font-weight:700;" /></div>
-          <div><label class="muted">កំណត់ចំណាំ (ស្រេចចិត្ត)</label><input id="pnlSetNote" type="text" placeholder="ឧ. ចំណូលប្រចាំខែពេញ" style="width:100%; margin-top:4px;" /></div>
-          <div><button type="button" class="btn-success" id="pnlSaveRevBtn" style="width:100%; padding:10px; font-weight:700;">💾 រក្សាទុកចំណូលខែនេះ</button></div>
+          <div><label class="muted">ចំណូលក្នុង System (USD) *</label><input id="pnlSetRev" type="number" step="0.01" placeholder="ឧ. 17527.25" style="width:100%; margin-top:4px; font-weight:700;" /></div>
+          <div><label class="muted">លុយជាក់ស្ដែងទទួលបាន (Actual USD) *</label><input id="pnlSetActual" type="number" step="0.01" placeholder="ឧ. 17487.31" style="width:100%; margin-top:4px; font-weight:700; border-color:var(--success);" /></div>
+          <div><label class="muted">កំណត់ចំណាំ (Remark)</label><input id="pnlSetNote" type="text" placeholder="ឧ. ផ្ទៀងផ្ទាត់ ABA រួច" style="width:100%; margin-top:4px;" /></div>
+        </div>
+        <div class="row between">
+          <div class="muted" style="font-size:12px;">🤝 ការចែកភាគលាភស្វ័យប្រវត្តិ (50%/50%)៖ <strong>Ty Samann</strong> &amp; <strong>Keo Seng</strong> · Bot គ្រុប៖ <code>@NissayFinancePnL_bot</code> (<code>汽车旅馆财务</code>)</div>
+          <div class="row">
+            <button type="button" class="btn-sm" id="pnlSaveRevBtn">💾 រក្សាទុកព្រាង (រង់ចាំអនុញ្ញាត)</button>
+            <button type="button" class="btn-success" id="pnlApproveRevBtn" style="padding:9px 14px; font-weight:700;">✅ អនុញ្ញាតកាត់កង &amp; ចែកភាគលាភ (PIN)</button>
+          </div>
         </div>
       </div>
 
@@ -1380,24 +1390,25 @@
       <div class="card">
         <div class="row between" style="margin-bottom:8px;">
           <h3 style="font-size:15px;">📈 ក្រាហ្វិកប្រៀបធៀប ចំណូល vs ចំណាយ vs ចំណេញសុទ្ធ (តាមខែ)</h3>
-          <span class="muted">🟢 ចំណូល System · 🔴 ចំណាយ POS · 🔵 ចំណេញសុទ្ធ</span>
+          <span class="muted">🟢 ចំណូលជាក់ស្ដែង/System · 🔴 ចំណាយ POS · 🔵 ចំណេញសុទ្ធ</span>
         </div>
         <div id="pnlChartWrap" style="overflow-x:auto;"></div>
       </div>
 
-      <!-- P&L Master Table with 1-Click Copy Telegram -->
+      <!-- P&L Master Table with Actual vs System, Variance, Approval & Dividend -->
       <div class="card">
         <div class="row between" style="margin-bottom:10px;">
-          <h3 style="font-size:15px;">📑 តារាងកាត់កងចំណូល-ចំណាយប្រចាំខែ (MONTHLY REPORT · មានប៊ូតុង Copy Telegram)</h3>
-          <button type="button" class="btn-sm btn-success" id="pnlCopyGrandTgBtn">✈️ Copy របាយការណ៍សរុបរួម Telegram</button>
+          <h3 style="font-size:15px;">📑 តារាងកាត់កងចំណូល-ចំណាយ &amp; ភាគលាភប្រចាំខែ (MONTHLY P&amp;L · 汽车旅馆财务)</h3>
+          <button type="button" class="btn-sm btn-success" id="pnlCopyGrandTgBtn">✈️ Copy សរុបរួម → 汽车旅馆财务</button>
         </div>
         <div style="overflow-x:auto;">
           <table>
             <thead>
               <tr>
-                <th>ល.រ</th><th>ប្រចាំខែ</th><th class="text-right">បន្ទប់ជួលខែ (AUTO)</th><th class="text-right">ប្រចាំថ្ងៃសុទ្ធ (AUTO)</th>
-                <th class="text-right">ចំណូលសរុប (System)</th><th class="text-right">ចំណាយសរុប (POS)</th><th class="text-right">ចំណេញសុទ្ធ (សល់)</th>
-                <th class="text-right">ចំណេញ %</th><th>កំណត់ចំណាំ</th><th class="text-right">✈️ Telegram / កែ</th>
+                <th>ល.រ</th><th>ប្រចាំខែ</th><th class="text-right">បន្ទប់ជួលខែ</th>
+                <th class="text-right">ចំណូល System</th><th class="text-right">លុយជាក់ស្ដែង</th><th class="text-right">លំអៀង</th>
+                <th class="text-right">ចំណាយ POS</th><th class="text-right">ចំណេញសុទ្ធ</th><th class="text-right">ភាគលាភ (50%)</th>
+                <th>ស្ថានភាព</th><th class="text-right">✈️ Telegram / កែ</th>
               </tr>
             </thead>
             <tbody id="pnlTableTbody"></tbody>
@@ -1554,11 +1565,11 @@
             </div>
 
             <div class="n8n-node done" id="mn-tg-fin" data-mn="pnl_tg" style="left:934px; top:198px;">
-              <span class="n8n-badge-ok">✔ Bot</span>
+              <span class="n8n-badge-ok">✔ Bot #2</span>
               <span class="n8n-port in"></span>
               <div class="n8n-node-hdr">
                 <div class="n8n-icon" style="background:rgba(168,85,247,0.22); color:#c084fc;">✈️</div>
-                <div><div class="n8n-title">汽车旅馆财务 Bot</div><div class="n8n-sub">របាយការណ៍ &amp; ភាគលាភ</div></div>
+                <div><div class="n8n-title">汽车旅馆财务 Bot</div><div class="n8n-sub">@NissayFinancePnL_bot</div></div>
               </div>
               <div class="n8n-metric"><span>អត្រាចំណេញ</span><strong id="mnPnlMargin" style="color:#fbbf24;">37.9%</strong></div>
             </div>
@@ -5667,7 +5678,25 @@
       showToast('⬇️ បានទាញយក Backup ចំណូល & P&L (.JSON) រួចរាល់!');
     });
 
-    // ===== WORKSPACE 3: MONTHLY P&L RECONCILIATION ENGINE =====
+    // ===== WORKSPACE 3: MONTHLY P&L RECONCILIATION ENGINE (ACTUAL VS SYSTEM + PIN APPROVAL + 50/50 DIVIDEND) =====
+    function updatePnlDiffPreview() {
+      const sys = Math.abs(parseFloat(document.getElementById('pnlSetRev')?.value) || 0);
+      const act = Math.abs(parseFloat(document.getElementById('pnlSetActual')?.value) || 0);
+      const badge = document.getElementById('pnlDiffPreviewBadge');
+      if (!badge) return;
+      if (sys > 0 && act > 0) {
+        const diff = Math.round((act - sys) * 100) / 100;
+        const sign = diff > 0 ? '+' : '';
+        badge.textContent = `លំអៀង (Actual − System)៖ ${sign}${fmtUsd(diff)}`;
+        badge.style.color = diff < 0 ? '#f87171' : '#4ade80';
+      } else {
+        badge.textContent = 'លំអៀង៖ $0.00';
+        badge.style.color = 'var(--text)';
+      }
+    }
+    document.getElementById('pnlSetRev')?.addEventListener('input', updatePnlDiffPreview);
+    document.getElementById('pnlSetActual')?.addEventListener('input', updatePnlDiffPreview);
+
     function buildPnlRows() {
       const rentMap = aggregateRentalsByMonth(getRentalRecords());
       const revMap = getPnlRevenues();
@@ -5675,109 +5704,152 @@
       if (appState && Array.isArray(appState.months)) appState.months.forEach(m => allKeys.add(m));
       return [...allKeys].filter(m => m >= '2025-07').sort().map(mk => {
         const rent = rentMap[mk] ? rentMap[mk].tot : 0;
-        const revObj = revMap[mk] || { rev: 0, note: '' };
+        const revObj = revMap[mk] || { rev: 0, actual: 0, approved: false, note: '' };
         const rev = Number(revObj.rev || 0);
+        const actual = Number(revObj.actual || 0);
+        const effRev = actual > 0 ? actual : rev;
+        const diff = (actual > 0 && rev > 0) ? Math.round((actual - rev) * 100) / 100 : 0;
+        const approved = revObj.approved !== undefined ? !!revObj.approved : (rev > 0 && mk <= '2026-11');
         const exp = getPosExpenseForMonth(mk);
-        const daily = rev > 0 ? (rev - rent) : 0;
-        const net = rev > 0 ? (rev - exp) : 0;
-        const pct = rev > 0 ? (net / rev) * 100 : 0;
-        return { mk, rent, daily, rev, exp, net, pct, note: revObj.note || '' };
+        const daily = effRev > 0 ? (effRev - rent) : 0;
+        const net = effRev > 0 ? (effRev - exp) : 0;
+        const pct = effRev > 0 ? (net / effRev) * 100 : 0;
+        const divHalf = net > 0 ? Math.round((net / 2) * 100) / 100 : 0;
+        return { mk, rent, daily, rev, actual, effRev, diff, approved, exp, net, pct, divHalf, note: revObj.note || '' };
       });
     }
 
     function renderPnlWorkspace() {
       const rows = buildPnlRows();
       const rate = Number((appState && appState.config && appState.config.exchangeRate) || 4000);
-      const completed = rows.filter(r => r.rev > 0);
+      const completed = rows.filter(r => r.effRev > 0);
       const sRent = completed.reduce((s, r) => s + r.rent, 0);
-      const sDaily = completed.reduce((s, r) => s + r.daily, 0);
-      const sRev = completed.reduce((s, r) => s + r.rev, 0);
+      const sRev = completed.reduce((s, r) => s + r.effRev, 0);
       const sExp = completed.reduce((s, r) => s + r.exp, 0);
       const sNet = completed.reduce((s, r) => s + r.net, 0);
+      const sDiv = completed.reduce((s, r) => s + r.divHalf, 0);
       const avgPct = sRev > 0 ? (sNet / sRev) * 100 : 0;
 
       document.getElementById('pnlKpiRev').textContent = fmtUsd(sRev);
       document.getElementById('pnlKpiRentSub').textContent = `ក្នុងនោះបន្ទប់ជួលខែ៖ ${fmtUsd(sRent)}`;
       document.getElementById('pnlKpiExp').textContent = '-' + fmtUsd(sExp);
       document.getElementById('pnlKpiNet').textContent = fmtUsd(sNet);
-      document.getElementById('pnlKpiNetKhr').textContent = `≈ ${Math.round(sNet * rate).toLocaleString('en-US')} ៛`;
+      document.getElementById('pnlKpiNetKhr').textContent = `≈ ${Math.round(sNet * rate).toLocaleString('en-US')} ៛ · ភាគលាភ 50% = ${fmtUsd(sDiv)}`;
       document.getElementById('pnlKpiMargin').textContent = avgPct.toFixed(1) + '%';
-      document.getElementById('pnlKpiMonthCnt').textContent = `${completed.length} ខែមានចំណូល`;
+      document.getElementById('pnlKpiMonthCnt').textContent = `${completed.filter(x=>x.approved).length}/${completed.length} ខែបានអនុញ្ញាត`;
 
-      // P&L Grouped Bar Chart SVG (Rev vs Exp vs Net)
-      const chartRows = rows.filter(r => r.rev > 0 || r.exp > 0);
-      const maxVal = Math.max(...chartRows.map(r => Math.max(r.rev, r.exp)), 1000);
+      const chartRows = rows.filter(r => r.effRev > 0 || r.exp > 0);
+      const maxVal = Math.max(...chartRows.map(r => Math.max(r.effRev, r.exp)), 1000);
       const W = Math.max(760, chartRows.length * 52 + 70), H = 220, pL = 56, pB = 34, pT = 20, cH = H - pT - pB;
       const slot = (W - pL - 16) / Math.max(1, chartRows.length), bw = Math.max(8, Math.min(13, slot * 0.25));
       const svgBars = chartRows.map((r, i) => {
         const x0 = pL + i * slot + (slot - bw * 3 - 4) / 2;
-        const hR = (r.rev / maxVal) * cH, hE = (r.exp / maxVal) * cH, hN = (Math.max(0, r.net) / maxVal) * cH;
-        return `<rect x="${x0.toFixed(1)}" y="${(pT+cH-hR).toFixed(1)}" width="${bw}" height="${Math.max(2,hR).toFixed(1)}" rx="2" fill="#10b981"><title>${r.mk} ចំណូល: ${fmtUsd(r.rev)}</title></rect>
+        const hR = (r.effRev / maxVal) * cH, hE = (r.exp / maxVal) * cH, hN = (Math.max(0, r.net) / maxVal) * cH;
+        return `<rect x="${x0.toFixed(1)}" y="${(pT+cH-hR).toFixed(1)}" width="${bw}" height="${Math.max(2,hR).toFixed(1)}" rx="2" fill="#10b981"><title>${r.mk} ចំណូល: ${fmtUsd(r.effRev)}</title></rect>
                 <rect x="${(x0+bw+2).toFixed(1)}" y="${(pT+cH-hE).toFixed(1)}" width="${bw}" height="${Math.max(2,hE).toFixed(1)}" rx="2" fill="#f43f5e"><title>${r.mk} ចំណាយ POS: ${fmtUsd(r.exp)}</title></rect>
                 <rect x="${(x0+bw*2+4).toFixed(1)}" y="${(pT+cH-hN).toFixed(1)}" width="${bw}" height="${Math.max(2,hN).toFixed(1)}" rx="2" fill="#38bdf8"><title>${r.mk} ចំណេញសុទ្ធ: ${fmtUsd(r.net)}</title></rect>
                 <text x="${(x0+bw*1.5+2).toFixed(1)}" y="${H-10}" text-anchor="middle" fill="#94a3b8" font-size="9">${r.mk.slice(2)}</text>`;
       }).join('');
       document.getElementById('pnlChartWrap').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:640px; height:auto; display:block;">${svgBars}</svg>`;
 
-      document.getElementById('pnlTableTbody').innerHTML = rows.map((r, idx) => `
+      document.getElementById('pnlTableTbody').innerHTML = rows.map((r, idx) => {
+        const diffHtml = r.diff !== 0
+          ? `<span style="color:${r.diff < 0 ? 'var(--danger)' : 'var(--success)'}; font-weight:700;">${r.diff > 0 ? '+' : ''}${fmtUsd(r.diff)}</span>`
+          : '<span class="muted">$0.00</span>';
+        const stBadge = r.approved
+          ? '<span style="color:#4ade80; font-weight:700; font-size:11.5px;">✅ បានអនុញ្ញាត</span>'
+          : (r.effRev > 0 ? `<button type="button" class="btn-sm btn-success" onclick="approvePnlMonth('${esc(r.mk)}')">🔐 អនុញ្ញាត</button>` : '<span class="muted">⏳ រង់ចាំ</span>');
+        return `
         <tr>
           <td class="muted">${idx + 1}</td>
           <td><strong>${esc(r.mk)}</strong></td>
           <td class="text-right num">${fmtUsd(r.rent)}</td>
-          <td class="text-right num">${fmtUsd(r.daily)}</td>
-          <td class="text-right num" style="color:var(--success); font-weight:700;">${fmtUsd(r.rev)}</td>
+          <td class="text-right num">${fmtUsd(r.rev)}</td>
+          <td class="text-right num" style="color:var(--success); font-weight:700;">${r.actual > 0 ? fmtUsd(r.actual) : '<span class="muted">—</span>'}</td>
+          <td class="text-right num">${diffHtml}</td>
           <td class="text-right num" style="color:var(--danger); font-weight:700;">-${fmtUsd(r.exp)}</td>
-          <td class="text-right num" style="color:#38bdf8; font-weight:700;">${fmtUsd(r.net)}</td>
-          <td class="text-right num"><strong>${r.pct.toFixed(1)}%</strong></td>
-          <td class="muted">${esc(r.note)}</td>
-          <td class="text-right">
-            <button type="button" class="btn-sm" onclick="editPnlMonth('${esc(r.mk)}', ${r.rev}, '${esc(r.note).replace(/'/g,"\\'")}')">✏️</button>
-            ${r.rev > 0 ? `<button type="button" class="btn-sm btn-primary" onclick="copyPnlTg('${esc(r.mk)}')">✈️ Copy TG</button>` : ''}
+          <td class="text-right num" style="color:#38bdf8; font-weight:700;">${fmtUsd(r.net)} <span class="muted">(${r.pct.toFixed(0)}%)</span></td>
+          <td class="text-right num" style="color:#fbbf24; font-weight:700;">${fmtUsd(r.divHalf)}</td>
+          <td>${stBadge}</td>
+          <td class="text-right" style="white-space:nowrap;">
+            <button type="button" class="btn-sm" onclick="editPnlMonth('${esc(r.mk)}', ${r.rev}, ${r.actual}, '${esc(r.note).replace(/'/g,"\\'")}')">✏️</button>
+            ${r.approved && r.effRev > 0 ? `<button type="button" class="btn-sm btn-primary" onclick="copyPnlTg('${esc(r.mk)}')">✈️ Copy TG</button>` : ''}
           </td>
-        </tr>`).join('') + `
+        </tr>`;
+      }).join('') + `
         <tr style="background:rgba(212,175,55,0.14); font-weight:700;">
-          <td colspan="2">🏆 សរុបរួម (${completed.length} ខែមានចំណូល)</td>
+          <td colspan="2">🏆 សរុបរួម (${completed.length} ខែ)</td>
           <td class="text-right num">${fmtUsd(sRent)}</td>
-          <td class="text-right num">${fmtUsd(sDaily)}</td>
+          <td class="text-right num">${fmtUsd(completed.reduce((s,r)=>s+r.rev,0))}</td>
           <td class="text-right num" style="color:var(--success);">${fmtUsd(sRev)}</td>
+          <td></td>
           <td class="text-right num" style="color:var(--danger);">-${fmtUsd(sExp)}</td>
-          <td class="text-right num" style="color:#38bdf8;">${fmtUsd(sNet)}</td>
-          <td class="text-right num">${avgPct.toFixed(1)}%</td>
-          <td colspan="2">ស៊ីគ្នា ១០០% ជាមួយ POS</td>
+          <td class="text-right num" style="color:#38bdf8;">${fmtUsd(sNet)} (${avgPct.toFixed(1)}%)</td>
+          <td class="text-right num" style="color:#fbbf24;">${fmtUsd(sDiv)}</td>
+          <td colspan="2">50% / 50% (Ty Samann &amp; Keo Seng)</td>
         </tr>`;
     }
 
-    window.editPnlMonth = function(mk, rev, note) {
+    window.editPnlMonth = function(mk, rev, actual, note) {
       document.getElementById('pnlSetMonth').value = mk;
       document.getElementById('pnlSetRev').value = rev > 0 ? rev : '';
+      document.getElementById('pnlSetActual').value = actual > 0 ? actual : '';
       document.getElementById('pnlSetNote').value = note || '';
-      document.getElementById('pnlSetRev').focus();
+      updatePnlDiffPreview();
+      document.getElementById('pnlSetActual').focus();
+    };
+    window.approvePnlMonth = function(mk) {
+      requireAdminPin(`🔐 បញ្ចូល Admin PIN ដើម្បីអនុញ្ញាតកាត់កងចំណូល-ចំណាយ និងភាគលាភខែ ${mk}៖`, () => {
+        const map = getPnlRevenues();
+        if (!map[mk]) map[mk] = { rev: 0, actual: 0, note: '' };
+        map[mk].approved = true;
+        savePnlRevenues(map);
+        showToast(`✅ បានអនុញ្ញាតកាត់កងខែ ${mk} ជោគជ័យ! អាច Copy ឬផ្ញើទៅ 汽车旅馆财务 បានភ្លាម!`);
+      });
     };
     window.copyPnlTg = async function(mk) {
       const r = buildPnlRows().find(x => x.mk === mk);
       if (!r) return;
-      const txt = `📊 របាយការណ៍ចំណូល-ចំណាយ ខែ ${r.mk}\n━━━━━━━━━━━━━━\n💵 ចំណូលសរុប (System)៖ ${fmtUsd(r.rev)}\n  • បន្ទប់ជួលខែ៖ ${fmtUsd(r.rent)}\n  • ប្រចាំថ្ងៃសុទ្ធ៖ ${fmtUsd(r.daily)}\n📉 ចំណាយសរុប (POS · រួមទឹកភ្លើង/ដី)៖ -${fmtUsd(r.exp)}\n━━━━━━━━━━━━━━\n💰 ចំណេញសុទ្ធ (សល់)៖ ${fmtUsd(r.net)} (${r.pct.toFixed(1)}%)${r.note ? '\n📝 កំណត់ចំណាំ៖ ' + r.note : ''}`;
+      const actLine = r.actual > 0 ? `\n💵 លុយជាក់ស្ដែងទទួលបាន (实际收入)៖ ${fmtUsd(r.actual)} (លំអៀង ${r.diff > 0 ? '+' : ''}${fmtUsd(r.diff)})` : '';
+      const txt = `📊 របាយការណ៍ចំណូល-ចំណាយ & ភាគលាភ ខែ ${r.mk}\n汽车旅馆财务 · 月度收支与分红 (${r.mk})\n━━━━━━━━━━━━━━\n💵 ចំណូលក្នុង System៖ ${fmtUsd(r.rev)}${actLine}\n  • បន្ទប់ជួលខែ៖ ${fmtUsd(r.rent)}\n  • ប្រចាំថ្ងៃសុទ្ធ៖ ${fmtUsd(r.daily)}\n📉 ចំណាយសរុប POS (រួមទឹកភ្លើង/ដី)៖ -${fmtUsd(r.exp)}\n━━━━━━━━━━━━━━\n💰 ចំណេញសុទ្ធ (净利润)៖ ${fmtUsd(r.net)} (${r.pct.toFixed(1)}%)\n🤝 ភាគលាភ 50%/50% (利润分红)៖\n  • Ty Samann (50%)៖ ${fmtUsd(r.divHalf)}\n  • Keo Seng (50%)៖ ${fmtUsd(r.divHalf)}${r.note ? '\n📝 កំណត់ចំណាំ៖ ' + r.note : ''}`;
       await navigator.clipboard.writeText(txt);
-      showToast(`✈️ បាន Copy របាយការណ៍ Telegram ខែ ${mk} រួចរាល់!`);
+      showToast(`✈️ បាន Copy របាយការណ៍ & ភាគលាភខែ ${mk} (សម្រាប់ 汽车旅馆财务) រួចរាល់!`);
     };
     document.getElementById('pnlCopyGrandTgBtn')?.addEventListener('click', async () => {
-      const done = buildPnlRows().filter(r => r.rev > 0);
-      const sRent = done.reduce((s,r)=>s+r.rent,0), sDaily = done.reduce((s,r)=>s+r.daily,0), sRev = done.reduce((s,r)=>s+r.rev,0), sExp = done.reduce((s,r)=>s+r.exp,0), sNet = done.reduce((s,r)=>s+r.net,0);
+      const done = buildPnlRows().filter(r => r.effRev > 0);
+      const sRent = done.reduce((s,r)=>s+r.rent,0), sRev = done.reduce((s,r)=>s+r.effRev,0), sExp = done.reduce((s,r)=>s+r.exp,0), sNet = done.reduce((s,r)=>s+r.net,0);
       const pct = sRev > 0 ? (sNet / sRev) * 100 : 0;
-      const txt = `🏆 របាយការណ៍សរុបរួម — ផ្ទះសំណាក់ និស្ស័យប៊ូទិក (${done.length} ខែ)\n━━━━━━━━━━━━━━\n💵 ចំណូលសរុប (System)៖ ${fmtUsd(sRev)}\n  • បន្ទប់ជួលខែសរុប៖ ${fmtUsd(sRent)}\n  • ប្រចាំថ្ងៃសុទ្ធសរុប៖ ${fmtUsd(sDaily)}\n📉 ចំណាយសរុប (POS · រួមទឹកភ្លើង/ដី)៖ -${fmtUsd(sExp)}\n━━━━━━━━━━━━━━\n💰 ប្រាក់ចំណេញសុទ្ធសរុប៖ ${fmtUsd(sNet)} (${pct.toFixed(1)}%)`;
+      const half = Math.round((Math.max(0, sNet) / 2) * 100) / 100;
+      const txt = `🏆 របាយការណ៍សរុបរួម — ផ្ទះសំណាក់ និស្ស័យប៊ូទិក (${done.length} ខែ)\n汽车旅馆财务 · 累计总收支与分红\n━━━━━━━━━━━━━━\n💵 ចំណូលសរុប៖ ${fmtUsd(sRev)}\n  • បន្ទប់ជួលខែសរុប៖ ${fmtUsd(sRent)}\n📉 ចំណាយសរុប POS៖ -${fmtUsd(sExp)}\n━━━━━━━━━━━━━━\n💰 ប្រាក់ចំណេញសុទ្ធសរុប៖ ${fmtUsd(sNet)} (${pct.toFixed(1)}%)\n🤝 ភាគលាភ 50% ម្នាក់៖ ${fmtUsd(half)}`;
       await navigator.clipboard.writeText(txt);
-      showToast(`✈️ បាន Copy របាយការណ៍សរុបរួម ${done.length} ខែ ចូល Clipboard រួចរាល់!`);
+      showToast(`✈️ បាន Copy របាយការណ៍សរុបរួម ${done.length} ខែ (សម្រាប់ 汽车旅馆财务) រួចរាល់!`);
     });
     document.getElementById('pnlSaveRevBtn')?.addEventListener('click', () => {
       if (!userCan('pnlEdit')) { showToast('🔒 គណនីនេះមិនមានសិទ្ធិ Set ចំណូលប្រចាំខែទេ!'); return; }
       const mk = document.getElementById('pnlSetMonth').value.trim();
       const rev = Math.round(Math.abs(parseFloat(document.getElementById('pnlSetRev').value) || 0) * 100) / 100;
+      const actual = Math.round(Math.abs(parseFloat(document.getElementById('pnlSetActual').value) || 0) * 100) / 100;
       const note = document.getElementById('pnlSetNote').value.trim();
       if (!mk) { showToast('សូមជ្រើសខែ (YYYY-MM)!'); return; }
       const map = getPnlRevenues();
-      map[mk] = { rev, note };
+      map[mk] = { rev, actual, approved: false, note };
       savePnlRevenues(map);
-      showToast(`✅ បានរក្សាទុកចំណូលខែ ${mk} = ${fmtUsd(rev)} និងកាត់កងប្រាក់ចំណេញរួចរាល់!`);
+      showToast(`💾 បានរក្សាទុកព្រាងខែ ${mk} (រង់ចាំ Admin ចុចអនុញ្ញាតកាត់កងដោយ PIN)!`);
+    });
+    document.getElementById('pnlApproveRevBtn')?.addEventListener('click', () => {
+      if (!userCan('pnlEdit')) { showToast('🔒 គណនីនេះមិនមានសិទ្ធិអនុញ្ញាតកាត់កងទេ!'); return; }
+      const mk = document.getElementById('pnlSetMonth').value.trim();
+      const rev = Math.round(Math.abs(parseFloat(document.getElementById('pnlSetRev').value) || 0) * 100) / 100;
+      const actual = Math.round(Math.abs(parseFloat(document.getElementById('pnlSetActual').value) || 0) * 100) / 100;
+      const note = document.getElementById('pnlSetNote').value.trim();
+      if (!mk || (rev <= 0 && actual <= 0)) { showToast('សូមជ្រើសខែ និងបញ្ចូលចំណូល System ឬលុយជាក់ស្ដែង!'); return; }
+      const eff = actual > 0 ? actual : rev;
+      requireAdminPin(`🔐 បញ្ចូល Admin PIN ដើម្បីអនុញ្ញាតកាត់កងខែ ${mk} (ចំណូល ${fmtUsd(eff)}) និងគណនាភាគលាភ៖`, () => {
+        const map = getPnlRevenues();
+        map[mk] = { rev: rev || actual, actual, approved: true, note };
+        savePnlRevenues(map);
+        showToast(`✅ បានអនុញ្ញាតកាត់កងខែ ${mk} និងគណនាភាគលាភ 50%/50% រួចរាល់ ១០០%!`);
+      });
     });
     document.getElementById('pnlSyncPosExpBtn')?.addEventListener('click', async () => {
       showToast('🔄 កំពុង Sync បន្ទប់ជួល + ចំណូល + ចំណាយ POS ពី Google Sheets...');
