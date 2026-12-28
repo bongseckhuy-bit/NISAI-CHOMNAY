@@ -345,7 +345,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v4.7</strong> · ⚡ n8n រួម · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល + 80mm Thermal + ស្កែន ID · 📊 កាត់កង P&amp;L · ⚙️ កំណត់រួម
+            Cloud POS Suite <strong>v4.8</strong> · ⚡ n8n រួម · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល (ចេញវិក្កយបត្រ / Close ចូលចំណូល · 80mm) · 📊 P&amp;L · ⚙️ កំណត់រួម
           </div>
         </div>
       </div>
@@ -1329,7 +1329,10 @@
           <!-- Configurable Utility Unit Rates & Auto Meter Reading Calculator -->
           <div class="subcard" style="margin-bottom:8px; border-color: rgba(56,189,248,0.45);">
             <div class="row between" style="margin-bottom:8px;">
-              <strong style="font-size:12.5px;">⚡💧 គណនាថ្លៃភ្លើង-ទឹកតាមកុងទ័រ &amp; តម្លៃឯកតា (កែបានតាមខែ)</strong>
+              <label style="display:inline-flex; align-items:center; gap:7px; cursor:pointer; font-weight:700; font-size:12.5px;">
+                <input id="rentBillUtilitiesToggle" type="checkbox" checked style="width:16px; height:16px; accent-color:#10b981; cursor:pointer;" />
+                <span>⚡💧 គិតលុយភ្លើង-ទឹកខែនេះ <span id="utilToggleHint" class="muted" style="font-weight:500;">(ដោះធីក = កត់តែលេខដើមគ្រា អត់គិតលុយ)</span></span>
+              </label>
               <div class="row" style="gap:6px;">
                 <select id="utilPayChannel" style="font-size:11.5px; padding:3px 7px;" title="គណនីបង់ទឹកភ្លើង">
                   <option value="ABA">🏦 ចូល ABA</option>
@@ -1338,15 +1341,15 @@
                 <button type="button" class="btn-sm btn-primary" id="saveUtilRatesBtn">💾 រក្សាទុកតម្លៃឯកតា</button>
               </div>
             </div>
-            <div class="grid-2" style="margin-bottom:8px;">
+            <div class="grid-2" style="margin-bottom:4px;">
               <div style="padding:8px; border-radius:9px; border:1px solid var(--border); background:var(--surface);">
                 <div class="row between" style="margin-bottom:5px;">
                   <strong style="font-size:12px; color:#fbbf24;">⚡ ភ្លើង (kWh / គីឡូ)</strong>
                   <span style="font-size:11.5px;">តម្លៃ/គីឡូ ($)：<input id="utilElecRate" type="number" step="0.01" value="0.25" style="width:68px; padding:2px 6px; font-size:12px;" /></span>
                 </div>
                 <div class="grid-2" style="gap:6px;">
-                  <div><label class="muted" style="font-size:11px;">លេខចាស់</label><input id="rentElecOld" type="number" step="0.1" placeholder="0" style="width:100%; margin-top:2px; padding:5px 8px;" /></div>
-                  <div><label class="muted" style="font-size:11px;">លេខថ្មី</label><input id="rentElecNew" type="number" step="0.1" placeholder="0" style="width:100%; margin-top:2px; padding:5px 8px;" /></div>
+                  <div><label class="muted" style="font-size:11px;">លេខដើមគ្រា (ចាស់)</label><input id="rentElecOld" type="number" step="0.1" placeholder="0" style="width:100%; margin-top:2px; padding:5px 8px;" /></div>
+                  <div><label class="muted" style="font-size:11px;">លេខចុងគ្រា (ថ្មី)</label><input id="rentElecNew" type="number" step="0.1" placeholder="0" style="width:100%; margin-top:2px; padding:5px 8px;" /></div>
                 </div>
                 <div id="rentElecCalcBadge" class="muted num" style="margin-top:5px; font-size:11.5px; font-weight:600; color:#fbbf24;">ប្រើអស់ 0 kWh × $0.25 = $0.00</div>
               </div>
@@ -1356,8 +1359,8 @@
                   <span style="font-size:11.5px;">តម្លៃ/គីប ($)：<input id="utilWaterRate" type="number" step="0.01" value="0.50" style="width:68px; padding:2px 6px; font-size:12px;" /></span>
                 </div>
                 <div class="grid-2" style="gap:6px;">
-                  <div><label class="muted" style="font-size:11px;">លេខចាស់</label><input id="rentWaterOld" type="number" step="0.1" placeholder="0" style="width:100%; margin-top:2px; padding:5px 8px;" /></div>
-                  <div><label class="muted" style="font-size:11px;">លេខថ្មី</label><input id="rentWaterNew" type="number" step="0.1" placeholder="0" style="width:100%; margin-top:2px; padding:5px 8px;" /></div>
+                  <div><label class="muted" style="font-size:11px;">លេខដើមគ្រា (ចាស់)</label><input id="rentWaterOld" type="number" step="0.1" placeholder="0" style="width:100%; margin-top:2px; padding:5px 8px;" /></div>
+                  <div><label class="muted" style="font-size:11px;">លេខចុងគ្រា (ថ្មី)</label><input id="rentWaterNew" type="number" step="0.1" placeholder="0" style="width:100%; margin-top:2px; padding:5px 8px;" /></div>
                 </div>
                 <div id="rentWaterCalcBadge" class="muted num" style="margin-top:5px; font-size:11.5px; font-weight:600; color:#38bdf8;">ប្រើអស់ 0 m³ × $0.50 = $0.00</div>
               </div>
@@ -1391,148 +1394,177 @@
             <span>💵 CASH៖ <strong id="rentPrevCash" class="num">$0.00</strong> · 🏦 ABA៖ <strong id="rentPrevAba" class="num" style="color:#38bdf8;">$120.00</strong></span>
             <span>សរុបរួម៖ <strong id="rentPrevTot" class="num" style="color:var(--success); font-size:15px;">$120.00</strong></span>
           </div>
-          <div class="row">
-            <button type="button" class="btn-success" id="rentSaveBtn" style="flex:1; padding:10px; font-weight:700;">💾 រក្សាទុកចំណូល</button>
-            <button type="button" class="btn-primary" id="rentSaveAndPrintBtn" style="flex:1; padding:10px; font-weight:700;">🖨️ រក្សាទុក &amp; ព្រីន 80mm</button>
-            <button type="button" class="btn-sm" id="rentPrintPreviewBtn" title="មើលវិក្កយបត្រ 80mm មុនរក្សាទុក">🧾 80mm</button>
+          <div class="row" style="gap:7px;">
+            <button type="button" class="btn-primary" id="rentIssueBillBtn" style="flex:1; min-width:165px; padding:10px; font-weight:700;" title="ដំណាក់កាលទី១៖ Save ទុកធម្មតាសិន (មិនទាន់ Close · មិនទាន់រាប់ចូលចំណូលទេ)">💾 ១. Save ទុកធម្មតា (មិនទាន់ Close)</button>
+            <button type="button" class="btn-success" id="rentClosePaidBtn" style="flex:1; min-width:165px; padding:10px; font-weight:700;" title="ដំណាក់កាលទី២៖ Close បង់ប្រាក់ + ចេញវិក្កយបត្រ 80mm ឱ្យអតិថិជន + កត់ចូលចំណូលបន្ទប់ជួលភ្លាម!">✅ ២. Close &amp; ចេញវិក្កយបត្រ 80mm</button>
+          </div>
+          <div class="row" style="margin-top:6px; gap:6px;">
+            <button type="button" class="btn-sm" id="rentSaveBtn" style="flex:1;">💾 រក្សាទុកតាមស្ថានភាព</button>
+            <button type="button" class="btn-sm" id="rentSaveAndPrintBtn">🧾 Save &amp; ព្រីន 80mm</button>
+            <button type="button" class="btn-sm" id="rentPrintPreviewBtn" title="មើលវិក្កយបត្រ 80mm មុនរក្សាទុក">👁️ មើល 80mm</button>
             <button type="button" class="btn-sm hidden" id="rentCancelEditBtn">✕ បោះបង់កែ</button>
           </div>
         </div>
 
-        <div class="card">
-          <div class="row between" style="margin-bottom:10px;">
-            <h3 style="font-size:15px;">📊 ក្រាហ្វិកចំណូលបន្ទប់ជួលតាមខែ</h3>
-            <span class="muted">អាប់ដេតស្វ័យប្រវត្តិ</span>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <!-- Stage 1 -> Stage 2 Open Bills Queue (Issue Bill -> Close to Revenue!) -->
+          <div class="card" style="border-color: rgba(245,158,11,0.55);">
+            <div class="row between" style="margin-bottom:8px;">
+              <div>
+                <h3 style="font-size:15px;">⏳ វិក្កយបត្រចេញហើយ រង់ចាំ Close បង់ប្រាក់</h3>
+                <div class="muted" style="font-size:11.5px;">មិនទាន់រាប់ចូលចំណូលទេ · ពេលទទួលលុយហើយ ចុច <strong>✅ Close ចូលចំណូល</strong> ភ្លាម!</div>
+              </div>
+              <div class="row" style="gap:6px;">
+                <span id="openBillsCountBadge" class="badge" style="color:#f59e0b; border-color:rgba(245,158,11,0.45);">0 វិក្កយបត្រ</span>
+                <span id="openBillsTotalBadge" class="badge num" style="font-weight:700; color:#fbbf24;">$0.00</span>
+              </div>
+            </div>
+            <div id="openBillsQueueWrap" style="display:flex; flex-direction:column; gap:8px; max-height:260px; overflow-y:auto;"></div>
           </div>
-          <div id="rentChartWrap" style="overflow-x:auto;"></div>
-          <div class="subcard" style="margin-top:12px; font-size:12px;">
-            💡 <strong>ដំណើរការដាច់ដោយឡែក ១០០%</strong>៖ ទិន្នន័យបន្ទប់ជួលនៅទីនេះមិនប៉ះពាល់សមតុល្យថវិកា <code>POS ចំណាយ</code> ទេ — ប៉ុន្តែវានឹងលោតចូលទៅ <strong>កាត់កងចំណូល-ចំណាយ (Monthly P&amp;L)</strong> ដោយស្វ័យប្រវត្តិ!
+
+          <div class="card">
+            <div class="row between" style="margin-bottom:10px;">
+              <h3 style="font-size:15px;">📊 ក្រាហ្វិកចំណូលបន្ទប់ជួលតាមខែ (បិទ Close រួច)</h3>
+              <span class="muted">អាប់ដេតស្វ័យប្រវត្តិ</span>
+            </div>
+            <div id="rentChartWrap" style="overflow-x:auto;"></div>
+            <div class="subcard" style="margin-top:12px; font-size:12px;">
+              💡 <strong>ប្រព័ន្ធ ២ ដំណាក់កាលស្តង់ដារ</strong>៖ <strong>១) ចេញវិក្កយបត្រ</strong> (រក្សាទុកក្នុងតារាងរង់ចាំ + ព្រីន 80mm) → <strong>២) Close បង់ប្រាក់</strong> (កត់ចូលចំណូលបន្ទប់ជួល + <strong>Monthly P&amp;L</strong> ស្វ័យប្រវត្តិ!)
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Sub-Tab R1.5: Active Tenant Directory & Cambodian National ID AI Scanner -->
-      <div id="rtab-tenants" class="rtab-panel grid-2 hidden">
-        <!-- Left: Add/Edit Tenant + Cambodian ID OCR Scanner -->
-        <div class="card" style="border-color: rgba(16,185,129,0.55);">
-          <div class="row between" style="margin-bottom:10px;">
-            <h3 style="font-size:15px;">🪪 ចុះឈ្មោះអ្នកជួលថ្មី &amp; ស្កែនអត្តសញ្ញាណប័ណ្ណខ្មែរ</h3>
-            <div class="row" style="gap:5px;">
-              <span id="idOcrEngineBadge" class="badge" style="font-size:11px;">🔍 Khmer+MRZ OCR</span>
-              <button type="button" class="btn-sm" id="openGeminiKeyCfgBtn" title="កំណត់ Gemini AI Key ដើម្បីស្កែនអក្សរខ្មែរ ៩៩%–១០០%">🤖 AI Key</button>
-            </div>
-          </div>
-
-          <!-- Cambodian ID Card Scanner Dropzone -->
-          <div id="tenantIdDropZone" class="id-scan-zone" style="margin-bottom:10px;">
-            <input id="tenantIdFileInput" type="file" accept="image/*" class="hidden" />
-            <input id="tenantIdCamInput" type="file" accept="image/*" capture="environment" class="hidden" />
-            <div style="font-weight:700; font-size:13.5px; margin-bottom:4px;">📷 អូសទម្លាក់ · ថតរូប · ឬ Ctrl+V រូបអត្តសញ្ញាណប័ណ្ណខ្មែរ</div>
-            <div class="muted" style="margin-bottom:8px;">ស្កែនអូតូយក៖ <strong>ឈ្មោះខ្មែរ · ឈ្មោះឡាតាំង · លេខអត្តសញ្ញាណប័ណ្ណ · ថ្ងៃកំណើត · ភេទ · អាសយដ្ឋាន</strong></div>
-            <div class="row" style="justify-content:center; gap:8px;">
-              <button type="button" class="btn-primary btn-sm" id="tenantIdUploadBtn">📂 ជ្រើសរូបអត្តសញ្ញាណប័ណ្ណ</button>
-              <button type="button" class="btn-success btn-sm" id="tenantIdCamBtn">📸 ថតផ្ទាល់ (Camera)</button>
-              <button type="button" class="btn-sm hidden" id="tenantIdRescanBtn">🔄 ស្កែនម្ដងទៀត</button>
-              <button type="button" class="btn-sm hidden" id="tenantIdClearImgBtn" style="color:var(--danger);">✕ ដករូប</button>
-            </div>
-            <div id="idOcrStatus" class="muted" style="margin-top:8px; font-weight:600;"></div>
-            <div id="tenantIdPreviewWrap" class="hidden" style="margin-top:8px;">
-              <img id="tenantIdPreviewImg" alt="ID Card Preview" style="max-height:150px; max-width:100%; border-radius:10px; border:1px solid var(--border); box-shadow:0 4px 14px rgba(0,0,0,0.3);" />
-            </div>
-          </div>
-
-          <input type="hidden" id="tnEditId" value="" />
-          <div class="grid-3" style="margin-bottom:8px;">
-            <div><label class="muted">លេខបន្ទប់ *</label><input id="tnRoom" type="text" placeholder="ឧ. 221" style="width:100%; margin-top:4px;" /></div>
-            <div><label class="muted">ថ្លៃបន្ទប់/ខែ ($)</label><input id="tnBaseRent" type="number" step="0.01" value="120" style="width:100%; margin-top:4px;" /></div>
-            <div><label class="muted">លុយកក់ ($)</label><input id="tnDeposit" type="number" step="0.01" value="0" style="width:100%; margin-top:4px;" /></div>
-          </div>
-          <div class="grid-2" style="margin-bottom:8px;">
-            <div><label class="muted">ឈ្មោះខ្មែរ (ពីអត្តសញ្ញាណប័ណ្ណ) *</label><input id="tnKhmerName" type="text" placeholder="ឧ. សុខ ចាន់ដារ៉ា" style="width:100%; margin-top:4px;" /></div>
-            <div><label class="muted">ឈ្មោះឡាតាំង (Latin Name)</label><input id="tnLatinName" type="text" placeholder="ឧ. SOK CHANDARA" style="width:100%; margin-top:4px;" /></div>
-          </div>
-          <div class="grid-3" style="margin-bottom:8px;">
-            <div><label class="muted">លេខអត្តសញ្ញាណប័ណ្ណ</label><input id="tnIdNumber" type="text" placeholder="ឧ. 010928374" style="width:100%; margin-top:4px;" /></div>
-            <div><label class="muted">ថ្ងៃខែឆ្នាំកំណើត</label><input id="tnDob" type="date" style="width:100%; margin-top:4px;" /></div>
-            <div>
-              <label class="muted">ភេទ</label>
-              <select id="tnGender" style="width:100%; margin-top:4px;">
-                <option value="">-- ជ្រើស --</option>
-                <option value="ប្រុស">ប្រុស (M)</option>
-                <option value="ស្រី">ស្រី (F)</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid-2" style="margin-bottom:8px;">
-            <div><label class="muted">លេខទូរស័ព្ទ</label><input id="tnPhone" type="text" placeholder="ឧ. 012-345-678" style="width:100%; margin-top:4px;" /></div>
-            <div><label class="muted">ថ្ងៃចូលស្នាក់នៅ</label><input id="tnCheckIn" type="date" style="width:100%; margin-top:4px;" /></div>
-          </div>
-          <div style="margin-bottom:8px;">
-            <label class="muted">អាសយដ្ឋានស្នាក់នៅ (ពីអត្តសញ្ញាណប័ណ្ណ)</label>
-            <input id="tnAddress" type="text" placeholder="ភូមិ... ឃុំ/សង្កាត់... ស្រុក/ខណ្ឌ... រាជធានី/ខេត្ត..." style="width:100%; margin-top:4px;" />
-          </div>
-          <div class="grid-2" style="margin-bottom:10px;">
-            <div>
-              <label class="muted">ស្ថានភាពស្នាក់នៅ</label>
-              <select id="tnStatus" style="width:100%; margin-top:4px;">
-                <option value="active">✅ កំពុងស្នាក់នៅ (Active)</option>
-                <option value="moved_out">🚪 ឈប់ជួលហើយ (Moved Out)</option>
-              </select>
-            </div>
-            <div><label class="muted">កំណត់ចំណាំ</label><input id="tnNote" type="text" placeholder="ឧ. មានចំណតឡាន +$25" style="width:100%; margin-top:4px;" /></div>
-          </div>
-          <div class="row">
-            <button type="button" class="btn-success" id="tnSaveBtn" style="flex:1; padding:10px; font-weight:700;">💾 រក្សាទុកអ្នកជួល</button>
-            <button type="button" class="btn-sm hidden" id="tnCancelBtn">✕ បោះបង់កែ</button>
-            <button type="button" class="btn-sm" id="tnResetBtn">🧹 សម្អាត</button>
-          </div>
-        </div>
-
-        <!-- Right: Active & Moved-Out Tenant Directory -->
+      <!-- Sub-Tab R1.5: Active Tenant Directory & Cambodian National ID AI Scanner (FULL-WIDTH STACKED!) -->
+      <div id="rtab-tenants" class="rtab-panel hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <!-- TOP FULL-WIDTH CARD: Active & Moved-Out Tenant Directory (Zero Horizontal Cramping!) -->
         <div class="card">
           <div class="row between" style="margin-bottom:10px;">
             <div>
-              <h3 style="font-size:15px;">👥 បញ្ជីឈ្មោះអ្នកជួលប្រចាំបន្ទប់</h3>
-              <div class="muted">បន្ថែមអ្នកចូលថ្មី · ដកអ្នកឈប់ជួល · ចុច ១ ដងបង្កើតបញ្ជីប្រចាំខែថ្មី</div>
+              <h3 style="font-size:16px;">👥 បញ្ជីឈ្មោះអ្នកជួលប្រចាំបន្ទប់ (ពេញអេក្រង់ — មើលគ្រប់ជួរឈរច្បាស់លាស់)</h3>
+              <div class="muted">បន្ថែមអ្នកចូលថ្មី · ដកអ្នកឈប់ជួល · មើលលេខអត្តសញ្ញាណប័ណ្ណ ទូរស័ព្ទ អាសយដ្ឋាន ពេញជួរគ្មានចង្អៀត</div>
             </div>
-            <button type="button" class="btn-primary btn-sm" id="tnGenerateMonthBtn">✨ បង្កើតបញ្ជីខែថ្មី (Active)</button>
+            <div class="row" style="gap:6px;">
+              <button type="button" class="btn-success btn-sm" onclick="document.getElementById('tenantFormCard')?.scrollIntoView({behavior:'smooth', block:'start'});">➕ ចុះឈ្មោះអ្នកជួលថ្មី &amp; ស្កែន ID</button>
+              <button type="button" class="btn-primary btn-sm" id="tnGenerateMonthBtn">✨ បង្កើតបញ្ជីខែថ្មី (Active)</button>
+            </div>
           </div>
           <div class="grid-3" style="margin-bottom:10px;">
-            <div class="subcard" style="padding:8px 10px;">
-              <div class="muted">កំពុងស្នាក់នៅ</div>
-              <div id="tnActiveCnt" class="num" style="font-size:18px; font-weight:700; color:var(--success);">0 បន្ទប់</div>
+            <div class="subcard" style="padding:8px 12px;">
+              <div class="muted">កំពុងស្នាក់នៅ (Active)</div>
+              <div id="tnActiveCnt" class="num" style="font-size:19px; font-weight:700; color:var(--success);">0 បន្ទប់</div>
             </div>
-            <div class="subcard" style="padding:8px 10px;">
-              <div class="muted">ឈប់ជួលហើយ</div>
-              <div id="tnOutCnt" class="num" style="font-size:18px; font-weight:700; color:var(--muted);">0 នាក់</div>
+            <div class="subcard" style="padding:8px 12px;">
+              <div class="muted">ឈប់ជួលហើយ (Moved Out)</div>
+              <div id="tnOutCnt" class="num" style="font-size:19px; font-weight:700; color:var(--muted);">0 នាក់</div>
             </div>
-            <div class="subcard" style="padding:8px 10px;">
-              <div class="muted">ថ្លៃបន្ទប់សរុប/ខែ</div>
-              <div id="tnActiveRentSum" class="num" style="font-size:18px; font-weight:700; color:var(--primary);">$0.00</div>
+            <div class="subcard" style="padding:8px 12px;">
+              <div class="muted">ថ្លៃបន្ទប់សរុប/ខែ (Active)</div>
+              <div id="tnActiveRentSum" class="num" style="font-size:19px; font-weight:700; color:var(--primary);">$0.00</div>
             </div>
           </div>
-          <div class="row between" style="margin-bottom:8px;">
-            <div class="row" style="gap:5px;">
-              <button type="button" class="btn-sm btn-primary" data-tn-filter="active">✅ ស្នាក់នៅ</button>
-              <button type="button" class="btn-sm" data-tn-filter="moved_out">🚪 ឈប់ជួល</button>
+          <div class="row between" style="margin-bottom:10px;">
+            <div class="row" style="gap:6px;">
+              <button type="button" class="btn-sm btn-primary" data-tn-filter="active">✅ កំពុងស្នាក់នៅ</button>
+              <button type="button" class="btn-sm" data-tn-filter="moved_out">🚪 ឈប់ជួលហើយ</button>
               <button type="button" class="btn-sm" data-tn-filter="all">📋 ទាំងអស់</button>
             </div>
-            <input id="tnSearchInput" type="text" placeholder="🔍 រកបន្ទប់ / ឈ្មោះ / លេខ ID..." style="flex:1; min-width:140px;" />
+            <input id="tnSearchInput" type="text" placeholder="🔍 ស្វែងរកតាមលេខបន្ទប់ · ឈ្មោះខ្មែរ/ឡាតាំង · លេខអត្តសញ្ញាណប័ណ្ណ · ទូរស័ព្ទ..." style="flex:1; max-width:420px;" />
           </div>
-          <div style="overflow-x:auto; max-height:475px; overflow-y:auto;">
+          <div style="overflow-x:auto;">
             <table>
               <thead>
                 <tr>
                   <th>បន្ទប់</th>
-                  <th>ឈ្មោះអ្នកជួល &amp; អត្តសញ្ញាណប័ណ្ណ</th>
+                  <th>ឈ្មោះអ្នកជួល (ខ្មែរ / ឡាតាំង) &amp; លេខអត្តសញ្ញាណប័ណ្ណ</th>
                   <th>ទូរស័ព្ទ &amp; អាសយដ្ឋាន</th>
-                  <th class="text-right">ថ្លៃ/ខែ</th>
-                  <th>ស្ថានភាព</th>
+                  <th class="text-right">ថ្លៃបន្ទប់ &amp; កក់</th>
+                  <th>ស្ថានភាព &amp; ថ្ងៃចូល</th>
                   <th class="text-right">សកម្មភាព</th>
                 </tr>
               </thead>
               <tbody id="tenantTableBody"></tbody>
             </table>
+          </div>
+        </div>
+
+        <!-- BOTTOM FULL-WIDTH CARD: Add/Edit Tenant + Cambodian ID OCR Scanner -->
+        <div id="tenantFormCard" class="card" style="border-color: rgba(16,185,129,0.55);">
+          <div class="row between" style="margin-bottom:12px;">
+            <h3 style="font-size:16px;">🪪 ចុះឈ្មោះអ្នកជួលថ្មី &amp; ស្កែនអត្តសញ្ញាណប័ណ្ណខ្មែរ (AI OCR)</h3>
+            <div class="row" style="gap:6px;">
+              <span id="idOcrEngineBadge" class="badge" style="font-size:11.5px;">🔍 Khmer+MRZ OCR</span>
+              <button type="button" class="btn-sm" id="openGeminiKeyCfgBtn" title="កំណត់ Gemini AI Key ដើម្បីស្កែនអក្សរខ្មែរ ៩៩%–១០០%">🤖 AI Key</button>
+            </div>
+          </div>
+
+          <div class="grid-2" style="align-items:start;">
+            <!-- Left half of bottom card: Cambodian ID Card Scanner Dropzone -->
+            <div id="tenantIdDropZone" class="id-scan-zone">
+              <input id="tenantIdFileInput" type="file" accept="image/*" class="hidden" />
+              <input id="tenantIdCamInput" type="file" accept="image/*" capture="environment" class="hidden" />
+              <div style="font-weight:700; font-size:14px; margin-bottom:6px;">📷 អូសទម្លាក់ · ថតរូប · ឬ Ctrl+V រូបអត្តសញ្ញាណប័ណ្ណខ្មែរ</div>
+              <div class="muted" style="margin-bottom:10px;">ស្កែនអូតូយក៖ <strong>ឈ្មោះខ្មែរ · ឈ្មោះឡាតាំង · លេខអត្តសញ្ញាណប័ណ្ណ · ថ្ងៃកំណើត · ភេទ · អាសយដ្ឋាន</strong></div>
+              <div class="row" style="justify-content:center; gap:8px;">
+                <button type="button" class="btn-primary btn-sm" id="tenantIdUploadBtn">📂 ជ្រើសរូបអត្តសញ្ញាណប័ណ្ណ</button>
+                <button type="button" class="btn-success btn-sm" id="tenantIdCamBtn">📸 ថតផ្ទាល់ (Camera)</button>
+                <button type="button" class="btn-sm hidden" id="tenantIdRescanBtn">🔄 ស្កែនម្ដងទៀត</button>
+                <button type="button" class="btn-sm hidden" id="tenantIdClearImgBtn" style="color:var(--danger);">✕ ដករូប</button>
+              </div>
+              <div id="idOcrStatus" class="muted" style="margin-top:10px; font-weight:600;"></div>
+              <div id="tenantIdPreviewWrap" class="hidden" style="margin-top:10px;">
+                <img id="tenantIdPreviewImg" alt="ID Card Preview" style="max-height:210px; max-width:100%; border-radius:10px; border:1px solid var(--border); box-shadow:0 4px 14px rgba(0,0,0,0.3);" />
+              </div>
+            </div>
+
+            <!-- Right half of bottom card: Spacious Tenant Form -->
+            <div>
+              <input type="hidden" id="tnEditId" value="" />
+              <div class="grid-3" style="margin-bottom:8px;">
+                <div><label class="muted">លេខបន្ទប់ *</label><input id="tnRoom" type="text" placeholder="ឧ. 221" style="width:100%; margin-top:4px;" /></div>
+                <div><label class="muted">ថ្លៃបន្ទប់/ខែ ($)</label><input id="tnBaseRent" type="number" step="0.01" value="120" style="width:100%; margin-top:4px;" /></div>
+                <div><label class="muted">លុយកក់ ($)</label><input id="tnDeposit" type="number" step="0.01" value="0" style="width:100%; margin-top:4px;" /></div>
+              </div>
+              <div class="grid-2" style="margin-bottom:8px;">
+                <div><label class="muted">ឈ្មោះខ្មែរ (ពីអត្តសញ្ញាណប័ណ្ណ) *</label><input id="tnKhmerName" type="text" placeholder="ឧ. សុខ ចាន់ដារ៉ា" style="width:100%; margin-top:4px;" /></div>
+                <div><label class="muted">ឈ្មោះឡាតាំង (Latin Name)</label><input id="tnLatinName" type="text" placeholder="ឧ. SOK CHANDARA" style="width:100%; margin-top:4px;" /></div>
+              </div>
+              <div class="grid-3" style="margin-bottom:8px;">
+                <div><label class="muted">លេខអត្តសញ្ញាណប័ណ្ណ</label><input id="tnIdNumber" type="text" placeholder="ឧ. 010928374" style="width:100%; margin-top:4px;" /></div>
+                <div><label class="muted">ថ្ងៃខែឆ្នាំកំណើត</label><input id="tnDob" type="date" style="width:100%; margin-top:4px;" /></div>
+                <div>
+                  <label class="muted">ភេទ</label>
+                  <select id="tnGender" style="width:100%; margin-top:4px;">
+                    <option value="">-- ជ្រើស --</option>
+                    <option value="ប្រុស">ប្រុស (M)</option>
+                    <option value="ស្រី">ស្រី (F)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-2" style="margin-bottom:8px;">
+                <div><label class="muted">លេខទូរស័ព្ទ</label><input id="tnPhone" type="text" placeholder="ឧ. 012-345-678" style="width:100%; margin-top:4px;" /></div>
+                <div><label class="muted">ថ្ងៃចូលស្នាក់នៅ</label><input id="tnCheckIn" type="date" style="width:100%; margin-top:4px;" /></div>
+              </div>
+              <div style="margin-bottom:8px;">
+                <label class="muted">អាសយដ្ឋានស្នាក់នៅ (ពីអត្តសញ្ញាណប័ណ្ណ)</label>
+                <input id="tnAddress" type="text" placeholder="ភូមិ... ឃុំ/សង្កាត់... ស្រុក/ខណ្ឌ... រាជធានី/ខេត្ត..." style="width:100%; margin-top:4px;" />
+              </div>
+              <div class="grid-2" style="margin-bottom:10px;">
+                <div>
+                  <label class="muted">ស្ថានភាពស្នាក់នៅ</label>
+                  <select id="tnStatus" style="width:100%; margin-top:4px;">
+                    <option value="active">✅ កំពុងស្នាក់នៅ (Active)</option>
+                    <option value="moved_out">🚪 ឈប់ជួលហើយ (Moved Out)</option>
+                  </select>
+                </div>
+                <div><label class="muted">កំណត់ចំណាំ</label><input id="tnNote" type="text" placeholder="ឧ. មានចំណតឡាន +$25" style="width:100%; margin-top:4px;" /></div>
+              </div>
+              <div class="row">
+                <button type="button" class="btn-success" id="tnSaveBtn" style="flex:1; padding:10px; font-weight:700;">💾 រក្សាទុកអ្នកជួល</button>
+                <button type="button" class="btn-sm hidden" id="tnCancelBtn">✕ បោះបង់កែ</button>
+                <button type="button" class="btn-sm" id="tnResetBtn">🧹 សម្អាត</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -5864,49 +5896,73 @@
       const nm = String(name || '').trim().toLowerCase();
       const hist = [...getRentalRecords()].reverse().find(r =>
         ((rm && String(r.room || '').trim().toLowerCase() === rm) || (nm && String(r.name || '').trim().toLowerCase() === nm)) &&
-        (Number(r.eNew) > 0 || Number(r.wNew) > 0)
+        (Number(r.eNew) > 0 || Number(r.wNew) > 0 || Number(r.eOld) > 0 || Number(r.wOld) > 0)
       );
       const tn = (typeof getTenants === 'function' ? getTenants() : []).find(t =>
         (rm && String(t.room || '').trim().toLowerCase() === rm) ||
         (nm && (String(t.khmerName || '').trim().toLowerCase() === nm || String(t.latinName || '').trim().toLowerCase() === nm))
       );
       return {
-        eOld: Number(hist?.eNew) || Number(tn?.lastElecMeter) || 0,
-        wOld: Number(hist?.wNew) || Number(tn?.lastWaterMeter) || 0
+        eOld: Number(hist?.eNew) || Number(hist?.eOld) || Number(tn?.lastElecMeter) || 0,
+        wOld: Number(hist?.wNew) || Number(hist?.wOld) || Number(tn?.lastWaterMeter) || 0
       };
     }
     function recalcUtilityMeters(applyToAmounts = true) {
+      const billUtils = document.getElementById('rentBillUtilitiesToggle') ? document.getElementById('rentBillUtilitiesToggle').checked : true;
+      const eNewInp = document.getElementById('rentElecNew');
+      const wNewInp = document.getElementById('rentWaterNew');
+      const hintEl = document.getElementById('utilToggleHint');
+      if (eNewInp) { eNewInp.disabled = !billUtils; eNewInp.style.opacity = billUtils ? '1' : '0.45'; }
+      if (wNewInp) { wNewInp.disabled = !billUtils; wNewInp.style.opacity = billUtils ? '1' : '0.45'; }
+      if (hintEl) {
+        hintEl.textContent = billUtils
+          ? '(បើក៖ គណនា ចុងគ្រា − ដើមគ្រា × តម្លៃឯកតា)'
+          : '(បិទ៖ កត់តែលេខដើមគ្រាទុកសម្រាប់ខែក្រោយ — ទឹកភ្លើង $0.00!)';
+        hintEl.style.color = billUtils ? 'var(--muted)' : '#38bdf8';
+      }
+
       const eRate = Math.max(0, parseFloat(document.getElementById('utilElecRate')?.value) || 0);
       const wRate = Math.max(0, parseFloat(document.getElementById('utilWaterRate')?.value) || 0);
       const eOld = parseFloat(document.getElementById('rentElecOld')?.value) || 0;
-      const eNew = parseFloat(document.getElementById('rentElecNew')?.value) || 0;
+      const eNew = billUtils ? (parseFloat(document.getElementById('rentElecNew')?.value) || 0) : 0;
       const wOld = parseFloat(document.getElementById('rentWaterOld')?.value) || 0;
-      const wNew = parseFloat(document.getElementById('rentWaterNew')?.value) || 0;
-      const eUnits = eNew > eOld ? Math.round((eNew - eOld) * 100) / 100 : 0;
-      const wUnits = wNew > wOld ? Math.round((wNew - wOld) * 100) / 100 : 0;
-      const eCost = Math.round(eUnits * eRate * 100) / 100;
-      const wCost = Math.round(wUnits * wRate * 100) / 100;
+      const wNew = billUtils ? (parseFloat(document.getElementById('rentWaterNew')?.value) || 0) : 0;
+      const eUnits = (billUtils && eNew > eOld) ? Math.round((eNew - eOld) * 100) / 100 : 0;
+      const wUnits = (billUtils && wNew > wOld) ? Math.round((wNew - wOld) * 100) / 100 : 0;
+      const eCost = billUtils ? Math.round(eUnits * eRate * 100) / 100 : 0;
+      const wCost = billUtils ? Math.round(wUnits * wRate * 100) / 100 : 0;
 
       const eb = document.getElementById('rentElecCalcBadge');
       const wb = document.getElementById('rentWaterCalcBadge');
-      if (eb) eb.textContent = `ប្រើអស់ ${eUnits} kWh × $${eRate.toFixed(2)} = ${fmtUsd(eCost)}`;
-      if (wb) wb.textContent = `ប្រើអស់ ${wUnits} m³ × $${wRate.toFixed(2)} = ${fmtUsd(wCost)}`;
+      if (eb) eb.textContent = billUtils
+        ? `ប្រើអស់ ${eUnits} kWh × $${eRate.toFixed(2)} = ${fmtUsd(eCost)}`
+        : `📌 កត់លេខដើមគ្រា ${eOld || 0} kWh ទុក (មិនគិតលុយ $0.00)`;
+      if (wb) wb.textContent = billUtils
+        ? `ប្រើអស់ ${wUnits} m³ × $${wRate.toFixed(2)} = ${fmtUsd(wCost)}`
+        : `📌 កត់លេខដើមគ្រា ${wOld || 0} m³ ទុក (មិនគិតលុយ $0.00)`;
 
       if (applyToAmounts) {
         const ch = document.getElementById('utilPayChannel')?.value || 'ABA';
-        if (eNew > 0) {
-          document.getElementById('rentEA').value = ch === 'ABA' ? String(eCost) : '0';
-          document.getElementById('rentEC').value = ch === 'CASH' ? String(eCost) : '0';
-        }
-        if (wNew > 0) {
-          document.getElementById('rentWA').value = ch === 'ABA' ? String(wCost) : '0';
-          document.getElementById('rentWC').value = ch === 'CASH' ? String(wCost) : '0';
+        if (!billUtils) {
+          document.getElementById('rentEA').value = '0';
+          document.getElementById('rentEC').value = '0';
+          document.getElementById('rentWA').value = '0';
+          document.getElementById('rentWC').value = '0';
+        } else {
+          if (eNew > 0) {
+            document.getElementById('rentEA').value = ch === 'ABA' ? String(eCost) : '0';
+            document.getElementById('rentEC').value = ch === 'CASH' ? String(eCost) : '0';
+          }
+          if (wNew > 0) {
+            document.getElementById('rentWA').value = ch === 'ABA' ? String(wCost) : '0';
+            document.getElementById('rentWC').value = ch === 'CASH' ? String(wCost) : '0';
+          }
         }
         updateRentFormPreview();
       }
-      return { eOld, eNew, eUnits, eRate, eCost, wOld, wNew, wUnits, wRate, wCost };
+      return { billUtils, eOld, eNew, eUnits, eRate, eCost, wOld, wNew, wUnits, wRate, wCost };
     }
-    ['rentElecOld','rentElecNew','rentWaterOld','rentWaterNew','utilElecRate','utilWaterRate','utilPayChannel'].forEach(id => {
+    ['rentBillUtilitiesToggle','rentElecOld','rentElecNew','rentWaterOld','rentWaterNew','utilElecRate','utilWaterRate','utilPayChannel'].forEach(id => {
       document.getElementById(id)?.addEventListener('input', () => recalcUtilityMeters(true));
       document.getElementById(id)?.addEventListener('change', () => recalcUtilityMeters(true));
     });
@@ -6061,6 +6117,7 @@
       if (typeof renderTenantDirectory === 'function') renderTenantDirectory();
       renderActiveTenantQuickPicker();
       syncUtilityRatesInputs();
+      renderOpenBillsQueue(list);
       const fm = document.getElementById('rentFilterMonth');
       const curFm = fm ? fm.value : '';
       if (fm) {
@@ -6129,7 +6186,7 @@
           <td style="color:${stCol}; font-weight:700;">${esc(r.status)}</td>
           <td class="muted">${esc(r.remark)}</td>
           <td class="text-right" style="white-space:nowrap;">
-            ${!paid ? `<button type="button" class="btn-sm btn-success" onclick="markRentalPaid(${r._origIdx})" title="ទទួលលុយហើយ — កត់ចូលចំណូល">✅ បង់រួច</button>` : ''}
+            ${!paid ? `<button type="button" class="btn-sm btn-success" onclick="markRentalPaid(${r._origIdx}, false)" title="Close វិក្កយបត្រ (ទទួលលុយហើយ) — កត់ចូលចំណូលបន្ទប់ជួល">✅ Close ចូលចំណូល</button>` : ''}
             <button type="button" class="btn-sm" onclick="printTenantReceipt(${r._origIdx})" title="ព្រីនវិក្កយបត្រ 80mm Thermal">🖨️ 80mm</button>
             <button type="button" class="btn-sm" onclick="editRentalRow(${r._origIdx})" title="កែសម្រួល">✏️</button>
             <button type="button" class="btn-sm" onclick="deleteRentalRow(${r._origIdx})" style="color:var(--danger);" title="លុប">🗑️</button>
@@ -6190,9 +6247,53 @@
       };
     }
 
-    function saveCurrentRentForm(openPrintAfter = false) {
+    function renderOpenBillsQueue(list) {
+      const wrap = document.getElementById('openBillsQueueWrap');
+      const cntEl = document.getElementById('openBillsCountBadge');
+      const totEl = document.getElementById('openBillsTotalBadge');
+      if (!wrap) return;
+      const openBills = (list || getRentalRecords())
+        .map((r, idx) => ({ r, idx, tot: Number(r.wC||0)+Number(r.eC||0)+Number(r.rC||0)+Number(r.dC||0)+Number(r.wA||0)+Number(r.eA||0)+Number(r.rA||0)+Number(r.dA||0) }))
+        .filter(x => !isRentalPaid(x.r) && x.tot > 0)
+        .reverse();
+      const sumOpen = openBills.reduce((s, x) => s + x.tot, 0);
+      if (cntEl) cntEl.textContent = `${openBills.length} វិក្កយបត្រ`;
+      if (totEl) totEl.textContent = fmtUsd(sumOpen);
+      if (!openBills.length) {
+        wrap.innerHTML = '<div class="subcard muted" style="text-align:center; padding:14px;">✅ គ្មានវិក្កយបត្រកំពុងរង់ចាំ Close ទេ — ពេលចុច «💾 ១. Save ទុកធម្មតា» វានឹងលោតមកទីនេះ ដើម្បីចុច «✅ Close &amp; ព្រីន 80mm» ពេលទទួលលុយ!</div>';
+        return;
+      }
+      wrap.innerHTML = openBills.map(({ r, idx, tot }) => {
+        const mInfo = [
+          Number(r.eNew) > 0 ? `⚡ ${r.eOld||0}→${r.eNew}` : '',
+          Number(r.wNew) > 0 ? `💧 ${r.wOld||0}→${r.wNew}` : ''
+        ].filter(Boolean).join(' · ');
+        return `<div class="subcard" style="padding:9px 11px; border-color:rgba(245,158,11,0.42);">
+          <div class="row between" style="margin-bottom:5px;">
+            <div>
+              <strong style="color:var(--primary);">បន្ទប់ ${esc(r.room || '-')}</strong> · <strong>${esc(r.name)}</strong>
+              <span class="muted" style="font-size:11px;"> (ខែ ${esc(r.mk)})</span>
+              ${mInfo ? `<div class="muted" style="font-size:11px;">${mInfo}</div>` : ''}
+            </div>
+            <strong class="num" style="color:#fbbf24; font-size:14.5px;">${fmtUsd(tot)}</strong>
+          </div>
+          <div class="row between" style="gap:6px;">
+            <span class="muted" style="font-size:11px;">${esc(r.status)} ${r.remark ? '· ' + esc(r.remark) : ''}</span>
+            <div class="row" style="gap:5px;">
+              <button type="button" class="btn-sm" onclick="printTenantReceipt(${idx})" title="ព្រីនវិក្កយបត្រ 80mm ម្ដងទៀត">🖨️ 80mm</button>
+              <button type="button" class="btn-sm" onclick="editRentalRow(${idx})" title="កែវិក្កយបត្រ">✏️</button>
+              <button type="button" class="btn-sm btn-success" onclick="markRentalPaid(${idx}, false)" title="Close វិក្កយបត្រនេះ — កត់ចូលចំណូលបន្ទប់ជួលភ្លាម">✅ Close ចូលចំណូល</button>
+              <button type="button" class="btn-sm btn-primary" onclick="markRentalPaid(${idx}, true)" title="Close ចូលចំណូល &amp; ព្រីន 80mm (PAID)">✅ Close &amp; ព្រីន</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function saveCurrentRentForm(openPrintAfter = false, forcedStatus = null) {
       if (!userCan('rentalAdd')) { showToast('🔒 គណនីនេះមិនមានសិទ្ធិបញ្ចូល/កែបន្ទប់ជួលទេ!'); return; }
       const obj = buildCurrentRentFormObj();
+      if (forcedStatus) obj.status = forcedStatus;
       if (!obj.mk || !obj.name) { showToast('សូមជ្រើសប្រចាំខែ និងជ្រើសឈ្មោះអតិថិជន!'); return; }
       const list = getRentalRecords();
       const eIdx = parseInt(document.getElementById('rentEditIdx').value, 10);
@@ -6202,23 +6303,27 @@
         savedIdx = eIdx;
         document.getElementById('rentEditIdx').value = '-1';
         document.getElementById('rentCancelEditBtn').classList.add('hidden');
-        document.getElementById('rentSaveBtn').textContent = '💾 រក្សាទុកចំណូល';
-        showToast(`✅ បានកែសម្រួលបន្ទប់ ${obj.room} (${obj.name}) ខែ ${obj.mk}!`);
+        document.getElementById('rentSaveBtn').textContent = '💾 រក្សាទុកតាមស្ថានភាពខាងលើ';
+        showToast(isRentalPaid(obj)
+          ? `✅ បាន Close បង់ប្រាក់បន្ទប់ ${obj.room} (${obj.name}) ចូលចំណូលរួចរាល់!`
+          : `🧾 បានកែវិក្កយបត្ររង់ចាំបង់បន្ទប់ ${obj.room} (${obj.name}) រួចរាល់!`);
       } else {
         list.push(obj);
         savedIdx = list.length - 1;
         const msg = isRentalPaid(obj)
-          ? `✅ បានកត់ត្រា & រាប់ចូលចំណូលបន្ទប់ ${obj.room} (${obj.name}) រួចរាល់!`
-          : `🧾 បានចេញវិក្កយបត្របន្ទប់ ${obj.room} (${obj.name}) — មិនទាន់រាប់ចូលចំណូលទេ រហូតដល់ចុច «✅ បង់រួច»!`;
+          ? `✅ បាន Close វិក្កយបត្របន្ទប់ ${obj.room} (${obj.name}) — កត់ចូលចំណូលបន្ទប់ជួល & P&L ភ្លាមៗ!`
+          : `🧾 បានចេញវិក្កយបត្របន្ទប់ ${obj.room} (${obj.name}) ដាក់ក្នុងតារាងរង់ចាំ Close (មិនទាន់រាប់ចូលចំណូលទេ)!`;
         showToast(msg);
       }
-      // Record latest meter readings onto the Tenant Directory profile for next month's auto-fill!
-      if ((obj.eNew > 0 || obj.wNew > 0) && typeof getTenants === 'function') {
+      // Record latest meter readings (including initial starting meter eOld/wOld for new check-ins!) onto Tenant profile!
+      const saveE = obj.eNew > 0 ? obj.eNew : (obj.eOld > 0 ? obj.eOld : 0);
+      const saveW = obj.wNew > 0 ? obj.wNew : (obj.wOld > 0 ? obj.wOld : 0);
+      if ((saveE > 0 || saveW > 0) && typeof getTenants === 'function') {
         const tenants = getTenants();
         const tn = tenants.find(t => String(t.room || '').trim().toLowerCase() === String(obj.room || '').trim().toLowerCase());
         if (tn) {
-          if (obj.eNew > 0) tn.lastElecMeter = obj.eNew;
-          if (obj.wNew > 0) tn.lastWaterMeter = obj.wNew;
+          if (saveE > 0) tn.lastElecMeter = saveE;
+          if (saveW > 0) tn.lastWaterMeter = saveW;
           saveTenants(tenants);
         }
       }
@@ -6230,21 +6335,24 @@
       ['rentWC','rentWA','rentEC','rentEA','rentRC','rentDC','rentDA'].forEach(id => document.getElementById(id).value = '0');
       document.getElementById('rentRA').value = '120';
       document.getElementById('rentStatus').value = 'មិនទាន់បង់';
+      const ut = document.getElementById('rentBillUtilitiesToggle'); if (ut) ut.checked = true;
       const sel = document.getElementById('rentQuickTenantSelect'); if (sel) sel.value = '';
       recalcUtilityMeters(false);
       updateRentFormPreview();
     }
 
-    document.getElementById('rentSaveBtn')?.addEventListener('click', () => saveCurrentRentForm(false));
-    document.getElementById('rentSaveAndPrintBtn')?.addEventListener('click', () => saveCurrentRentForm(true));
+    document.getElementById('rentIssueBillBtn')?.addEventListener('click', () => saveCurrentRentForm(false, 'មិនទាន់បង់'));
+    document.getElementById('rentClosePaidBtn')?.addEventListener('click', () => saveCurrentRentForm(true, 'បានបង់រួច'));
+    document.getElementById('rentSaveBtn')?.addEventListener('click', () => saveCurrentRentForm(false, null));
+    document.getElementById('rentSaveAndPrintBtn')?.addEventListener('click', () => saveCurrentRentForm(true, null));
     document.getElementById('rentPrintPreviewBtn')?.addEventListener('click', () => {
       const obj = buildCurrentRentFormObj();
       if (!obj.name && !obj.room) { showToast('សូមជ្រើសបន្ទប់ ឬអ្នកជួលជាមុនសិន!'); return; }
       open80mmReceiptWindow(obj);
     });
 
-    window.markRentalPaid = function(idx) {
-      if (!userCan('rentalAdd')) { showToast('🔒 គណនីនេះមិនមានសិទ្ធិបញ្ជាក់ការបង់ប្រាក់ទេ!'); return; }
+    window.markRentalPaid = function(idx, printAfter = false) {
+      if (!userCan('rentalAdd')) { showToast('🔒 គណនីនេះមិនមានសិទ្ធិ Close វិក្កយបត្រទេ!'); return; }
       const list = getRentalRecords();
       const r = list[idx];
       if (!r) return;
@@ -6252,7 +6360,8 @@
       r.status = 'បានបង់រួច';
       r.date = new Date().toISOString().slice(0, 10);
       saveRentalRecords(list);
-      showToast(`✅ បន្ទប់ ${r.room} (${r.name}) បានបង់រួច ${fmtUsd(tot)} — កត់ចូលចំណូល & P&L រួចរាល់!`);
+      showToast(`✅ បាន Close វិក្កយបត្របន្ទប់ ${r.room} (${r.name}) ${fmtUsd(tot)} — បញ្ចូលទៅចំណូលបន្ទប់ជួល & P&L រួចរាល់!`);
+      if (printAfter) open80mmReceiptWindow(r);
     };
 
     window.editRentalRow = function(idx) {
@@ -6374,12 +6483,13 @@
         <table>
           <thead><tr><th>បរិយាយ</th><th class="r">ទឹកប្រាក់</th></tr></thead>
           <tbody>
-            <tr><td><strong>ថ្លៃបន្ទប់ប្រចាំខែ</strong></td><td class="r"><strong>${fmtUsd(rTot)}</strong></td></tr>
-            <tr><td><strong>ថ្លៃភ្លើង (kWh)</strong>${eDetail}</td><td class="r"><strong>${fmtUsd(eTot)}</strong></td></tr>
-            <tr><td><strong>ថ្លៃទឹក (m³)</strong>${wDetail}</td><td class="r"><strong>${fmtUsd(wTot)}</strong></td></tr>
+            ${rTot > 0 ? `<tr><td><strong>ថ្លៃបន្ទប់ប្រចាំខែ</strong></td><td class="r"><strong>${fmtUsd(rTot)}</strong></td></tr>` : ''}
+            ${(eTot > 0 || Number(r.eNew) > 0) ? `<tr><td><strong>ថ្លៃភ្លើង (kWh)</strong>${eDetail}</td><td class="r"><strong>${fmtUsd(eTot)}</strong></td></tr>` : ''}
+            ${(wTot > 0 || Number(r.wNew) > 0) ? `<tr><td><strong>ថ្លៃទឹក (m³)</strong>${wDetail}</td><td class="r"><strong>${fmtUsd(wTot)}</strong></td></tr>` : ''}
             ${dTot > 0 ? `<tr><td><strong>ថ្លៃកក់ / ចំណត</strong></td><td class="r"><strong>${fmtUsd(dTot)}</strong></td></tr>` : ''}
           </tbody>
         </table>
+        ${(eTot === 0 && wTot === 0 && (Number(r.eOld) > 0 || Number(r.wOld) > 0)) ? `<div class="sub" style="margin-top:4px;">📌 កត់លេខដើមគ្រា (មិនទាន់គិតលុយ)៖ ${Number(r.eOld)>0 ? '⚡ ភ្លើង ' + r.eOld + ' kWh ' : ''}${Number(r.wOld)>0 ? '💧 ទឹក ' + r.wOld + ' m³' : ''}</div>` : ''}
         <div class="solid"></div>
         ${cash > 0 ? `<div class="kv"><span>សាច់ប្រាក់ (CASH)៖</span><span>${fmtUsd(cash)}</span></div>` : ''}
         ${aba > 0 ? `<div class="kv"><span>ABA Bank៖</span><span>${fmtUsd(aba)}</span></div>` : ''}
@@ -6778,15 +6888,21 @@
         if (dm) res.dob = `${dm[3]}-${dm[2]}-${dm[1]}`;
       }
 
-      // 5. Khmer Name extraction (after គោត្តនាម និងនាម or standalone Khmer name line)
-      const khNameRegex = /(?:គោត្តនាម\s*និង\s*នាម|គោត្តនាម|នាម)[:：\s]*([\u1780-\u17FF\s]{3,40})/;
+      // 5. Khmer Name extraction (after គោត្តនាម និងនាម or standalone Khmer name line, stripping noisy OCR label prefixes)
+      const cleanKhmerLabel = s => String(s || '')
+        .replace(/^.*?(?:គោត្តនាម\s*និង\s*នាម|គោត្តនាម|នោគ្គនាទ\s*និង\s*នាទ|នាម)[:：៖ៈ\s]+/u, '')
+        .replace(/^[^ \u1780-\u17FF]*[:：៖ៈ]\s*/u, '')
+        .replace(/[^ \u1780-\u17FF]/gu, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const khNameRegex = /(?:គោត្តនាម\s*និង\s*នាម|គោត្តនាម|នោគ្គនាទ\s*និង\s*នាទ|នាម)[:：៖ៈ\s]*([\u1780-\u17FF\s]{3,45})/u;
       const khM = text.match(khNameRegex);
       if (khM) {
-        res.khmerName = khM[1].replace(/\n.*/s, '').replace(/\s+/g, ' ').trim();
+        res.khmerName = cleanKhmerLabel(khM[1].replace(/\n.*/s, ''));
       } else {
         const ignoreRe = /ព្រះរាជាណាចក្រ|កម្ពុជា|ជាតិ|សាសនា|ព្រះមហាក្សត្រ|អត្តសញ្ញាណប័ណ្ណ|សញ្ជាតិខ្មែរ|ថ្ងៃខែឆ្នាំ|ភេទ|កម្ពស់|ទីកន្លែង|អាសយដ្ឋាន|សុពលភាព|ភូមិ|ឃុំ|សង្កាត់|ស្រុក|ខណ្ឌ|ខេត្ត|រាជធានី/;
-        const khCand = lines.find(l => /[\u1780-\u17FF]{2,}\s+[\u1780-\u17FF]{2,}/.test(l) && !ignoreRe.test(l) && l.length <= 42);
-        if (khCand) res.khmerName = khCand.replace(/[^ \u1780-\u17FF]/g, '').replace(/\s+/g, ' ').trim();
+        const khCand = lines.find(l => /[\u1780-\u17FF]{2,}\s+[\u1780-\u17FF]{2,}/.test(l) && !ignoreRe.test(l) && l.length <= 45);
+        if (khCand) res.khmerName = cleanKhmerLabel(khCand);
       }
 
       // 6. Latin Name fallback (ALL CAPS 2+ words above MRZ)
