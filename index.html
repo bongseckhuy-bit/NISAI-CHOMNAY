@@ -370,7 +370,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V6.1</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V6.2</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -450,7 +450,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v6.1</strong> · ☁️ Full Multi-Device Sync (Logo/QR/All) · ✨ 6 Hub Styles · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល (80mm + កក់ + កុងទ័រ) · 📊 P&amp;L
+            Cloud POS Suite <strong>v6.2</strong> · ☁️ Full Multi-Device Sync (Logo/QR/All) · ✨ 6 Hub Styles · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល (តាមខែ + កក់ + 80mm កុងទ័រ) · 📊 P&amp;L
           </div>
         </div>
       </div>
@@ -1457,27 +1457,41 @@
         </div>
       </div>
 
-      <!-- Rental KPIs -->
+      <!-- Rental Month Scope Selector (Defaults to Active Month so never cluttered with All-Time total!) -->
+      <div class="subcard row between" style="padding:8px 12px; border-color: rgba(16,185,129,0.45);">
+        <div class="row" style="gap:8px;">
+          <strong style="font-size:13px;">📅 មើលចំណូលបន្ទប់ជួលតាមខែ៖</strong>
+          <button type="button" class="btn-sm" id="rentTopPrevBtn">◀ ខែមុន</button>
+          <select id="rentKpiMonthScope" style="font-weight:700; min-width:175px;"></select>
+          <button type="button" class="btn-sm" id="rentTopNextBtn">ខែបន្ទាប់ ▶</button>
+        </div>
+        <div class="row" style="gap:8px; font-size:12px;">
+          <span class="muted">📈 សរុបគ្រប់ខែទាំងអស់៖ <strong id="rentAllTimeRefBadge" class="num" style="color:var(--text);">$0.00</strong></span>
+          <button type="button" class="btn-sm" id="rentToggleAllTimeBtn">📈 មើលសរុបគ្រប់ខែ</button>
+        </div>
+      </div>
+
+      <!-- Rental KPIs (Strictly per Selected Month by default!) -->
       <section class="grid-4">
         <div class="card" style="border-color: var(--success);">
-          <div class="muted">ចំណូលបន្ទប់ជួលសរុប (គ្រប់ខែ)</div>
+          <div class="muted" id="rentKpiTotalTitle">ចំណូលបន្ទប់ជួល (ខែនេះ)</div>
           <div class="kpi-val num" id="rentKpiTotal" style="color:var(--success);">$0.00</div>
           <div class="muted num" id="rentKpiTotalKhr">≈ 0 ៛</div>
         </div>
         <div class="card">
-          <div class="muted">ចំណូល CASH សរុប</div>
+          <div class="muted" id="rentKpiCashTitle">💵 ចំណូល CASH (ខែនេះ)</div>
           <div class="kpi-val num" id="rentKpiCash">$0.00</div>
-          <div class="muted" id="rentKpiMonths">0 ខែ</div>
+          <div class="muted" id="rentKpiMonths">0 បន្ទប់</div>
         </div>
         <div class="card">
-          <div class="muted">ចំណូល ABA សរុប</div>
+          <div class="muted" id="rentKpiAbaTitle">🏦 ចំណូល ABA (ខែនេះ)</div>
           <div class="kpi-val num" id="rentKpiAba" style="color:#38bdf8;">$0.00</div>
           <div class="muted" id="rentKpiPaidCnt">0 បន្ទប់បានបង់</div>
         </div>
         <div class="card">
-          <div class="muted">ចំណូលខែដែលកំពុងជ្រើស</div>
+          <div class="muted" id="rentKpiSelTitle">⏳ រង់ចាំ Close (មិនទាន់ទទួល)</div>
           <div class="kpi-val num" id="rentKpiSelMonth" style="color:var(--primary);">$0.00</div>
-          <div class="muted" id="rentKpiSelLabel">គ្រប់ខែ</div>
+          <div class="muted" id="rentKpiSelLabel">ខែនេះ</div>
         </div>
       </section>
 
@@ -6880,15 +6894,50 @@
       const inp = document.getElementById('rentMonth');
       if (!inp) return;
       inp.value = shiftMonthKey(inp.value, -1);
-      renderActiveTenantQuickPicker();
-      renderActiveMonthRevenuePreview();
+      rentKpiViewScope = inp.value;
+      renderRentalWorkspace();
     });
     document.getElementById('rmNextMonthBtn')?.addEventListener('click', () => {
       const inp = document.getElementById('rentMonth');
       if (!inp) return;
       inp.value = shiftMonthKey(inp.value, 1);
-      renderActiveTenantQuickPicker();
-      renderActiveMonthRevenuePreview();
+      rentKpiViewScope = inp.value;
+      renderRentalWorkspace();
+    });
+    document.getElementById('rentTopPrevBtn')?.addEventListener('click', () => {
+      const inp = document.getElementById('rentMonth');
+      if (!inp) return;
+      const base = (rentKpiViewScope && rentKpiViewScope !== '__ALL__') ? rentKpiViewScope : (inp.value || new Date().toISOString().slice(0, 7));
+      const nextMk = shiftMonthKey(base, -1);
+      inp.value = nextMk;
+      rentKpiViewScope = nextMk;
+      renderRentalWorkspace();
+    });
+    document.getElementById('rentTopNextBtn')?.addEventListener('click', () => {
+      const inp = document.getElementById('rentMonth');
+      if (!inp) return;
+      const base = (rentKpiViewScope && rentKpiViewScope !== '__ALL__') ? rentKpiViewScope : (inp.value || new Date().toISOString().slice(0, 7));
+      const nextMk = shiftMonthKey(base, 1);
+      inp.value = nextMk;
+      rentKpiViewScope = nextMk;
+      renderRentalWorkspace();
+    });
+    document.getElementById('rentKpiMonthScope')?.addEventListener('change', e => {
+      const v = e.target.value;
+      rentKpiViewScope = v;
+      if (v && v !== '__ALL__') {
+        const inp = document.getElementById('rentMonth');
+        if (inp) inp.value = v;
+      }
+      renderRentalWorkspace();
+    });
+    document.getElementById('rentToggleAllTimeBtn')?.addEventListener('click', () => {
+      if (rentKpiViewScope === '__ALL__') {
+        rentKpiViewScope = document.getElementById('rentMonth')?.value || new Date().toISOString().slice(0, 7);
+      } else {
+        rentKpiViewScope = '__ALL__';
+      }
+      renderRentalWorkspace();
     });
 
     function selectTenantForRentalForm(tn, silent = false) {
@@ -7061,6 +7110,8 @@
       return map;
     }
 
+    let rentKpiViewScope = '';
+
     function renderRentalWorkspace() {
       const list = getRentalRecords();
       const rate = Number((appState && appState.config && appState.config.exchangeRate) || 4000);
@@ -7070,6 +7121,29 @@
       const cashAll = months.reduce((s, m) => s + byM[m].cash, 0);
       const abaAll = months.reduce((s, m) => s + byM[m].aba, 0);
       const paidAll = months.reduce((s, m) => s + byM[m].paid, 0);
+      const pendAll = months.reduce((s, m) => s + byM[m].pendingAmt, 0);
+
+      // Default to Active Month (never dump All-Time cumulative total into top KPIs unless explicitly toggled!)
+      const rentMonthInp = document.getElementById('rentMonth');
+      if (rentMonthInp && !rentMonthInp.value) rentMonthInp.value = new Date().toISOString().slice(0, 7);
+      if (!document.getElementById('rentDate').value) document.getElementById('rentDate').value = new Date().toISOString().slice(0, 10);
+      const activeMk = (rentMonthInp && rentMonthInp.value) ? rentMonthInp.value : new Date().toISOString().slice(0, 7);
+      if (!rentKpiViewScope) rentKpiViewScope = activeMk;
+
+      // Populate top Month Scope selector
+      const scopeSel = document.getElementById('rentKpiMonthScope');
+      if (scopeSel) {
+        const scopeMonths = [...new Set([...months, activeMk])].sort().reverse();
+        scopeSel.innerHTML = scopeMonths.map(m => `<option value="${m}" ${m === rentKpiViewScope ? 'selected' : ''}>📅 ខែ ${m}${m === new Date().toISOString().slice(0, 7) ? ' (ខែនេះ)' : ''}</option>`).join('') +
+          `<option value="__ALL__" ${rentKpiViewScope === '__ALL__' ? 'selected' : ''}>📈 សរុបគ្រប់ខែ (${months.length} ខែ)</option>`;
+      }
+      const refBadge = document.getElementById('rentAllTimeRefBadge');
+      if (refBadge) refBadge.textContent = `${fmtUsd(totAll)} (${months.length} ខែ)`;
+      const togBtn = document.getElementById('rentToggleAllTimeBtn');
+      if (togBtn) {
+        togBtn.textContent = rentKpiViewScope === '__ALL__' ? `📅 មើលតែខែ ${activeMk}` : '📈 មើលសរុបគ្រប់ខែ';
+        togBtn.classList.toggle('btn-primary', rentKpiViewScope === '__ALL__');
+      }
 
       // Fill tenant datalist & month filter
       const dl = document.getElementById('rentTenantList');
@@ -7087,18 +7161,30 @@
         fm.innerHTML = `<option value="">គ្រប់ខែ (${months.length} ខែ · ${list.length} ជួរ)</option>` +
           [...months].reverse().map(m => `<option value="${m}" ${m === curFm ? 'selected' : ''}>ខែ ${m}</option>`).join('');
       }
-      if (!document.getElementById('rentMonth').value) document.getElementById('rentMonth').value = new Date().toISOString().slice(0, 7);
-      if (!document.getElementById('rentDate').value) document.getElementById('rentDate').value = new Date().toISOString().slice(0, 10);
 
-      document.getElementById('rentKpiTotal').textContent = fmtUsd(totAll);
-      document.getElementById('rentKpiTotalKhr').textContent = `≈ ${Math.round(totAll * rate).toLocaleString('en-US')} ៛`;
-      document.getElementById('rentKpiCash').textContent = fmtUsd(cashAll);
-      document.getElementById('rentKpiMonths').textContent = `${months.length} ខែ · ${list.length} ជួរ`;
-      document.getElementById('rentKpiAba').textContent = fmtUsd(abaAll);
-      document.getElementById('rentKpiPaidCnt').textContent = `${paidAll} បន្ទប់បានបង់`;
-      const selTot = curFm && byM[curFm] ? byM[curFm].tot : totAll;
-      document.getElementById('rentKpiSelMonth').textContent = fmtUsd(selTot);
-      document.getElementById('rentKpiSelLabel').textContent = curFm ? `ខែ ${curFm}` : 'សរុបគ្រប់ខែ';
+      const isAllScope = rentKpiViewScope === '__ALL__';
+      const mkData = (!isAllScope && byM[rentKpiViewScope]) ? byM[rentKpiViewScope] : { paid: 0, pendingCnt: 0, pendingAmt: 0, cash: 0, aba: 0, tot: 0 };
+      const kTot = isAllScope ? totAll : mkData.tot;
+      const kCash = isAllScope ? cashAll : mkData.cash;
+      const kAba = isAllScope ? abaAll : mkData.aba;
+      const kPaid = isAllScope ? paidAll : mkData.paid;
+      const kPend = isAllScope ? pendAll : mkData.pendingAmt;
+      const kPendCnt = isAllScope ? months.reduce((s, m) => s + byM[m].pendingCnt, 0) : mkData.pendingCnt;
+      const scopeTag = isAllScope ? `គ្រប់ខែ (${months.length} ខែ)` : `ខែ ${rentKpiViewScope}`;
+
+      const setK = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setK('rentKpiTotalTitle', `ចំណូលបន្ទប់ជួល (${scopeTag})`);
+      setK('rentKpiTotal', fmtUsd(kTot));
+      setK('rentKpiTotalKhr', `≈ ${Math.round(kTot * rate).toLocaleString('en-US')} ៛`);
+      setK('rentKpiCashTitle', `💵 ចំណូល CASH (${scopeTag})`);
+      setK('rentKpiCash', fmtUsd(kCash));
+      setK('rentKpiMonths', isAllScope ? `${months.length} ខែ · ${list.length} ជួរ` : `${kPaid} បន្ទប់ Close រួច`);
+      setK('rentKpiAbaTitle', `🏦 ចំណូល ABA (${scopeTag})`);
+      setK('rentKpiAba', fmtUsd(kAba));
+      setK('rentKpiPaidCnt', `${kPaid} បន្ទប់បានបង់`);
+      setK('rentKpiSelTitle', `⏳ រង់ចាំ Close (${scopeTag})`);
+      setK('rentKpiSelMonth', fmtUsd(kPend));
+      setK('rentKpiSelLabel', kPendCnt > 0 ? `${kPendCnt} វិក្កយបត្ររង់ចាំបង់` : 'គ្មានវិក្កយបត្ររង់ចាំ');
 
       // Rental Chart SVG (Light & Dark Mode aware)
       const isLightChart = document.body.classList.contains('theme-ivory');
