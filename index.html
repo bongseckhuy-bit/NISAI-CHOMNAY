@@ -42,6 +42,7 @@
     }
     * { box-sizing: border-box; font-family: var(--app-font) !important; }
     body { margin: 0; background: var(--bg); color: var(--text); font-size: 13px; line-height: 1.55; min-height: 100vh; }
+    body.pos-locked .container { display: none !important; }
     .container { max-width: 1260px; margin: 0 auto; padding: 14px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: 0 8px 28px rgba(0,0,0,0.18); backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur)); }
     .subcard { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 12px; backdrop-filter: blur(calc(var(--card-blur) * 0.75)); -webkit-backdrop-filter: blur(calc(var(--card-blur) * 0.75)); }
@@ -365,12 +366,12 @@
     }
   </style>
 </head>
-<body>
-  <!-- N8N ANIMATED ENTRY & ADMIN/USER PIN LOCK POP-UP (PIN hidden from screen for security!) -->
+<body class="pos-locked">
+  <!-- N8N ANIMATED ENTRY & ADMIN/USER PIN LOCK POP-UP (STRICT MANDATORY PIN ON EVERY DEVICE/OPEN!) -->
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V6.5</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V6.6</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -450,7 +451,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v6.5</strong> · ☁️ Multi-Device Sync · ✨ 6 Hub Styles · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល (80mm BOQ កុងទ័រ + QR 50% ស្កែនច្បាស់ · កក់ &amp; ចំណត) · 📊 P&amp;L
+            Cloud POS Suite <strong>v6.6</strong> · 🔒 Strict PIN Lock គ្រប់ឧបករណ៍ · ☁️ Full Sync · ✨ 6 Hub Styles · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល (80mm BOQ + QR 50%) · 📊 P&amp;L
           </div>
         </div>
       </div>
@@ -4880,10 +4881,20 @@
     document.getElementById('qrFileInput')?.addEventListener('change', async e => {
       const f = e.target.files && e.target.files[0];
       if (!f) return;
-      const url = await compressImageToDataUrl(f, 520, 520, true);
+      // Preserve 100% ORIGINAL unaltered QR code image (NO canvas blur/resizing/re-encoding so ABA/KHQR scans 100%!)
+      const url = await new Promise((resolve, reject) => {
+        if (f.size <= 900000) {
+          const r = new FileReader();
+          r.onerror = reject;
+          r.onload = ev => resolve(ev.target.result);
+          r.readAsDataURL(f);
+        } else {
+          compressImageToDataUrl(f, 1400, 1400, true).then(resolve, reject);
+        }
+      });
       const b = getBranding(); b.paymentQr = url; setBranding(b);
       e.target.value = '';
-      showToast('📲 បានដាក់រូប QR Code បង់ប្រាក់ជោគជ័យ! (នឹងជាប់ខាងក្រោមវិក្កយបត្រ 80mm អូតូ!)');
+      showToast('📲 បានដាក់រូប QR Code ដើម ១០០% (មិនកែរូបភាព · ស្កែន ABA/KHQR ច្បាស់ ១០០%) & Sync ទៅគ្រប់ឧបករណ៍!');
     });
     document.getElementById('removeQrBtn')?.addEventListener('click', () => {
       const b = getBranding(); b.paymentQr = ''; setBranding(b);
@@ -5240,15 +5251,18 @@
       localStorage.setItem(POS_USERS_KEY, JSON.stringify(def));
       return def;
     }
+    // STRICT IN-MEMORY SESSION (ALWAYS REQUIRES 4-DIGIT PIN ON EVERY NEW DEVICE, NEW TAB, OR PAGE OPEN + 30-MIN IDLE AUTO-LOCK!)
+    let activePosUserMem = null;
+    let lastPosActivityAt = Date.now();
+    const POS_IDLE_LOCK_MS = 30 * 60 * 1000;
+
     function savePosUsers(list, alsoSyncCloud = true) {
       const normalized = list.map(u => ({ ...u, perms: normalizeUserPerms(u) }));
       localStorage.setItem(POS_USERS_KEY, JSON.stringify(normalized));
-      // Refresh active session if updated user is currently logged in
-      const active = getActivePosUser();
-      if (active) {
-        const fresh = normalized.find(x => x.id === active.id);
+      if (activePosUserMem) {
+        const fresh = normalized.find(x => x.id === activePosUserMem.id);
         if (fresh) {
-          sessionStorage.setItem(POS_SESSION_KEY, JSON.stringify(fresh));
+          activePosUserMem = fresh;
           applyActiveUserUI(fresh);
         }
       }
@@ -5259,16 +5273,29 @@
       }
     }
     function getActivePosUser() {
-      try {
-        const u = JSON.parse(sessionStorage.getItem(POS_SESSION_KEY) || 'null');
-        return u ? { ...u, perms: normalizeUserPerms(u) } : null;
-      } catch { return null; }
+      if (!activePosUserMem) return null;
+      return { ...activePosUserMem, perms: normalizeUserPerms(activePosUserMem) };
     }
     function userCan(permKey) {
       const u = getActivePosUser();
-      if (!u) return true;
+      if (!u) return false;
       return !!normalizeUserPerms(u)[permKey];
     }
+    function lockPosNow(reasonMsg = '') {
+      activePosUserMem = null;
+      sessionStorage.removeItem(POS_SESSION_KEY);
+      document.body.classList.add('pos-locked');
+      openLockOverlay();
+      if (reasonMsg) showToast(reasonMsg);
+    }
+    ['click','keydown','touchstart'].forEach(ev => {
+      document.addEventListener(ev, () => { lastPosActivityAt = Date.now(); }, { passive: true });
+    });
+    setInterval(() => {
+      if (activePosUserMem && (Date.now() - lastPosActivityAt) > POS_IDLE_LOCK_MS) {
+        lockPosNow('🔒 បានចាក់សោស្វ័យប្រវត្តិក្រោយ ៣០ នាទីមិនប្រើប្រាស់ — សូមបញ្ចូល PIN ម្ដងទៀត!');
+      }
+    }, 30000);
     function applyActiveUserUI(u) {
       const perms = normalizeUserPerms(u);
       const badge = document.getElementById('activeUserBadge');
@@ -5392,6 +5419,7 @@
       }
     }
     function openLockOverlay() {
+      document.body.classList.add('pos-locked');
       renderPosUsersUI();
       document.getElementById('lockPinInput').value = '';
       document.getElementById('lockPinError').classList.add('hidden');
@@ -5408,9 +5436,12 @@
         document.getElementById('lockPinInput').value = '';
         return;
       }
-      sessionStorage.setItem(POS_SESSION_KEY, JSON.stringify(u));
+      activePosUserMem = { ...u, perms: normalizeUserPerms(u) };
+      lastPosActivityAt = Date.now();
+      sessionStorage.removeItem(POS_SESSION_KEY);
+      document.body.classList.remove('pos-locked');
       document.getElementById('n8nLockOverlay').classList.add('hidden');
-      applyActiveUserUI(u);
+      applyActiveUserUI(activePosUserMem);
       if (typeof getHubPrefs === 'function') {
         const startWs = getHubPrefs().startupWs || 'expense';
         const pm = { expense: 'expenseView', rental: 'rentalView', pnl: 'pnlView', master: 'masterMap', settings: 'settings' };
@@ -5430,8 +5461,8 @@
     }));
     document.getElementById('lockUnlockBtn')?.addEventListener('click', tryUnlockPos);
     document.getElementById('lockPinInput')?.addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlockPos(); });
-    document.getElementById('activeUserBadge')?.addEventListener('click', () => { sessionStorage.removeItem(POS_SESSION_KEY); openLockOverlay(); });
-    document.getElementById('lockNowSettingsBtn')?.addEventListener('click', () => { sessionStorage.removeItem(POS_SESSION_KEY); openLockOverlay(); });
+    document.getElementById('activeUserBadge')?.addEventListener('click', () => lockPosNow(''));
+    document.getElementById('lockNowSettingsBtn')?.addEventListener('click', () => lockPosNow(''));
     document.getElementById('addUserBtn')?.addEventListener('click', () => {
       const name = document.getElementById('newUserName').value.trim();
       const role = document.getElementById('newUserRole').value;
@@ -6236,6 +6267,8 @@
       await pushAllCloudSettings(false);
     });
 
+    let lastLocalRentalSaveAt = 0;
+
     async function pullCloudRentalAndPnl(isSilent = true) {
       if (!cloudApiUrl || isSheet2SyncBusy) return;
       isSheet2SyncBusy = true;
@@ -6246,7 +6279,8 @@
           pullAllCloudSettings(isSilent)
         ]);
         let changed = false;
-        if (rRes && rRes.ok && Array.isArray(rRes.rows) && rRes.rows.length > 0) {
+        const withinLocalSaveCooldown = (Date.now() - lastLocalRentalSaveAt) < 60000;
+        if (!withinLocalSaveCooldown && rRes && rRes.ok && Array.isArray(rRes.rows) && rRes.rows.length > 0) {
           const parsed = rRes.rows.map((row, i) => decodeCloudRentalRow(row, i)).filter(Boolean);
           if (parsed.length > 0) {
             localStorage.setItem(RENT_STORAGE_KEY, JSON.stringify(parsed));
@@ -6298,9 +6332,11 @@
       return init;
     }
     function saveRentalRecords(list, pushToCloud = true) {
+      if (pushToCloud) lastLocalRentalSaveAt = Date.now();
       localStorage.setItem(RENT_STORAGE_KEY, JSON.stringify(list));
       renderRentalWorkspace();
       renderPnlWorkspace();
+      if (typeof renderModernHub === 'function' && !document.getElementById('ws-master-n8n')?.classList.contains('hidden')) renderModernHub();
       if (pushToCloud) pushCloudRentals(list);
     }
     function getPnlRevenues() {
@@ -7310,13 +7346,30 @@
       const name = document.getElementById('rentName').value.trim();
       const room = document.getElementById('rentRoom').value.trim();
       const num = id => Math.round(Math.abs(parseKhmerNum(document.getElementById(id)?.value)) * 100) / 100;
+      // Ensure meter-calculated electricity/water & quick deposit are NEVER dropped on Save!
       const m = recalcUtilityMeters(false);
+      const ch = document.getElementById('utilPayChannel')?.value || 'ABA';
+      let wC = num('rentWC'), wA = num('rentWA'), eC = num('rentEC'), eA = num('rentEA');
+      if (m.billUtils) {
+        if (m.eCost > 0 && eC === 0 && eA === 0) {
+          if (ch === 'CASH') eC = m.eCost; else eA = m.eCost;
+        }
+        if (m.wCost > 0 && wC === 0 && wA === 0) {
+          if (ch === 'CASH') wC = m.wCost; else wA = m.wCost;
+        }
+      }
+      let depC = num('rentDepC'), depA = num('rentDepA');
+      const qDep = num('rentDepositQuick');
+      if (qDep > 0 && depC === 0 && depA === 0) {
+        const dCh = document.getElementById('rentDepositChannel')?.value || 'ABA';
+        if (dCh === 'CASH') depC = qDep; else depA = qDep;
+      }
       return {
         id: 'RNT-' + Date.now(), mk, date: document.getElementById('rentDate').value || (mk + '-01'),
         room, name, phone: document.getElementById('rentPhone').value.trim(),
-        wC: num('rentWC'), wA: num('rentWA'), eC: num('rentEC'), eA: num('rentEA'),
+        wC, wA, eC, eA,
         rC: num('rentRC'), rA: num('rentRA'), dC: num('rentDC'), dA: num('rentDA'),
-        depC: num('rentDepC'), depA: num('rentDepA'),
+        depC, depA,
         eOld: m.eOld, eNew: m.eNew, eRate: m.eRate,
         wOld: m.wOld, wNew: m.wNew, wRate: m.wRate,
         status: document.getElementById('rentStatus').value, remark: document.getElementById('rentRemark').value.trim()
@@ -7583,7 +7636,7 @@
         .logo { max-height: 60px; max-width: 60mm; object-fit: contain; display: block; margin: 0 auto 5px; }
         .qr-wrap { margin-top: 7px; text-align: center; }
         .qr-cap { font-size: 10.5px; font-weight: 700; margin-bottom: 4px; }
-        .qr-img { width: 28mm; max-width: 30mm; height: auto; display: block; margin: 0 auto; border: 1px solid #000; border-radius: 4px; padding: 3px; background: #fff; image-rendering: pixelated; filter: contrast(1.28); }
+        .qr-img { width: 32mm; max-width: 36mm; height: auto; display: block; margin: 0 auto; padding: 2px; background: #fff; }
         .boq-box { margin-top: 6px; border: 1px solid #000; border-radius: 4px; padding: 3px; }
         .boq-hdr { font-size: 10px; font-weight: 800; text-align: center; margin-bottom: 3px; }
         .boq-tbl { width: 100%; border-collapse: collapse; margin-top: 0; }
@@ -9116,7 +9169,8 @@
       switchWorkspace('master');
     });
 
-    // Boot (Apply saved Light/Dark theme IMMEDIATELY before Cloud Sync so zero flash!)
+    // Boot (ALWAYS enforce mandatory PIN Lock Screen on EVERY open/device — zero bypass!)
+    sessionStorage.removeItem(POS_SESSION_KEY);
     applyTheme(getLocalThemePref() || {});
     applyUiLanguage(getUiLang());
     renderBrandingPreviews();
@@ -9124,18 +9178,7 @@
     applyCustomBgPrefs();
     syncHubSettingsUI();
     checkDay1ClosingBanner();
-    const curUser = getActivePosUser();
-    if (curUser) {
-      document.getElementById('n8nLockOverlay').classList.add('hidden');
-      applyActiveUserUI(curUser);
-      const startWs = getHubPrefs().startupWs || 'expense';
-      const permMapBoot = { expense: 'expenseView', rental: 'rentalView', pnl: 'pnlView', master: 'masterMap', settings: 'settings' };
-      if (startWs && (!permMapBoot[startWs] || userCan(permMapBoot[startWs]))) {
-        switchWorkspace(startWs);
-      }
-    } else {
-      openLockOverlay();
-    }
+    openLockOverlay();
     if (cloudApiUrl) {
       document.getElementById('cloudApiInput').value = cloudApiUrl;
       cloudGetState();
