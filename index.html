@@ -370,7 +370,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V6.0</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V6.1</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -450,7 +450,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v6.0</strong> · ✨ Multi-Style Hub (n8n · Bento · Stripe · Room Map · Ctrl+K · Mix) · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល · 📊 P&amp;L · ⚙️ កំណត់រួម
+            Cloud POS Suite <strong>v6.1</strong> · ☁️ Full Multi-Device Sync (Logo/QR/All) · ✨ 6 Hub Styles · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល (80mm + កក់ + កុងទ័រ) · 📊 P&amp;L
           </div>
         </div>
       </div>
@@ -1093,6 +1093,8 @@
             <div class="muted">ប្រមូលផ្ដុំគ្រប់ការកំណត់រួមតែមួយកន្លែង៖ <strong>Theme ភ្លឺ/ងងឹត &amp; Background</strong> · <strong>លេខកូដ PIN &amp; កំណត់សិទ្ធិ User</strong> · <strong>Backup &amp; Restore រួម (.JSON)</strong> · <strong>Cloud &amp; Logo</strong></div>
           </div>
           <div class="row">
+            <span class="badge" id="cloudSettingsSyncBadge" style="border-color:var(--success); color:var(--success);">☁️ Sync គ្រប់ឧបករណ៍៖ រួចរាល់</span>
+            <button type="button" class="btn-sm btn-primary" id="forceCloudSettingsSyncBtn" title="បញ្ជូន Logo, QR, អ្នកជួល, តម្លៃទឹកភ្លើង, Theme &amp; សិទ្ធិទាំងអស់ឡើង Google Cloud ដើម្បីឱ្យឧបករណ៍ផ្សេងទាញយកស្វ័យប្រវត្តិ">☁️ Sync គ្រប់ឧបករណ៍ឥឡូវ</button>
             <button type="button" class="btn-sm" data-theme-pick="ivory" data-accent="#b45309">☀️ ផ្ទាំងពណ៌ស (Light)</button>
             <button type="button" class="btn-sm" data-theme-pick="royal_gold" data-accent="#d4af37">🌙 ផ្ទាំងងងឹត (Dark)</button>
           </div>
@@ -1595,6 +1597,26 @@
             </div>
           </div>
 
+          <!-- Prominent Security Deposit Quick Box (Syncs automatically with CASH/ABA Deposit fields below!) -->
+          <div class="subcard" style="margin-bottom:8px; border-color: rgba(245,158,11,0.55); background: rgba(245,158,11,0.06);">
+            <div class="row between" style="gap:8px;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex:1;">
+                <strong style="font-size:12.5px;">💰 លុយកក់បន្ទប់ (Deposit $)៖</strong>
+                <input id="rentDepositQuick" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="0" style="width:92px; padding:5px 8px; font-weight:700; text-align:right; border-color:rgba(245,158,11,0.65);" />
+                <select id="rentDepositChannel" style="font-size:12px; padding:5px 8px;">
+                  <option value="ABA">🏦 កក់តាម ABA</option>
+                  <option value="CASH">💵 កក់សាច់ប្រាក់ CASH</option>
+                </select>
+              </div>
+              <div class="row" style="gap:4px;">
+                <button type="button" class="btn-sm" data-dep-preset="50">+$50</button>
+                <button type="button" class="btn-sm" data-dep-preset="100">+$100</button>
+                <button type="button" class="btn-sm" data-dep-preset="120">+$120</button>
+                <button type="button" class="btn-sm" data-dep-preset="0" style="color:var(--muted);">✕ 0</button>
+              </div>
+            </div>
+          </div>
+
           <div class="grid-4" style="margin-bottom:8px;">
             <div><label class="muted">ទឹក (CASH)</label><input id="rentWC" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
             <div><label class="muted">ទឹក (ABA)</label><input id="rentWA" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
@@ -1604,8 +1626,8 @@
           <div class="grid-4" style="margin-bottom:8px;">
             <div><label class="muted">បន្ទប់ (CASH)</label><input id="rentRC" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
             <div><label class="muted">បន្ទប់ (ABA)</label><input id="rentRA" type="text" inputmode="decimal" value="120" style="width:100%; margin-top:4px;" /></div>
-            <div><label class="muted">កក់/ចំណត (CASH)</label><input id="rentDC" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
-            <div><label class="muted">កក់/ចំណត (ABA)</label><input id="rentDA" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">💰 លុយកក់ / ចំណត (CASH)</label><input id="rentDC" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">💰 លុយកក់ / ចំណត (ABA)</label><input id="rentDA" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
           </div>
           <div class="grid-2" style="margin-bottom:10px;">
             <div>
@@ -2359,10 +2381,11 @@
         return { logo: '', paymentQr: '', paymentQrCaption: '📲 ស្កែន QR ដើម្បីបង់ប្រាក់ (ABA / KHQR)', preparedSig: '', preparedName: 'អ្នករៀបចំបញ្ជី', reviewedSig: '', reviewedName: 'អ្នកត្រួតពិនិត្យ', approvedSig: '', approvedName: 'VOEURN SEAKHUY' };
       }
     }
-    function setBranding(b) {
+    function setBranding(b, pushToCloud = true) {
       localStorage.setItem(BRANDING_KEY, JSON.stringify(b));
       renderBrandingPreviews();
       if (appState) renderStatement(appState.config, appState.summary, appState.transactions || [], appState.topups || []);
+      if (pushToCloud && typeof markSettingDirty === 'function') markSettingDirty('branding');
     }
     function renderBrandingPreviews() {
       const b = getBranding();
@@ -2436,11 +2459,12 @@
     function getLocalCustomCategories() {
       try { return JSON.parse(localStorage.getItem('nissay_custom_cats_v1') || '[]') || []; } catch { return []; }
     }
-    function saveLocalCustomCategory(cat) {
+    function saveLocalCustomCategory(cat, pushToCloud = true) {
       const list = getLocalCustomCategories();
       if (!list.some(c => c.id === cat.id || c.label === cat.label)) {
         list.push(cat);
         localStorage.setItem('nissay_custom_cats_v1', JSON.stringify(list));
+        if (pushToCloud && typeof markSettingDirty === 'function') markSettingDirty('customCats');
       }
     }
     function getMergedCategories(rawCats, cfgCustomCats, txs) {
@@ -2787,7 +2811,7 @@
     function getLocalThemePref() {
       try { return JSON.parse(localStorage.getItem(THEME_PREF_KEY) || 'null'); } catch { return null; }
     }
-    function saveLocalThemePref(pref) {
+    function saveLocalThemePref(pref, pushToCloud = true) {
       const merged = { ...(getLocalThemePref() || {}), ...pref };
       localStorage.setItem(THEME_PREF_KEY, JSON.stringify(merged));
       if (appState && appState.config) {
@@ -2795,6 +2819,7 @@
         if (merged.accentColor) appState.config.accentColor = merged.accentColor;
         if (merged.fontPreference) appState.config.fontPreference = merged.fontPreference;
       }
+      if (pushToCloud && typeof markSettingDirty === 'function') markSettingDirty('themePref');
       return merged;
     }
 
@@ -2964,6 +2989,7 @@
       localStorage.setItem(PRINT_PREFS_KEY, JSON.stringify(p));
       applyPrintPrefsUI(p);
       if (appState) renderStatement(appState.config, appState.summary, appState.transactions || [], appState.topups || []);
+      if (typeof markSettingDirty === 'function') markSettingDirty('printPrefs');
     }
 
     // ===== GRAPHIC DATA VISUALIZATION (PURE SVG CHARTS — FAST & A4 PRINT-READY) =====
@@ -4610,6 +4636,7 @@
       p.cardBlur = cardBlur;
       localStorage.setItem(CUSTOM_BG_KEY, JSON.stringify(p));
       applyCustomBgPrefs();
+      if (typeof markSettingDirty === 'function') markSettingDirty('customBg');
     }
     document.getElementById('cardOpacityRange')?.addEventListener('input', e => {
       const p = getCustomBgPrefs();
@@ -4685,26 +4712,29 @@
     document.getElementById('bgFileInput')?.addEventListener('change', async e => {
       const f = e.target.files && e.target.files[0];
       if (!f) return;
-      const dataUrl = await compressImageToDataUrl(f, 1280, 720, false);
+      const dataUrl = await compressImageToDataUrl(f, 960, 540, false);
       const p = getCustomBgPrefs();
       p.dataUrl = dataUrl;
       if (!p.dim) p.dim = 76;
       localStorage.setItem(CUSTOM_BG_KEY, JSON.stringify(p));
       applyCustomBgPrefs();
-      showToast('🖼️ បានដាក់រូបផ្ទៃខាងក្រោយ (Background) ជោគជ័យ!');
+      if (typeof markSettingDirty === 'function') markSettingDirty('customBg');
+      showToast('🖼️ បានដាក់រូបផ្ទៃខាងក្រោយ (Background) & Sync ទៅ Cloud ជោគជ័យ!');
     });
     document.getElementById('bgDimRange')?.addEventListener('input', e => {
       const p = getCustomBgPrefs();
       p.dim = Number(e.target.value || 76);
       localStorage.setItem(CUSTOM_BG_KEY, JSON.stringify(p));
       applyCustomBgPrefs();
+      if (typeof markSettingDirty === 'function') markSettingDirty('customBg');
     });
     document.getElementById('clearBgBtn')?.addEventListener('click', () => {
       const p = getCustomBgPrefs();
       delete p.dataUrl;
       localStorage.setItem(CUSTOM_BG_KEY, JSON.stringify(p));
       applyCustomBgPrefs();
-      showToast('🗑️ បានដករូប Background ចេញវិញ!');
+      if (typeof markSettingDirty === 'function') markSettingDirty('customBg');
+      showToast('🗑️ បានដករូប Background ចេញវិញ & Sync ទៅ Cloud!');
     });
     document.getElementById('quickLightDarkBtn')?.addEventListener('click', async () => {
       const isLight = document.body.classList.contains('theme-ivory');
@@ -5206,6 +5236,7 @@
       renderPosUsersUI();
       if (alsoSyncCloud && cloudApiUrl) {
         cloudPost({ action: 'saveConfig', posUsers: normalized });
+        if (typeof markSettingDirty === 'function') markSettingDirty('posUsers');
       }
     }
     function getActivePosUser() {
@@ -5945,13 +5976,252 @@
       } catch (e) { console.warn('pushCloudPnl:', e); }
     }
 
+    // ===== CLOUD POS v6.1: UNIVERSAL MULTI-DEVICE CLOUD SYNC (LOGO · QR · SIGNATURES · TENANTS · RATES · THEME · HUB · USERS · WALLPAPER) =====
+    const SYNC_TS_KEY = 'nissay_sync_ts_v1';
+    const CLOUD_SYNC_CHUNK_SIZE = 28000;
+    let cloudSettingsPushTimer = null;
+    let isCloudSettingsSyncing = false;
+
+    function getSyncTsMap() {
+      try { return JSON.parse(localStorage.getItem(SYNC_TS_KEY) || '{}') || {}; } catch { return {}; }
+    }
+    function setSyncTs(key, ts) {
+      const m = getSyncTsMap();
+      m[key] = Number(ts) || Date.now();
+      localStorage.setItem(SYNC_TS_KEY, JSON.stringify(m));
+      return m[key];
+    }
+    function updateCloudSettingsBadge(state, txt) {
+      const b = document.getElementById('cloudSettingsSyncBadge');
+      if (!b) return;
+      b.textContent = txt;
+      const col = state === 'err' ? 'var(--danger)' : (state === 'busy' ? 'var(--warning)' : 'var(--success)');
+      b.style.borderColor = col;
+      b.style.color = col;
+    }
+    function markSettingDirty(key) {
+      setSyncTs(key, Date.now());
+      scheduleCloudSettingsPush();
+    }
+    function scheduleCloudSettingsPush(delayMs = 650) {
+      if (!cloudApiUrl) return;
+      clearTimeout(cloudSettingsPushTimer);
+      updateCloudSettingsBadge('busy', '☁️ កំពុង Sync ទៅគ្រប់ឧបករណ៍...');
+      cloudSettingsPushTimer = setTimeout(() => { pushAllCloudSettings(true); }, delayMs);
+    }
+
+    function collectAllSyncableSettings() {
+      const tsMap = getSyncTsMap();
+      const now = Date.now();
+      const items = [];
+      const addItem = (key, rawVal) => {
+        if (rawVal === null || rawVal === undefined) return;
+        const jsonStr = typeof rawVal === 'string' ? rawVal : JSON.stringify(rawVal);
+        if (!jsonStr || jsonStr === '{}' || jsonStr === '[]') return;
+        const ts = Number(tsMap[key] || 0) || now;
+        if (!tsMap[key]) setSyncTs(key, ts);
+        items.push({ key, ts, jsonStr });
+      };
+      // 1. Branding (Logo, Payment QR, Caption, 3 Signatures & Names — only if saved on this device!)
+      try {
+        if (localStorage.getItem(BRANDING_KEY)) {
+          const b = getBranding();
+          if (b.logo || b.paymentQr || b.preparedSig || b.reviewedSig || b.approvedSig || b.approvedName) {
+            addItem('branding', b);
+          }
+        }
+      } catch {}
+      // 2. Tenants Directory (only if saved locally; strip oversized >48KB ID photos to keep sync fast)
+      try {
+        if (localStorage.getItem(TENANTS_STORAGE_KEY) && typeof getTenants === 'function') {
+          const tList = getTenants().map(t => {
+            if (t && t.idPhoto && t.idPhoto.length > 48000) return { ...t, idPhoto: '' };
+            return t;
+          });
+          if (tList.length) addItem('tenants', tList);
+        }
+      } catch {}
+      // 3. Utility Unit Rates
+      try { if (localStorage.getItem(UTIL_RATES_KEY) && typeof getUtilityRates === 'function') addItem('utilRates', getUtilityRates()); } catch {}
+      // 4. Theme Light/Dark & Accent
+      try {
+        const tp = typeof getLocalThemePref === 'function' ? getLocalThemePref() : null;
+        if (tp) addItem('themePref', tp);
+      } catch {}
+      // 5. Master Hub Style & Default Startup Page
+      try { if (localStorage.getItem(HUB_STYLE_KEY) && typeof getHubPrefs === 'function') addItem('hubPrefs', getHubPrefs()); } catch {}
+      // 6. Custom Background & Glassmorphism (cap huge wallpaper >140KB)
+      try {
+        if (localStorage.getItem(CUSTOM_BG_KEY)) {
+          const bg = getCustomBgPrefs();
+          if (bg && Object.keys(bg).length) {
+            const cleanBg = { ...bg };
+            if (cleanBg.dataUrl && cleanBg.dataUrl.length > 140000) delete cleanBg.dataUrl;
+            addItem('customBg', cleanBg);
+          }
+        }
+      } catch {}
+      // 7. Staff Users & Role Permissions
+      try { if (localStorage.getItem(POS_USERS_KEY) && typeof getPosUsers === 'function') addItem('posUsers', getPosUsers()); } catch {}
+      // 8. Custom Expense Categories
+      try {
+        const cc = getLocalCustomCategories();
+        if (Array.isArray(cc) && cc.length) addItem('customCats', cc);
+      } catch {}
+      // 9. Print Prefs
+      try {
+        const rawP = localStorage.getItem(PRINT_PREFS_KEY);
+        if (rawP) addItem('printPrefs', JSON.parse(rawP));
+      } catch {}
+      return items;
+    }
+
+    async function pushAllCloudSettings(isSilent = true) {
+      if (!cloudApiUrl || isCloudSettingsSyncing) return false;
+      isCloudSettingsSyncing = true;
+      try {
+        updateCloudSettingsBadge('busy', '☁️ កំពុងបញ្ជូន Logo, QR & ការកំណត់...');
+        const items = collectAllSyncableSettings();
+        const rows = [];
+        const isoNow = new Date().toISOString();
+        items.forEach(it => {
+          const totalChunks = Math.max(1, Math.ceil(it.jsonStr.length / CLOUD_SYNC_CHUNK_SIZE));
+          for (let ci = 0; ci < totalChunks; ci++) {
+            const chunk = it.jsonStr.slice(ci * CLOUD_SYNC_CHUNK_SIZE, (ci + 1) * CLOUD_SYNC_CHUNK_SIZE);
+            rows.push([
+              `${it.key}#${ci}`, isoNow, it.key, String(it.ts), String(ci), String(totalChunks),
+              'v6.1', 'SYNC_SETTINGS', chunk, 0, 0, 0, 0, 'pos'
+            ]);
+          }
+        });
+        if (!rows.length) return false;
+        const res = await fetch(cloudApiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'sync_all', monthKey: 'SYNC_SETTINGS', rows })
+        });
+        const d = await res.json().catch(() => ({ ok: true }));
+        const ok = !!(d && d.ok !== false);
+        updateCloudSettingsBadge(ok ? 'ok' : 'err', ok ? `✅ Sync គ្រប់ឧបករណ៍រួច (${new Date().toTimeString().slice(0,8)})` : '⚠️ Sync បរាជ័យ');
+        if (!isSilent && ok) showToast('☁️ បាន Sync Logo, QR Code, អ្នកជួល, តម្លៃទឹកភ្លើង, Theme & ការកំណត់ទាំងអស់ទៅគ្រប់ឧបករណ៍ ១០០%!');
+        return ok;
+      } catch (e) {
+        console.warn('pushAllCloudSettings:', e);
+        updateCloudSettingsBadge('err', '⚠️ Sync ការកំណត់មានបញ្ហា');
+        return false;
+      } finally {
+        isCloudSettingsSyncing = false;
+      }
+    }
+
+    function applyCloudSettingKey(key, obj) {
+      if (!obj) return;
+      try {
+        if (key === 'branding') {
+          localStorage.setItem(BRANDING_KEY, JSON.stringify(obj));
+          renderBrandingPreviews();
+          if (appState) renderStatement(appState.config, appState.summary, appState.transactions || [], appState.topups || []);
+        } else if (key === 'tenants' && Array.isArray(obj) && obj.length) {
+          localStorage.setItem(TENANTS_STORAGE_KEY, JSON.stringify(obj));
+          if (typeof renderTenantDirectory === 'function') renderTenantDirectory();
+          if (typeof renderActiveTenantQuickPicker === 'function') renderActiveTenantQuickPicker();
+        } else if (key === 'utilRates' && obj.elec) {
+          localStorage.setItem(UTIL_RATES_KEY, JSON.stringify(obj));
+          if (typeof syncUtilityRatesInputs === 'function') syncUtilityRatesInputs(true);
+        } else if (key === 'themePref' && obj.themePreset) {
+          localStorage.setItem(THEME_PREF_KEY, JSON.stringify(obj));
+          applyTheme({ ...(appState?.config || {}), ...obj }, false);
+        } else if (key === 'hubPrefs' && obj.style) {
+          localStorage.setItem(HUB_STYLE_KEY, JSON.stringify(obj));
+          if (typeof syncHubSettingsUI === 'function') syncHubSettingsUI();
+          if (!document.getElementById('ws-master-n8n')?.classList.contains('hidden') && typeof renderModernHub === 'function') renderModernHub();
+        } else if (key === 'customBg') {
+          localStorage.setItem(CUSTOM_BG_KEY, JSON.stringify(obj));
+          applyCustomBgPrefs();
+        } else if (key === 'posUsers' && Array.isArray(obj) && obj.length) {
+          localStorage.setItem(POS_USERS_KEY, JSON.stringify(obj));
+          renderPosUsersUI();
+        } else if (key === 'customCats' && Array.isArray(obj)) {
+          localStorage.setItem('nissay_custom_cats_v1', JSON.stringify(obj));
+        } else if (key === 'printPrefs') {
+          localStorage.setItem(PRINT_PREFS_KEY, JSON.stringify(obj));
+          if (typeof applyPrintPrefsUI === 'function') applyPrintPrefsUI(obj);
+        }
+      } catch (e) { console.warn('applyCloudSettingKey:', key, e); }
+    }
+
+    async function pullAllCloudSettings(isSilent = true) {
+      if (!cloudApiUrl || isCloudSettingsSyncing) return;
+      try {
+        const res = await fetch(`${cloudApiUrl}?month=SYNC_SETTINGS`).then(r => r.json()).catch(() => null);
+        const rows = (res && res.ok && Array.isArray(res.rows)) ? res.rows : [];
+        const grouped = {};
+        rows.forEach(r => {
+          const key = String(r.source || '').trim();
+          if (!key) return;
+          const ts = Number(r.fromName || 0) || 0;
+          const idx = Number(r.recipientName || 0) || 0;
+          const tot = Number(r.bankName || 1) || 1;
+          if (!grouped[key]) grouped[key] = { ts, tot, chunks: {} };
+          if (ts > grouped[key].ts) grouped[key].ts = ts;
+          grouped[key].chunks[idx] = String(r.note || '');
+        });
+
+        const localTsMap = getSyncTsMap();
+        let pulledAny = false;
+        let needsBootstrapPush = false;
+
+        Object.keys(grouped).forEach(key => {
+          const g = grouped[key];
+          let joined = '';
+          let complete = true;
+          for (let i = 0; i < g.tot; i++) {
+            if (g.chunks[i] === undefined) { complete = false; break; }
+            joined += g.chunks[i];
+          }
+          if (!complete || !joined) return;
+          const localTs = Number(localTsMap[key] || 0);
+          if (g.ts > localTs) {
+            try {
+              const parsed = JSON.parse(joined);
+              applyCloudSettingKey(key, parsed);
+              setSyncTs(key, g.ts);
+              pulledAny = true;
+            } catch (e) { console.warn('parseCloudSetting:', key, e); }
+          } else if (localTs > g.ts) {
+            needsBootstrapPush = true;
+          }
+        });
+
+        // If Cloud doesn't yet have keys that exist locally (first-time main PC upgrade!), push them up automatically!
+        const localItems = collectAllSyncableSettings();
+        if (localItems.some(it => !grouped[it.key])) {
+          needsBootstrapPush = true;
+        }
+
+        if (pulledAny) {
+          updateCloudSettingsBadge('ok', `✅ បានទាញ Logo/QR & ការកំណត់ពី Cloud (${new Date().toTimeString().slice(0,8)})`);
+          if (!isSilent) showToast('☁️ បាន Sync Logo, QR Code, អ្នកជួល & ការកំណត់ទាំងអស់ពី Cloud ជោគជ័យ!');
+        }
+        if (needsBootstrapPush) {
+          await pushAllCloudSettings(true);
+        }
+      } catch (e) {
+        console.warn('pullAllCloudSettings:', e);
+      }
+    }
+    document.getElementById('forceCloudSettingsSyncBtn')?.addEventListener('click', async () => {
+      await pushAllCloudSettings(false);
+    });
+
     async function pullCloudRentalAndPnl(isSilent = true) {
       if (!cloudApiUrl || isSheet2SyncBusy) return;
       isSheet2SyncBusy = true;
       try {
         const [rRes, pRes] = await Promise.all([
           fetch(`${cloudApiUrl}?month=SYNC_RENTAL`).then(r => r.json()).catch(() => null),
-          fetch(`${cloudApiUrl}?month=SYNC_PNL`).then(r => r.json()).catch(() => null)
+          fetch(`${cloudApiUrl}?month=SYNC_PNL`).then(r => r.json()).catch(() => null),
+          pullAllCloudSettings(isSilent)
         ]);
         let changed = false;
         if (rRes && rRes.ok && Array.isArray(rRes.rows) && rRes.rows.length > 0) {
@@ -6418,6 +6688,7 @@
       };
       localStorage.setItem(UTIL_RATES_KEY, JSON.stringify(clean));
       if (forceSyncInputs) syncUtilityRatesInputs(true);
+      if (typeof markSettingDirty === 'function') markSettingDirty('utilRates');
       return clean;
     }
     function syncUtilityRatesInputs(force = false) {
@@ -6703,12 +6974,49 @@
       document.getElementById('rentPrevAba').textContent = fmtUsd(aba);
       document.getElementById('rentPrevTot').textContent = fmtUsd(cash + aba);
     }
+    function syncDepositQuickFromFields() {
+      const qEl = document.getElementById('rentDepositQuick');
+      const chEl = document.getElementById('rentDepositChannel');
+      if (!qEl || !chEl) return;
+      const dc = Math.abs(parseKhmerNum(document.getElementById('rentDC')?.value));
+      const da = Math.abs(parseKhmerNum(document.getElementById('rentDA')?.value));
+      if (dc > 0 && da === 0) { chEl.value = 'CASH'; qEl.value = String(dc); }
+      else if (da > 0) { chEl.value = 'ABA'; qEl.value = String(da); }
+      else { qEl.value = '0'; }
+    }
+    function applyDepositQuickToFields() {
+      const qEl = document.getElementById('rentDepositQuick');
+      if (qEl) {
+        const norm = normalizeKhmerDigitsStr(qEl.value);
+        if (norm !== qEl.value) qEl.value = norm;
+      }
+      const amt = Math.abs(parseKhmerNum(qEl?.value));
+      const ch = document.getElementById('rentDepositChannel')?.value || 'ABA';
+      const dcEl = document.getElementById('rentDC');
+      const daEl = document.getElementById('rentDA');
+      if (dcEl && daEl) {
+        dcEl.value = ch === 'CASH' ? (amt > 0 ? amt.toFixed(2) : '0') : '0';
+        daEl.value = ch === 'ABA' ? (amt > 0 ? amt.toFixed(2) : '0') : '0';
+      }
+      updateRentFormPreview();
+    }
+    document.getElementById('rentDepositQuick')?.addEventListener('input', applyDepositQuickToFields);
+    document.getElementById('rentDepositChannel')?.addEventListener('change', applyDepositQuickToFields);
+    document.querySelectorAll('[data-dep-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const v = Number(btn.dataset.depPreset || 0);
+        const qEl = document.getElementById('rentDepositQuick');
+        if (qEl) { qEl.value = String(v); applyDepositQuickToFields(); }
+      });
+    });
+
     ['rentWC','rentWA','rentEC','rentEA','rentRC','rentRA','rentDC','rentDA'].forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
       el.addEventListener('input', () => {
         const norm = normalizeKhmerDigitsStr(el.value);
         if (norm !== el.value) el.value = norm;
+        if (id === 'rentDC' || id === 'rentDA') syncDepositQuickFromFields();
         updateRentFormPreview();
       });
     });
@@ -6989,6 +7297,7 @@
         const el = document.getElementById(id); if (el) el.value = '';
       });
       ['rentWC','rentWA','rentEC','rentEA','rentRC','rentDC','rentDA'].forEach(id => document.getElementById(id).value = '0');
+      const dqReset = document.getElementById('rentDepositQuick'); if (dqReset) dqReset.value = '0';
       document.getElementById('rentRA').value = '120';
       document.getElementById('rentStatus').value = 'មិនទាន់បង់';
       const ut = document.getElementById('rentBillUtilitiesToggle'); if (ut) ut.checked = true;
@@ -7034,6 +7343,7 @@
       document.getElementById('rentEC').value = r.eC; document.getElementById('rentEA').value = r.eA;
       document.getElementById('rentRC').value = r.rC; document.getElementById('rentRA').value = r.rA;
       document.getElementById('rentDC').value = r.dC; document.getElementById('rentDA').value = r.dA;
+      syncDepositQuickFromFields();
       document.getElementById('rentElecOld').value = r.eOld ? String(r.eOld) : '';
       document.getElementById('rentElecNew').value = r.eNew ? String(r.eNew) : '';
       document.getElementById('rentWaterOld').value = r.wOld ? String(r.wOld) : '';
@@ -7089,14 +7399,27 @@
       const rates = getUtilityRates();
       const eRate = Number(r.eRate) || rates.elec;
       const wRate = Number(r.wRate) || rates.water;
-      const eUnits = (Number(r.eNew) > Number(r.eOld || 0)) ? Math.round((Number(r.eNew) - Number(r.eOld || 0)) * 100) / 100 : 0;
-      const wUnits = (Number(r.wNew) > Number(r.wOld || 0)) ? Math.round((Number(r.wNew) - Number(r.wOld || 0)) * 100) / 100 : 0;
-      const eDetail = (Number(r.eNew) > 0)
-        ? `<div class="sub">ដើមគ្រា: <strong>${r.eOld || 0}</strong> → ចុងគ្រា: <strong>${r.eNew}</strong></div><div class="sub">ដកសល់ប្រើអស់: <strong>${eUnits} kWh</strong> × $${eRate.toFixed(2)}</div>`
-        : (Number(r.eOld) > 0 ? `<div class="sub">ដើមគ្រា: <strong>${r.eOld} kWh</strong> (តម្លៃ $${eRate.toFixed(2)}/kWh)</div>` : `<div class="sub">តម្លៃឯកតា៖ $${eRate.toFixed(2)}/kWh</div>`);
-      const wDetail = (Number(r.wNew) > 0)
-        ? `<div class="sub">ដើមគ្រា: <strong>${r.wOld || 0}</strong> → ចុងគ្រា: <strong>${r.wNew}</strong></div><div class="sub">ដកសល់ប្រើអស់: <strong>${wUnits} m³</strong> × $${wRate.toFixed(2)}</div>`
-        : (Number(r.wOld) > 0 ? `<div class="sub">ដើមគ្រា: <strong>${r.wOld} m³</strong> (តម្លៃ $${wRate.toFixed(2)}/m³)</div>` : `<div class="sub">តម្លៃឯកតា៖ $${wRate.toFixed(2)}/m³</div>`);
+      const matchedTenant = (typeof findTenantByRoom === 'function' && r.room) ? findTenantByRoom(r.room) : null;
+      const eOldVal = (r.eOld !== undefined && r.eOld !== '' && Number(r.eOld) >= 0 && (Number(r.eOld) > 0 || Number(r.eNew) > 0))
+        ? Number(r.eOld)
+        : (matchedTenant && matchedTenant.lastElec !== undefined && matchedTenant.lastElec !== '' ? Number(matchedTenant.lastElec) : Number(r.eOld || 0));
+      const wOldVal = (r.wOld !== undefined && r.wOld !== '' && Number(r.wOld) >= 0 && (Number(r.wOld) > 0 || Number(r.wNew) > 0))
+        ? Number(r.wOld)
+        : (matchedTenant && matchedTenant.lastWater !== undefined && matchedTenant.lastWater !== '' ? Number(matchedTenant.lastWater) : Number(r.wOld || 0));
+      const eNewVal = Number(r.eNew || 0);
+      const wNewVal = Number(r.wNew || 0);
+      const hasEEnd = eNewVal > 0;
+      const hasWEnd = wNewVal > 0;
+      const eUnits = (hasEEnd && eNewVal >= eOldVal) ? Math.round((eNewVal - eOldVal) * 100) / 100 : 0;
+      const wUnits = (hasWEnd && wNewVal >= wOldVal) ? Math.round((wNewVal - wOldVal) * 100) / 100 : 0;
+      const eCalcResult = Math.round(eUnits * eRate * 100) / 100;
+      const wCalcResult = Math.round(wUnits * wRate * 100) / 100;
+      const eDetail = hasEEnd
+        ? `<div class="sub">ដើមគ្រា: <strong>${eOldVal}</strong> · ចុងគ្រា: <strong>${eNewVal}</strong></div><div class="sub">ប្រមាណវិធី: (${eNewVal} − ${eOldVal}) = <strong>${eUnits} kWh</strong> × $${eRate.toFixed(2)} = <strong>${fmtUsd(eTot || eCalcResult)}</strong></div>`
+        : `<div class="sub">ដើមគ្រា: <strong>${eOldVal} kWh</strong> · ចុងគ្រា: <strong>—</strong> ($${eRate.toFixed(2)}/kWh)</div>`;
+      const wDetail = hasWEnd
+        ? `<div class="sub">ដើមគ្រា: <strong>${wOldVal}</strong> · ចុងគ្រា: <strong>${wNewVal}</strong></div><div class="sub">ប្រមាណវិធី: (${wNewVal} − ${wOldVal}) = <strong>${wUnits} m³</strong> × $${wRate.toFixed(2)} = <strong>${fmtUsd(wTot || wCalcResult)}</strong></div>`
+        : `<div class="sub">ដើមគ្រា: <strong>${wOldVal} m³</strong> · ចុងគ្រា: <strong>—</strong> ($${wRate.toFixed(2)}/m³)</div>`;
       const paid = isRentalPaid(r);
       const w = window.open('', '_blank', 'width=420,height=720');
       if (!w) { showToast('⚠️ សូមអនុញ្ញាត Popup ដើម្បីព្រីនវិក្កយបត្រ 80mm!'); return; }
@@ -7154,12 +7477,12 @@
           <thead><tr><th>បរិយាយ</th><th class="r">ទឹកប្រាក់</th></tr></thead>
           <tbody>
             ${rTot > 0 ? `<tr><td><strong>ថ្លៃបន្ទប់ប្រចាំខែ</strong></td><td class="r"><strong>${fmtUsd(rTot)}</strong></td></tr>` : ''}
-            ${(eTot > 0 || Number(r.eNew) > 0) ? `<tr><td><strong>ថ្លៃភ្លើង (kWh)</strong>${eDetail}</td><td class="r"><strong>${fmtUsd(eTot)}</strong></td></tr>` : ''}
-            ${(wTot > 0 || Number(r.wNew) > 0) ? `<tr><td><strong>ថ្លៃទឹក (m³)</strong>${wDetail}</td><td class="r"><strong>${fmtUsd(wTot)}</strong></td></tr>` : ''}
-            ${dTot > 0 ? `<tr><td><strong>ថ្លៃកក់ / ចំណត</strong></td><td class="r"><strong>${fmtUsd(dTot)}</strong></td></tr>` : ''}
+            ${(eTot > 0 || hasEEnd) ? `<tr><td><strong>⚡ ថ្លៃភ្លើង (kWh)</strong>${eDetail}</td><td class="r"><strong>${fmtUsd(eTot)}</strong></td></tr>` : ''}
+            ${(wTot > 0 || hasWEnd) ? `<tr><td><strong>💧 ថ្លៃទឹក (m³)</strong>${wDetail}</td><td class="r"><strong>${fmtUsd(wTot)}</strong></td></tr>` : ''}
+            ${dTot > 0 ? `<tr><td><strong>💰 ប្រាក់កក់បន្ទប់ / ចំណត (Deposit)</strong></td><td class="r"><strong>${fmtUsd(dTot)}</strong></td></tr>` : ''}
           </tbody>
         </table>
-        ${((eTot === 0 && Number(r.eOld) > 0) || (wTot === 0 && Number(r.wOld) > 0)) ? `<div style="margin-top:6px; padding:5px 6px; border:1px dashed #000; border-radius:4px; font-size:10.5px;"><strong>📌 កត់ត្រាកុងទ័រដើមគ្រា (មិនទាន់គិតលុយ)៖</strong>${(eTot===0 && Number(r.eOld)>0) ? `<div class="kv"><span>⚡ ភ្លើងដើមគ្រា ($${eRate.toFixed(2)}/kWh)៖</span><strong>${r.eOld} kWh</strong></div>` : ''}${(wTot===0 && Number(r.wOld)>0) ? `<div class="kv"><span>💧 ទឹកដើមគ្រា ($${wRate.toFixed(2)}/m³)៖</span><strong>${r.wOld} m³</strong></div>` : ''}</div>` : ''}
+        ${(!hasEEnd || !hasWEnd) ? `<div style="margin-top:6px; padding:5px 6px; border:1px dashed #000; border-radius:4px; font-size:10.5px;"><strong>📌 កត់ត្រាកុងទ័រដើមគ្រា (មិនទាន់មានចុងគ្រា · $0.00)៖</strong>${!hasEEnd ? `<div class="kv"><span>⚡ ភ្លើង ដើមគ្រា ($${eRate.toFixed(2)}/kWh)៖</span><strong>${eOldVal} kWh · ចុងគ្រា៖ —</strong></div>` : ''}${!hasWEnd ? `<div class="kv"><span>💧 ទឹក ដើមគ្រា ($${wRate.toFixed(2)}/m³)៖</span><strong>${wOldVal} m³ · ចុងគ្រា៖ —</strong></div>` : ''}</div>` : ''}
         <div class="solid"></div>
         ${cash > 0 ? `<div class="kv"><span>សាច់ប្រាក់ (CASH)៖</span><span>${fmtUsd(cash)}</span></div>` : ''}
         ${aba > 0 ? `<div class="kv"><span>ABA Bank៖</span><span>${fmtUsd(aba)}</span></div>` : ''}
@@ -7279,7 +7602,7 @@
       return seeded;
     }
 
-    function saveTenants(arr) {
+    function saveTenants(arr, pushToCloud = true) {
       localStorage.setItem(TENANTS_STORAGE_KEY, JSON.stringify(arr));
       renderTenantDirectory();
       const dl = document.getElementById('rentTenantList');
@@ -7287,6 +7610,7 @@
         const names = [...new Set([...arr.filter(t => t.status === 'active').map(t => t.khmerName || t.latinName), ...getRentalRecords().map(r => r.name)].filter(Boolean))];
         dl.innerHTML = names.map(n => `<option value="${esc(n)}"></option>`).join('');
       }
+      if (pushToCloud && typeof markSettingDirty === 'function') markSettingDirty('tenants');
     }
 
     function resetTenantForm() {
@@ -8099,11 +8423,12 @@
       } catch {}
       return { style: 'n8n', startupWs: 'expense' };
     }
-    function saveHubPrefs(patch) {
+    function saveHubPrefs(patch, pushToCloud = true) {
       const next = { ...getHubPrefs(), ...patch };
       localStorage.setItem(HUB_STYLE_KEY, JSON.stringify(next));
       syncHubSettingsUI();
       renderModernHub();
+      if (pushToCloud && typeof markSettingDirty === 'function') markSettingDirty('hubPrefs');
       return next;
     }
     function syncHubSettingsUI() {
