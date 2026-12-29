@@ -370,7 +370,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V6.2</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V6.3</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -450,7 +450,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v6.2</strong> · ☁️ Full Multi-Device Sync (Logo/QR/All) · ✨ 6 Hub Styles · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល (តាមខែ + កក់ + 80mm កុងទ័រ) · 📊 P&amp;L
+            Cloud POS Suite <strong>v6.3</strong> · ☁️ Multi-Device Sync · ✨ 6 Hub Styles · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល (បំបែកលុយកក់ &amp; ចំណត · តាមខែ · 80mm) · 📊 P&amp;L
           </div>
         </div>
       </div>
@@ -1611,11 +1611,11 @@
             </div>
           </div>
 
-          <!-- Prominent Security Deposit Quick Box (Syncs automatically with CASH/ABA Deposit fields below!) -->
+          <!-- Prominent Security Deposit Quick Box (100% SEPARATE from Parking AND NOT counted as Rental Revenue!) -->
           <div class="subcard" style="margin-bottom:8px; border-color: rgba(245,158,11,0.55); background: rgba(245,158,11,0.06);">
-            <div class="row between" style="gap:8px;">
+            <div class="row between" style="gap:8px; margin-bottom:5px;">
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex:1;">
-                <strong style="font-size:12.5px;">💰 លុយកក់បន្ទប់ (Deposit $)៖</strong>
+                <strong style="font-size:12.5px;">🔐 លុយកក់បន្ទប់ (Deposit $)៖</strong>
                 <input id="rentDepositQuick" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="0" style="width:92px; padding:5px 8px; font-weight:700; text-align:right; border-color:rgba(245,158,11,0.65);" />
                 <select id="rentDepositChannel" style="font-size:12px; padding:5px 8px;">
                   <option value="ABA">🏦 កក់តាម ABA</option>
@@ -1629,6 +1629,7 @@
                 <button type="button" class="btn-sm" data-dep-preset="0" style="color:var(--muted);">✕ 0</button>
               </div>
             </div>
+            <div class="muted" style="font-size:11px;">📌 <strong>លុយកក់បន្ទប់ (Security Deposit)</strong> បំបែកដាច់ដោយឡែកពី <strong>🅿️ ថ្លៃចំណត</strong> និង <strong>មិនរាប់បញ្ចូលក្នុងចំណូលប្រចាំខែ/P&amp;L ឡើយ</strong>!</div>
           </div>
 
           <div class="grid-4" style="margin-bottom:8px;">
@@ -1638,10 +1639,14 @@
             <div><label class="muted">ភ្លើង (ABA)</label><input id="rentEA" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
           </div>
           <div class="grid-4" style="margin-bottom:8px;">
-            <div><label class="muted">បន្ទប់ (CASH)</label><input id="rentRC" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
-            <div><label class="muted">បន្ទប់ (ABA)</label><input id="rentRA" type="text" inputmode="decimal" value="120" style="width:100%; margin-top:4px;" /></div>
-            <div><label class="muted">💰 លុយកក់ / ចំណត (CASH)</label><input id="rentDC" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
-            <div><label class="muted">💰 លុយកក់ / ចំណត (ABA)</label><input id="rentDA" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">🏠 បន្ទប់ (CASH)</label><input id="rentRC" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">🏠 បន្ទប់ (ABA)</label><input id="rentRA" type="text" inputmode="decimal" value="120" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">🅿️ ចំណត (CASH)</label><input id="rentDC" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted">🅿️ ចំណត (ABA)</label><input id="rentDA" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
+          </div>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div><label class="muted" style="color:var(--warning);">🔐 ប្រាក់កក់បន្ទប់ (CASH · មិនមែនចំណូល)</label><input id="rentDepC" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
+            <div><label class="muted" style="color:var(--warning);">🔐 ប្រាក់កក់បន្ទប់ (ABA · មិនមែនចំណូល)</label><input id="rentDepA" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
           </div>
           <div class="grid-2" style="margin-bottom:10px;">
             <div>
@@ -1654,9 +1659,9 @@
             </div>
             <div><label class="muted">កំណត់ចំណាំ (Remark)</label><input id="rentRemark" type="text" placeholder="ឧ. ថ្លៃបន្ទប់ $120 + ចំណត $25" style="width:100%; margin-top:4px;" /></div>
           </div>
-          <div class="subcard row between" style="margin-bottom:10px;">
-            <span>💵 CASH៖ <strong id="rentPrevCash" class="num">$0.00</strong> · 🏦 ABA៖ <strong id="rentPrevAba" class="num" style="color:#38bdf8;">$120.00</strong></span>
-            <span>សរុបរួម៖ <strong id="rentPrevTot" class="num" style="color:var(--success); font-size:15px;">$120.00</strong></span>
+          <div class="subcard row between" style="margin-bottom:10px; gap:8px;">
+            <span>💵 CASH៖ <strong id="rentPrevCash" class="num">$0.00</strong> · 🏦 ABA៖ <strong id="rentPrevAba" class="num" style="color:#38bdf8;">$120.00</strong> · 🔐 កក់៖ <strong id="rentPrevDep" class="num" style="color:var(--warning);">$0.00</strong></span>
+            <span>ចំណូលជួល៖ <strong id="rentPrevTot" class="num" style="color:var(--success); font-size:15px;">$120.00</strong> <span id="rentPrevPayToday" class="muted num" style="font-size:11.5px;"></span></span>
           </div>
           <div class="row" style="gap:7px;">
             <button type="button" class="btn-primary" id="rentIssueBillBtn" style="flex:1; min-width:165px; padding:10px; font-weight:700;" title="ដំណាក់កាលទី១៖ Save ទុកធម្មតាសិន (មិនទាន់ Close · មិនទាន់រាប់ចូលចំណូលទេ)">💾 ១. Save ទុកធម្មតា (មិនទាន់ Close)</button>
@@ -1847,8 +1852,8 @@
             <thead>
               <tr>
                 <th>ល.រ</th><th>ប្រចាំខែ</th><th>ថ្ងៃបង់</th><th>បន្ទប់</th><th>ឈ្មោះអតិថិជន</th><th>ទូរស័ព្ទ</th>
-                <th class="text-right">ទឹក</th><th class="text-right">ភ្លើង</th><th class="text-right">បន្ទប់</th><th class="text-right">កក់/ចំណត</th>
-                <th class="text-right">CASH</th><th class="text-right">ABA</th><th class="text-right">សរុបរួម</th><th>ស្ថានភាព</th><th>កំណត់ចំណាំ</th><th class="text-right">សកម្មភាព</th>
+                <th class="text-right">ទឹក</th><th class="text-right">ភ្លើង</th><th class="text-right">បន្ទប់</th><th class="text-right">🅿️ ចំណត</th><th class="text-right">🔐 ប្រាក់កក់</th>
+                <th class="text-right">CASH</th><th class="text-right">ABA</th><th class="text-right">ចំណូលជួល</th><th>ស្ថានភាព</th><th>កំណត់ចំណាំ</th><th class="text-right">សកម្មភាព</th>
               </tr>
             </thead>
             <tbody id="rentLedgerTbody"></tbody>
@@ -1867,8 +1872,8 @@
             <thead>
               <tr>
                 <th>ល.រ</th><th>ប្រចាំខែ</th><th class="text-right">បន្ទប់បានបង់</th><th class="text-right">ថ្លៃទឹក</th><th class="text-right">ថ្លៃភ្លើង</th>
-                <th class="text-right">ថ្លៃបន្ទប់</th><th class="text-right">កក់/ចំណត</th><th class="text-right">សរុប CASH</th><th class="text-right">សរុប ABA</th>
-                <th class="text-right">សរុបរួម (USD)</th><th class="text-right">សរុបរួម (KHR)</th><th class="text-right">សកម្មភាព</th>
+                <th class="text-right">ថ្លៃបន្ទប់</th><th class="text-right">🅿️ ចំណត</th><th class="text-right">🔐 ប្រាក់កក់</th><th class="text-right">សរុប CASH</th><th class="text-right">សរុប ABA</th>
+                <th class="text-right">ចំណូលជួល (USD)</th><th class="text-right">ចំណូលជួល (KHR)</th><th class="text-right">សកម្មភាព</th>
               </tr>
             </thead>
             <tbody id="rentSummaryTbody"></tbody>
@@ -5892,7 +5897,8 @@
       const tot = Math.round((cash + aba) * 100) / 100;
       const amtCsv = [
         r.wC||0,r.wA||0,r.eC||0,r.eA||0,r.rC||0,r.rA||0,r.dC||0,r.dA||0,
-        r.eOld||0,r.eNew||0,r.eRate||0,r.wOld||0,r.wNew||0,r.wRate||0
+        r.eOld||0,r.eNew||0,r.eRate||0,r.wOld||0,r.wNew||0,r.wRate||0,
+        r.depC||0,r.depA||0
       ].map(v => Number(v||0)).join('|');
       return [
         r.id || ('RNT-' + (idx + 1)),
@@ -5931,6 +5937,7 @@
       const parts = String(r.categoryLabel || '').split('|').map(x => Number(x) || 0);
       const hasParts = parts.length >= 8;
       const hasMeters = parts.length >= 14;
+      const hasSecDep = parts.length >= 16;
       return {
         id: String(r.voucherNo || ('RNT-' + (idx + 1))),
         mk,
@@ -5942,6 +5949,7 @@
         eC: hasParts ? parts[2] : 0, eA: hasParts ? parts[3] : 0,
         rC: hasParts ? parts[4] : 0, rA: hasParts ? parts[5] : (Number(r.amountUsd) || 0),
         dC: hasParts ? parts[6] : 0, dA: hasParts ? parts[7] : 0,
+        depC: hasSecDep ? parts[14] : 0, depA: hasSecDep ? parts[15] : 0,
         eOld: hasMeters ? parts[8] : 0, eNew: hasMeters ? parts[9] : 0, eRate: hasMeters ? parts[10] : 0,
         wOld: hasMeters ? parts[11] : 0, wNew: hasMeters ? parts[12] : 0, wRate: hasMeters ? parts[13] : 0,
         status: String(r.bankRemark || 'បានបង់រួច').trim(),
@@ -7017,18 +7025,25 @@
 
     function updateRentFormPreview() {
       const n = id => Math.abs(parseKhmerNum(document.getElementById(id)?.value));
-      const cash = n('rentWC') + n('rentEC') + n('rentRC') + n('rentDC');
-      const aba = n('rentWA') + n('rentEA') + n('rentRA') + n('rentDA');
-      document.getElementById('rentPrevCash').textContent = fmtUsd(cash);
-      document.getElementById('rentPrevAba').textContent = fmtUsd(aba);
-      document.getElementById('rentPrevTot').textContent = fmtUsd(cash + aba);
+      const cashRev = n('rentWC') + n('rentEC') + n('rentRC') + n('rentDC');
+      const abaRev = n('rentWA') + n('rentEA') + n('rentRA') + n('rentDA');
+      const depC = n('rentDepC'), depA = n('rentDepA');
+      const depTot = depC + depA;
+      const revTot = cashRev + abaRev;
+      document.getElementById('rentPrevCash').textContent = fmtUsd(cashRev + depC);
+      document.getElementById('rentPrevAba').textContent = fmtUsd(abaRev + depA);
+      const depEl = document.getElementById('rentPrevDep');
+      if (depEl) depEl.textContent = fmtUsd(depTot);
+      document.getElementById('rentPrevTot').textContent = fmtUsd(revTot);
+      const ptEl = document.getElementById('rentPrevPayToday');
+      if (ptEl) ptEl.textContent = depTot > 0 ? `(ភ្ញៀវបង់សរុបថ្ងៃនេះ ${fmtUsd(revTot + depTot)})` : '';
     }
     function syncDepositQuickFromFields() {
       const qEl = document.getElementById('rentDepositQuick');
       const chEl = document.getElementById('rentDepositChannel');
       if (!qEl || !chEl) return;
-      const dc = Math.abs(parseKhmerNum(document.getElementById('rentDC')?.value));
-      const da = Math.abs(parseKhmerNum(document.getElementById('rentDA')?.value));
+      const dc = Math.abs(parseKhmerNum(document.getElementById('rentDepC')?.value));
+      const da = Math.abs(parseKhmerNum(document.getElementById('rentDepA')?.value));
       if (dc > 0 && da === 0) { chEl.value = 'CASH'; qEl.value = String(dc); }
       else if (da > 0) { chEl.value = 'ABA'; qEl.value = String(da); }
       else { qEl.value = '0'; }
@@ -7041,8 +7056,8 @@
       }
       const amt = Math.abs(parseKhmerNum(qEl?.value));
       const ch = document.getElementById('rentDepositChannel')?.value || 'ABA';
-      const dcEl = document.getElementById('rentDC');
-      const daEl = document.getElementById('rentDA');
+      const dcEl = document.getElementById('rentDepC');
+      const daEl = document.getElementById('rentDepA');
       if (dcEl && daEl) {
         dcEl.value = ch === 'CASH' ? (amt > 0 ? amt.toFixed(2) : '0') : '0';
         daEl.value = ch === 'ABA' ? (amt > 0 ? amt.toFixed(2) : '0') : '0';
@@ -7059,13 +7074,13 @@
       });
     });
 
-    ['rentWC','rentWA','rentEC','rentEA','rentRC','rentRA','rentDC','rentDA'].forEach(id => {
+    ['rentWC','rentWA','rentEC','rentEA','rentRC','rentRA','rentDC','rentDA','rentDepC','rentDepA'].forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
       el.addEventListener('input', () => {
         const norm = normalizeKhmerDigitsStr(el.value);
         if (norm !== el.value) el.value = norm;
-        if (id === 'rentDC' || id === 'rentDA') syncDepositQuickFromFields();
+        if (id === 'rentDepC' || id === 'rentDepA') syncDepositQuickFromFields();
         updateRentFormPreview();
       });
     });
@@ -7089,18 +7104,21 @@
     function aggregateRentalsByMonth(list) {
       const map = {};
       list.forEach(r => {
+        // Strictly separate Rental Revenue (Water+Elec+Room+Parking) from Security Deposit (depC+depA, NOT revenue!)
         const cash = Number(r.wC||0)+Number(r.eC||0)+Number(r.rC||0)+Number(r.dC||0);
         const aba = Number(r.wA||0)+Number(r.eA||0)+Number(r.rA||0)+Number(r.dA||0);
+        const secDep = Number(r.depC||0)+Number(r.depA||0);
         const tot = cash + aba;
-        if (!map[r.mk]) map[r.mk] = { mk: r.mk, paid:0, pendingCnt:0, pendingAmt:0, water:0, elec:0, room:0, dep:0, cash:0, aba:0, tot:0 };
+        if (!map[r.mk]) map[r.mk] = { mk: r.mk, paid:0, pendingCnt:0, pendingAmt:0, water:0, elec:0, room:0, dep:0, secDep:0, cash:0, aba:0, tot:0 };
         const b = map[r.mk];
         // PAYMENT-TRIGGERED REVENUE LOGGING: only count into collected revenue once marked «បានបង់រួច»!
         if (isRentalPaid(r)) {
-          if (tot > 0) b.paid++;
+          if (tot > 0 || secDep > 0) b.paid++;
           b.water += Number(r.wC||0)+Number(r.wA||0);
           b.elec += Number(r.eC||0)+Number(r.eA||0);
           b.room += Number(r.rC||0)+Number(r.rA||0);
-          b.dep += Number(r.dC||0)+Number(r.dA||0);
+          b.dep += Number(r.dC||0)+Number(r.dA||0); // Parking fee (ចំណត)
+          b.secDep += secDep; // Security deposit held (ប្រាក់កក់បន្ទប់ — NOT revenue!)
           b.cash += cash; b.aba += aba; b.tot += tot;
         } else {
           b.pendingCnt++;
@@ -7170,12 +7188,13 @@
       const kPaid = isAllScope ? paidAll : mkData.paid;
       const kPend = isAllScope ? pendAll : mkData.pendingAmt;
       const kPendCnt = isAllScope ? months.reduce((s, m) => s + byM[m].pendingCnt, 0) : mkData.pendingCnt;
+      const kSecDep = isAllScope ? months.reduce((s, m) => s + (byM[m].secDep || 0), 0) : (mkData.secDep || 0);
       const scopeTag = isAllScope ? `គ្រប់ខែ (${months.length} ខែ)` : `ខែ ${rentKpiViewScope}`;
 
       const setK = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
       setK('rentKpiTotalTitle', `ចំណូលបន្ទប់ជួល (${scopeTag})`);
       setK('rentKpiTotal', fmtUsd(kTot));
-      setK('rentKpiTotalKhr', `≈ ${Math.round(kTot * rate).toLocaleString('en-US')} ៛`);
+      setK('rentKpiTotalKhr', `≈ ${Math.round(kTot * rate).toLocaleString('en-US')} ៛${kSecDep > 0 ? ` · 🔐 កក់ ${fmtUsd(kSecDep)}` : ''}`);
       setK('rentKpiCashTitle', `💵 ចំណូល CASH (${scopeTag})`);
       setK('rentKpiCash', fmtUsd(kCash));
       setK('rentKpiMonths', isAllScope ? `${months.length} ខែ · ${list.length} ជួរ` : `${kPaid} បន្ទប់ Close រួច`);
@@ -7214,6 +7233,7 @@
       document.getElementById('rentLedgerTbody').innerHTML = filtered.reverse().map(r => {
         const cash = Number(r.wC||0)+Number(r.eC||0)+Number(r.rC||0)+Number(r.dC||0);
         const aba = Number(r.wA||0)+Number(r.eA||0)+Number(r.rA||0)+Number(r.dA||0);
+        const secDep = Number(r.depC||0)+Number(r.depA||0);
         const tot = cash + aba;
         const paid = isRentalPaid(r);
         const stCol = paid ? 'var(--success)' : '#f59e0b';
@@ -7230,6 +7250,7 @@
           <td class="text-right num">${fmtUsd(Number(r.eC||0)+Number(r.eA||0))}${eSub}</td>
           <td class="text-right num">${fmtUsd(Number(r.rC||0)+Number(r.rA||0))}</td>
           <td class="text-right num">${fmtUsd(Number(r.dC||0)+Number(r.dA||0))}</td>
+          <td class="text-right num" style="color:${secDep>0?'var(--warning)':'var(--muted)'}; font-weight:${secDep>0?'700':'400'};">${fmtUsd(secDep)}</td>
           <td class="text-right num">${fmtUsd(cash)}</td>
           <td class="text-right num" style="color:#38bdf8;">${fmtUsd(aba)}</td>
           <td class="text-right num" style="color:${paid ? 'var(--success)' : '#f59e0b'}; font-weight:700;">${fmtUsd(tot)}${!paid && tot > 0 ? '<div class="muted" style="font-size:9.5px;">រង់ចាំបង់</div>' : ''}</td>
@@ -7242,9 +7263,9 @@
             <button type="button" class="btn-sm" onclick="deleteRentalRow(${r._origIdx})" style="color:var(--danger);" title="លុប">🗑️</button>
           </td>
         </tr>`;
-      }).join('') || '<tr><td colspan="16" class="muted" style="text-align:center; padding:16px;">គ្មានទិន្នន័យ</td></tr>';
+      }).join('') || '<tr><td colspan="17" class="muted" style="text-align:center; padding:16px;">គ្មានទិន្នន័យ</td></tr>';
 
-      // Monthly Summary Table
+      // Monthly Summary Table (Parking vs Security Deposit separated!)
       document.getElementById('rentDashGrandBadge').textContent = `សរុប ${fmtUsd(totAll)}`;
       document.getElementById('rentSummaryTbody').innerHTML = [...months].reverse().map((m, idx) => {
         const b = byM[m];
@@ -7256,6 +7277,7 @@
           <td class="text-right num">${fmtUsd(b.elec)}</td>
           <td class="text-right num">${fmtUsd(b.room)}</td>
           <td class="text-right num">${fmtUsd(b.dep)}</td>
+          <td class="text-right num" style="color:${(b.secDep||0)>0?'var(--warning)':'var(--muted)'};">${fmtUsd(b.secDep||0)}</td>
           <td class="text-right num">${fmtUsd(b.cash)}</td>
           <td class="text-right num" style="color:#38bdf8;">${fmtUsd(b.aba)}</td>
           <td class="text-right num" style="color:var(--success); font-weight:700;">${fmtUsd(b.tot)}</td>
@@ -7269,6 +7291,7 @@
         <td class="text-right num">${fmtUsd(months.reduce((s,m)=>s+byM[m].elec,0))}</td>
         <td class="text-right num">${fmtUsd(months.reduce((s,m)=>s+byM[m].room,0))}</td>
         <td class="text-right num">${fmtUsd(months.reduce((s,m)=>s+byM[m].dep,0))}</td>
+        <td class="text-right num" style="color:var(--warning);">${fmtUsd(months.reduce((s,m)=>s+(byM[m].secDep||0),0))}</td>
         <td class="text-right num">${fmtUsd(cashAll)}</td>
         <td class="text-right num" style="color:#38bdf8;">${fmtUsd(abaAll)}</td>
         <td class="text-right num" style="color:var(--success);">${fmtUsd(totAll)}</td>
@@ -7291,6 +7314,7 @@
         room, name, phone: document.getElementById('rentPhone').value.trim(),
         wC: num('rentWC'), wA: num('rentWA'), eC: num('rentEC'), eA: num('rentEA'),
         rC: num('rentRC'), rA: num('rentRA'), dC: num('rentDC'), dA: num('rentDA'),
+        depC: num('rentDepC'), depA: num('rentDepA'),
         eOld: m.eOld, eNew: m.eNew, eRate: m.eRate,
         wOld: m.wOld, wNew: m.wNew, wRate: m.wRate,
         status: document.getElementById('rentStatus').value, remark: document.getElementById('rentRemark').value.trim()
@@ -7382,7 +7406,7 @@
       ['rentRoom','rentName','rentPhone','rentRemark','rentElecOld','rentElecNew','rentWaterOld','rentWaterNew'].forEach(id => {
         const el = document.getElementById(id); if (el) el.value = '';
       });
-      ['rentWC','rentWA','rentEC','rentEA','rentRC','rentDC','rentDA'].forEach(id => document.getElementById(id).value = '0');
+      ['rentWC','rentWA','rentEC','rentEA','rentRC','rentDC','rentDA','rentDepC','rentDepA'].forEach(id => { const el = document.getElementById(id); if (el) el.value = '0'; });
       const dqReset = document.getElementById('rentDepositQuick'); if (dqReset) dqReset.value = '0';
       document.getElementById('rentRA').value = '120';
       document.getElementById('rentStatus').value = 'មិនទាន់បង់';
@@ -7429,6 +7453,8 @@
       document.getElementById('rentEC').value = r.eC; document.getElementById('rentEA').value = r.eA;
       document.getElementById('rentRC').value = r.rC; document.getElementById('rentRA').value = r.rA;
       document.getElementById('rentDC').value = r.dC; document.getElementById('rentDA').value = r.dA;
+      if (document.getElementById('rentDepC')) document.getElementById('rentDepC').value = r.depC || 0;
+      if (document.getElementById('rentDepA')) document.getElementById('rentDepA').value = r.depA || 0;
       syncDepositQuickFromFields();
       document.getElementById('rentElecOld').value = r.eOld ? String(r.eOld) : '';
       document.getElementById('rentElecNew').value = r.eNew ? String(r.eNew) : '';
@@ -7475,9 +7501,11 @@
       const wTot = Number(r.wC||0) + Number(r.wA||0);
       const eTot = Number(r.eC||0) + Number(r.eA||0);
       const rTot = Number(r.rC||0) + Number(r.rA||0);
-      const dTot = Number(r.dC||0) + Number(r.dA||0);
-      const cash = Number(r.wC||0)+Number(r.eC||0)+Number(r.rC||0)+Number(r.dC||0);
-      const aba = Number(r.wA||0)+Number(r.eA||0)+Number(r.rA||0)+Number(r.dA||0);
+      const dTot = Number(r.dC||0) + Number(r.dA||0); // Parking (ចំណត)
+      const secDepTot = Number(r.depC||0) + Number(r.depA||0); // Security Deposit (ប្រាក់កក់បន្ទប់)
+      const cash = Number(r.wC||0)+Number(r.eC||0)+Number(r.rC||0)+Number(r.dC||0)+Number(r.depC||0);
+      const aba = Number(r.wA||0)+Number(r.eA||0)+Number(r.rA||0)+Number(r.dA||0)+Number(r.depA||0);
+      const revTot = wTot + eTot + rTot + dTot;
       const tot = cash + aba;
       const totKhr = Math.round(tot * rate).toLocaleString('en-US');
       const biz = (appState && appState.config && appState.config.businessName) || 'ផ្ទះសំណាក់ និស្ស័យប៊ូទិក';
@@ -7565,7 +7593,8 @@
             ${rTot > 0 ? `<tr><td><strong>ថ្លៃបន្ទប់ប្រចាំខែ</strong></td><td class="r"><strong>${fmtUsd(rTot)}</strong></td></tr>` : ''}
             ${(eTot > 0 || hasEEnd) ? `<tr><td><strong>⚡ ថ្លៃភ្លើង (kWh)</strong>${eDetail}</td><td class="r"><strong>${fmtUsd(eTot)}</strong></td></tr>` : ''}
             ${(wTot > 0 || hasWEnd) ? `<tr><td><strong>💧 ថ្លៃទឹក (m³)</strong>${wDetail}</td><td class="r"><strong>${fmtUsd(wTot)}</strong></td></tr>` : ''}
-            ${dTot > 0 ? `<tr><td><strong>💰 ប្រាក់កក់បន្ទប់ / ចំណត (Deposit)</strong></td><td class="r"><strong>${fmtUsd(dTot)}</strong></td></tr>` : ''}
+            ${dTot > 0 ? `<tr><td><strong>🅿️ ថ្លៃចំណត (Parking)</strong></td><td class="r"><strong>${fmtUsd(dTot)}</strong></td></tr>` : ''}
+            ${secDepTot > 0 ? `<tr><td><strong>🔐 ប្រាក់កក់បន្ទប់ (Security Deposit)</strong><div class="sub">ប្រាក់កក់សុវត្ថិភាព (ផ្សេងពីចំណត · មិនមែនចំណូល)</div></td><td class="r"><strong>${fmtUsd(secDepTot)}</strong></td></tr>` : ''}
           </tbody>
         </table>
         ${(!hasEEnd || !hasWEnd) ? `<div style="margin-top:6px; padding:5px 6px; border:1px dashed #000; border-radius:4px; font-size:10.5px;"><strong>📌 កត់ត្រាកុងទ័រដើមគ្រា (មិនទាន់មានចុងគ្រា · $0.00)៖</strong>${!hasEEnd ? `<div class="kv"><span>⚡ ភ្លើង ដើមគ្រា ($${eRate.toFixed(2)}/kWh)៖</span><strong>${eOldVal} kWh · ចុងគ្រា៖ —</strong></div>` : ''}${!hasWEnd ? `<div class="kv"><span>💧 ទឹក ដើមគ្រា ($${wRate.toFixed(2)}/m³)៖</span><strong>${wOldVal} m³ · ចុងគ្រា៖ —</strong></div>` : ''}</div>` : ''}
