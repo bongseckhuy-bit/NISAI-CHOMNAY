@@ -198,6 +198,67 @@
     body.theme-ivory .pin-key { background: #f8fafc; border-color: #d6d3d1; color: #1c1917; }
     body.theme-ivory .pin-key:hover { background: rgba(180,83,9,0.14); border-color: #b45309; }
     body.theme-ivory .brand-logo-hdr { background: rgba(255,255,255,0.9); }
+
+    /* ===== CLOUD POS v6.0: MULTI-STYLE EXECUTIVE HUB (BENTO | STRIPE | ROOM MAP | COMMAND | MIX) ===== */
+    .hub-style-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 10px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--border); }
+    .hub-style-pill { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 9px; font-size: 12px; font-weight: 600; background: transparent; border: 1px solid transparent; color: var(--muted); cursor: pointer; transition: all .18s ease; }
+    .hub-style-pill:hover { background: rgba(148,163,184,0.14); color: var(--text); }
+    .hub-style-pill.active { background: var(--primary); color: var(--primary-fg); border-color: transparent; box-shadow: 0 3px 12px rgba(0,0,0,0.22); }
+    .hub-picker-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    @media (max-width: 860px) { .hub-picker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .hub-picker-grid { grid-template-columns: 1fr; } }
+    .hub-pick-card { text-align: left; padding: 11px 12px; border-radius: 12px; background: var(--surface-2); border: 1.5px solid var(--border); cursor: pointer; transition: all .18s ease; display: flex; flex-direction: column; gap: 4px; }
+    .hub-pick-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .hub-pick-card.active { border-color: var(--primary); background: rgba(212,175,55,0.13); box-shadow: 0 0 0 2px rgba(212,175,55,0.22); }
+    body.theme-ivory .hub-pick-card.active { background: rgba(180,83,9,0.1); box-shadow: 0 0 0 2px rgba(180,83,9,0.2); }
+    .hub-pick-title { font-weight: 700; font-size: 12.5px; color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .hub-pick-desc { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+    /* 1. BENTO GRID + SPATIAL GLASS */
+    .bento-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; }
+    .bento-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur)); box-shadow: 0 8px 28px rgba(0,0,0,0.16); transition: transform .2s ease, border-color .2s ease; }
+    .bento-card:hover { border-color: var(--primary); }
+    .bento-span-12 { grid-column: span 12; }
+    .bento-span-7 { grid-column: span 7; }
+    .bento-span-6 { grid-column: span 6; }
+    .bento-span-5 { grid-column: span 5; }
+    .bento-span-4 { grid-column: span 4; }
+    .bento-span-3 { grid-column: span 3; }
+    @media (max-width: 960px) { .bento-span-7, .bento-span-6, .bento-span-5, .bento-span-4, .bento-span-3 { grid-column: span 6; } }
+    @media (max-width: 620px) { .bento-span-7, .bento-span-6, .bento-span-5, .bento-span-4, .bento-span-3 { grid-column: span 12; } }
+
+    /* 2. STRIPE / VERCEL CLEAN EXECUTIVE */
+    .stripe-shell { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .stripe-kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--border); }
+    .stripe-kpi-cell { padding: 16px 18px; border-right: 1px solid var(--border); }
+    .stripe-kpi-cell:last-child { border-right: none; }
+    @media (max-width: 820px) { .stripe-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stripe-kpi-cell { border-bottom: 1px solid var(--border); } }
+    .stripe-label { font-size: 11.5px; color: var(--muted); font-weight: 600; letter-spacing: 0.2px; }
+    .stripe-num { font-size: 23px; font-weight: 700; margin-top: 4px; letter-spacing: -0.4px; }
+    .stripe-bar-track { height: 14px; border-radius: 999px; overflow: hidden; display: flex; background: var(--surface-2); border: 1px solid var(--border); }
+    .stripe-status-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; box-shadow: 0 0 8px rgba(34,197,94,0.65); }
+
+    /* 3. INTERACTIVE ROOM MAP GRID */
+    .room-map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 11px; }
+    .room-tile { border-radius: 15px; padding: 13px; background: var(--surface-2); border: 1.5px solid var(--border); display: flex; flex-direction: column; gap: 7px; transition: all .18s ease; position: relative; }
+    .room-tile:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: 0 8px 22px rgba(0,0,0,0.16); }
+    .room-tile.st-paid { border-color: rgba(34,197,94,0.55); background: linear-gradient(155deg, rgba(16,185,129,0.12), var(--surface-2)); }
+    .room-tile.st-pending { border-color: rgba(245,158,11,0.65); background: linear-gradient(155deg, rgba(245,158,11,0.13), var(--surface-2)); }
+    .room-tile.st-unbilled { border-color: var(--border); }
+    body.theme-ivory .room-tile.st-paid { background: linear-gradient(155deg, rgba(16,185,129,0.1), #ffffff); border-color: #10b981; }
+    body.theme-ivory .room-tile.st-pending { background: linear-gradient(155deg, rgba(245,158,11,0.11), #ffffff); border-color: #d97706; }
+    body.theme-ivory .room-tile.st-unbilled { background: #ffffff; border-color: #d6d3d1; }
+    .room-num-big { font-size: 18px; font-weight: 800; color: var(--text); letter-spacing: 0.3px; }
+
+    /* 4. COMMAND PALETTE + SMART SIDEBAR */
+    .cmd-layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 12px; align-items: start; }
+    @media (max-width: 820px) { .cmd-layout { grid-template-columns: 1fr; } }
+    .cmd-sidebar { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .cmd-nav-item { display: flex; align-items: center; justify-content: space-between; width: 100%; text-align: left; padding: 8px 10px; border-radius: 10px; background: transparent; border: 1px solid transparent; color: var(--text); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .cmd-nav-item:hover { background: var(--surface-2); border-color: var(--primary); }
+    .cmd-result-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border); cursor: pointer; transition: all .15s ease; text-align: left; width: 100%; }
+    .cmd-result-item:hover { border-color: var(--primary); transform: translateX(2px); }
+    .kbd-chip { display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 6px; font-size: 10.5px; font-weight: 700; border: 1px solid var(--border); background: var(--surface); color: var(--muted); }
     body.has-custom-bg { background-size: cover !important; background-position: center !important; background-attachment: fixed !important; }
     .id-scan-zone { border: 2px dashed rgba(16,185,129,0.55); border-radius: 14px; padding: 14px; text-align: center; cursor: pointer; background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(14,165,233,0.08)); transition: all .2s ease; }
     .id-scan-zone:hover, .id-scan-zone.dragover { border-color: #10b981; background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(14,165,233,0.16)); transform: translateY(-1px); }
@@ -309,7 +370,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V5.5</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V6.0</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -389,7 +450,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v5.5</strong> · ⚡ n8n រួម · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល (80mm + Logo + QR + Zero-Key OCR) · 📊 P&amp;L · ⚙️ កំណត់រួម
+            Cloud POS Suite <strong>v6.0</strong> · ✨ Multi-Style Hub (n8n · Bento · Stripe · Room Map · Ctrl+K · Mix) · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល · 📊 P&amp;L · ⚙️ កំណត់រួម
           </div>
         </div>
       </div>
@@ -402,6 +463,7 @@
           <option value="zh">🇨🇳 中文 (普通话)</option>
           <option value="yue">🇭🇰 廣東話 (粵語)</option>
         </select>
+        <button type="button" class="btn-sm" id="openCmdPaletteBtn" title="ស្វែងរករហ័សទូទាំងប្រព័ន្ធ (Ctrl+K)">🔍 Ctrl+K</button>
         <button type="button" class="btn-sm" id="quickLightDarkBtn" title="ប្ដូរភ្លឺ (ស) / ងងឹត (ខ្មៅ)">☀️/🌙</button>
         <button type="button" class="btn-sm" id="syncNowBtn">🔄 Refresh</button>
         <button type="button" class="btn-sm btn-primary" id="openBudgetBtn">+ ដាក់ថវិកា</button>
@@ -1034,6 +1096,52 @@
             <button type="button" class="btn-sm" data-theme-pick="ivory" data-accent="#b45309">☀️ ផ្ទាំងពណ៌ស (Light)</button>
             <button type="button" class="btn-sm" data-theme-pick="royal_gold" data-accent="#d4af37">🌙 ផ្ទាំងងងឹត (Dark)</button>
           </div>
+        </div>
+      </div>
+
+      <div class="card" id="hubLayoutConfigCard" style="border-color: rgba(168,85,247,0.5);">
+        <div class="row between" style="margin-bottom:10px;">
+          <div>
+            <h2 style="font-size:16px;">✨ រចនាម៉ូដផ្ទាំងមុខទំនើប (Master Hub Styles) &amp; កំណត់ផ្ទាំងចូលមុនគេ (Startup Page)</h2>
+            <div class="muted">ជ្រើសប្ដូររវាង <strong>⚡ n8n Flow</strong> ឬម៉ូដទំនើបទាំង <strong>៤ បែប</strong> ឬ <strong>✨ Mix លាយចូលគ្នាទាំងអស់</strong> ពេលណាក៏បាន ព្រមទាំងកំណត់ថាពេលបើកប្រព័ន្ធត្រូវចូលផ្ទាំងណាមុនគេ!</div>
+          </div>
+          <div class="row" style="gap:6px;">
+            <label class="muted" style="font-weight:700;">🚀 ចូលមុនគេ៖</label>
+            <select id="cfgStartupWorkspace" style="font-weight:600;">
+              <option value="master">✨ ផ្ទាំងមុខរួម (Style ដែលបានជ្រើស)</option>
+              <option value="expense">🧾 POS ចំណាយ</option>
+              <option value="rental">🏠 POS បន្ទប់ជួល</option>
+              <option value="pnl">📊 កាត់កង P&amp;L</option>
+              <option value="settings">⚙️ ការកំណត់រួម (Settings)</option>
+            </select>
+            <button type="button" class="btn-primary btn-sm" id="previewChosenHubBtn">▶ មើលផ្ទាំងមុខឥឡូវ</button>
+          </div>
+        </div>
+        <div class="hub-picker-grid" id="settingsHubStyleGrid">
+          <button type="button" class="hub-pick-card" data-hub-style="mix">
+            <div class="hub-pick-title"><span>✨ Mix លាយចូលគ្នាទាំងអស់</span><span class="badge" style="font-size:10px; color:var(--primary); border-color:var(--primary);">★ 5-Star</span></div>
+            <div class="hub-pick-desc">Command Search + Bento Glass KPI + ប្លង់បន្ទប់ជួលផ្ទាល់ + Stripe Money Flow &amp; Live Bot Health ក្នុង ១ ផ្ទាំងតែមួយ!</div>
+          </button>
+          <button type="button" class="hub-pick-card" data-hub-style="bento">
+            <div class="hub-pick-title"><span>🍱 ១. Bento Grid + Spatial Glass</span><span class="muted" style="font-size:10px;">Apple Style</span></div>
+            <div class="hub-pick-desc">ប្រអប់កញ្ចក់ថ្លាស៊ីចង្វាក់គ្នា រង្វង់ប្រមូលលុយបន្ទប់ជួល ចំណេញសុទ្ធ 50%/50% និងស្ថានភាព Bot ផ្ទាល់។</div>
+          </button>
+          <button type="button" class="hub-pick-card" data-hub-style="stripe">
+            <div class="hub-pick-title"><span>💎 ២. Stripe Clean Executive</span><span class="muted" style="font-size:10px;">ធនាគារ</span></div>
+            <div class="hub-pick-desc">រចនាសាមញ្ញថ្លៃថ្នូរ លេខធំច្បាស់ របារលំហូរលុយពិត (Money Flow) និងតារាងប្រៀបធៀប ៦ ខែចុងក្រោយ។</div>
+          </button>
+          <button type="button" class="hub-pick-card" data-hub-style="roommap">
+            <div class="hub-pick-title"><span>🏨 ៣. ប្លង់បន្ទប់ជួលផ្ទាល់ (Room Map)</span><span class="muted" style="font-size:10px;">Visual Grid</span></div>
+            <div class="hub-pick-desc">កាតប្លង់បន្ទប់ពណ៌សម្គាល់ (🟢 បង់រួច · 🟡 រង់ចាំ · ⚪ មិនទាន់កត់) ចុចភ្លាមកត់កុងទ័រ ឬព្រីន 80mm ភ្លាម!</div>
+          </button>
+          <button type="button" class="hub-pick-card" data-hub-style="command">
+            <div class="hub-pick-title"><span>⚡ ៤. Command Hub + Sidebar</span><span class="muted" style="font-size:10px;">Ctrl+K</span></div>
+            <div class="hub-pick-desc">ម៉ឺនុយ Sidebar ខាងឆ្វេង + ស្វែងរករហ័ស វាយលេខបន្ទប់ ឈ្មោះភ្ញៀវ ឬមុខងារ លោតចូលក្នុង ១ វិនាទី។</div>
+          </button>
+          <button type="button" class="hub-pick-card" data-hub-style="n8n">
+            <div class="hub-pick-title"><span>⚡ ៥. n8n Flow (ដើម)</span><span class="muted" style="font-size:10px;">Nodes &amp; Wires</span></div>
+            <div class="hub-pick-desc">ផែនទីសរសៃតភ្ជាប់ 10 Nodes អូសរំកិលបានសេរី និងតេស្តសរសៃដាច់ពណ៌ក្រហមពេលមាន Error។</div>
+          </button>
         </div>
       </div>
 
@@ -1829,9 +1937,25 @@
       </div>
     </div><!-- END WORKSPACE 3: MONTHLY P&L -->
 
-    <!-- ==================== WORKSPACE 4: AUTHENTIC MASTER N8N CURVED-WIRE FLOW CANVAS ==================== -->
+    <!-- ==================== WORKSPACE 4: MULTI-STYLE EXECUTIVE HUB (N8N | BENTO | STRIPE | ROOM MAP | COMMAND | MIX) ==================== -->
     <div id="ws-master-n8n" class="hidden no-print" style="display:flex; flex-direction:column; gap:12px;">
-      <div class="card">
+      <!-- QUICK HUB STYLE SWITCHER BAR (SWITCH ANYTIME WITHOUT EVEN OPENING SETTINGS!) -->
+      <div class="hub-style-bar">
+        <span class="muted" style="font-weight:700; color:var(--text); margin-right:4px;">🎨 រចនាម៉ូដផ្ទាំងមុខ៖</span>
+        <button type="button" class="hub-style-pill" data-hub-style="n8n">⚡ n8n Flow</button>
+        <button type="button" class="hub-style-pill" data-hub-style="bento">🍱 ១. Bento Glass</button>
+        <button type="button" class="hub-style-pill" data-hub-style="stripe">💎 ២. Stripe Clean</button>
+        <button type="button" class="hub-style-pill" data-hub-style="roommap">🏨 ៣. ប្លង់បន្ទប់ផ្ទាល់</button>
+        <button type="button" class="hub-style-pill" data-hub-style="command">⚡ ៤. Command (Ctrl+K)</button>
+        <button type="button" class="hub-style-pill" data-hub-style="mix">✨ ៥. Mix ទាំងអស់</button>
+        <button type="button" class="btn-sm" style="margin-left:auto;" onclick="switchWorkspace('settings'); setTimeout(()=>document.getElementById('hubLayoutConfigCard')?.scrollIntoView({behavior:'smooth'}),80);">⚙️ កំណត់ចូលមុនគេ</button>
+      </div>
+
+      <!-- DYNAMIC MODERN HUB RENDER CONTAINER (BENTO | STRIPE | ROOM MAP | COMMAND | MIX) -->
+      <div id="modernHubContainer" class="hidden" style="display:flex; flex-direction:column; gap:12px;"></div>
+
+      <!-- CLASSIC N8N CURVED-WIRE BLUEPRINT CARD -->
+      <div class="card" id="classicN8nCard">
         <div class="row between" style="margin-bottom:10px;">
           <div>
             <h2 style="font-size:16.5px;">⚡ ប្រព័ន្ធ n8n រួម (Master Live Architecture) — ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
@@ -2013,6 +2137,20 @@
         </div>
       </div>
     </div><!-- END WORKSPACE 4: AUTHENTIC MASTER N8N FLOW -->
+  </div>
+
+  <!-- GLOBAL COMMAND PALETTE MODAL (CTRL+K ANYWHERE IN POS!) -->
+  <div id="cmdPaletteModal" class="modal-backdrop hidden no-print" style="align-items:flex-start; padding-top:8vh;">
+    <div class="card modal" style="max-width:620px; border-color:var(--primary); padding:14px;">
+      <div class="row between" style="margin-bottom:8px;">
+        <div class="row" style="gap:8px; flex:1;">
+          <span style="font-size:17px;">🔍</span>
+          <input id="cmdPaletteModalInput" type="text" placeholder="វាយលេខបន្ទប់ (ឧ. 216), ឈ្មោះភ្ញៀវ, ខែ (2026-12) ឬមុខងារ (Light, Backup, P&amp;L)..." style="flex:1; font-size:14px; font-weight:600; border:none; background:transparent; padding:4px;" />
+        </div>
+        <button type="button" class="btn-sm" id="closeCmdPaletteBtn">ESC ✕</button>
+      </div>
+      <div style="border-top:1px solid var(--border); padding-top:10px; max-height:62vh; overflow-y:auto; display:flex; flex-direction:column; gap:6px;" id="cmdPaletteModalResults"></div>
+    </div>
   </div>
 
   <!-- EDIT MODAL -->
@@ -2697,6 +2835,9 @@
         }
         if (typeof renderRentalWorkspace === 'function' && !document.getElementById('ws-rental')?.classList.contains('hidden')) {
           renderRentalWorkspace();
+        }
+        if (typeof renderModernHub === 'function' && !document.getElementById('ws-master-n8n')?.classList.contains('hidden')) {
+          renderModernHub();
         }
       }
     }
@@ -4595,7 +4736,8 @@
         posUsers: getPosUsers(),
         customCategories: getLocalCustomCategories(),
         branding: getBranding(),
-        customBg: getCustomBgPrefs()
+        customBg: getCustomBgPrefs(),
+        hubPrefs: typeof getHubPrefs === 'function' ? getHubPrefs() : { style: 'n8n', startupWs: 'expense' }
       };
       const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json;charset=utf-8' });
       const a = document.createElement('a');
@@ -4655,6 +4797,7 @@
         if (bk.monthKey) selectedMonth = bk.monthKey;
         if (bk.branding) setBranding({ ...getBranding(), ...bk.branding });
         if (bk.customBg) { localStorage.setItem(CUSTOM_BG_KEY, JSON.stringify(bk.customBg)); applyCustomBgPrefs(); }
+        if (bk.hubPrefs && typeof saveHubPrefs === 'function') saveHubPrefs(bk.hubPrefs);
         if (Array.isArray(bk.customCategories)) bk.customCategories.forEach(c => saveLocalCustomCategory(c));
         if (Array.isArray(bk.rentals) && bk.rentals.length) saveRentalRecords(bk.rentals, true);
         if (Array.isArray(bk.tenants) && bk.tenants.length && typeof saveTenants === 'function') saveTenants(bk.tenants);
@@ -5218,6 +5361,11 @@
       sessionStorage.setItem(POS_SESSION_KEY, JSON.stringify(u));
       document.getElementById('n8nLockOverlay').classList.add('hidden');
       applyActiveUserUI(u);
+      if (typeof getHubPrefs === 'function') {
+        const startWs = getHubPrefs().startupWs || 'expense';
+        const pm = { expense: 'expenseView', rental: 'rentalView', pnl: 'pnlView', master: 'masterMap', settings: 'settings' };
+        if (startWs && (!pm[startWs] || userCan(pm[startWs]))) switchWorkspace(startWs);
+      }
       showToast(`🔓 ស្វាគមន៍ ${u.name}! ប្រព័ន្ធ Cloud POS រួចរាល់!`);
     }
     document.querySelectorAll('[data-pk]').forEach(b => b.addEventListener('click', () => {
@@ -5917,9 +6065,10 @@
       });
       if (ws === 'rental') { renderRentalWorkspace(); pullCloudRentalAndPnl(true); }
       if (ws === 'pnl') { renderPnlWorkspace(); pullCloudRentalAndPnl(true); }
-      if (ws === 'master') { renderMasterN8nWorkspace(); pullCloudRentalAndPnl(true); }
-      if (ws === 'settings') { renderPosUsersUI(); renderBrandingPreviews(); applyCustomBgPrefs(); refreshGeminiKeyUi(); }
+      if (ws === 'master') { renderMasterN8nWorkspace(); if (typeof renderModernHub === 'function') renderModernHub(); pullCloudRentalAndPnl(true); }
+      if (ws === 'settings') { renderPosUsersUI(); renderBrandingPreviews(); applyCustomBgPrefs(); refreshGeminiKeyUi(); if (typeof syncHubSettingsUI === 'function') syncHubSettingsUI(); }
       applyUiLanguage(getUiLang());
+      if (typeof syncHubSettingsUI === 'function') syncHubSettingsUI();
     }
     window.switchWorkspace = switchWorkspace;
     document.querySelectorAll('[data-ws]').forEach(b => b.addEventListener('click', () => switchWorkspace(b.dataset.ws)));
@@ -7931,17 +8080,554 @@
       w.document.close();
     });
 
+    // ===== CLOUD POS v6.0: MULTI-STYLE EXECUTIVE HUB ENGINE (N8N | BENTO | STRIPE | ROOM MAP | COMMAND | MIX) =====
+    const HUB_STYLE_KEY = 'nissay_hub_style_v1';
+    const HUB_STYLE_META = {
+      n8n:     { tab: '⚡ ប្រព័ន្ធ n8n រួម', title: '⚡ n8n Flow' },
+      bento:   { tab: '🍱 Bento Glass Hub', title: '🍱 Bento Grid + Spatial Glass' },
+      stripe:  { tab: '💎 Stripe Executive', title: '💎 Stripe Clean Executive' },
+      roommap: { tab: '🏨 ប្លង់បន្ទប់ផ្ទាល់', title: '🏨 Interactive Room Map' },
+      command: { tab: '⚡ Command Hub', title: '⚡ Command Palette + Sidebar' },
+      mix:     { tab: '✨ ផ្ទាំងមុខរួម (Mix)', title: '✨ Mix All-In-One (5-Star Suite)' }
+    };
+    let roomMapFilterState = 'all';
+
+    function getHubPrefs() {
+      try {
+        const d = JSON.parse(localStorage.getItem(HUB_STYLE_KEY) || 'null');
+        if (d && typeof d === 'object') return { style: HUB_STYLE_META[d.style] ? d.style : 'n8n', startupWs: d.startupWs || 'expense' };
+      } catch {}
+      return { style: 'n8n', startupWs: 'expense' };
+    }
+    function saveHubPrefs(patch) {
+      const next = { ...getHubPrefs(), ...patch };
+      localStorage.setItem(HUB_STYLE_KEY, JSON.stringify(next));
+      syncHubSettingsUI();
+      renderModernHub();
+      return next;
+    }
+    function syncHubSettingsUI() {
+      const p = getHubPrefs();
+      const sel = document.getElementById('cfgStartupWorkspace');
+      if (sel) sel.value = p.startupWs || 'expense';
+      document.querySelectorAll('[data-hub-style]').forEach(el => {
+        el.classList.toggle('active', el.dataset.hubStyle === p.style);
+      });
+      const masterTabBtn = document.querySelector('[data-ws="master"]');
+      if (masterTabBtn && HUB_STYLE_META[p.style]) {
+        masterTabBtn.textContent = HUB_STYLE_META[p.style].tab;
+      }
+    }
+    window.hubJumpToRoomBilling = function(roomNum, recId = '') {
+      switchWorkspace('rental');
+      setTimeout(() => {
+        document.querySelector('[data-rtab="entry"]')?.click();
+        if (recId && typeof editRentalRow === 'function') {
+          const idx = getRentalRecords().findIndex(r => r.id === recId);
+          if (idx >= 0) { editRentalRow(idx); return; }
+        }
+        const t = typeof findTenantByRoom === 'function' ? findTenantByRoom(roomNum) : null;
+        if (t && typeof applyTenantToRentalForm === 'function') {
+          applyTenantToRentalForm(t, false);
+        } else {
+          const inp = document.getElementById('rentRoom');
+          if (inp) { inp.value = roomNum; inp.dispatchEvent(new Event('input')); }
+        }
+        document.getElementById('rentRoom')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    };
+    window.hubPrintRoomReceipt = function(recId) {
+      const idx = getRentalRecords().findIndex(r => r.id === recId);
+      if (idx >= 0 && typeof printRental80mmReceipt === 'function') printRental80mmReceipt(idx);
+      else showToast('⚠️ រកមិនឃើញវិក្កយបត្របន្ទប់នេះទេ!');
+    };
+    window.hubShiftRoomMapMonth = function(delta) {
+      if (typeof activeRentPreviewMonth === 'undefined') return;
+      const [y, m] = (activeRentPreviewMonth || new Date().toISOString().slice(0, 7)).split('-').map(Number);
+      const dt = new Date(y, (m - 1) + delta, 1);
+      activeRentPreviewMonth = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+      renderModernHub();
+    };
+    window.hubSetRoomMapFilter = function(f) {
+      roomMapFilterState = f;
+      renderModernHub();
+    };
+
+    function getHubLiveSnapshot() {
+      const expKeys = Object.keys(DEFAULT_POS_EXPENSES);
+      const totalExpAll = expKeys.reduce((s, mk) => s + getPosExpenseForMonth(mk), 0);
+      const curPool = (appState && appState.summary) ? Number(appState.summary.totalPool || 0) : 0;
+      const curSpent = (appState && appState.summary) ? Number(appState.summary.totalSpent || 0) : 0;
+      const curRem = (appState && appState.summary) ? Number(appState.summary.remaining || 0) : 0;
+      const curTxCnt = (appState && appState.summary) ? Number(appState.summary.txCount || 0) : 0;
+      const curBurn = (appState && appState.summary) ? Number(appState.summary.dailyBurn || 0) : 0;
+      const rentList = getRentalRecords();
+      const tenants = typeof getTenants === 'function' ? getTenants().filter(t => t.status !== 'checked_out') : [];
+      const activeMk = (typeof activeRentPreviewMonth !== 'undefined' && activeRentPreviewMonth) ? activeRentPreviewMonth : new Date().toISOString().slice(0, 7);
+      const mkRecs = rentList.filter(r => r.mk === activeMk);
+      const roomMap = new Map();
+      tenants.forEach(t => {
+        roomMap.set(String(t.room).trim().toUpperCase(), {
+          room: String(t.room).trim(), name: t.name || '-', phone: t.phone || '',
+          monthlyRent: Number(t.monthlyRent || 0), lastElec: t.lastElec ?? '', lastWater: t.lastWater ?? '',
+          rec: null, status: 'unbilled', total: 0
+        });
+      });
+      mkRecs.forEach(r => {
+        const key = String(r.room || '').trim().toUpperCase();
+        if (!key) return;
+        const tot = Number(r.wC||0)+Number(r.wA||0)+Number(r.eC||0)+Number(r.eA||0)+Number(r.rC||0)+Number(r.rA||0)+Number(r.dC||0)+Number(r.dA||0);
+        const paid = typeof isRentalPaid === 'function' ? isRentalPaid(r) : true;
+        const cur = roomMap.get(key) || { room: r.room, name: r.name || '-', phone: r.phone || '', monthlyRent: Number(r.rC||0)+Number(r.rA||0), lastElec: '', lastWater: '', rec: null, status: 'unbilled', total: 0 };
+        cur.rec = r;
+        cur.name = r.name || cur.name;
+        cur.phone = r.phone || cur.phone;
+        cur.total = tot;
+        cur.status = paid ? 'paid' : 'pending';
+        roomMap.set(key, cur);
+      });
+      const rooms = [...roomMap.values()].sort((a, b) => String(a.room).localeCompare(String(b.room), undefined, { numeric: true }));
+      const paidRooms = rooms.filter(r => r.status === 'paid');
+      const pendingRooms = rooms.filter(r => r.status === 'pending');
+      const unbilledRooms = rooms.filter(r => r.status === 'unbilled');
+      const mkPaidUsd = paidRooms.reduce((s, r) => s + r.total, 0);
+      const mkPendingUsd = pendingRooms.reduce((s, r) => s + r.total, 0);
+      const pnlRows = buildPnlRows();
+      const pnlDone = pnlRows.filter(r => r.rev > 0);
+      const pnlRev = pnlDone.reduce((s, r) => s + r.rev, 0);
+      const pnlExp = pnlDone.reduce((s, r) => s + r.exp, 0);
+      const pnlRent = pnlDone.reduce((s, r) => s + r.rent, 0);
+      const pnlDaily = pnlDone.reduce((s, r) => s + r.daily, 0);
+      const pnlNet = pnlDone.reduce((s, r) => s + r.net, 0);
+      const pnlPct = pnlRev > 0 ? (pnlNet / pnlRev) * 100 : 0;
+      const pctCollected = rooms.length > 0 ? Math.round((paidRooms.length / rooms.length) * 100) : 0;
+      return {
+        totalExpAll, curPool, curSpent, curRem, curTxCnt, curBurn,
+        activeMk, rooms, paidRooms, pendingRooms, unbilledRooms, mkPaidUsd, mkPendingUsd, pctCollected,
+        pnlRows, pnlDone, pnlRev, pnlExp, pnlRent, pnlDaily, pnlNet, pnlPct, rentList, tenants
+      };
+    }
+
+    function buildRoomMapSectionHtml(s, compact = false) {
+      const shown = s.rooms.filter(r => roomMapFilterState === 'all' || r.status === roomMapFilterState);
+      const tiles = shown.length ? shown.map(r => {
+        const cls = r.status === 'paid' ? 'st-paid' : (r.status === 'pending' ? 'st-pending' : 'st-unbilled');
+        const badge = r.status === 'paid'
+          ? `<span class="tn-pill active">🟢 បង់រួច</span>`
+          : (r.status === 'pending' ? `<span class="badge" style="color:#f59e0b; border-color:#f59e0b; font-size:11px; padding:2px 8px;">🟡 រង់ចាំ Close</span>`
+          : `<span class="badge" style="font-size:11px; padding:2px 8px;">⚪ មិនទាន់ចេញបុង</span>`);
+        const elecTxt = r.rec && r.rec.eEnd ? `⚡ ${r.rec.eStart||0}→${r.rec.eEnd}` : (r.lastElec !== '' ? `⚡ ដើម ${r.lastElec}` : '⚡ —');
+        const waterTxt = r.rec && r.rec.wEnd ? `💧 ${r.rec.wStart||0}→${r.rec.wEnd}` : (r.lastWater !== '' ? `💧 ដើម ${r.lastWater}` : '💧 —');
+        const actBtns = r.status === 'paid'
+          ? `<button type="button" class="btn-sm btn-success" style="flex:1;" onclick="hubPrintRoomReceipt('${esc(r.rec.id)}')">🖨️ ព្រីន 80mm</button>
+             <button type="button" class="btn-sm" onclick="hubJumpToRoomBilling('${esc(r.room)}','${esc(r.rec.id)}')">✏️ កែ</button>`
+          : (r.status === 'pending'
+            ? `<button type="button" class="btn-sm btn-primary" style="width:100%;" onclick="hubJumpToRoomBilling('${esc(r.room)}','${esc(r.rec.id)}')">✅ បើក Close បង់ប្រាក់</button>`
+            : `<button type="button" class="btn-sm btn-primary" style="width:100%;" onclick="hubJumpToRoomBilling('${esc(r.room)}')">🧾 កត់កុងទ័រ &amp; ចេញបុង</button>`);
+        return `
+          <div class="room-tile ${cls}">
+            <div class="row between" style="gap:6px;">
+              <div class="room-num-big">🚪 ${esc(r.room)}</div>
+              ${badge}
+            </div>
+            <div style="font-weight:700; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">👤 ${esc(r.name)}</div>
+            <div class="row between muted" style="font-size:11.5px;">
+              <span>📞 ${esc(r.phone || '-')}</span>
+              <span class="num" style="font-weight:700; color:var(--text);">${r.total > 0 ? fmtUsd(r.total) : (fmtUsd(r.monthlyRent) + '/ខែ')}</span>
+            </div>
+            <div class="row between muted" style="font-size:11px; padding-top:4px; border-top:1px dashed var(--border);">
+              <span>${elecTxt}</span><span>${waterTxt}</span>
+            </div>
+            <div class="row" style="gap:5px; margin-top:2px;">${actBtns}</div>
+          </div>`;
+      }).join('') : `<div class="muted" style="padding:18px; text-align:center;">មិនមានបន្ទប់ក្នុងក្រុមនេះទេ!</div>`;
+
+      return `
+        <div class="card">
+          <div class="row between" style="margin-bottom:10px;">
+            <div>
+              <h2 style="font-size:16px;">🏨 ប្លង់បន្ទប់ជួលផ្ទាល់ (Interactive Room Map) — ខែ ${esc(s.activeMk)}</h2>
+              <div class="muted">ចុចលើបន្ទប់ណាក៏បានដើម្បីកត់កុងទ័រទឹកភ្លើង Close បង់ប្រាក់ ឬព្រីនវិក្កយបត្រ 80mm ភ្លាមៗ!</div>
+            </div>
+            <div class="row" style="gap:5px;">
+              <button type="button" class="btn-sm" onclick="hubShiftRoomMapMonth(-1)">◀ ខែមុន</button>
+              <span class="badge num" style="font-weight:700; border-color:var(--primary);">📅 ${esc(s.activeMk)}</span>
+              <button type="button" class="btn-sm" onclick="hubShiftRoomMapMonth(1)">ខែបន្ទាប់ ▶</button>
+            </div>
+          </div>
+          <div class="row between" style="margin-bottom:10px;">
+            <div class="row" style="gap:6px;">
+              <button type="button" class="btn-sm ${roomMapFilterState==='all'?'btn-primary':''}" onclick="hubSetRoomMapFilter('all')">ទាំងអស់ (${s.rooms.length})</button>
+              <button type="button" class="btn-sm ${roomMapFilterState==='paid'?'btn-success':''}" onclick="hubSetRoomMapFilter('paid')">🟢 បង់រួច (${s.paidRooms.length} · ${fmtUsd(s.mkPaidUsd)})</button>
+              <button type="button" class="btn-sm ${roomMapFilterState==='pending'?'btn-primary':''}" onclick="hubSetRoomMapFilter('pending')">🟡 រង់ចាំ Close (${s.pendingRooms.length} · ${fmtUsd(s.mkPendingUsd)})</button>
+              <button type="button" class="btn-sm ${roomMapFilterState==='unbilled'?'btn-primary':''}" onclick="hubSetRoomMapFilter('unbilled')">⚪ មិនទាន់កត់ (${s.unbilledRooms.length})</button>
+            </div>
+            ${compact ? '' : `<button type="button" class="btn-sm" onclick="switchWorkspace('rental'); setTimeout(()=>document.querySelector('[data-rtab=tenants]')?.click(),60);">👥 គ្រប់គ្រងអ្នកជួល</button>`}
+          </div>
+          <div class="room-map-grid">${tiles}</div>
+        </div>`;
+    }
+
+    function buildBentoSectionHtml(s) {
+      const r = 36, c = 2 * Math.PI * r, off = c * (1 - s.pctCollected / 100);
+      const isLight = document.body.classList.contains('theme-ivory');
+      const expPct = s.pnlRev > 0 ? Math.min(100, (s.pnlExp / s.pnlRev) * 100) : 0;
+      const netPct = Math.max(0, 100 - expPct);
+      const roomChips = s.rooms.map(rm => {
+        const dot = rm.status === 'paid' ? '🟢' : (rm.status === 'pending' ? '🟡' : '⚪');
+        return `<button type="button" class="tenant-chip ${rm.status==='paid'?'paid-month':''}" onclick="hubJumpToRoomBilling('${esc(rm.room)}','${rm.rec?esc(rm.rec.id):''}')">${dot} <strong>${esc(rm.room)}</strong> ${esc(rm.name.split(' ')[0])}</button>`;
+      }).join('');
+      return `
+        <div class="bento-grid">
+          <div class="bento-card bento-span-6">
+            <div class="row between" style="margin-bottom:8px;">
+              <span class="muted" style="font-weight:700;">💎 ចំណេញសុទ្ធ &amp; ចំណែកភាគលាភ 50% / 50%</span>
+              <span class="badge num" style="color:var(--success); border-color:var(--success); font-weight:700;">+${s.pnlPct.toFixed(1)}% Margin</span>
+            </div>
+            <div class="num" style="font-size:28px; font-weight:800; color:var(--primary); letter-spacing:-0.5px;">${fmtUsd(s.pnlNet)}</div>
+            <div class="row between muted num" style="margin-top:6px; font-size:12px;">
+              <span>📈 ចំណូល System៖ <strong style="color:var(--success);">${fmtUsd(s.pnlRev)}</strong></span>
+              <span>📉 ចំណាយ POS៖ <strong style="color:var(--danger);">-${fmtUsd(s.pnlExp)}</strong></span>
+            </div>
+            <div class="stripe-bar-track" style="margin-top:8px;">
+              <div style="width:${expPct.toFixed(1)}%; background:#ef4444;" title="ចំណាយ ${expPct.toFixed(1)}%"></div>
+              <div style="width:${netPct.toFixed(1)}%; background:#10b981;" title="ចំណេញសុទ្ធ ${netPct.toFixed(1)}%"></div>
+            </div>
+            <div class="row between" style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border); font-size:12px;">
+              <span>🤝 ដៃគូម្នាក់ៗ (50%)៖ <strong class="num" style="color:var(--text);">${fmtUsd(s.pnlNet / 2)}</strong></span>
+              <button type="button" class="btn-sm btn-primary" onclick="switchWorkspace('pnl')">📊 មើល P&amp;L លម្អិត</button>
+            </div>
+          </div>
+
+          <div class="bento-card bento-span-3" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div class="row between"><span class="muted" style="font-weight:700;">🏠 បន្ទប់ជួល ${esc(s.activeMk)}</span><span class="muted num">${s.paidRooms.length}/${s.rooms.length}</span></div>
+            <div class="row" style="gap:12px; margin:8px 0; justify-content:center;">
+              <svg width="86" height="86" viewBox="0 0 86 86">
+                <circle cx="43" cy="43" r="${r}" fill="none" stroke="${isLight?'#e2e8f0':'rgba(148,163,184,0.22)'}" stroke-width="8" />
+                <circle cx="43" cy="43" r="${r}" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round"
+                  stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 43 43)" />
+                <text x="43" y="47" text-anchor="middle" fill="${isLight?'#1c1917':'#f8fafc'}" font-size="16" font-weight="800">${s.pctCollected}%</text>
+              </svg>
+              <div style="font-size:12px;">
+                <div class="muted">បង់រួច៖</div>
+                <div class="num" style="font-weight:800; font-size:16px; color:var(--success);">${fmtUsd(s.mkPaidUsd)}</div>
+                <div class="muted" style="margin-top:3px;">រង់ចាំ៖ <strong class="num" style="color:var(--warning);">${fmtUsd(s.mkPendingUsd)}</strong></div>
+              </div>
+            </div>
+            <button type="button" class="btn-sm btn-success" style="width:100%;" onclick="switchWorkspace('rental')">🏠 បើក POS បន្ទប់ជួល</button>
+          </div>
+
+          <div class="bento-card bento-span-3" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div class="row between"><span class="muted" style="font-weight:700;">🧾 ថវិកាចំណាយខែនេះ</span><span class="muted num">${s.curTxCnt} សន្លឹក</span></div>
+            <div style="margin:6px 0;">
+              <div class="muted" style="font-size:11px;">សមតុល្យនៅសល់</div>
+              <div class="num" style="font-size:22px; font-weight:800; color:${s.curRem<0?'var(--danger)':'var(--success)'};">${fmtUsd(s.curRem)}</div>
+              <div class="muted num" style="font-size:11.5px; margin-top:4px;">ចំណាយ៖ <strong style="color:var(--danger);">-${fmtUsd(s.curSpent)}</strong></div>
+              <div class="muted num" style="font-size:11px;">មធ្យម ${fmtUsd(s.curBurn)}/ថ្ងៃ</div>
+            </div>
+            <button type="button" class="btn-sm btn-primary" style="width:100%;" onclick="switchWorkspace('expense')">➕ កត់ចំណាយថ្មី</button>
+          </div>
+
+          <div class="bento-card bento-span-7">
+            <div class="row between" style="margin-bottom:8px;">
+              <strong style="font-size:13px;">🚪 បន្ទប់សកម្មទាំង ${s.rooms.length} (ចុចភ្លាមកត់បុងភ្លាម — ខែ ${esc(s.activeMk)})</strong>
+              <button type="button" class="btn-sm" onclick="saveHubPrefs({style:'roommap'})">🏨 មើលប្លង់ពេញ</button>
+            </div>
+            <div class="row" style="gap:6px;">${roomChips || '<span class="muted">មិនទាន់មានបន្ទប់</span>'}</div>
+          </div>
+
+          <div class="bento-card bento-span-5">
+            <div class="row between" style="margin-bottom:8px;">
+              <strong style="font-size:13px;">📡 ប្រព័ន្ធ Cloud &amp; Telegram Bots ទាំង ៣</strong>
+              <button type="button" class="btn-sm" onclick="saveHubPrefs({style:'n8n'})">⚡ មើលសរសៃ n8n</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px; font-size:12px;">
+              <div class="row between"><span><span class="stripe-status-dot"></span> @Huybot1_bot (ចំណាយ)</span><span class="muted">Online · បកប្រែខ្មែរ</span></div>
+              <div class="row between"><span><span class="stripe-status-dot"></span> @NissaiRental_bot (ផ្ទះជួល)</span><span class="muted">Online · Auto-Send</span></div>
+              <div class="row between"><span><span class="stripe-status-dot"></span> @NissayFinancePnL_bot (汽车旅馆财务)</span><span class="muted">Online · P&amp;L</span></div>
+              <div class="row between"><span><span class="stripe-status-dot"></span> Google Sheet #1 &amp; #2</span><span class="muted">2-Way Synced</span></div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function buildStripeSectionHtml(s, compact = false) {
+      const pRent = s.pnlRev > 0 ? (s.pnlRent / s.pnlRev) * 100 : 0;
+      const pDaily = Math.max(0, 100 - pRent);
+      const pExp = s.pnlRev > 0 ? (s.pnlExp / s.pnlRev) * 100 : 0;
+      const pHalf = Math.max(0, (100 - pExp) / 2);
+      const recent6 = [...s.pnlDone].slice(-6).reverse();
+      const rowsHtml = recent6.map(r => `
+        <tr>
+          <td><strong>${esc(r.mk)}</strong></td>
+          <td class="text-right num">${fmtUsd(r.rent)}</td>
+          <td class="text-right num">${fmtUsd(r.daily)}</td>
+          <td class="text-right num" style="font-weight:700; color:var(--success);">${fmtUsd(r.rev)}</td>
+          <td class="text-right num" style="color:var(--danger);">-${fmtUsd(r.exp)}</td>
+          <td class="text-right num" style="font-weight:700;">${fmtUsd(r.net)}</td>
+          <td class="text-right num">${r.pct.toFixed(1)}%</td>
+        </tr>`).join('');
+      return `
+        <div class="stripe-shell">
+          <div class="stripe-kpi-strip">
+            <div class="stripe-kpi-cell">
+              <div class="stripe-label">ចំណូលសរុប (TOTAL REVENUE)</div>
+              <div class="stripe-num num" style="color:var(--success);">${fmtUsd(s.pnlRev)}</div>
+              <div class="muted" style="font-size:11px;">${s.pnlDone.length} ខែ · បន្ទប់ជួល ${fmtUsd(s.pnlRent)}</div>
+            </div>
+            <div class="stripe-kpi-cell">
+              <div class="stripe-label">ចំណាយសរុប (POS EXPENSES)</div>
+              <div class="stripe-num num" style="color:var(--danger);">-${fmtUsd(s.pnlExp)}</div>
+              <div class="muted" style="font-size:11px;">${pExp.toFixed(1)}% នៃចំណូលសរុប</div>
+            </div>
+            <div class="stripe-kpi-cell">
+              <div class="stripe-label">ចំណេញសុទ្ធ (NET PROFIT)</div>
+              <div class="stripe-num num">${fmtUsd(s.pnlNet)}</div>
+              <div class="muted" style="font-size:11px;">អត្រាចំណេញ ${s.pnlPct.toFixed(1)}%</div>
+            </div>
+            <div class="stripe-kpi-cell">
+              <div class="stripe-label">ចំណែកភាគលាភ 50% / ដៃគូ</div>
+              <div class="stripe-num num" style="color:var(--primary);">${fmtUsd(s.pnlNet / 2)}</div>
+              <div class="muted" style="font-size:11px;">បែងចែកស្មើគ្នា 50% / 50%</div>
+            </div>
+          </div>
+
+          <div style="padding:16px 18px; display:flex; flex-direction:column; gap:14px;">
+            <div>
+              <div class="row between" style="margin-bottom:6px; font-size:12px;">
+                <strong>🌊 លំហូរសាច់ប្រាក់ពិត (Executive Money Flow Breakdown)</strong>
+                <span class="muted">ប្រភពចំណូល ➔ ការបែងចែកចំណាយ &amp; ភាគលាភ</span>
+              </div>
+              <div class="muted" style="font-size:11px; margin-bottom:4px;">ប្រភពចំណូល៖ 🏨 ប្រចាំថ្ងៃ (${pDaily.toFixed(1)}% · ${fmtUsd(s.pnlDaily)}) + 🏠 បន្ទប់ជួលខែ (${pRent.toFixed(1)}% · ${fmtUsd(s.pnlRent)})</div>
+              <div class="stripe-bar-track" style="margin-bottom:8px;">
+                <div style="width:${pDaily.toFixed(1)}%; background:#0284c7;"></div>
+                <div style="width:${pRent.toFixed(1)}%; background:#10b981;"></div>
+              </div>
+              <div class="muted" style="font-size:11px; margin-bottom:4px;">បែងចែកចេញ៖ 🧾 ចំណាយ POS (${pExp.toFixed(1)}%) + 🤝 ដៃគូ A (${pHalf.toFixed(1)}%) + 🤝 ដៃគូ B (${pHalf.toFixed(1)}%)</div>
+              <div class="stripe-bar-track">
+                <div style="width:${pExp.toFixed(1)}%; background:#ef4444;"></div>
+                <div style="width:${pHalf.toFixed(1)}%; background:#d97706;"></div>
+                <div style="width:${pHalf.toFixed(1)}%; background:#22c55e;"></div>
+              </div>
+            </div>
+
+            ${compact ? '' : `
+            <div style="overflow-x:auto;">
+              <div class="row between" style="margin-bottom:6px;">
+                <strong style="font-size:13px;">📑 សង្ខេបហិរញ្ញវត្ថុ ៦ ខែចុងក្រោយ</strong>
+                <button type="button" class="btn-sm" onclick="switchWorkspace('pnl')">បើកតារាងពេញ ↗</button>
+              </div>
+              <table>
+                <thead><tr><th>ខែ</th><th class="text-right">បន្ទប់ជួល</th><th class="text-right">ប្រចាំថ្ងៃ</th><th class="text-right">ចំណូលសរុប</th><th class="text-right">ចំណាយ POS</th><th class="text-right">ចំណេញសុទ្ធ</th><th class="text-right">Margin</th></tr></thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>`}
+
+            <div class="row between" style="padding-top:10px; border-top:1px solid var(--border); font-size:12px;">
+              <div class="row" style="gap:14px;">
+                <span><span class="stripe-status-dot"></span> Google Sheets #1 &amp; #2: Operational</span>
+                <span><span class="stripe-status-dot"></span> 3 Telegram Bots: Online 24/7</span>
+              </div>
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn-sm" onclick="switchWorkspace('expense')">🧾 ចំណាយ</button>
+                <button type="button" class="btn-sm" onclick="switchWorkspace('rental')">🏠 បន្ទប់ជួល</button>
+                <button type="button" class="btn-sm btn-primary" onclick="downloadFullBackupJson()">💾 Full Backup</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function buildCommandItems(query = '') {
+      const q = (query || '').trim().toLowerCase();
+      const s = getHubLiveSnapshot();
+      const items = [];
+      // 1. Active Rooms & Tenants
+      s.rooms.forEach(r => {
+        const stTxt = r.status === 'paid' ? '🟢 បង់រួច' : (r.status === 'pending' ? '🟡 រង់ចាំ Close' : '⚪ មិនទាន់ចេញបុង');
+        items.push({
+          cat: '🚪 បន្ទប់ជួល',
+          title: `បន្ទប់ ${r.room} — ${r.name}`,
+          sub: `${stTxt} · ${r.phone || '-'} · ${r.total > 0 ? fmtUsd(r.total) : fmtUsd(r.monthlyRent) + '/ខែ'}`,
+          kw: `room ${r.room} ${r.name} ${r.phone} បន្ទប់ ជួល`,
+          run: () => hubJumpToRoomBilling(r.room, r.rec ? r.rec.id : '')
+        });
+      });
+      // 2. Quick Workspaces & Actions
+      [
+        { cat: '🧭 ផ្ទាំងការងារ', title: '🧾 បើក POS ចំណាយប្រចាំថ្ងៃ', sub: `សមតុល្យខែនេះ ${fmtUsd(s.curRem)}`, kw: 'expense pos ចំណាយ វិក្កយបត្រ', run: () => switchWorkspace('expense') },
+        { cat: '🧭 ផ្ទាំងការងារ', title: '🏠 បើក POS បន្ទប់ជួល & កុងទ័រទឹកភ្លើង', sub: `ខែ ${s.activeMk} · បង់រួច ${s.paidRooms.length}/${s.rooms.length}`, kw: 'rental បន្ទប់ជួល ទឹក ភ្លើង 80mm', run: () => switchWorkspace('rental') },
+        { cat: '🧭 ផ្ទាំងការងារ', title: '📊 បើកកាត់កង P&L & ភាគលាភ 50%/50%', sub: `ចំណេញសុទ្ធ ${fmtUsd(s.pnlNet)}`, kw: 'pnl profit កាត់កង ចំណេញ ភាគលាភ', run: () => switchWorkspace('pnl') },
+        { cat: '🧭 ផ្ទាំងការងារ', title: '⚙️ បើកការកំណត់រួម (Settings · Theme · PIN · Backup)', sub: 'ប្ដូររចនាម៉ូដ កំណត់ផ្ទាំងចូលមុនគេ Logo QR', kw: 'settings កំណត់ theme pin backup logo qr', run: () => switchWorkspace('settings') },
+        { cat: '🎨 រចនាម៉ូដ', title: '☀️/🌙 ប្ដូរ Light Mode (ស) ↔ Dark Mode (ងងឹត)', sub: 'រក្សាទុកស្វ័យប្រវត្តិ', kw: 'light dark mode theme ស ងងឹត ពណ៌', run: () => document.getElementById('quickLightDarkBtn')?.click() },
+        { cat: '💾 ទិន្នន័យ', title: '💾 ទាញយក Full Backup (.JSON)', sub: 'រក្សាទុកចំណាយ បន្ទប់ជួល អ្នកជួល P&L & Logo', kw: 'backup json download រក្សាទុក', run: () => downloadFullBackupJson() },
+        { cat: '🎨 រចនាម៉ូដ', title: '✨ ប្ដូរផ្ទាំងមុខទៅ Mix លាយចូលគ្នាទាំងអស់ (5-Star)', sub: 'Bento + Room Map + Stripe + Command', kw: 'mix all លាយ ទាំងអស់ 5 star', run: () => { saveHubPrefs({ style: 'mix' }); switchWorkspace('master'); } },
+        { cat: '🎨 រចនាម៉ូដ', title: '⚡ ប្ដូរផ្ទាំងមុខទៅ n8n Flow ដើម', sub: '10 Nodes & Curved Wires', kw: 'n8n flow node wire', run: () => { saveHubPrefs({ style: 'n8n' }); switchWorkspace('master'); } }
+      ].forEach(x => items.push(x));
+      if (!q) return items.slice(0, 14);
+      return items.filter(x => (x.title + ' ' + x.sub + ' ' + x.kw).toLowerCase().includes(q)).slice(0, 16);
+    }
+
+    function renderCommandResultsInto(containerId, query, closeModalOnClick = false) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      const list = buildCommandItems(query);
+      box.innerHTML = list.length ? list.map((it, idx) => `
+        <button type="button" class="cmd-result-item" data-cmd-idx="${idx}">
+          <div>
+            <div style="font-weight:700; font-size:13px; color:var(--text);">${esc(it.title)}</div>
+            <div class="muted" style="font-size:11.5px;">${esc(it.sub)}</div>
+          </div>
+          <span class="kbd-chip">${esc(it.cat)}</span>
+        </button>`).join('') : `<div class="muted" style="padding:14px; text-align:center;">រកមិនឃើញលទ្ធផលសម្រាប់ "${esc(query)}" ទេ!</div>`;
+      box.querySelectorAll('[data-cmd-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = list[Number(btn.dataset.cmdIdx)];
+          if (closeModalOnClick) closeCmdPaletteModal();
+          if (item && typeof item.run === 'function') item.run();
+        });
+      });
+    }
+
+    function buildCommandHubHtml(s) {
+      return `
+        <div class="cmd-layout">
+          <aside class="cmd-sidebar">
+            <div class="muted" style="font-weight:700; font-size:11.5px; padding:4px 6px;">🧭 ម៉ឺនុយរហ័ស (Smart Sidebar)</div>
+            <button type="button" class="cmd-nav-item" onclick="switchWorkspace('expense')"><span>🧾 POS ចំណាយ</span><span class="muted num">${fmtUsd(s.curRem)}</span></button>
+            <button type="button" class="cmd-nav-item" onclick="switchWorkspace('rental')"><span>🏠 POS បន្ទប់ជួល</span><span class="muted num">${s.paidRooms.length}/${s.rooms.length}</span></button>
+            <button type="button" class="cmd-nav-item" onclick="switchWorkspace('pnl')"><span>📊 កាត់កង P&amp;L</span><span class="muted num">${s.pnlPct.toFixed(0)}%</span></button>
+            <button type="button" class="cmd-nav-item" onclick="switchWorkspace('settings')"><span>⚙️ ការកំណត់រួម</span><span class="kbd-chip">Settings</span></button>
+            <div style="border-top:1px solid var(--border); margin:4px 0;"></div>
+            <div class="muted" style="font-weight:700; font-size:11.5px; padding:4px 6px;">⚡ សកម្មភាពរហ័ស</div>
+            <button type="button" class="cmd-nav-item" onclick="document.getElementById('quickLightDarkBtn')?.click()"><span>☀️/🌙 ប្ដូរភ្លឺ / ងងឹត</span><span class="kbd-chip">Theme</span></button>
+            <button type="button" class="cmd-nav-item" onclick="downloadFullBackupJson()"><span>💾 ទាញយក Backup</span><span class="kbd-chip">.JSON</span></button>
+            <button type="button" class="cmd-nav-item" onclick="saveHubPrefs({style:'roommap'})"><span>🏨 ប្លង់បន្ទប់ផ្ទាល់</span><span class="kbd-chip">Map</span></button>
+            <button type="button" class="cmd-nav-item" onclick="saveHubPrefs({style:'n8n'})"><span>⚡ ផែនទី n8n</span><span class="kbd-chip">Flow</span></button>
+          </aside>
+          <div class="card">
+            <div class="row between" style="margin-bottom:10px;">
+              <div>
+                <h2 style="font-size:16px;">⚡ Command Center — ស្វែងរក &amp; បញ្ជាក្នុង ១ វិនាទី</h2>
+                <div class="muted">វាយលេខបន្ទប់ (ឧ. <strong>216</strong>), ឈ្មោះភ្ញៀវ ឬមុខងារ ឬចុច <span class="kbd-chip">Ctrl + K</span> ពីផ្ទាំងណាក៏បាន!</div>
+              </div>
+              <span class="badge">🔍 ${s.rooms.length} បន្ទប់ · 8 មុខងាររហ័ស</span>
+            </div>
+            <input id="hubInlineCmdInput" type="text" placeholder="🔍 វាយលេខបន្ទប់ ឈ្មោះអ្នកជួល ឬពាក្យគន្លឹះ (ឧ. 216, P&amp;L, Light, Backup)..." style="width:100%; padding:11px 14px; font-size:14px; font-weight:600; margin-bottom:10px;" />
+            <div id="hubInlineCmdResults" style="display:flex; flex-direction:column; gap:6px; max-height:430px; overflow-y:auto;"></div>
+          </div>
+        </div>`;
+    }
+
+    function renderModernHub() {
+      syncHubSettingsUI();
+      const p = getHubPrefs();
+      const modernWrap = document.getElementById('modernHubContainer');
+      const classicCard = document.getElementById('classicN8nCard');
+      if (!modernWrap || !classicCard) return;
+
+      if (p.style === 'n8n') {
+        modernWrap.classList.add('hidden');
+        modernWrap.innerHTML = '';
+        classicCard.classList.remove('hidden');
+        setTimeout(updateMasterN8nWires, 30);
+        return;
+      }
+
+      classicCard.classList.add('hidden');
+      modernWrap.classList.remove('hidden');
+      const s = getHubLiveSnapshot();
+
+      if (p.style === 'bento') {
+        modernWrap.innerHTML = buildBentoSectionHtml(s);
+      } else if (p.style === 'stripe') {
+        modernWrap.innerHTML = buildStripeSectionHtml(s, false);
+      } else if (p.style === 'roommap') {
+        modernWrap.innerHTML = buildRoomMapSectionHtml(s, false);
+      } else if (p.style === 'command') {
+        modernWrap.innerHTML = buildCommandHubHtml(s);
+        const inp = document.getElementById('hubInlineCmdInput');
+        renderCommandResultsInto('hubInlineCmdResults', '', false);
+        inp?.addEventListener('input', e => renderCommandResultsInto('hubInlineCmdResults', e.target.value, false));
+      } else if (p.style === 'mix') {
+        modernWrap.innerHTML = `
+          <div class="card" style="padding:11px 14px; border-color:var(--primary);">
+            <div class="row between" style="gap:8px;">
+              <button type="button" class="cmd-result-item" style="flex:1; min-width:240px; padding:8px 12px;" onclick="openCmdPaletteModal()">
+                <span class="muted">🔍 ស្វែងរករហ័ស៖ វាយលេខបន្ទប់ (ឧ. 216), ឈ្មោះភ្ញៀវ, ចំណាយ ឬមុខងារ...</span>
+                <span class="kbd-chip">Ctrl + K</span>
+              </button>
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn-sm btn-primary" onclick="switchWorkspace('expense')">➕ កត់ចំណាយ</button>
+                <button type="button" class="btn-sm btn-success" onclick="switchWorkspace('rental')">🏠 បន្ទប់ជួល</button>
+                <button type="button" class="btn-sm" onclick="switchWorkspace('pnl')">📊 P&amp;L</button>
+              </div>
+            </div>
+          </div>
+          ${buildBentoSectionHtml(s)}
+          ${buildRoomMapSectionHtml(s, true)}
+          ${buildStripeSectionHtml(s, true)}`;
+      }
+    }
+
+    function openCmdPaletteModal() {
+      const m = document.getElementById('cmdPaletteModal');
+      const inp = document.getElementById('cmdPaletteModalInput');
+      if (!m) return;
+      m.classList.remove('hidden');
+      if (inp) { inp.value = ''; setTimeout(() => inp.focus(), 30); }
+      renderCommandResultsInto('cmdPaletteModalResults', '', true);
+    }
+    function closeCmdPaletteModal() {
+      document.getElementById('cmdPaletteModal')?.classList.add('hidden');
+    }
+    window.openCmdPaletteModal = openCmdPaletteModal;
+    document.getElementById('openCmdPaletteBtn')?.addEventListener('click', openCmdPaletteModal);
+    document.getElementById('closeCmdPaletteBtn')?.addEventListener('click', closeCmdPaletteModal);
+    document.getElementById('cmdPaletteModal')?.addEventListener('click', e => { if (e.target.id === 'cmdPaletteModal') closeCmdPaletteModal(); });
+    document.getElementById('cmdPaletteModalInput')?.addEventListener('input', e => renderCommandResultsInto('cmdPaletteModalResults', e.target.value, true));
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openCmdPaletteModal();
+      } else if (e.key === 'Escape') {
+        closeCmdPaletteModal();
+      }
+    });
+
+    // Bind Settings + Quick Hub Style Switchers
+    document.querySelectorAll('[data-hub-style]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const st = btn.dataset.hubStyle;
+        saveHubPrefs({ style: st });
+        showToast(`✨ បានប្ដូររចនាម៉ូដផ្ទាំងមុខទៅ ${HUB_STYLE_META[st]?.title || st}!`);
+      });
+    });
+    document.getElementById('cfgStartupWorkspace')?.addEventListener('change', e => {
+      saveHubPrefs({ startupWs: e.target.value });
+      showToast('🚀 បានរក្សាទុកផ្ទាំងចូលមុនគេ (Startup Page) រួចរាល់!');
+    });
+    document.getElementById('previewChosenHubBtn')?.addEventListener('click', () => {
+      switchWorkspace('master');
+    });
+
     // Boot (Apply saved Light/Dark theme IMMEDIATELY before Cloud Sync so zero flash!)
     applyTheme(getLocalThemePref() || {});
     applyUiLanguage(getUiLang());
     renderBrandingPreviews();
     renderPosUsersUI();
     applyCustomBgPrefs();
+    syncHubSettingsUI();
     checkDay1ClosingBanner();
     const curUser = getActivePosUser();
     if (curUser) {
       document.getElementById('n8nLockOverlay').classList.add('hidden');
       applyActiveUserUI(curUser);
+      const startWs = getHubPrefs().startupWs || 'expense';
+      const permMapBoot = { expense: 'expenseView', rental: 'rentalView', pnl: 'pnlView', master: 'masterMap', settings: 'settings' };
+      if (startWs && (!permMapBoot[startWs] || userCan(permMapBoot[startWs]))) {
+        switchWorkspace(startWs);
+      }
     } else {
       openLockOverlay();
     }
