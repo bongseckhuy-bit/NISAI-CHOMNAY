@@ -345,7 +345,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v5.3</strong> · ⚡ n8n រួម · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល (80mm + Logo + QR + AI ID OCR) · 📊 P&amp;L · ⚙️ កំណត់រួម
+            Cloud POS Suite <strong>v5.4</strong> · ⚡ n8n រួម · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល (80mm + Logo + QR + Zero-Key OCR) · 📊 P&amp;L · ⚙️ កំណត់រួម
           </div>
         </div>
       </div>
@@ -1570,41 +1570,26 @@
           <div class="row between" style="margin-bottom:12px;">
             <h3 style="font-size:16px;">🪪 ចុះឈ្មោះអ្នកជួលថ្មី &amp; ស្កែនអត្តសញ្ញាណប័ណ្ណខ្មែរ (AI OCR)</h3>
             <div class="row" style="gap:6px;">
-              <span id="idOcrEngineBadge" class="badge" style="font-size:11.5px;">🔍 Khmer+MRZ OCR</span>
-              <button type="button" class="btn-sm" id="openGeminiKeyCfgBtn" title="កំណត់ Gemini AI Key ដើម្បីស្កែនអក្សរខ្មែរ ៩៩%–១០០%">🤖 AI Key</button>
+              <span id="idOcrEngineBadge" class="badge" style="font-size:11.5px; color:var(--success); border-color:rgba(34,197,94,0.45);">✨ Auto Khmer+MRZ OCR (គ្មាន Key)</span>
             </div>
           </div>
 
           <div class="grid-2" style="align-items:start;">
-            <!-- Left half of bottom card: Cambodian ID Card Scanner Dropzone -->
-            <div style="display:flex; flex-direction:column; gap:8px;">
-              <div id="tenantIdDropZone" class="id-scan-zone">
-                <input id="tenantIdFileInput" type="file" accept="image/*" class="hidden" />
-                <input id="tenantIdCamInput" type="file" accept="image/*" capture="environment" class="hidden" />
-                <div style="font-weight:700; font-size:14px; margin-bottom:6px;">📷 អូសទម្លាក់ · ថតរូប · ឬ Ctrl+V រូបអត្តសញ្ញាណប័ណ្ណខ្មែរ</div>
-                <div class="muted" style="margin-bottom:10px;">ស្កែនអូតូយក៖ <strong>ឈ្មោះខ្មែរ · ឈ្មោះឡាតាំង · លេខអត្តសញ្ញាណប័ណ្ណ · ថ្ងៃកំណើត · ភេទ · អាសយដ្ឋាន</strong></div>
-                <div class="row" style="justify-content:center; gap:8px;">
-                  <button type="button" class="btn-primary btn-sm" id="tenantIdUploadBtn">📂 ជ្រើសរូបអត្តសញ្ញាណប័ណ្ណ</button>
-                  <button type="button" class="btn-success btn-sm" id="tenantIdCamBtn">📸 ថតផ្ទាល់ (Camera)</button>
-                  <button type="button" class="btn-sm hidden" id="tenantIdRescanBtn">🔄 ស្កែនម្ដងទៀត</button>
-                  <button type="button" class="btn-sm hidden" id="tenantIdClearImgBtn" style="color:var(--danger);">✕ ដករូប</button>
-                </div>
-                <div id="idOcrStatus" class="muted" style="margin-top:10px; font-weight:600;"></div>
-                <div id="tenantIdPreviewWrap" class="hidden" style="margin-top:10px;">
-                  <img id="tenantIdPreviewImg" alt="ID Card Preview" style="max-height:210px; max-width:100%; border-radius:10px; border:1px solid var(--border); box-shadow:0 4px 14px rgba(0,0,0,0.3);" />
-                </div>
+            <!-- Left half of bottom card: Clean Zero-Key Cambodian ID Card Scanner Dropzone -->
+            <div id="tenantIdDropZone" class="id-scan-zone">
+              <input id="tenantIdFileInput" type="file" accept="image/*" class="hidden" />
+              <input id="tenantIdCamInput" type="file" accept="image/*" capture="environment" class="hidden" />
+              <div style="font-weight:700; font-size:14px; margin-bottom:6px;">📷 អូសទម្លាក់ · ថតរូប · ឬ Ctrl+V រូបអត្តសញ្ញាណប័ណ្ណខ្មែរ</div>
+              <div class="muted" style="margin-bottom:10px;">ស្កែនអូតូដោយមិនបាច់ដាក់ Key៖ <strong>ឈ្មោះខ្មែរ · ឈ្មោះឡាតាំង · លេខ ID · ថ្ងៃកំណើត · ភេទ · អាសយដ្ឋាន</strong></div>
+              <div class="row" style="justify-content:center; gap:8px;">
+                <button type="button" class="btn-primary btn-sm" id="tenantIdUploadBtn">📂 ជ្រើសរូបអត្តសញ្ញាណប័ណ្ណ</button>
+                <button type="button" class="btn-success btn-sm" id="tenantIdCamBtn">📸 ថតផ្ទាល់ (Camera)</button>
+                <button type="button" class="btn-sm hidden" id="tenantIdRescanBtn">🔄 ស្កែនម្ដងទៀត</button>
+                <button type="button" class="btn-sm hidden" id="tenantIdClearImgBtn" style="color:var(--danger);">✕ ដករូប</button>
               </div>
-              <!-- Quick 1-Click Free Gemini AI Key Setup right on the Scanner (99.5% Khmer + Address accuracy!) -->
-              <div id="inlineGeminiSetupBox" class="subcard" style="padding:9px 11px; border-color:rgba(56,189,248,0.45); font-size:12px;">
-                <div class="row between" style="margin-bottom:5px;">
-                  <strong>🤖 ស្កែនអក្សរខ្មែរ &amp; អាសយដ្ឋានឱ្យត្រូវ ៩៩%–១០០% (Gemini AI Vision)</strong>
-                  <a href="https://aistudio.google.com/apikey" target="_blank" style="color:#38bdf8; font-weight:700; text-decoration:none;">🔑 យក Key ឥតគិតថ្លៃ ↗</a>
-                </div>
-                <div class="muted" style="margin-bottom:6px; font-size:11.5px;">Offline OCR ស្គាល់កូដ MRZ (ID/ថ្ងៃកំណើត/ឡាតាំង) បានល្អ តែអក្សរខ្មែរលើផ្ទៃរូបអង្គរវត្តងាយព្រាល — ដាក់ <strong>Gemini API Key ឥតគិតថ្លៃ</strong> នៅទីនេះម្ដង នឹងអានត្រូវ ៩៩% គ្រប់ប្រអប់!</div>
-                <div class="row" style="gap:6px;">
-                  <input id="inlineGeminiKeyInput" type="password" placeholder="Paste Gemini API Key (AIzaSy...) នៅទីនេះ" style="flex:1; font-size:12px; padding:5px 8px;" />
-                  <button type="button" class="btn-success btn-sm" id="inlineSaveGeminiKeyBtn">💾 ភ្ជាប់ AI</button>
-                </div>
+              <div id="idOcrStatus" class="muted" style="margin-top:10px; font-weight:600;"></div>
+              <div id="tenantIdPreviewWrap" class="hidden" style="margin-top:10px;">
+                <img id="tenantIdPreviewImg" alt="ID Card Preview" style="max-height:220px; max-width:100%; border-radius:10px; border:1px solid var(--border); box-shadow:0 4px 14px rgba(0,0,0,0.3);" />
               </div>
             </div>
 
@@ -3842,6 +3827,26 @@
       };
     }
 
+    async function preprocessBankSlipCanvas(base64Img) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(2.0, Math.max(1.2, 1500 / Math.max(img.width, 1)));
+          const cv = document.createElement('canvas');
+          cv.width = Math.round(img.width * scale);
+          cv.height = Math.round(img.height * scale);
+          const ctx = cv.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, cv.width, cv.height);
+          ctx.filter = 'contrast(135%) brightness(104%)';
+          ctx.drawImage(img, 0, 0, cv.width, cv.height);
+          resolve(cv);
+        };
+        img.onerror = () => resolve(base64Img);
+        img.src = base64Img;
+      });
+    }
+
     async function runBrowserOcrScan(base64Img, isDep) {
       const statusEl = document.getElementById(isDep ? 'depScanStatus' : 'expScanStatus');
       statusEl.classList.remove('hidden');
@@ -3849,16 +3854,16 @@
       const exRate = Number((appState && appState.config && appState.config.exchangeRate) || 4000);
       try {
         let parsed = null;
-        let engineLabel = '🔍 Offline OCR';
+        let engineLabel = '✨ Auto OCR';
         const apiKey = (localStorage.getItem('nissai_gemini_api_key') || '').trim();
         if (apiKey) {
           const mdl = getGeminiModel();
-          statusEl.textContent = `🤖 កំពុង Scan ស្លីបដោយ ${mdl} Vision (៩៩.៥%+ ច្បាស់លាស់)...`;
+          statusEl.textContent = `🤖 កំពុង Scan ស្លីបដោយ ${mdl}...`;
           try {
             parsed = await callGeminiVisionBankSlipOcr(base64Img, apiKey, exRate);
             engineLabel = `🤖 ${mdl}`;
           } catch (gErr) {
-            statusEl.textContent = `⚠️ Gemini API (${gErr.message}) — កំពុងប្ដូរទៅ Offline Scan...`;
+            statusEl.textContent = `🔍 កំពុងប្រើ Auto OCR លើម៉ាស៊ីន...`;
           }
         }
         if (!parsed) {
@@ -3866,24 +3871,19 @@
             statusEl.textContent = '⚠️ កំពុងផ្ទុកម៉ាស៊ីន Scan — សូមវាយបញ្ចូលដោយដៃ ឬរង់ចាំមួយភ្លែត';
             return;
           }
-          statusEl.textContent = '🔍 កំពុង Scan ស្លីបធនាគារ (Offline — ដាក់ Gemini AI Key ក្នុង Settings ដើម្បីច្បាស់ ៩៩.៥%)...';
+          statusEl.textContent = '✨ កំពុងសម្អាតរូបភាព និង Scan ស្លីបធនាគារ (ABA/ACLEDA)...';
+          const cleanCanvas = await preprocessBankSlipCanvas(base64Img);
           let out;
           try {
-            out = await Tesseract.recognize(base64Img, 'eng+khm+chi_sim', {
+            out = await Tesseract.recognize(cleanCanvas, 'eng+khm', {
               logger: m => {
                 if (m.status === 'recognizing text') {
-                  statusEl.textContent = `🔍 កំពុង Scan ឈ្មោះពេញ, អ្នកទទួល, ថ្ងៃខែ និង Remark... ${Math.round((m.progress || 0) * 100)}%`;
+                  statusEl.textContent = `✨ កំពុង Scan ឈ្មោះ, ថ្ងៃខែ, ទឹកប្រាក់ និង Remark... ${Math.round((m.progress || 0) * 100)}%`;
                 }
               }
             });
           } catch {
-            out = await Tesseract.recognize(base64Img, 'eng', {
-              logger: m => {
-                if (m.status === 'recognizing text') {
-                  statusEl.textContent = `🔍 កំពុង Scan ស្លីបធនាគារ... ${Math.round((m.progress || 0) * 100)}%`;
-                }
-              }
-            });
+            out = await Tesseract.recognize(cleanCanvas, 'eng');
           }
           parsed = parseBankSlipData((out && out.data) || {});
         }
@@ -4401,12 +4401,12 @@
       if (inBox) inBox.classList.toggle('hidden', hasKey);
       const b1 = document.getElementById('geminiKeyStatusBadge');
       const b2 = document.getElementById('idOcrEngineBadge');
-      const txt = hasKey ? `🤖 ${mdl === 'gemini-2.5-pro' ? 'Gemini 2.5 Pro (99.9%)' : 'Gemini 2.5 Flash (99.5%)'}` : '🔍 Offline MRZ+Khmer OCR';
+      const txt = hasKey ? `🤖 ${mdl === 'gemini-2.5-pro' ? 'Gemini 2.5 Pro' : 'Gemini 2.5 Flash'}` : '✨ Auto Khmer+MRZ OCR (គ្មាន Key)';
       [b1, b2].forEach(el => {
         if (!el) return;
         el.textContent = txt;
-        el.style.borderColor = hasKey ? 'var(--success)' : 'var(--border)';
-        el.style.color = hasKey ? 'var(--success)' : 'var(--muted)';
+        el.style.borderColor = 'var(--success)';
+        el.style.color = 'var(--success)';
       });
     }
     document.getElementById('cfgGeminiModel')?.addEventListener('change', e => {
@@ -7403,27 +7403,67 @@
       return JSON.parse(cleanJson);
     }
 
+    // Red-Channel Watermark Removal + Otsu Adaptive Binarization (removes blue/cyan Angkor Wat watermark on Cambodian IDs!)
+    function computeOtsuThreshold(hist, total) {
+      let sum = 0;
+      for (let i = 0; i < 256; i++) sum += i * hist[i];
+      let sumB = 0, wB = 0, maxVar = 0, thr = 140;
+      for (let t = 0; t < 256; t++) {
+        wB += hist[t];
+        if (!wB) continue;
+        const wF = total - wB;
+        if (!wF) break;
+        sumB += t * hist[t];
+        const mB = sumB / wB, mF = (sum - sumB) / wF;
+        const v = wB * wF * (mB - mF) * (mB - mF);
+        if (v > maxVar) { maxVar = v; thr = t; }
+      }
+      return Math.max(85, Math.min(205, thr));
+    }
+
     async function cropIdCardRegions(file) {
       return new Promise((resolve, reject) => {
         const img = new Image();
         const url = URL.createObjectURL(file);
         img.onload = () => {
           URL.revokeObjectURL(url);
-          const makeFull = (targetW, filterCss) => {
-            const scale = Math.min(2.2, Math.max(1.2, targetW / Math.max(img.width, 1)));
+          const buildCleanCanvas = (targetW, binarize) => {
+            const scale = Math.min(2.4, Math.max(1.3, targetW / Math.max(img.width, 1)));
             const cv = document.createElement('canvas');
             cv.width = Math.round(img.width * scale);
             cv.height = Math.round(img.height * scale);
-            const ctx = cv.getContext('2d');
+            const ctx = cv.getContext('2d', { willReadFrequently: true });
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, cv.width, cv.height);
-            ctx.filter = filterCss;
             ctx.drawImage(img, 0, 0, cv.width, cv.height);
+            // Red-channel weighted luminance drops cyan/blue/green Cambodian ID watermarks to pure white while keeping black ink dark!
+            const idata = ctx.getImageData(0, 0, cv.width, cv.height);
+            const d = idata.data;
+            const hist = new Uint32Array(256);
+            const lum = new Uint8Array(cv.width * cv.height);
+            for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+              const v = Math.min(255, Math.round(d[i] * 0.72 + d[i + 1] * 0.22 + d[i + 2] * 0.06));
+              lum[p] = v;
+              hist[v]++;
+            }
+            const thr = computeOtsuThreshold(hist, lum.length);
+            for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+              let outV;
+              if (binarize) {
+                outV = lum[p] < (thr - 8) ? 0 : 255;
+              } else {
+                // Soft contrast stretch that preserves Khmer diacritics (ស្រៈ & ជើង) while erasing watermark!
+                const norm = (lum[p] - (thr - 55)) / 105;
+                outV = Math.max(0, Math.min(255, Math.round(norm * 255)));
+              }
+              d[i] = d[i + 1] = d[i + 2] = outV;
+              d[i + 3] = 255;
+            }
+            ctx.putImageData(idata, 0, 0);
             return cv;
           };
-          // Run on FULL image so photos with table/desk margins NEVER cut off the MRZ or Name!
-          const mrzCanvas = makeFull(1800, 'grayscale(100%) contrast(175%) brightness(108%)');
-          const bodyCanvas = makeFull(1600, 'grayscale(100%) contrast(140%) brightness(106%)');
+          const mrzCanvas = buildCleanCanvas(2000, true);
+          const bodyCanvas = buildCleanCanvas(1800, false);
           resolve({ mrzCanvas, bodyCanvas });
         };
         img.onerror = e => { URL.revokeObjectURL(url); reject(e); };
@@ -7456,13 +7496,13 @@
 
         if (apiKey) {
           st.style.color = '#38bdf8';
-          st.textContent = '🤖 កំពុងស្កែនអត្តសញ្ញាណប័ណ្ណដោយ Gemini AI 2.5 Vision (99% ច្បាស់លាស់)...';
+          st.textContent = '🤖 កំពុងស្កែនអត្តសញ្ញាណប័ណ្ណដោយ Gemini AI Vision...';
           try {
             extracted = await callGeminiVisionIdOcr(file, apiKey);
-            usedEngine = '🤖 Gemini AI 2.5 Vision';
-          } catch (gErr) {
+            usedEngine = '🤖 Gemini AI Vision';
+          } catch {
             st.style.color = '#f59e0b';
-            st.textContent = '⚠️ Gemini API មានបញ្ហា (' + gErr.message + ') — កំពុងប្ដូរទៅ Offline MRZ OCR...';
+            st.textContent = '✨ កំពុងប្រើប្រព័ន្ធស្កែនអូតូលើម៉ាស៊ីន...';
           }
         }
 
@@ -7473,19 +7513,21 @@
             return;
           }
           st.style.color = '#f59e0b';
-          st.textContent = '🔍 ជំហាន ១/២៖ កំពុងអានកូដ MRZ លើរូបពេញ (លេខ ID · ថ្ងៃកំណើត · ភេទ · ឈ្មោះឡាតាំង)...';
+          st.textContent = '✨ ជំហាន ១/២៖ កំពុងលុបផ្ទៃរូបទឹក (Watermark) & អានកូដ MRZ (ID · ថ្ងៃកំណើត · ភេទ · ឈ្មោះឡាតាំង)...';
           const { mrzCanvas, bodyCanvas } = await cropIdCardRegions(file);
-          const mrzRes = await Tesseract.recognize(mrzCanvas, 'eng');
-          st.textContent = '🔍 ជំហាន ២/២៖ កំពុងពិនិត្យឈ្មោះខ្មែរ & អាសយដ្ឋាន (Anti-Garbage Filter)...';
-          const bodyRes = await Tesseract.recognize(bodyCanvas, 'khm+eng', {
+          const mrzRes = await Tesseract.recognize(mrzCanvas, 'eng', {
+            tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<'
+          });
+          st.textContent = '✨ ជំហាន ២/២៖ កំពុងអានឈ្មោះខ្មែរ & អាសយដ្ឋាន (Khmer-Only Pure Pass)...';
+          const bodyRes = await Tesseract.recognize(bodyCanvas, 'khm', {
             logger: m => {
               if (m.status === 'recognizing text') {
-                st.textContent = `🔍 ជំហាន ២/២៖ កំពុងអានអក្សរខ្មែរ... ${Math.round((m.progress || 0) * 100)}%`;
+                st.textContent = `✨ ជំហាន ២/២៖ កំពុងអានអក្សរខ្មែរ... ${Math.round((m.progress || 0) * 100)}%`;
               }
             }
           });
           extracted = parseCambodianIdText(bodyRes?.data?.text || '', mrzRes?.data?.text || '', bodyRes?.data?.lines || []);
-          usedEngine = '🔍 Offline MRZ+Anti-Garbage OCR';
+          usedEngine = '✨ Auto MRZ+Khmer OCR';
         }
 
         let filledCnt = 0;
@@ -7513,13 +7555,13 @@
         } else { missingFields.push('អាសយដ្ឋាន'); }
 
         const missHint = missingFields.length
-          ? ` · មិនទាន់ច្បាស់ (ទុកទទេមិនដាក់ខុស)៖ ${missingFields.join(', ')}${!apiKey ? ' — ដាក់ Gemini AI Key ខាងក្រោមដើម្បីស្កែនត្រូវ ៩៩% គ្រប់ប្រអប់!' : ''}`
+          ? ` · នៅខ្វះ៖ ${missingFields.join(', ')} (ទុកទទេមិនដាក់ខុស — អាចវាយបន្ថែម ១ វិនាទី)`
           : ' (ត្រូវ ១០០% គ្រប់ ៦ ប្រអប់!)';
         st.style.color = filledCnt >= 4 ? 'var(--success)' : '#f59e0b';
         st.textContent = filledCnt > 0
           ? `✅ ${usedEngine} ស្កែនត្រូវ ${filledCnt}/6 ប្រអប់${missHint}`
-          : `⚠️ Offline OCR អានរូបនេះមិនច្បាស់ — សូមដាក់ Gemini AI Key ខាងក្រោម (ឥតគិតថ្លៃ) ដើម្បីស្កែនត្រូវ ៩៩%!`;
-        showToast(filledCnt > 0 ? `🪪 ស្កែនត្រូវ ${filledCnt}/6 ប្រអប់ (${usedEngine})!` : '⚠️ សូមភ្ជាប់ Gemini AI Key ឥតគិតថ្លៃខាងក្រោមដើម្បីស្កែនខ្មែរ ៩៩%!');
+          : `⚠️ រូបព្រាល/ចាំងពន្លឺ — សូមថតឱ្យភ្លឺត្រង់ច្បាស់ ឬវាយបំពេញដោយដៃ!`;
+        showToast(filledCnt > 0 ? `🪪 ស្កែនត្រូវ ${filledCnt}/6 ប្រអប់!` : '⚠️ រូបមិនច្បាស់ — សូមថតឱ្យត្រង់ភ្លឺច្បាស់!');
       } catch (err) {
         st.style.color = 'var(--danger)';
         st.textContent = '❌ បញ្ហាស្កែន៖ ' + (err.message || err);
