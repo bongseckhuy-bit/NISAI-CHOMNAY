@@ -345,7 +345,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v5.1</strong> · ⚡ n8n រួម · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល (80mm + Logo + QR) · 📊 P&amp;L · ⚙️ កំណត់រួម
+            Cloud POS Suite <strong>v5.2</strong> · ⚡ n8n រួម · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល (80mm + Logo + QR + កុងទ័រដើម/ចុងគ្រា) · 📊 P&amp;L · ⚙️ កំណត់រួម
           </div>
         </div>
       </div>
@@ -3001,6 +3001,48 @@
       }));
     }
 
+    function translateSlipRemarkToKhmer(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return '';
+      const khCnt = (s.match(/[\u1780-\u17FF]/g) || []).length;
+      const latCnt = (s.match(/[A-Za-z]/g) || []).length;
+      if (khCnt >= latCnt && khCnt >= 3) return s;
+      const rules = [
+        [/electric(ity)?\s*bill|edc\s*bill|pay\s*electric(ity)?/gi, 'បង់ថ្លៃភ្លើង'],
+        [/water\s*bill|ppwsa|pay\s*water/gi, 'បង់ថ្លៃទឹក'],
+        [/drinking\s*water|pure\s*water|buy\s*water|mineral\s*water/gi, 'ទិញទឹកសុទ្ធ'],
+        [/laundry|wash(ing)?\s*(clothes|sheets|towel|linen)?/gi, 'សេវាបោកអ៊ុត'],
+        [/salary\s*advance|advance\s*salary|borrow\s*salary/gi, 'ខ្ចីប្រាក់ខែបុគ្គលិក'],
+        [/staff\s*salary|monthly\s*salary|salary|payroll/gi, 'បើកប្រាក់ខែបុគ្គលិក'],
+        [/land\s*rent|house\s*rent|room\s*rent|rent(al)?/gi, 'បង់ថ្លៃជួលទីតាំង'],
+        [/wi-?fi|internet|metfone|cellcard|smart\s*net|ezecom/gi, 'បង់ថ្លៃអ៊ីនធឺណិត Wi-Fi'],
+        [/garbage|trash|waste\s*fee/gi, 'បង់ថ្លៃសំរាម'],
+        [/gasoline|petrol|fuel|diesel|gas\s*tank|cooking\s*gas/gi, 'ចាក់សាំង / ទិញហ្គាស'],
+        [/toilet\s*paper|tissue|napkin/gi, 'ទិញក្រដាសជូតមាត់/បន្ទប់ទឹក'],
+        [/shampoo|body\s*wash|shower\s*gel|soap|detergent/gi, 'ទិញសាប៊ូ និងសម្ភារៈបន្ទប់'],
+        [/tooth\s*brush|toothpaste/gi, 'ទិញច្រាស និងថ្នាំដុសធ្មេញ'],
+        [/clean(ing)?\s*(supply|supplies|room)?|bleach|mop/gi, 'សម្ភារៈសម្អាតបន្ទប់'],
+        [/repair|maintenance|fix(ing)?|plumb(er|ing)?|aircon|a\/?c\s*service/gi, 'ជួសជុល និងថែទាំបន្ទប់'],
+        [/construction|cement|paint|hardware|bulb|light/gi, 'សម្ភារៈសំណង់ និងជួសជុល'],
+        [/food|lunch|dinner|breakfast|meal|rice|vegetable|meat|market/gi, 'ទិញម្ហូបអាហារ'],
+        [/coffee|tea|drink|beverage|coke|pepsi|beer|ice/gi, 'ទិញភេសជ្ជៈ និងទឹកកក'],
+        [/parking|delivery|grab|passapp|tuktuk|transport|shipping/gi, 'ថ្លៃដឹកជញ្ជូន / ចំណត'],
+        [/top\s*up|phone\s*card|sim\s*card/gi, 'បញ្ចូលកាតទូរស័ព្ទ'],
+        [/towel|bed\s*sheet|pillow|blanket|mattress|curtain/gi, 'ទិញកន្សែង និងសម្ភារៈគ្រែ'],
+        [/equipment|material|supply|supplies|office|paper|ink|print/gi, 'ទិញសម្ភារៈការិយាល័យ/ឧបករណ៍'],
+        [/pay(ment)?\s*for|transfer\s*for|buy\s+/gi, 'ទូទាត់ '],
+        [/\bwater\b/gi, 'ថ្លៃទឹក'],
+        [/\belectric(ity)?\b|\bedc\b/gi, 'ថ្លៃភ្លើង'],
+        [/\bgas\b/gi, 'ទិញហ្គាស/សាំង'],
+        [/\bshop(ping)?\b/gi, 'ទិញសម្ភារៈ']
+      ];
+      let out = s, hit = false;
+      for (const [re, rep] of rules) {
+        if (re.test(out)) { out = out.replace(re, rep); hit = true; }
+      }
+      return hit ? out.replace(/\s{2,}/g, ' ').replace(/^[\s\-:·]+|[\s\-:·]+$/g, '') : s;
+    }
+
     function renderLedger(summary, transactions) {
       const q = (document.getElementById('searchInput').value || '').toLowerCase();
       const catFilter = (document.getElementById('ledgerCatFilter')?.value || '');
@@ -3017,12 +3059,13 @@
         return;
       }
       const catOptionsFor = curId => appState.categories.map(c => `<option value="${esc(c.id)}" ${c.id === curId ? 'selected' : ''}>${esc(c.label)}</option>`).join('');
+
       tbody.innerHTML = rows.map(t => `
         <tr>
           <td><strong>${esc(t.voucherNo)}</strong><div class="muted">${esc(t.source)}</div></td>
           <td class="muted">${esc(t.timestamp)}</td>
           <td><strong>${esc(t.fromName || '-')}</strong>${t.recipientName ? `<div class="muted">→ ${esc(t.recipientName)}</div>` : ''}</td>
-          <td>${esc(t.bankName)}${t.bankRemark ? `<div class="muted">💬 ${esc(t.bankRemark)}</div>` : ''}${t.abaRef ? `<div class="muted">Ref: ${esc(t.abaRef)}</div>` : ''}</td>
+          <td>${esc(t.bankName)}${t.bankRemark ? `<div class="muted">💬 ${esc(translateSlipRemarkToKhmer(t.bankRemark))}</div>` : ''}${t.abaRef ? `<div class="muted">Ref: ${esc(t.abaRef)}</div>` : ''}</td>
           <td>
             <div style="font-weight:500;">${esc(t.note)}</div>
             ${t.slipUrl ? `<div><a href="${esc(t.slipUrl)}" target="_blank" style="color:var(--primary);">📎 មើលរូប Slip (Drive)</a></div>` : ''}
@@ -3797,8 +3840,9 @@
           if (parsed.timestamp) document.getElementById('posDate').value = parsed.timestamp;
           if (parsed.abaRef) document.getElementById('posAbaRef').value = parsed.abaRef;
           if (parsed.bankRemark) {
-            document.getElementById('posBankRemark').value = parsed.bankRemark;
-            if (!document.getElementById('posNote').value.trim()) document.getElementById('posNote').value = parsed.bankRemark;
+            const khRem = translateSlipRemarkToKhmer(parsed.bankRemark);
+            document.getElementById('posBankRemark').value = khRem;
+            if (!document.getElementById('posNote').value.trim()) document.getElementById('posNote').value = khRem;
           }
           const autoCat = autoPickCategoryFromText(`${parsed.bankRemark} ${parsed.recipientName}`);
           if (autoCat) { selectedCategory = autoCat; renderCategoryGrid(); }
@@ -6704,11 +6748,11 @@
       const eUnits = (Number(r.eNew) > Number(r.eOld || 0)) ? Math.round((Number(r.eNew) - Number(r.eOld || 0)) * 100) / 100 : 0;
       const wUnits = (Number(r.wNew) > Number(r.wOld || 0)) ? Math.round((Number(r.wNew) - Number(r.wOld || 0)) * 100) / 100 : 0;
       const eDetail = (Number(r.eNew) > 0)
-        ? `<div class="sub">ចាស់ ${r.eOld || 0} → ថ្មី ${r.eNew} (${eUnits} kWh × $${eRate.toFixed(2)})</div>`
-        : `<div class="sub">តម្លៃឯកតា៖ $${eRate.toFixed(2)}/kWh</div>`;
+        ? `<div class="sub">ដើមគ្រា: <strong>${r.eOld || 0}</strong> → ចុងគ្រា: <strong>${r.eNew}</strong></div><div class="sub">ដកសល់ប្រើអស់: <strong>${eUnits} kWh</strong> × $${eRate.toFixed(2)}</div>`
+        : (Number(r.eOld) > 0 ? `<div class="sub">ដើមគ្រា: <strong>${r.eOld} kWh</strong> (តម្លៃ $${eRate.toFixed(2)}/kWh)</div>` : `<div class="sub">តម្លៃឯកតា៖ $${eRate.toFixed(2)}/kWh</div>`);
       const wDetail = (Number(r.wNew) > 0)
-        ? `<div class="sub">ចាស់ ${r.wOld || 0} → ថ្មី ${r.wNew} (${wUnits} m³ × $${wRate.toFixed(2)})</div>`
-        : `<div class="sub">តម្លៃឯកតា៖ $${wRate.toFixed(2)}/m³</div>`;
+        ? `<div class="sub">ដើមគ្រា: <strong>${r.wOld || 0}</strong> → ចុងគ្រា: <strong>${r.wNew}</strong></div><div class="sub">ដកសល់ប្រើអស់: <strong>${wUnits} m³</strong> × $${wRate.toFixed(2)}</div>`
+        : (Number(r.wOld) > 0 ? `<div class="sub">ដើមគ្រា: <strong>${r.wOld} m³</strong> (តម្លៃ $${wRate.toFixed(2)}/m³)</div>` : `<div class="sub">តម្លៃឯកតា៖ $${wRate.toFixed(2)}/m³</div>`);
       const paid = isRentalPaid(r);
       const w = window.open('', '_blank', 'width=420,height=720');
       if (!w) { showToast('⚠️ សូមអនុញ្ញាត Popup ដើម្បីព្រីនវិក្កយបត្រ 80mm!'); return; }
@@ -6771,7 +6815,7 @@
             ${dTot > 0 ? `<tr><td><strong>ថ្លៃកក់ / ចំណត</strong></td><td class="r"><strong>${fmtUsd(dTot)}</strong></td></tr>` : ''}
           </tbody>
         </table>
-        ${(eTot === 0 && wTot === 0 && (Number(r.eOld) > 0 || Number(r.wOld) > 0)) ? `<div class="sub" style="margin-top:4px;">📌 កត់លេខដើមគ្រា (មិនទាន់គិតលុយ)៖ ${Number(r.eOld)>0 ? '⚡ ភ្លើង ' + r.eOld + ' kWh ' : ''}${Number(r.wOld)>0 ? '💧 ទឹក ' + r.wOld + ' m³' : ''}</div>` : ''}
+        ${((eTot === 0 && Number(r.eOld) > 0) || (wTot === 0 && Number(r.wOld) > 0)) ? `<div style="margin-top:6px; padding:5px 6px; border:1px dashed #000; border-radius:4px; font-size:10.5px;"><strong>📌 កត់ត្រាកុងទ័រដើមគ្រា (មិនទាន់គិតលុយ)៖</strong>${(eTot===0 && Number(r.eOld)>0) ? `<div class="kv"><span>⚡ ភ្លើងដើមគ្រា ($${eRate.toFixed(2)}/kWh)៖</span><strong>${r.eOld} kWh</strong></div>` : ''}${(wTot===0 && Number(r.wOld)>0) ? `<div class="kv"><span>💧 ទឹកដើមគ្រា ($${wRate.toFixed(2)}/m³)៖</span><strong>${r.wOld} m³</strong></div>` : ''}</div>` : ''}
         <div class="solid"></div>
         ${cash > 0 ? `<div class="kv"><span>សាច់ប្រាក់ (CASH)៖</span><span>${fmtUsd(cash)}</span></div>` : ''}
         ${aba > 0 ? `<div class="kv"><span>ABA Bank៖</span><span>${fmtUsd(aba)}</span></div>` : ''}
@@ -7123,87 +7167,121 @@
       }
     };
 
-    // --- Cambodian National ID Parser (ICAO TD1 MRZ + Khmer Fields) ---
-    function parseCambodianIdText(rawText) {
-      const text = String(rawText || '').replace(/\r/g, '\n');
-      const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+    // --- Precision 2-Pass Cambodian National ID Parser (Pass 1: Pure-EN TD1 MRZ + Pass 2: Khmer Body + Strict Validation) ---
+    function isValidBirthDate(yyyy, mm, dd) {
+      const y = parseInt(yyyy, 10), m = parseInt(mm, 10), d = parseInt(dd, 10);
+      if (!Number.isFinite(y) || !Number.isFinite(m) || !Number.isFinite(d)) return false;
+      const curYear = new Date().getFullYear();
+      if (y < 1930 || y > curYear - 5) return false;
+      if (m < 1 || m > 12 || d < 1 || d > 31) return false;
+      return true;
+    }
+    function repairMrzDigits(s) {
+      return String(s || '').replace(/O/g, '0').replace(/[IL]/g, '1').replace(/S/g, '5').replace(/B/g, '8').replace(/Z/g, '2');
+    }
+    function parseCambodianIdText(bodyText, mrzText = '') {
+      const combined = String(mrzText || '') + '\n' + String(bodyText || '');
+      const asciiCombined = combined.replace(/[០-៩]/g, ch => String(ch.charCodeAt(0) - 0x17E0));
+      const mrzLines = String(mrzText || bodyText || '').replace(/\r/g, '\n').split('\n').map(l => l.replace(/\s+/g, '').toUpperCase()).filter(Boolean);
+      const bodyLines = String(bodyText || '').replace(/\r/g, '\n').split('\n').map(l => l.trim()).filter(Boolean);
       const res = { khmerName: '', latinName: '', idNumber: '', dob: '', gender: '', address: '' };
 
-      // 1. Parse 3-line TD1 MRZ (ultra-reliable for Latin Name, ID Number, DOB, Gender!)
-      const mrzCandidates = lines.map(l => l.replace(/\s+/g, '').toUpperCase()).filter(l => l.length >= 22 && /^[A-Z0-9<]+$/.test(l));
-      const l1 = mrzCandidates.find(l => l.startsWith('IDKHM') || l.includes('KHM'));
+      // 1. PASS 1: Strict 3-line ICAO TD1 MRZ extraction (exact ID #, DOB, Gender, Latin Name!)
+      const mrzCand = mrzLines.filter(l => l.length >= 18 && /^[A-Z0-9<]+$/.test(l));
+      const l1 = mrzCand.find(l => /IDKHM|DKHM|KHM\d/.test(l));
       if (l1) {
-        const idM = l1.match(/IDKHM0*(\d{8,12})/) || l1.match(/(\d{9,10})/);
+        const rep1 = repairMrzDigits(l1.slice(5));
+        const idM = rep1.match(/0*(\d{9,10})/);
         if (idM) res.idNumber = idM[1];
       }
-      const l2 = mrzCandidates.find(l => /^\d{6}\d?[MF<]\d{6}/.test(l));
+      const l2 = mrzCand.find(l => {
+        const norm = repairMrzDigits(l.slice(0, 7)) + l.slice(7, 8) + repairMrzDigits(l.slice(8, 15)) + l.slice(15);
+        return /^\d{6}\d?[MF<]\d{6}/.test(norm);
+      });
       if (l2) {
-        const m2 = l2.match(/^(\d{2})(\d{2})(\d{2})\d?([MF<])/);
+        const d6 = repairMrzDigits(l2.slice(0, 6));
+        const m2 = d6.match(/^(\d{2})(\d{2})(\d{2})$/);
+        const sexChar = l2.slice(6, 9).match(/[MF]/)?.[0] || '';
         if (m2) {
           const yy = parseInt(m2[1], 10);
-          const yyyy = yy > 28 ? (1900 + yy) : (2000 + yy);
-          res.dob = `${yyyy}-${m2[2]}-${m2[3]}`;
-          if (m2[4] === 'M') res.gender = 'ប្រុស';
-          else if (m2[4] === 'F') res.gender = 'ស្រី';
+          const yyyy = yy > 25 ? (1900 + yy) : (2000 + yy);
+          if (isValidBirthDate(yyyy, m2[2], m2[3])) {
+            res.dob = `${yyyy}-${m2[2]}-${m2[3]}`;
+          }
+        }
+        if (sexChar === 'M') res.gender = 'ប្រុស';
+        else if (sexChar === 'F') res.gender = 'ស្រី';
+      }
+      const l3 = mrzCand.find(l => l.includes('<<') && !/IDKHM|KHM\d/.test(l) && !/^\d{6}/.test(repairMrzDigits(l)));
+      if (l3) {
+        const words = l3.replace(/<+/g, ' ').replace(/[^A-Z ]/g, '').trim().split(/\s+/).filter(w => w.length >= 2);
+        if (words.length >= 2 && words.length <= 4) res.latinName = words.join(' ');
+      }
+
+      // 2. Fallback ID Number (9-10 digits from Khmer/ASCII text)
+      if (!res.idNumber) {
+        const idHit = asciiCombined.match(/\b(0?\d{9})\b/);
+        if (idHit) res.idNumber = idHit[1].replace(/^0/, '');
+      }
+
+      // 3. Fallback DOB from Khmer or ASCII text (handles ០៦.០៨.២០០៣, 06/08/2003, 06-08-2003, 06 08 2003 — rejects expiry dates!)
+      if (!res.dob) {
+        const dobMatches = [...asciiCombined.matchAll(/(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[\/.\-]\s*(19\d{2}|20\d{2})/g)];
+        for (const dm of dobMatches) {
+          const dd = dm[1].padStart(2, '0'), mm = dm[2].padStart(2, '0'), yyyy = dm[3];
+          if (isValidBirthDate(yyyy, mm, dd)) { res.dob = `${yyyy}-${mm}-${dd}`; break; }
         }
       }
-      const l3 = mrzCandidates.find(l => l.includes('<<') && !l.startsWith('IDKHM') && !/^\d{6}/.test(l));
-      if (l3) {
-        const cleanName = l3.replace(/<+/g, ' ').replace(/[^A-Z ]/g, '').trim();
-        if (cleanName.length >= 3) res.latinName = cleanName;
-      }
 
-      // 2. Fallback ID number from full text (9+ digits)
-      if (!res.idNumber) {
-        const numM = text.match(/\b(\d{9,10})\b/);
-        if (numM) res.idNumber = numM[1];
-      }
-
-      // 3. Fallback Gender from Khmer keywords
+      // 4. Fallback Gender from Khmer keywords
       if (!res.gender) {
-        if (/ប្រុស|\bM\b/i.test(text)) res.gender = 'ប្រុស';
-        else if (/ស្រី|\bF\b/i.test(text)) res.gender = 'ស្រី';
+        if (/ភេទ[^\n]{0,8}ប្រុស|ប្រុស/.test(bodyText)) res.gender = 'ប្រុស';
+        else if (/ភេទ[^\n]{0,8}ស្រី|ស្រី/.test(bodyText)) res.gender = 'ស្រី';
       }
 
-      // 4. Fallback DOB dd/mm/yyyy or dd.mm.yyyy
-      if (!res.dob) {
-        const dm = text.match(/(\d{2})[\/.\-](\d{2})[\/.\-](19\d{2}|20\d{2})/);
-        if (dm) res.dob = `${dm[3]}-${dm[2]}-${dm[1]}`;
+      // 5. Khmer Name extraction (strictly strips label prefixes & rejects noisy headers)
+      const headerNoiseRe = /ព្រះរាជាណាចក្រ|កម្ពុជា|ជាតិ|សាសនា|ព្រះមហាក្សត្រ|អត្តសញ្ញាណប័ណ្ណ|សញ្ជាតិខ្មែរ|ថ្ងៃខែឆ្នាំ|ភេទ|កម្ពស់|ទីកន្លែង|អាសយដ្ឋាន|សុពលភាព|ភូមិ|ឃុំ|សង្កាត់|ស្រុក|ខណ្ឌ|ខេត្ត|រាជធានី/;
+      const cleanKhmerName = s => {
+        let out = String(s || '').trim();
+        if (/[:：៖ៈ]/.test(out)) out = out.split(/[:：៖ៈ]/).pop();
+        out = out
+          .replace(/(?:គោត្តនាម\s*និង\s*នាម|គោត្តនាម|នោគ្គនាទ\s*និង\s*នាទ|នាម)/gu, '')
+          .replace(/[^ \u1780-\u17FF]/gu, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        const words = out.split(' ').filter(w => w.length >= 2);
+        if (words.length < 2 || words.length > 4) return '';
+        if (headerNoiseRe.test(out)) return '';
+        return words.join(' ');
+      };
+      const nameLabelLine = bodyLines.find(l => /(?:គោត្តនាម|និង\s*នាម|នោគ្គនាទ|នាម[:：៖ៈ])/.test(l));
+      if (nameLabelLine) {
+        res.khmerName = cleanKhmerName(nameLabelLine);
+      }
+      if (!res.khmerName) {
+        const khCand = bodyLines.find(l => !headerNoiseRe.test(l) && cleanKhmerName(l).length >= 5);
+        if (khCand) res.khmerName = cleanKhmerName(khCand);
       }
 
-      // 5. Khmer Name extraction (after គោត្តនាម និងនាម or standalone Khmer name line, stripping noisy OCR label prefixes)
-      const cleanKhmerLabel = s => String(s || '')
-        .replace(/^.*?(?:គោត្តនាម\s*និង\s*នាម|គោត្តនាម|នោគ្គនាទ\s*និង\s*នាទ|នាម)[:：៖ៈ\s]+/u, '')
-        .replace(/^[^ \u1780-\u17FF]*[:：៖ៈ]\s*/u, '')
-        .replace(/[^ \u1780-\u17FF]/gu, '')
-        .replace(/\s+/g, ' ')
-        .trim();
-      const khNameRegex = /(?:គោត្តនាម\s*និង\s*នាម|គោត្តនាម|នោគ្គនាទ\s*និង\s*នាទ|នាម)[:：៖ៈ\s]*([\u1780-\u17FF\s]{3,45})/u;
-      const khM = text.match(khNameRegex);
-      if (khM) {
-        res.khmerName = cleanKhmerLabel(khM[1].replace(/\n.*/s, ''));
-      } else {
-        const ignoreRe = /ព្រះរាជាណាចក្រ|កម្ពុជា|ជាតិ|សាសនា|ព្រះមហាក្សត្រ|អត្តសញ្ញាណប័ណ្ណ|សញ្ជាតិខ្មែរ|ថ្ងៃខែឆ្នាំ|ភេទ|កម្ពស់|ទីកន្លែង|អាសយដ្ឋាន|សុពលភាព|ភូមិ|ឃុំ|សង្កាត់|ស្រុក|ខណ្ឌ|ខេត្ត|រាជធានី/;
-        const khCand = lines.find(l => /[\u1780-\u17FF]{2,}\s+[\u1780-\u17FF]{2,}/.test(l) && !ignoreRe.test(l) && l.length <= 45);
-        if (khCand) res.khmerName = cleanKhmerLabel(khCand);
-      }
-
-      // 6. Latin Name fallback (ALL CAPS 2+ words above MRZ)
+      // 6. Latin Name fallback (clean uppercase words only, rejecting card headers)
       if (!res.latinName) {
-        const latCand = lines.find(l => /^[A-Z]{2,}(?:\s+[A-Z]{2,}){1,3}$/.test(l) && !/KINGDOM|CAMBODIA|IDENTITY|CARD|NATIONAL/.test(l));
+        const latCand = bodyLines.find(l => /^[A-Z]{2,}(?:\s+[A-Z]{2,}){1,3}$/.test(l) && !/KINGDOM|CAMBODIA|IDENTITY|CARD|NATIONAL|KHMER|NAME|SEX|DATE|HEIGHT/.test(l));
         if (latCand) res.latinName = latCand;
       }
 
-      // 7. Khmer Address extraction (អាសយដ្ឋាន / ភូមិ / ឃុំ / សង្កាត់ / ស្រុក / ខណ្ឌ / ខេត្ត / រាជធានី)
-      const addrIdx = lines.findIndex(l => /អាសយដ្ឋាន|ភូមិ|សង្កាត់|ឃុំ/.test(l));
+      // 7. Khmer Address extraction (strictly requires Cambodian address keywords, strips MRZ/Latin noise)
+      const addrIdx = bodyLines.findIndex(l => /អាសយដ្ឋាន|ភូមិ|សង្កាត់|ឃុំ/.test(l));
       if (addrIdx >= 0) {
-        const addrChunk = [lines[addrIdx], lines[addrIdx + 1] || '']
+        let addrChunk = [bodyLines[addrIdx], bodyLines[addrIdx + 1] || '']
           .join(' ')
-          .replace(/^.*?(?:អាសយដ្ឋាន[:：\s]*)/, '')
-          .replace(/សុពលភាព.*$/s, '')
+          .replace(/^.*?(?:អាសយដ្ឋាន[:：៖ៈ\s]*)/u, '')
+          .replace(/(?:សុពលភាព|ចុះថ្ងៃទី|IDKHM|ភិនភាគ).*$/su, '')
+          .replace(/[A-Za-z<>_=|{}[\]\\~`^*]+/g, ' ')
           .replace(/\s+/g, ' ')
           .trim();
-        if (addrChunk.length >= 6) res.address = addrChunk;
+        if (/(?:ភូមិ|ឃុំ|សង្កាត់|ស្រុក|ខណ្ឌ|ខេត្ត|រាជធានី)/.test(addrChunk) && addrChunk.length >= 8) {
+          res.address = addrChunk;
+        }
       }
       return res;
     }
@@ -7211,7 +7289,7 @@
     async function callGeminiVisionIdOcr(file, apiKey) {
       const hiResDataUrl = await compressImageToDataUrl(file, 1400, 1000, false);
       const base64 = hiResDataUrl.split(',')[1];
-      const prompt = 'You are an expert Cambodian National Identity Card (អត្តសញ្ញាណប័ណ្ណសញ្ជាតិខ្មែរ) OCR extractor. Read this image with 100% accuracy and return ONLY a valid JSON object with these exact string keys: {"khmerName":"Full Khmer name in Unicode","latinName":"UPPERCASE Latin name","idNumber":"9 or 10 digit ID number","dob":"YYYY-MM-DD","gender":"ប្រុស or ស្រី","address":"Full current address in Khmer Unicode (ភូមិ ឃុំ/សង្កាត់ ស្រុក/ខណ្ឌ រាជធានី/ខេត្ត)","expiryDate":"YYYY-MM-DD"}. Leave any unreadable field as empty string "".';
+      const prompt = 'You are an expert Cambodian National Identity Card (អត្តសញ្ញាណប័ណ្ណសញ្ជាតិខ្មែរ) OCR extractor. Read this image with 100% accuracy and return ONLY a valid JSON object with these exact string keys: {"khmerName":"Exact full Khmer name in Unicode (WITHOUT the label គោត្តនាម និងនាម)","latinName":"UPPERCASE Latin name","idNumber":"9 or 10 digit ID number","dob":"YYYY-MM-DD (Date of Birth, NOT expiry date)","gender":"ប្រុស or ស្រី","address":"Full current address in Khmer Unicode (ភូមិ ឃុំ/សង្កាត់ ស្រុក/ខណ្ឌ រាជធានី/ខេត្ត)","expiryDate":"YYYY-MM-DD"}. Leave any unreadable field as empty string "".';
       const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -7227,20 +7305,29 @@
       return JSON.parse(cleanJson);
     }
 
-    async function preprocessIdImageForOcr(file) {
+    async function cropIdCardRegions(file) {
       return new Promise((resolve, reject) => {
         const img = new Image();
         const url = URL.createObjectURL(file);
         img.onload = () => {
           URL.revokeObjectURL(url);
-          const scale = Math.min(2.0, Math.max(1.2, 1600 / Math.max(img.width, 1)));
-          const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
-          const cv = document.createElement('canvas');
-          cv.width = w; cv.height = h;
-          const ctx = cv.getContext('2d');
-          ctx.filter = 'grayscale(100%) contrast(135%) brightness(105%)';
-          ctx.drawImage(img, 0, 0, w, h);
-          resolve(cv);
+          const makeCrop = (sx, sy, sw, sh, targetW, filterCss) => {
+            const scale = Math.min(2.4, Math.max(1.3, targetW / Math.max(sw, 1)));
+            const cv = document.createElement('canvas');
+            cv.width = Math.round(sw * scale);
+            cv.height = Math.round(sh * scale);
+            const ctx = cv.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, cv.width, cv.height);
+            ctx.filter = filterCss;
+            ctx.drawImage(img, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+            return cv;
+          };
+          // Region 1: Bottom 34% (3-line TD1 MRZ strip — pure English/Digits!)
+          const mrzCanvas = makeCrop(0, Math.round(img.height * 0.66), img.width, Math.round(img.height * 0.34), 1800, 'grayscale(100%) contrast(175%) brightness(108%)');
+          // Region 2: Body right of portrait photo (Khmer Name, DOB, Gender, Address!)
+          const bodyCanvas = makeCrop(Math.round(img.width * 0.23), Math.round(img.height * 0.08), Math.round(img.width * 0.77), Math.round(img.height * 0.68), 1600, 'grayscale(100%) contrast(145%) brightness(106%)');
+          resolve({ mrzCanvas, bodyCanvas });
         };
         img.onerror = e => { URL.revokeObjectURL(url); reject(e); };
         img.src = url;
@@ -7254,12 +7341,17 @@
       const st = document.getElementById('idOcrStatus');
       dz.classList.add('scanning');
       try {
-        // Save compressed preview thumbnail for tenant profile
         currentTenantIdPhoto = await compressImageToDataUrl(file, 720, 480, false);
         document.getElementById('tenantIdPreviewImg').src = currentTenantIdPhoto;
         document.getElementById('tenantIdPreviewWrap').classList.remove('hidden');
         document.getElementById('tenantIdRescanBtn').classList.remove('hidden');
         document.getElementById('tenantIdClearImgBtn').classList.remove('hidden');
+
+        // Clear old scan fields before filling so old tenant data never mixes with new scan!
+        if (!document.getElementById('tnEditId').value) {
+          ['tnKhmerName','tnLatinName','tnIdNumber','tnDob','tnAddress'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+          document.getElementById('tnGender').value = '';
+        }
 
         const apiKey = (localStorage.getItem(GEMINI_API_KEY_STORAGE) || '').trim();
         let extracted = null;
@@ -7267,13 +7359,13 @@
 
         if (apiKey) {
           st.style.color = '#38bdf8';
-          st.textContent = '🤖 កំពុងស្កែនអត្តសញ្ញាណប័ណ្ណដោយ Gemini AI 2.5 Vision (Khmer + Latin + Address)...';
+          st.textContent = '🤖 កំពុងស្កែនអត្តសញ្ញាណប័ណ្ណដោយ Gemini AI 2.5 Vision (99% ច្បាស់លាស់)...';
           try {
             extracted = await callGeminiVisionIdOcr(file, apiKey);
             usedEngine = '🤖 Gemini AI 2.5 Vision';
           } catch (gErr) {
             st.style.color = '#f59e0b';
-            st.textContent = '⚠️ Gemini API មានបញ្ហា (' + gErr.message + ') — កំពុងប្ដូរទៅ Built-in Khmer+MRZ OCR...';
+            st.textContent = '⚠️ Gemini API មានបញ្ហា (' + gErr.message + ') — កំពុងប្ដូរទៅ 2-Pass Built-in OCR...';
           }
         }
 
@@ -7284,35 +7376,51 @@
             return;
           }
           st.style.color = '#f59e0b';
-          st.textContent = '🔍 កំពុងស្កែនអក្សរខ្មែរ + កូដ MRZ លើអត្តសញ្ញាណប័ណ្ណ (Tesseract khm+eng)...';
-          const prepCanvas = await preprocessIdImageForOcr(file);
-          const res = await Tesseract.recognize(prepCanvas, 'khm+eng', {
+          st.textContent = '🔍 ជំហាន ១/២៖ កំពុងអានកូដ MRZ (លេខអត្តសញ្ញាណប័ណ្ណ · ថ្ងៃកំណើត · ឈ្មោះឡាតាំង)...';
+          const { mrzCanvas, bodyCanvas } = await cropIdCardRegions(file);
+          const mrzRes = await Tesseract.recognize(mrzCanvas, 'eng');
+          st.textContent = '🔍 ជំហាន ២/២៖ កំពុងអានឈ្មោះខ្មែរ · ថ្ងៃកំណើត · អាសយដ្ឋាន...';
+          const bodyRes = await Tesseract.recognize(bodyCanvas, 'khm+eng', {
             logger: m => {
               if (m.status === 'recognizing text') {
-                st.textContent = `🔍 កំពុងអានអត្តសញ្ញាណប័ណ្ណខ្មែរ... ${Math.round((m.progress || 0) * 100)}%`;
+                st.textContent = `🔍 ជំហាន ២/២៖ កំពុងអានអក្សរខ្មែរ... ${Math.round((m.progress || 0) * 100)}%`;
               }
             }
           });
-          extracted = parseCambodianIdText(res?.data?.text || '');
-          usedEngine = '🔍 Built-in Khmer+MRZ OCR';
+          extracted = parseCambodianIdText(bodyRes?.data?.text || '', mrzRes?.data?.text || '');
+          usedEngine = '🔍 2-Pass MRZ+Khmer OCR';
         }
 
         let filledCnt = 0;
-        if (extracted.khmerName) { document.getElementById('tnKhmerName').value = extracted.khmerName; filledCnt++; }
-        if (extracted.latinName) { document.getElementById('tnLatinName').value = extracted.latinName.toUpperCase(); filledCnt++; }
-        if (extracted.idNumber) { document.getElementById('tnIdNumber').value = extracted.idNumber; filledCnt++; }
-        if (extracted.dob && /^\d{4}-\d{2}-\d{2}$/.test(extracted.dob)) { document.getElementById('tnDob').value = extracted.dob; filledCnt++; }
+        const missingFields = [];
+        if (extracted.khmerName && extracted.khmerName.trim().length >= 3) {
+          document.getElementById('tnKhmerName').value = extracted.khmerName.trim(); filledCnt++;
+        } else { missingFields.push('ឈ្មោះខ្មែរ'); }
+        if (extracted.latinName && extracted.latinName.trim().length >= 3) {
+          document.getElementById('tnLatinName').value = extracted.latinName.trim().toUpperCase(); filledCnt++;
+        } else { missingFields.push('ឈ្មោះឡាតាំង'); }
+        if (extracted.idNumber && /\d{8,10}/.test(extracted.idNumber)) {
+          document.getElementById('tnIdNumber').value = extracted.idNumber.trim(); filledCnt++;
+        } else { missingFields.push('លេខ ID'); }
+        if (extracted.dob && /^(\d{4})-(\d{2})-(\d{2})$/.test(extracted.dob)) {
+          const [, yy, mm, dd] = extracted.dob.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+          if (isValidBirthDate(yy, mm, dd)) { document.getElementById('tnDob').value = extracted.dob; filledCnt++; }
+          else missingFields.push('ថ្ងៃកំណើត');
+        } else { missingFields.push('ថ្ងៃកំណើត'); }
         if (extracted.gender) {
           const g = /ស្រី|F/i.test(extracted.gender) ? 'ស្រី' : (/ប្រុស|M/i.test(extracted.gender) ? 'ប្រុស' : '');
-          if (g) { document.getElementById('tnGender').value = g; filledCnt++; }
-        }
-        if (extracted.address) { document.getElementById('tnAddress').value = extracted.address; filledCnt++; }
+          if (g) { document.getElementById('tnGender').value = g; filledCnt++; } else missingFields.push('ភេទ');
+        } else { missingFields.push('ភេទ'); }
+        if (extracted.address && extracted.address.trim().length >= 8) {
+          document.getElementById('tnAddress').value = extracted.address.trim(); filledCnt++;
+        } else { missingFields.push('អាសយដ្ឋាន'); }
 
-        st.style.color = filledCnt > 0 ? 'var(--success)' : '#f59e0b';
+        const missHint = missingFields.length ? ` · នៅខ្វះ៖ ${missingFields.join(', ')}${!apiKey ? ' (ដាក់ Gemini AI Key ក្នុង Settings ដើម្បីអានខ្មែរ ៩៩% គ្រប់ប្រអប់!)' : ''}` : ' (ពេញ ១០០% គ្រប់ប្រអប់!)';
+        st.style.color = filledCnt >= 4 ? 'var(--success)' : '#f59e0b';
         st.textContent = filledCnt > 0
-          ? `✅ ${usedEngine} ស្កែនបាន ${filledCnt} ប្រអប់! សូមពិនិត្យផ្ទៀងផ្ទាត់ ហើយបញ្ចូលលេខបន្ទប់រួចចុច «រក្សាទុក»`
-          : `⚠️ ស្កែនមិនទាន់ច្បាស់ — សូមថតរូបឱ្យភ្លឺច្បាស់ ឬដាក់ Gemini AI Key ក្នុង Settings ដើម្បីស្កែនខ្មែរ ៩៩%!`;
-        showToast(filledCnt > 0 ? `🪪 ស្កែនអត្តសញ្ញាណប័ណ្ណបាន ${filledCnt} ប្រអប់ (${usedEngine})!` : '⚠️ រូបអត្តសញ្ញាណប័ណ្ណមិនច្បាស់ — អាចវាយបំពេញបន្ថែមបាន!');
+          ? `✅ ${usedEngine} ស្កែនត្រូវ ${filledCnt}/6 ប្រអប់${missHint}`
+          : `⚠️ រូបមិនច្បាស់ — សូមថតឱ្យត្រង់ភ្លឺច្បាស់ ឬចុច «🤖 AI Key» ដាក់ Gemini Key ដើម្បីស្កែន ៩៩%!`;
+        showToast(filledCnt > 0 ? `🪪 ស្កែនអត្តសញ្ញាណប័ណ្ណត្រូវ ${filledCnt}/6 ប្រអប់ (${usedEngine})!` : '⚠️ រូបមិនច្បាស់ — សូមថតឱ្យច្បាស់ ឬបញ្ចូលដោយដៃ!');
       } catch (err) {
         st.style.color = 'var(--danger)';
         st.textContent = '❌ បញ្ហាស្កែន៖ ' + (err.message || err);
