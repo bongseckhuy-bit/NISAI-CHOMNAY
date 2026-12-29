@@ -370,7 +370,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V6.4</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V6.5</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -450,7 +450,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v6.4</strong> · ☁️ Multi-Device Sync · ✨ 6 Hub Styles · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល (បំបែកលុយកក់ &amp; ចំណត · ចូលចំណូល/សងវិញជាចំណាយ · 80mm) · 📊 P&amp;L
+            Cloud POS Suite <strong>v6.5</strong> · ☁️ Multi-Device Sync · ✨ 6 Hub Styles · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល (80mm BOQ កុងទ័រ + QR 50% ស្កែនច្បាស់ · កក់ &amp; ចំណត) · 📊 P&amp;L
           </div>
         </div>
       </div>
@@ -7543,12 +7543,14 @@
       const eRate = Number(r.eRate) || rates.elec;
       const wRate = Number(r.wRate) || rates.water;
       const matchedTenant = (typeof findTenantByRoom === 'function' && r.room) ? findTenantByRoom(r.room) : null;
-      const eOldVal = (r.eOld !== undefined && r.eOld !== '' && Number(r.eOld) >= 0 && (Number(r.eOld) > 0 || Number(r.eNew) > 0))
+      const tnLastE = matchedTenant ? (matchedTenant.lastElecMeter ?? matchedTenant.lastElec) : undefined;
+      const tnLastW = matchedTenant ? (matchedTenant.lastWaterMeter ?? matchedTenant.lastWater) : undefined;
+      const eOldVal = (r.eOld !== undefined && r.eOld !== '' && (Number(r.eOld) > 0 || Number(r.eNew) > 0))
         ? Number(r.eOld)
-        : (matchedTenant && matchedTenant.lastElec !== undefined && matchedTenant.lastElec !== '' ? Number(matchedTenant.lastElec) : Number(r.eOld || 0));
-      const wOldVal = (r.wOld !== undefined && r.wOld !== '' && Number(r.wOld) >= 0 && (Number(r.wOld) > 0 || Number(r.wNew) > 0))
+        : (tnLastE !== undefined && tnLastE !== '' ? Number(tnLastE) : Number(r.eOld || 0));
+      const wOldVal = (r.wOld !== undefined && r.wOld !== '' && (Number(r.wOld) > 0 || Number(r.wNew) > 0))
         ? Number(r.wOld)
-        : (matchedTenant && matchedTenant.lastWater !== undefined && matchedTenant.lastWater !== '' ? Number(matchedTenant.lastWater) : Number(r.wOld || 0));
+        : (tnLastW !== undefined && tnLastW !== '' ? Number(tnLastW) : Number(r.wOld || 0));
       const eNewVal = Number(r.eNew || 0);
       const wNewVal = Number(r.wNew || 0);
       const hasEEnd = eNewVal > 0;
@@ -7557,11 +7559,13 @@
       const wUnits = (hasWEnd && wNewVal >= wOldVal) ? Math.round((wNewVal - wOldVal) * 100) / 100 : 0;
       const eCalcResult = Math.round(eUnits * eRate * 100) / 100;
       const wCalcResult = Math.round(wUnits * wRate * 100) / 100;
+      const eLineUsd = eTot > 0 ? eTot : (hasEEnd ? eCalcResult : 0);
+      const wLineUsd = wTot > 0 ? wTot : (hasWEnd ? wCalcResult : 0);
       const eDetail = hasEEnd
-        ? `<div class="sub">ដើមគ្រា: <strong>${eOldVal}</strong> · ចុងគ្រា: <strong>${eNewVal}</strong></div><div class="sub">ប្រមាណវិធី: (${eNewVal} − ${eOldVal}) = <strong>${eUnits} kWh</strong> × $${eRate.toFixed(2)} = <strong>${fmtUsd(eTot || eCalcResult)}</strong></div>`
+        ? `<div class="sub">ដើមគ្រា: <strong>${eOldVal}</strong> → ចុងគ្រា: <strong>${eNewVal}</strong> · សល់: <strong>${eUnits} kWh</strong> × $${eRate.toFixed(2)}</div>`
         : `<div class="sub">ដើមគ្រា: <strong>${eOldVal} kWh</strong> · ចុងគ្រា: <strong>—</strong> ($${eRate.toFixed(2)}/kWh)</div>`;
       const wDetail = hasWEnd
-        ? `<div class="sub">ដើមគ្រា: <strong>${wOldVal}</strong> · ចុងគ្រា: <strong>${wNewVal}</strong></div><div class="sub">ប្រមាណវិធី: (${wNewVal} − ${wOldVal}) = <strong>${wUnits} m³</strong> × $${wRate.toFixed(2)} = <strong>${fmtUsd(wTot || wCalcResult)}</strong></div>`
+        ? `<div class="sub">ដើមគ្រា: <strong>${wOldVal}</strong> → ចុងគ្រា: <strong>${wNewVal}</strong> · សល់: <strong>${wUnits} m³</strong> × $${wRate.toFixed(2)}</div>`
         : `<div class="sub">ដើមគ្រា: <strong>${wOldVal} m³</strong> · ចុងគ្រា: <strong>—</strong> ($${wRate.toFixed(2)}/m³)</div>`;
       const paid = isRentalPaid(r);
       const w = window.open('', '_blank', 'width=420,height=720');
@@ -7577,9 +7581,15 @@
         .slip { width: 72mm; background: #fff; padding: 4mm 3mm; color: #000; font-size: 11.5px; line-height: 1.45; box-shadow: 0 4px 16px rgba(0,0,0,0.14); }
         .center { text-align: center; }
         .logo { max-height: 60px; max-width: 60mm; object-fit: contain; display: block; margin: 0 auto 5px; }
-        .qr-wrap { margin-top: 8px; text-align: center; }
-        .qr-cap { font-size: 11px; font-weight: 700; margin-bottom: 4px; }
-        .qr-img { width: 56mm; max-width: 64mm; height: auto; display: block; margin: 0 auto; border: 1.5px solid #000; border-radius: 6px; padding: 3px; background: #fff; image-rendering: crisp-edges; }
+        .qr-wrap { margin-top: 7px; text-align: center; }
+        .qr-cap { font-size: 10.5px; font-weight: 700; margin-bottom: 4px; }
+        .qr-img { width: 28mm; max-width: 30mm; height: auto; display: block; margin: 0 auto; border: 1px solid #000; border-radius: 4px; padding: 3px; background: #fff; image-rendering: pixelated; filter: contrast(1.28); }
+        .boq-box { margin-top: 6px; border: 1px solid #000; border-radius: 4px; padding: 3px; }
+        .boq-hdr { font-size: 10px; font-weight: 800; text-align: center; margin-bottom: 3px; }
+        .boq-tbl { width: 100%; border-collapse: collapse; margin-top: 0; }
+        .boq-tbl th, .boq-tbl td { border: 1px solid #000; padding: 2px 2px; font-size: 9.2px; text-align: right; white-space: nowrap; }
+        .boq-tbl th { background: #eee; font-weight: 700; text-align: center; border-bottom: 1px solid #000; }
+        .boq-tbl td:first-child { text-align: left; font-weight: 700; }
         .biz { font-size: 14px; font-weight: 800; }
         .title { font-size: 12.5px; font-weight: 700; margin: 3px 0; }
         .dash { border-top: 1px dashed #000; margin: 6px 0; }
@@ -7626,7 +7636,33 @@
             ${secDepTot > 0 ? `<tr><td><strong>💰 ប្រាក់កក់បន្ទប់ (Security Deposit)</strong><div class="sub">ប្រាក់កក់បន្ទប់ (ផ្សេងពីថ្លៃចំណត)</div></td><td class="r"><strong>${fmtUsd(secDepTot)}</strong></td></tr>` : ''}
           </tbody>
         </table>
-        ${(!hasEEnd || !hasWEnd) ? `<div style="margin-top:6px; padding:5px 6px; border:1px dashed #000; border-radius:4px; font-size:10.5px;"><strong>📌 កត់ត្រាកុងទ័រដើមគ្រា (មិនទាន់មានចុងគ្រា · $0.00)៖</strong>${!hasEEnd ? `<div class="kv"><span>⚡ ភ្លើង ដើមគ្រា ($${eRate.toFixed(2)}/kWh)៖</span><strong>${eOldVal} kWh · ចុងគ្រា៖ —</strong></div>` : ''}${!hasWEnd ? `<div class="kv"><span>💧 ទឹក ដើមគ្រា ($${wRate.toFixed(2)}/m³)៖</span><strong>${wOldVal} m³ · ចុងគ្រា៖ —</strong></div>` : ''}</div>` : ''}
+        <div class="boq-box">
+          <div class="boq-hdr">⚡💧 តារាងគណនាកុងទ័រភ្លើង-ទឹក (BOQ)</div>
+          <table class="boq-tbl">
+            <thead>
+              <tr><th>ប្រភេទ</th><th>ដើមគ្រា</th><th>ចុងគ្រា</th><th>សល់ប្រើ</th><th>ឯកតា</th><th>សរុប</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>⚡ ភ្លើង</td>
+                <td>${eOldVal}</td>
+                <td>${hasEEnd ? eNewVal : '—'}</td>
+                <td>${hasEEnd ? eUnits : '0'}</td>
+                <td>$${eRate.toFixed(2)}</td>
+                <td><strong>${fmtUsd(eLineUsd)}</strong></td>
+              </tr>
+              <tr>
+                <td>💧 ទឹក</td>
+                <td>${wOldVal}</td>
+                <td>${hasWEnd ? wNewVal : '—'}</td>
+                <td>${hasWEnd ? wUnits : '0'}</td>
+                <td>$${wRate.toFixed(2)}</td>
+                <td><strong>${fmtUsd(wLineUsd)}</strong></td>
+              </tr>
+            </tbody>
+          </table>
+          ${(!hasEEnd || !hasWEnd) ? `<div class="sub" style="margin-top:3px; text-align:center;">📌 កត់ត្រាកុងទ័រដើមគ្រាទុកសម្រាប់គិតខែក្រោយ (មិនទាន់មានចុងគ្រា)</div>` : ''}
+        </div>
         <div class="solid"></div>
         ${cash > 0 ? `<div class="kv"><span>សាច់ប្រាក់ (CASH)៖</span><span>${fmtUsd(cash)}</span></div>` : ''}
         ${aba > 0 ? `<div class="kv"><span>ABA Bank៖</span><span>${fmtUsd(aba)}</span></div>` : ''}
