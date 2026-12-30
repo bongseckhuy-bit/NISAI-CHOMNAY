@@ -371,7 +371,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V6.6</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V6.7</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -400,9 +400,9 @@
 
       <div style="margin-bottom:6px;">
         <label class="muted">🔐 លេខកូដសម្ងាត់ ៤ ខ្ទង់ (PIN)</label>
-        <input id="lockPinInput" type="password" maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="off" style="width:100%; margin-top:4px; font-size:24px; text-align:center; letter-spacing:12px; font-weight:700; padding:9px;" />
+        <input id="lockPinInput" name="pos_pin_strict_nofill" type="password" maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="one-time-code" data-lpignore="true" spellcheck="false" style="width:100%; margin-top:4px; font-size:24px; text-align:center; letter-spacing:12px; font-weight:700; padding:9px;" />
       </div>
-      <div id="lockPinError" class="muted hidden" style="color:var(--danger); text-align:center; margin-bottom:6px; font-weight:600;">❌ លេខកូដ PIN មិនត្រឹមត្រូវទេ! សូមព្យាយាមម្ដងទៀត</div>
+      <div id="lockPinError" class="muted hidden" style="color:var(--danger); text-align:center; margin-bottom:6px; font-weight:700; background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.35); border-radius:8px; padding:6px 8px;">❌ លេខកូដ PIN មិនត្រឹមត្រូវទេ! សូមព្យាយាមម្ដងទៀត</div>
 
       <div class="pin-keypad">
         <button type="button" class="pin-key" data-pk="1">1</button>
@@ -451,7 +451,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v6.6</strong> · 🔒 Strict PIN Lock គ្រប់ឧបករណ៍ · ☁️ Full Sync · ✨ 6 Hub Styles · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល (80mm BOQ + QR 50%) · 📊 P&amp;L
+            Cloud POS Suite <strong>v6.7</strong> · 🔒 Strict PIN Lock · ☁️ Full Sync · ✨ 6 Hub Styles · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល (80mm BOQ + QR ដើម + Clean OCR) · 📊 P&amp;L
           </div>
         </div>
       </div>
@@ -1839,14 +1839,22 @@
         </div>
       </div>
 
-      <!-- Sub-Tab R2: Rental Detailed Ledger -->
+      <!-- Sub-Tab R2: Rental Detailed Ledger (Dedicated Closed/Paid Revenue Table by Default!) -->
       <div id="rtab-ledger" class="rtab-panel card hidden">
-        <div class="row between" style="margin-bottom:10px;">
-          <h3 style="font-size:15px;">📑 បញ្ជីចំណូលបន្ទប់ជួលលម្អិត (រាប់លេខរៀង 1, 2, 3... អូតូតាមខែ)</h3>
-          <div class="row">
-            <select id="rentFilterMonth"></select>
-            <input id="rentSearchInput" type="text" placeholder="🔍 រកឈ្មោះ / បន្ទប់ / ទូរស័ព្ទ..." style="min-width:190px;" />
+        <div class="row between" style="margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+          <div>
+            <h3 style="font-size:15px;">📑 តារាងប្រវត្តិចំណូលបន្ទប់ជួល (បំបែកដាច់៖ បានបិទ/បង់រួច vs រង់ចាំបង់)</h3>
+            <div id="rentLedgerScopeHint" class="muted" style="font-size:11.5px; margin-top:2px;">✅ បង្ហាញតែវិក្កយបត្រដែលបាន Close បង់ប្រាក់រួចរាល់ និងបានកត់ចូលចំណូលប៉ុណ្ណោះ (មិនលាយឡំជាមួយបន្ទប់មិនទាន់បង់ឡើយ)</div>
           </div>
+          <div class="row" style="gap:6px; flex-wrap:wrap;">
+            <select id="rentFilterMonth"></select>
+            <input id="rentSearchInput" type="text" placeholder="🔍 រកឈ្មោះ / បន្ទប់ / ទូរស័ព្ទ..." style="min-width:185px;" />
+          </div>
+        </div>
+        <div id="rentLedgerStatusTabs" class="row" style="gap:6px; margin-bottom:10px; flex-wrap:wrap;">
+          <button type="button" class="btn-sm btn-success" data-rstatus="paid">✅ តារាងចំណូលបានបិទ/បង់រួច (<span id="rlCntPaid">0</span>)</button>
+          <button type="button" class="btn-sm" data-rstatus="unpaid">⏳ រង់ចាំបង់ / មិនទាន់បិទ (<span id="rlCntUnpaid">0</span>)</button>
+          <button type="button" class="btn-sm" data-rstatus="all">📋 ទាំងអស់ (<span id="rlCntAll">0</span>)</button>
         </div>
         <div style="overflow-x:auto; max-height:520px; overflow-y:auto;">
           <table>
@@ -1858,6 +1866,7 @@
               </tr>
             </thead>
             <tbody id="rentLedgerTbody"></tbody>
+            <tfoot id="rentLedgerTfoot"></tfoot>
           </table>
         </div>
       </div>
@@ -2242,7 +2251,7 @@
         <button type="button" class="btn-sm" id="closePinBtn">✕</button>
       </div>
       <div id="adminPinDesc" class="muted" style="margin-bottom: 10px;">សូមបញ្ចូលលេខកូដ Admin ៤ ខ្ទង់ ដើម្បីបន្ត</div>
-      <input id="adminPinField" type="password" maxlength="4" inputmode="numeric" placeholder="••••" style="width:100%; font-size:22px; text-align:center; letter-spacing:10px; font-weight:700; margin-bottom:8px;" />
+      <input id="adminPinField" name="admin_pin_strict_nofill" type="password" maxlength="4" inputmode="numeric" autocomplete="one-time-code" data-lpignore="true" spellcheck="false" placeholder="••••" style="width:100%; font-size:22px; text-align:center; letter-spacing:10px; font-weight:700; margin-bottom:8px;" />
       <div id="adminPinErr" class="muted hidden" style="color: var(--danger); margin-bottom: 8px; text-align:center;">❌ លេខកូដ Admin PIN មិនត្រឹមត្រូវទេ!</div>
       <div class="row" style="justify-content:flex-end;">
         <button type="button" class="btn-sm" id="cancelPinBtn">បោះបង់</button>
@@ -2317,7 +2326,20 @@
     // ភ្ជាប់ផ្ទាល់ជាមួយ Google Sheets Apps Script Web App URL (Auto-Connect ២៤/៧)
     const DEFAULT_CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbzuFdKQaoahU4Vvyf4F8BspK4SkyvJ6UvIDz69OaK5ocst-17L-R_OJWbLRCYaZjscbFg/exec';
     const DEFAULT_ADMIN_PIN = '1111';
-    function getAdminPin() { return localStorage.getItem('nissay_admin_pin') || DEFAULT_ADMIN_PIN; }
+    function normalizePinDigits(v) {
+      return String(v || '').replace(/[០-៩]/g, c => String('០១២៣៤៥៦៧៨៩'.indexOf(c))).replace(/\D/g, '').slice(0, 4);
+    }
+    function getAdminPin() {
+      const stored = normalizePinDigits(localStorage.getItem('nissay_admin_pin'));
+      if (stored.length === 4) return stored;
+      try {
+        const arr = JSON.parse(localStorage.getItem('nissay_pos_users_v1') || 'null');
+        const adm = Array.isArray(arr) ? arr.find(x => x.id === 'admin_1') : null;
+        const admPin = normalizePinDigits(adm && adm.pin);
+        if (admPin.length === 4) return admPin;
+      } catch {}
+      return DEFAULT_ADMIN_PIN;
+    }
 
     let pendingPinAction = null;
     function requireAdminPin(desc, onSuccess) {
@@ -2333,16 +2355,24 @@
       document.getElementById('adminPinModal').classList.add('hidden');
     }
     function submitAdminPin() {
-      const val = (document.getElementById('adminPinField').value || '').trim();
-      if (val !== getAdminPin()) {
+      const fld = document.getElementById('adminPinField');
+      const val = normalizePinDigits(fld.value);
+      fld.value = val;
+      if (val.length !== 4 || val !== getAdminPin()) {
         document.getElementById('adminPinErr').classList.remove('hidden');
-        document.getElementById('adminPinField').select();
+        fld.value = '';
+        fld.focus();
         return;
       }
       const fn = pendingPinAction;
       closeAdminPinModal();
       if (typeof fn === 'function') fn();
     }
+    document.getElementById('adminPinField').addEventListener('input', e => {
+      const clean = normalizePinDigits(e.target.value);
+      if (e.target.value !== clean) e.target.value = clean;
+      document.getElementById('adminPinErr').classList.add('hidden');
+    });
     document.getElementById('closePinBtn').addEventListener('click', closeAdminPinModal);
     document.getElementById('cancelPinBtn').addEventListener('click', closeAdminPinModal);
     document.getElementById('confirmPinBtn').addEventListener('click', submitAdminPin);
@@ -4405,14 +4435,19 @@
     document.getElementById('resetZeroBtn')?.addEventListener('click', triggerAdminResetAll);
     document.getElementById('adminResetAllBtn').addEventListener('click', triggerAdminResetAll);
     document.getElementById('changePinBtn').addEventListener('click', () => {
-      const oldP = document.getElementById('oldPinInput').value.trim();
-      const newP = document.getElementById('newPinInput').value.trim();
-      if (oldP !== getAdminPin()) { showToast('❌ PIN ចាស់មិនត្រឹមត្រូវទេ!'); return; }
-      if (!/^\d{4}$/.test(newP)) { showToast('❌ PIN ថ្មីត្រូវតែជាលេខ ៤ ខ្ទង់ (ឧ. 1111)'); return; }
+      const oldP = normalizePinDigits(document.getElementById('oldPinInput').value);
+      const newP = normalizePinDigits(document.getElementById('newPinInput').value);
+      if (oldP.length !== 4 || oldP !== getAdminPin()) { showToast('❌ PIN ចាស់មិនត្រឹមត្រូវទេ!'); return; }
+      if (!/^\d{4}$/.test(newP)) { showToast('❌ PIN ថ្មីត្រូវតែជាលេខ ៤ ខ្ទង់ (ឧ. 2580)'); return; }
       localStorage.setItem('nissay_admin_pin', newP);
+      // Keep admin_1 PIN in posUsers & Cloud SYNC_SETTINGS 100% synchronized across ALL devices!
+      if (typeof getPosUsers === 'function' && typeof savePosUsers === 'function') {
+        const updatedUsers = getPosUsers().map(u => u.id === 'admin_1' ? { ...u, pin: newP } : u);
+        savePosUsers(updatedUsers, true);
+      }
       document.getElementById('oldPinInput').value = '';
       document.getElementById('newPinInput').value = '';
-      showToast('🔐 បានប្ដូរលេខកូដ Admin PIN ថ្មីជោគជ័យ!');
+      showToast('🔐 បានប្ដូរលេខកូដ Admin PIN ថ្មី និង Sync គ្រប់ឧបករណ៍ជោគជ័យ!');
     });
 
     // Edit Modal
@@ -5418,24 +5453,73 @@
         }));
       }
     }
+    let lockPinFailCount = 0;
+    let lockPinLockoutUntil = 0;
+
     function openLockOverlay() {
+      activePosUserMem = null;
       document.body.classList.add('pos-locked');
       renderPosUsersUI();
-      document.getElementById('lockPinInput').value = '';
-      document.getElementById('lockPinError').classList.add('hidden');
+      const inp = document.getElementById('lockPinInput');
+      if (inp) inp.value = '';
+      const errEl = document.getElementById('lockPinError');
+      if (errEl) {
+        errEl.textContent = '❌ លេខកូដ PIN មិនត្រឹមត្រូវទេ! សូមព្យាយាមម្ដងទៀត';
+        errEl.classList.add('hidden');
+      }
       document.getElementById('n8nLockOverlay').classList.remove('hidden');
-      setTimeout(() => document.getElementById('lockPinInput').focus(), 60);
+      setTimeout(() => inp && inp.focus(), 60);
+    }
+    function showLockPinFailure(msg) {
+      activePosUserMem = null;
+      document.body.classList.add('pos-locked');
+      const errEl = document.getElementById('lockPinError');
+      if (errEl) {
+        errEl.textContent = msg;
+        errEl.classList.remove('hidden');
+      }
+      const inp = document.getElementById('lockPinInput');
+      if (inp) { inp.value = ''; inp.focus(); }
+      const card = document.querySelector('#n8nLockOverlay .n8n-lock-card');
+      if (card) {
+        card.style.transition = 'transform 0.06s ease';
+        card.style.transform = 'translateX(-8px)';
+        setTimeout(() => { card.style.transform = 'translateX(8px)'; }, 65);
+        setTimeout(() => { card.style.transform = 'translateX(-5px)'; }, 130);
+        setTimeout(() => { card.style.transform = 'translateX(0)'; }, 195);
+      }
     }
     function tryUnlockPos() {
-      const uid = document.getElementById('lockUserSelect').value;
-      const pin = (document.getElementById('lockPinInput').value || '').trim();
-      const users = getPosUsers();
-      const u = users.find(x => x.id === uid) || users[0];
-      if (!u || pin !== String(u.pin || '1111')) {
-        document.getElementById('lockPinError').classList.remove('hidden');
-        document.getElementById('lockPinInput').value = '';
+      const now = Date.now();
+      if (lockPinLockoutUntil > now) {
+        const secs = Math.ceil((lockPinLockoutUntil - now) / 1000);
+        showLockPinFailure(`🔒 វាយលេខកូដខុសច្រើនដងពេក! សូមរង់ចាំ ${secs} វិនាទីទៀត`);
         return;
       }
+      const uid = document.getElementById('lockUserSelect')?.value || '';
+      const inp = document.getElementById('lockPinInput');
+      const pin = normalizePinDigits(inp ? inp.value : '');
+      if (inp && inp.value !== pin) inp.value = pin;
+      if (!/^\d{4}$/.test(pin)) {
+        showLockPinFailure('❌ សូមបញ្ចូលលេខកូដ PIN ឱ្យគ្រប់ ៤ ខ្ទង់!');
+        return;
+      }
+      const users = getPosUsers();
+      const u = users.find(x => x.id === uid);
+      const expectedPin = normalizePinDigits(u && u.id === 'admin_1' ? (u.pin || getAdminPin()) : (u && u.pin));
+      if (!u || expectedPin.length !== 4 || pin !== expectedPin) {
+        lockPinFailCount++;
+        if (lockPinFailCount >= 5) {
+          lockPinLockoutUntil = Date.now() + 15000;
+          lockPinFailCount = 0;
+          showLockPinFailure('🔒 លេខកូដ PIN មិនត្រឹមត្រូវ ៥ ដងជាប់គ្នា! ចាក់សោបណ្ដោះអាសន្ន ១៥ វិនាទី');
+        } else {
+          showLockPinFailure(`❌ លេខកូដ PIN មិនត្រឹមត្រូវទេ! (សាកល្បងខុស ${lockPinFailCount}/5 ដង)`);
+        }
+        return;
+      }
+      lockPinFailCount = 0;
+      lockPinLockoutUntil = 0;
       activePosUserMem = { ...u, perms: normalizeUserPerms(u) };
       lastPosActivityAt = Date.now();
       sessionStorage.removeItem(POS_SESSION_KEY);
@@ -5449,12 +5533,17 @@
       }
       showToast(`🔓 ស្វាគមន៍ ${u.name}! ប្រព័ន្ធ Cloud POS រួចរាល់!`);
     }
+    document.getElementById('lockPinInput')?.addEventListener('input', e => {
+      const clean = normalizePinDigits(e.target.value);
+      if (e.target.value !== clean) e.target.value = clean;
+      document.getElementById('lockPinError')?.classList.add('hidden');
+    });
     document.querySelectorAll('[data-pk]').forEach(b => b.addEventListener('click', () => {
       const inp = document.getElementById('lockPinInput');
       const k = b.dataset.pk;
       if (k === 'C') { inp.value = ''; document.getElementById('lockPinError').classList.add('hidden'); }
       else if (k === 'OK') { tryUnlockPos(); }
-      else if (inp.value.length < 4) {
+      else if (inp.value.length < 4 && /^\d$/.test(k)) {
         inp.value += k;
         if (inp.value.length === 4) setTimeout(tryUnlockPos, 140);
       }
@@ -6193,6 +6282,10 @@
           applyCustomBgPrefs();
         } else if (key === 'posUsers' && Array.isArray(obj) && obj.length) {
           localStorage.setItem(POS_USERS_KEY, JSON.stringify(obj));
+          const admU = obj.find(x => x.id === 'admin_1');
+          if (admU && /^\d{4}$/.test(normalizePinDigits(admU.pin))) {
+            localStorage.setItem('nissay_admin_pin', normalizePinDigits(admU.pin));
+          }
           renderPosUsersUI();
         } else if (key === 'customCats' && Array.isArray(obj)) {
           localStorage.setItem('nissay_custom_cats_v1', JSON.stringify(obj));
@@ -6362,6 +6455,10 @@
     }
 
     function switchWorkspace(ws) {
+      if (!activePosUserMem || document.body.classList.contains('pos-locked')) {
+        openLockOverlay();
+        return;
+      }
       const permMap = { expense: 'expenseView', rental: 'rentalView', pnl: 'pnlView', master: 'masterMap', settings: 'settings' };
       if (permMap[ws] && !userCan(permMap[ws])) {
         showToast('🔒 គណនីនេះមិនមានសិទ្ធិចូលប្រើផ្ទាំងនេះទេ!');
@@ -7166,6 +7263,7 @@
     }
 
     let rentKpiViewScope = '';
+    let rentLedgerStatusFilter = 'paid';
 
     function renderRentalWorkspace() {
       const list = getRentalRecords();
@@ -7255,23 +7353,54 @@
       }).join('');
       document.getElementById('rentChartWrap').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:500px; height:auto; display:block;">${bars}</svg>`;
 
-      // Rental Ledger with per-month auto-renumbering (1, 2, 3...)
+      // Rental Ledger: Strictly separate Closed/Paid Revenue History ('paid' default!) from Unpaid drafts!
       const q = (document.getElementById('rentSearchInput')?.value || '').trim().toLowerCase();
       const sortedList = [...list].map((r, origIdx) => ({ ...r, _origIdx: origIdx })).sort((a, b) => a.mk.localeCompare(b.mk));
-      const seqByM = {};
-      const filtered = [];
+      const baseFiltered = [];
       sortedList.forEach(r => {
-        seqByM[r.mk] = (seqByM[r.mk] || 0) + 1;
-        r._mSeq = seqByM[r.mk];
         if (curFm && r.mk !== curFm) return;
         if (q && !(r.name + ' ' + r.room + ' ' + r.phone + ' ' + r.remark).toLowerCase().includes(q)) return;
-        filtered.push(r);
+        baseFiltered.push(r);
       });
-      document.getElementById('rentLedgerTbody').innerHTML = filtered.reverse().map(r => {
+      const paidPool = baseFiltered.filter(r => isRentalPaid(r));
+      const unpaidPool = baseFiltered.filter(r => !isRentalPaid(r));
+      const setRlCnt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
+      setRlCnt('rlCntPaid', paidPool.length);
+      setRlCnt('rlCntUnpaid', unpaidPool.length);
+      setRlCnt('rlCntAll', baseFiltered.length);
+      document.querySelectorAll('[data-rstatus]').forEach(btn => {
+        const st = btn.dataset.rstatus;
+        btn.classList.remove('btn-success', 'btn-primary');
+        if (st === rentLedgerStatusFilter) btn.classList.add(st === 'paid' ? 'btn-success' : 'btn-primary');
+      });
+      const hintEl = document.getElementById('rentLedgerScopeHint');
+      if (hintEl) {
+        if (rentLedgerStatusFilter === 'paid') {
+          hintEl.textContent = '✅ តារាងចំណូលបានបិទ/បង់រួច៖ បង្ហាញតែវិក្កយបត្រដែលបាន Close ទទួលលុយរួចរាល់ប៉ុណ្ណោះ (មិនលាយឡំជាមួយបន្ទប់មិនទាន់បង់ឡើយ)';
+        } else if (rentLedgerStatusFilter === 'unpaid') {
+          hintEl.textContent = '⏳ តារាងវិក្កយបត្ររង់ចាំបង់ (មិនទាន់រាប់ចូលចំណូលទេ រហូតដល់ចុច Close ទទួលលុយ)';
+        } else {
+          hintEl.textContent = '📋 បង្ហាញប្រវត្តិទាំងអស់ (រួមទាំងបានបិទ និងរង់ចាំបង់)';
+        }
+      }
+      const chosenRows = rentLedgerStatusFilter === 'paid' ? paidPool : (rentLedgerStatusFilter === 'unpaid' ? unpaidPool : baseFiltered);
+      const seqByM = {};
+      const filtered = chosenRows.map(r => {
+        seqByM[r.mk] = (seqByM[r.mk] || 0) + 1;
+        return { ...r, _mSeq: seqByM[r.mk] };
+      });
+      const fSum = { w: 0, e: 0, rm: 0, pk: 0, dep: 0, cash: 0, aba: 0, tot: 0 };
+      document.getElementById('rentLedgerTbody').innerHTML = [...filtered].reverse().map(r => {
+        const wTot = Number(r.wC||0)+Number(r.wA||0);
+        const eTot = Number(r.eC||0)+Number(r.eA||0);
+        const rmTot = Number(r.rC||0)+Number(r.rA||0);
+        const pkTot = Number(r.dC||0)+Number(r.dA||0);
         const secDep = Number(r.depC||0)+Number(r.depA||0);
         const cash = Number(r.wC||0)+Number(r.eC||0)+Number(r.rC||0)+Number(r.dC||0)+Number(r.depC||0);
         const aba = Number(r.wA||0)+Number(r.eA||0)+Number(r.rA||0)+Number(r.dA||0)+Number(r.depA||0);
         const tot = cash + aba;
+        fSum.w += wTot; fSum.e += eTot; fSum.rm += rmTot; fSum.pk += pkTot; fSum.dep += secDep;
+        fSum.cash += cash; fSum.aba += aba; fSum.tot += tot;
         const paid = isRentalPaid(r);
         const stCol = paid ? 'var(--success)' : '#f59e0b';
         const wSub = (Number(r.wNew) > 0) ? `<div class="muted" style="font-size:10px;">${r.wOld||0}→${r.wNew} (${Math.max(0,Number(r.wNew)-Number(r.wOld||0))}m³)</div>` : '';
@@ -7283,10 +7412,10 @@
           <td><strong>${esc(r.room)}</strong></td>
           <td><strong>${esc(r.name)}</strong></td>
           <td class="muted">${esc(r.phone)}</td>
-          <td class="text-right num">${fmtUsd(Number(r.wC||0)+Number(r.wA||0))}${wSub}</td>
-          <td class="text-right num">${fmtUsd(Number(r.eC||0)+Number(r.eA||0))}${eSub}</td>
-          <td class="text-right num">${fmtUsd(Number(r.rC||0)+Number(r.rA||0))}</td>
-          <td class="text-right num">${fmtUsd(Number(r.dC||0)+Number(r.dA||0))}</td>
+          <td class="text-right num">${fmtUsd(wTot)}${wSub}</td>
+          <td class="text-right num">${fmtUsd(eTot)}${eSub}</td>
+          <td class="text-right num">${fmtUsd(rmTot)}</td>
+          <td class="text-right num">${fmtUsd(pkTot)}</td>
           <td class="text-right num" style="color:${secDep>0?'var(--warning)':'var(--muted)'}; font-weight:${secDep>0?'700':'400'};">${fmtUsd(secDep)}</td>
           <td class="text-right num">${fmtUsd(cash)}</td>
           <td class="text-right num" style="color:#38bdf8;">${fmtUsd(aba)}</td>
@@ -7301,7 +7430,27 @@
             <button type="button" class="btn-sm" onclick="deleteRentalRow(${r._origIdx})" style="color:var(--danger);" title="លុប">🗑️</button>
           </td>
         </tr>`;
-      }).join('') || '<tr><td colspan="17" class="muted" style="text-align:center; padding:16px;">គ្មានទិន្នន័យ</td></tr>';
+      }).join('') || `<tr><td colspan="17" class="muted" style="text-align:center; padding:16px;">${rentLedgerStatusFilter === 'paid' ? 'មិនទាន់មានបន្ទប់ Close បង់ប្រាក់ក្នុងជម្រើសនេះនៅឡើយទេ' : (rentLedgerStatusFilter === 'unpaid' ? '🎉 គ្មានវិក្កយបត្ររង់ចាំបង់ទេ — បន្ទប់ទាំងអស់បានបិទរួចរាល់!' : 'គ្មានទិន្នន័យ')}</td></tr>`;
+      const tfootEl = document.getElementById('rentLedgerTfoot');
+      if (tfootEl) {
+        if (filtered.length > 0) {
+          const lbl = rentLedgerStatusFilter === 'paid' ? `✅ សរុបចំណូលបានបិទ (${filtered.length} បន្ទប់)` : (rentLedgerStatusFilter === 'unpaid' ? `⏳ សរុបរង់ចាំបង់ (${filtered.length} វិក្កយបត្រ)` : `📋 សរុបទាំងអស់ (${filtered.length} ជួរ)`);
+          tfootEl.innerHTML = `<tr style="background:${rentLedgerStatusFilter === 'paid' ? 'rgba(34,197,94,0.14)' : 'rgba(245,158,11,0.12)'}; font-weight:700;">
+            <td colspan="6">${lbl}</td>
+            <td class="text-right num">${fmtUsd(fSum.w)}</td>
+            <td class="text-right num">${fmtUsd(fSum.e)}</td>
+            <td class="text-right num">${fmtUsd(fSum.rm)}</td>
+            <td class="text-right num">${fmtUsd(fSum.pk)}</td>
+            <td class="text-right num" style="color:var(--warning);">${fmtUsd(fSum.dep)}</td>
+            <td class="text-right num">${fmtUsd(fSum.cash)}</td>
+            <td class="text-right num" style="color:#38bdf8;">${fmtUsd(fSum.aba)}</td>
+            <td class="text-right num" style="color:${rentLedgerStatusFilter === 'paid' ? 'var(--success)' : '#f59e0b'};">${fmtUsd(fSum.tot)}</td>
+            <td colspan="3" class="muted">≈ ${Math.round(fSum.tot * rate).toLocaleString('en-US')} ៛</td>
+          </tr>`;
+        } else {
+          tfootEl.innerHTML = '';
+        }
+      }
 
       // Monthly Summary Table (Parking vs Security Deposit separated!)
       document.getElementById('rentDashGrandBadge').textContent = `សរុប ${fmtUsd(totAll)}`;
@@ -7338,6 +7487,12 @@
       </tr>`;
     }
 
+    document.querySelectorAll('[data-rstatus]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        rentLedgerStatusFilter = btn.dataset.rstatus || 'paid';
+        renderRentalWorkspace();
+      });
+    });
     document.getElementById('rentFilterMonth')?.addEventListener('change', renderRentalWorkspace);
     document.getElementById('rentSearchInput')?.addEventListener('input', renderRentalWorkspace);
 
@@ -8147,27 +8302,31 @@
         else if (/ភេទ[^\n]{0,10}ស្រី/.test(bodyText)) res.gender = 'ស្រី';
       }
 
-      // 5. STRICT Anti-Garbage Khmer Name extraction (only accepts high-confidence clean Khmer words after label!)
+      // 5. STRICT Anti-Garbage Khmer Name extraction (strips ALL variations of គោត្តនាម និងនាម / នាមត្រកូល label cleanly!)
       const headerNoiseRe = /ព្រះរាជាណាចក្រ|កម្ពុជា|ជាតិ|សាសនា|ព្រះមហាក្សត្រ|អត្តសញ្ញាណប័ណ្ណ|សញ្ជាតិ|ថ្ងៃខែឆ្នាំ|កំណើត|ភេទ|កម្ពស់|ទីកន្លែង|អាសយដ្ឋាន|សុពលភាព|ភិនភាគ|ភូមិ|ឃុំ|សង្កាត់|ស្រុក|ខណ្ឌ|ខេត្ត|រាជធានី|ក្រសួង|មហាផ្ទៃ/;
       const cleanKhmerName = s => {
         let out = String(s || '').trim();
-        if (/[:：៖ៈ]/.test(out)) out = out.split(/[:：៖ៈ]/).pop();
+        // Strip everything up to and including colon or Khmer ID name label (គោត្តនាមនិងនាម / នាមត្រកូល / garbled នោគ្គនាទនិងនាទៈ)
+        out = out.replace(/^.*?(?:គោ[ត្តត]*នា[មទ]|នោគ្គនា[ទម]|នាមត្រកូល|និង\s*នា[មទ])[:：៖ៈ\s]*/gu, '');
+        if (/[:：៖]/.test(out)) out = out.split(/[:：៖]/).pop();
         out = out
-          .replace(/(?:គោត្តនាម\s*និង\s*នាម|គោត្តនាម|នោគ្គនាទ\s*និង\s*នាទ|នាម)/gu, '')
+          .replace(/(?:គោ[ត្តត]*នា[មទ]\s*និង\s*នា[មទ]|គោ[ត្តត]*នា[មទ]|នោគ្គនា[ទម]\s*និង\s*នា[ទម]|នាមត្រកូល|និង\s*នា[មទ]|នាម[៖:ៈ]?)/gu, '')
           .replace(/[^ \u1780-\u17FF]/gu, '')
           .replace(/\s+/g, ' ')
           .trim();
-        const words = out.split(' ').filter(w => w.length >= 2);
-        if (words.length < 2 || words.length > 3) return '';
-        if (headerNoiseRe.test(out)) return '';
-        // Reject garbled OCR with unusual stacked vowels or excessive length
-        if (out.length < 4 || out.length > 26) return '';
-        return words.join(' ');
+        // Drop any remaining leading garbage label token containing នាម/នាទ/គោត្ត/គ្គ/ត្រកូល
+        let words = out.split(' ').filter(w => w.length >= 1);
+        while (words.length > 0 && /(?:គោត្ត|គ្គនា|នាម|នាទ|ត្រកូល|និង|ឈ្មោះ)/.test(words[0])) words.shift();
+        if (words.length < 1 || words.length > 3) return '';
+        const joined = words.join(' ');
+        if (headerNoiseRe.test(joined)) return '';
+        if (joined.length < 3 || joined.length > 28) return '';
+        return joined;
       };
       const confLines = Array.isArray(bodyLineObjs) && bodyLineObjs.length
         ? bodyLineObjs.filter(l => (l.confidence || 0) >= 62).map(l => String(l.text || '').trim())
         : bodyLines;
-      const nameLabelLine = confLines.find(l => /(?:គោត្តនាម|និង\s*នាម)/.test(l));
+      const nameLabelLine = confLines.find(l => /(?:គោត្តនាម|នោគ្គនា|នាមត្រកូល|និង\s*នា[មទ])/.test(l));
       if (nameLabelLine) {
         res.khmerName = cleanKhmerName(nameLabelLine);
       }
@@ -9129,6 +9288,7 @@
     }
 
     function openCmdPaletteModal() {
+      if (!activePosUserMem || document.body.classList.contains('pos-locked')) return;
       const m = document.getElementById('cmdPaletteModal');
       const inp = document.getElementById('cmdPaletteModalInput');
       if (!m) return;
