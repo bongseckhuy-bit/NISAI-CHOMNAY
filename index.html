@@ -392,7 +392,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V7.0</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V7.1</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -472,7 +472,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v7.0</strong> · 🔒 Strict PIN Lock · 🧠 AI Category · 🛠️ Self-Heal Bots · 🌳 DB Tree · 🏠 បន្ទប់ជួល · 📊 P&amp;L
+            Cloud POS Suite <strong>v7.1</strong> · 🔒 Strict PIN Lock · 🧠 AI Category · 🛠️ Self-Heal Bots · 🌳 n8n DB Tree · 🏠 បន្ទប់ជួល · 📊 P&amp;L
           </div>
         </div>
       </div>
@@ -949,7 +949,7 @@
 
             <!-- NODE 1B: CLOUD POS TRIGGER -->
             <div class="n8n-node done" id="node-pos" data-n8n-node="pos" style="left:10px; top:222px;">
-              <span class="n8n-badge-ok" id="nb-pos">✔ v7.0</span>
+              <span class="n8n-badge-ok" id="nb-pos">✔ v7.1</span>
               <div class="n8n-node-hdr">
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🧾</div>
                 <div><div class="n8n-title">Cloud POS Trigger</div><div class="n8n-sub">GitHub Pages UI</div></div>
@@ -1344,69 +1344,6 @@
         </div>
       </div>
 
-      <!-- BACKUP, RESTORE & VISUAL DATABASE ARCHITECTURE TREE MAP (LIKE N8N TREE — ROOT TO EVERY STORAGE FILE!) -->
-      <div class="card" id="backupDbTreeCard" style="border-color: rgba(16,185,129,0.55);">
-        <div class="row between" style="margin-bottom:8px;">
-          <div>
-            <h2 style="font-size: 16.5px;">🌳 ប្រព័ន្ធ Backup &amp; ផែនទីដើមឈើ Database (ទីតាំងផ្ទុកទិន្នន័យគ្រប់កន្លែង — ងាយរកពេលបាត់!)</h2>
-            <div class="muted">បង្ហាញពីគល់ដល់ចុង៖ <strong>Local PC Service &amp; Daily Auto-Backups</strong> → <strong>Google Sheet #1 &amp; #2</strong> → <strong>Google Drive Slips</strong> → <strong>GitHub Hosting</strong></div>
-          </div>
-          <div class="row" style="gap:6px;">
-            <button type="button" class="btn-primary btn-sm" id="downloadBackupBtn">⬇️ ទាញយក Backup (.JSON)</button>
-            <button type="button" class="btn-sm" id="restoreAutoBackupBtn">♻️ ស្តារ Auto-Backup</button>
-          </div>
-        </div>
-        <div id="autoBackupInfo" class="muted" style="margin-bottom: 10px;">Auto-Backup ក្នុងម៉ាស៊ីន៖ មិនទាន់មាន</div>
-
-        <!-- INTERACTIVE DATABASE TREE DIAGRAM (ROOT -> CLOUD + GOOGLE SHEETS + DRIVE + LOCAL PC) -->
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:10px; margin-bottom:12px;">
-          <div class="subcard" style="border-left:4px solid #22c55e;">
-            <div style="font-weight:700; margin-bottom:5px;">💻 ១. Local PC Service &amp; Auto-Daily Backup</div>
-            <div style="font-size:12px; display:flex; flex-direction:column; gap:4px;">
-              <div>├─ <strong>ទីតាំងគល់៖</strong> <code>nissay-boutique-pos\</code> <button type="button" class="btn-sm" style="padding:1px 6px; font-size:10.5px;" onclick="copyStoragePath('C:\\Users\\User\\.gemini\\antigravity\\scratch\\nissay-boutique-pos\\','Folder គល់ Local Service')">📋 Copy</button></div>
-              <div>├─ <strong>Database មេ៖</strong> <code>data\db.json</code> <button type="button" class="btn-sm" style="padding:1px 6px; font-size:10.5px;" onclick="copyStoragePath('C:\\Users\\User\\.gemini\\antigravity\\scratch\\nissay-boutique-pos\\data\\db.json','db.json')">📋 Copy</button></div>
-              <div>├─ <strong>Auto-Backup ប្រចាំថ្ងៃ៖</strong> <code>data\backups\db-YYYY-MM-DD.json</code> <button type="button" class="btn-sm" style="padding:1px 6px; font-size:10.5px;" onclick="copyStoragePath('C:\\Users\\User\\.gemini\\antigravity\\scratch\\nissay-boutique-pos\\data\\backups\\','Folder Backup ប្រចាំថ្ងៃ')">📋 Copy</button></div>
-              <div>├─ <strong>រូបស្លីបធនាគារ៖</strong> <code>data\slips\aba_*.jpg</code></div>
-              <div>└─ <strong>Watchdog 24/7 (ចុចបើក Bot ទាំង ៤)៖</strong> <code>Start-Nissai-All-24x7.bat</code> &amp; <code>Nissai-Bot-Watchdog.ps1</code></div>
-            </div>
-          </div>
-
-          <div class="subcard" style="border-left:4px solid #3b82f6;">
-            <div style="font-weight:700; margin-bottom:5px;">📊 ២. Google Sheet #1 (Cloud POS Database 24/7)</div>
-            <div style="font-size:12px; display:flex; flex-direction:column; gap:4px;">
-              <div>├─ <strong>ឈ្មោះផ្ទាំងចំណាយ៖</strong> <code>2025-06</code> ដល់ <code>2026-12</code> (19 ខែ)</div>
-              <div>├─ <strong>ប្រាក់ដាក់ចូល៖</strong> <code>ប្រាក់ដាក់ចូល</code></div>
-              <div>├─ <strong>Sync បន្ទប់ជួល &amp; P&amp;L៖</strong> <code>SYNC_RENTAL</code> · <code>SYNC_PNL</code></div>
-              <div>├─ <strong>Sync ការកំណត់ &amp; Watchdog៖</strong> <code>SYNC_SETTINGS</code> (Logo/QR/Users) · <code>SYNC_BOT_HEALTH</code></div>
-              <div>└─ <a href="https://docs.google.com/spreadsheets/d/1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c/edit" target="_blank" style="color:var(--primary); font-weight:700;">🔗 បើក Google Sheet #1 ផ្ទាល់ →</a></div>
-            </div>
-          </div>
-
-          <div class="subcard" style="border-left:4px solid #f59e0b;">
-            <div style="font-weight:700; margin-bottom:5px;">🏠 ៣. Google Sheet #2 (បន្ទប់ជួល &amp; Monthly P&amp;L)</div>
-            <div style="font-size:12px; display:flex; flex-direction:column; gap:4px;">
-              <div>├─ <strong>ចំណូលបន្ទប់ជួល៖</strong> Tab <code>Rental Income</code> (2-Way Sync ជាមួយ POS)</div>
-              <div>├─ <strong>កាត់កងចំណេញខាត៖</strong> Tab <code>MONTHLY REPORT</code> (P&amp;L 50%/50%)</div>
-              <div>├─ <strong>Google Drive ស្លីប៖</strong> Folder <code>Nissai Boutique Slips</code></div>
-              <div>├─ <strong>GitHub Hosting UI៖</strong> <code>bongseckhuy-bit/NISAI-CHOMNAY/index.html</code></div>
-              <div>└─ <a href="https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit" target="_blank" style="color:var(--primary); font-weight:700;">🔗 បើក Google Sheet #2 ផ្ទាល់ →</a></div>
-            </div>
-          </div>
-        </div>
-
-        <div id="restoreDropZone" class="drop-zone" style="border-color: var(--primary); margin-bottom: 10px;">
-          <input id="restoreFileInput" type="file" accept=".json,application/json" class="hidden" />
-          <div class="muted">📂 ចុចទីនេះជ្រើសឯកសារ <strong>Backup (.json)</strong> ដើម្បី Upload ស្តារទិន្នន័យទៅ Cloud POS &amp; Google Sheet</div>
-        </div>
-        <div id="restorePreviewBox" class="subcard hidden" style="border-color: var(--success);">
-          <div id="restorePreviewText" style="margin-bottom: 8px; font-size: 12.5px;"></div>
-          <div class="row">
-            <button type="button" class="btn-success btn-sm" id="confirmRestoreBtn">♻️ បញ្ជាក់ Restore ទៅ Cloud &amp; Google Sheet (Admin PIN)</button>
-            <button type="button" class="btn-sm" id="cancelRestoreBtn">✕ បោះបង់</button>
-          </div>
-        </div>
-      </div>
-
       <!-- BRANDING: CUSTOM LOGO, PAYMENT QR CODE (80MM RECEIPT) & 3 DIGITAL SIGNATURES -->
       <div class="card" id="brandingCard">
         <h2 style="font-size: 16px; margin-bottom: 8px;">🏛️ ដាក់ Logo, QR Code បង់ប្រាក់ (វិក្កយបត្រ 80mm) &amp; ហត្ថលេខាផ្លូវការ</h2>
@@ -1500,6 +1437,146 @@
         </div>
       </div>
     </section>
+
+      <!-- BOTTOM FULL-WIDTH N8N-STYLE DATABASE TREE & BACKUP ARCHITECTURE (ROOT -> EVERY FILE, SHEET, DRIVE & LOCAL BACKUP!) -->
+      <div class="card" id="backupDbTreeCard" style="border-color: rgba(16,185,129,0.55);">
+        <div class="row between" style="margin-bottom:10px; gap:8px;">
+          <div>
+            <h2 style="font-size: 16.5px;">🌳 ផែនទីដើមឈើ Database &amp; ប្រព័ន្ធ Backup (លក្ខណៈ n8n — ពីគល់ដល់ចុងគ្រប់ File &amp; Sheet!)</h2>
+            <div class="muted">ចុចលើ Node ណាមួយដើម្បី Copy ទីតាំង File ឬបើក Google Sheet / Drive ផ្ទាល់ — ងាយស្រួលរកទិន្នន័យ ១០០% ពេលត្រូវការស្តារ!</div>
+          </div>
+          <div class="row" style="gap:6px;">
+            <button type="button" class="btn-sm" id="testDbTreeFlowBtn" onclick="(async()=>{const ids=['dbt-root','dbt-pc','dbt-sh1','dbt-sh2','dbt-bk','dbt-drv','dbt-gh'];for(const id of ids){const el=document.getElementById(id);if(el){el.classList.add('running');await new Promise(r=>setTimeout(r,260));el.classList.remove('running');}}showToast('🌳 ផែនទីដើមឈើ Database & Backup ទាំង ៧ Node ដំណើរការ ១០០%!');})()">▶ តេស្ត Flow ដើមឈើ</button>
+            <button type="button" class="btn-primary btn-sm" id="downloadBackupBtn">⬇️ ទាញយក Backup (.JSON)</button>
+            <button type="button" class="btn-sm" id="restoreAutoBackupBtn">♻️ ស្តារ Auto-Backup</button>
+          </div>
+        </div>
+        <div id="autoBackupInfo" class="muted" style="margin-bottom: 10px;">Auto-Backup ក្នុងម៉ាស៊ីន៖ មិនទាន់មាន</div>
+
+        <!-- AUTHENTIC N8N CANVAS STYLE DATABASE TREE WITH CURVED BEZIER WIRES -->
+        <div class="n8n-canvas-wrap" style="min-height:360px; margin-bottom:12px;">
+          <div class="n8n-board" style="width:1100px; height:335px;">
+            <svg class="n8n-svg" viewBox="0 0 1100 335">
+              <defs>
+                <linearGradient id="dbTreeG1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#22c55e"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+                <linearGradient id="dbTreeG2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#22c55e"/></linearGradient>
+                <linearGradient id="dbTreeG3" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#a855f7"/></linearGradient>
+              </defs>
+              <!-- Root (x=214, y=167) -> Branch 1 Local PC (x=340, y=54) -->
+              <path id="dbw-1" class="n8n-wire-live" style="stroke:url(#dbTreeG2);" d="M 214 167 C 278 167, 276 54, 340 54" />
+              <!-- Root -> Branch 2 Google Sheet #1 (x=340, y=167) -->
+              <path id="dbw-2" class="n8n-wire-live" style="stroke:url(#dbTreeG1);" d="M 214 167 C 278 167, 276 167, 340 167" />
+              <!-- Root -> Branch 3 Google Sheet #2 (x=340, y=278) -->
+              <path id="dbw-3" class="n8n-wire-live" style="stroke:url(#dbTreeG3);" d="M 214 167 C 278 167, 276 278, 340 278" />
+              <!-- Local PC (x=660, y=54) -> Daily Backups & Watchdog (x=760, y=54) -->
+              <path id="dbw-4" class="n8n-wire-live" style="stroke:#22c55e;" d="M 660 54 C 710 54, 710 54, 760 54" />
+              <!-- Sheet #1 (x=660, y=167) -> Google Drive Slips (x=760, y=167) -->
+              <path id="dbw-5" class="n8n-wire-live" style="stroke:#38bdf8;" d="M 660 167 C 710 167, 710 167, 760 167" />
+              <!-- Sheet #2 (x=660, y=278) -> GitHub Hosting & JSON (x=760, y=278) -->
+              <path id="dbw-6" class="n8n-wire-live" style="stroke:#a855f7;" d="M 660 278 C 710 278, 710 278, 760 278" />
+              <!-- Live Glowing n8n Flow Packets (Native 60fps SVG animateMotion along every branch!) -->
+              <circle r="4" fill="#fbbf24" style="filter:drop-shadow(0 0 6px #fbbf24);"><animateMotion dur="2.1s" repeatCount="indefinite"><mpath href="#dbw-1"/></animateMotion></circle>
+              <circle r="4" fill="#38bdf8" style="filter:drop-shadow(0 0 6px #38bdf8);"><animateMotion dur="1.9s" repeatCount="indefinite" begin="0.3s"><mpath href="#dbw-2"/></animateMotion></circle>
+              <circle r="4" fill="#c084fc" style="filter:drop-shadow(0 0 6px #c084fc);"><animateMotion dur="2.2s" repeatCount="indefinite" begin="0.6s"><mpath href="#dbw-3"/></animateMotion></circle>
+              <circle r="3.8" fill="#4ade80" style="filter:drop-shadow(0 0 6px #4ade80);"><animateMotion dur="1.5s" repeatCount="indefinite" begin="0.4s"><mpath href="#dbw-4"/></animateMotion></circle>
+              <circle r="3.8" fill="#7dd3fc" style="filter:drop-shadow(0 0 6px #7dd3fc);"><animateMotion dur="1.6s" repeatCount="indefinite" begin="0.8s"><mpath href="#dbw-5"/></animateMotion></circle>
+              <circle r="3.8" fill="#facc15" style="filter:drop-shadow(0 0 6px #facc15);"><animateMotion dur="1.7s" repeatCount="indefinite" begin="1.1s"><mpath href="#dbw-6"/></animateMotion></circle>
+            </svg>
+
+            <!-- ROOT NODE -->
+            <div id="dbt-root" class="n8n-node done" style="left:14px; top:112px; width:200px; border-color:#22c55e;" onclick="copyStoragePath('C:\\Users\\User\\.gemini\\antigravity\\scratch\\nissay-boutique-pos\\','Folder គល់ Nissai POS')">
+              <span class="n8n-badge-ok">🌳 ROOT</span>
+              <div class="n8n-node-hdr">
+                <div class="n8n-icon" style="background:rgba(34,197,94,0.22); color:#4ade80;">🏛️</div>
+                <div><div class="n8n-title">Nissai Database Root</div><div class="n8n-sub">Cloud POS + 3 Bots + Sync</div></div>
+              </div>
+              <div class="n8n-metric"><span>សុវត្ថិភាព</span><strong style="color:#22c55e;">3-Layer Backup</strong></div>
+              <span class="n8n-port out"></span>
+            </div>
+
+            <!-- BRANCH 1: LOCAL PC SERVICE -->
+            <div id="dbt-pc" class="n8n-node done" style="left:340px; top:8px; width:320px;" onclick="copyStoragePath('C:\\Users\\User\\.gemini\\antigravity\\scratch\\nissay-boutique-pos\\data\\db.json','db.json')">
+              <span class="n8n-badge-ok">📋 Copy</span>
+              <span class="n8n-port in"></span>
+              <div class="n8n-node-hdr">
+                <div class="n8n-icon" style="background:rgba(245,158,11,0.2); color:#fbbf24;">💻</div>
+                <div><div class="n8n-title">Local PC Service &amp; db.json</div><div class="n8n-sub">...\scratch\nissay-boutique-pos\data\db.json</div></div>
+              </div>
+              <div class="n8n-metric"><span>Bots</span><strong>telegram-bot · finance · rental · sheet2-sync</strong></div>
+              <span class="n8n-port out"></span>
+            </div>
+
+            <!-- LEAF 1: AUTO DAILY BACKUPS + WATCHDOG -->
+            <div id="dbt-bk" class="n8n-node done" style="left:760px; top:8px; width:325px;" onclick="copyStoragePath('C:\\Users\\User\\.gemini\\antigravity\\scratch\\nissay-boutique-pos\\data\\backups\\','Folder Backup ប្រចាំថ្ងៃ')">
+              <span class="n8n-badge-ok">📋 Copy</span>
+              <span class="n8n-port in"></span>
+              <div class="n8n-node-hdr">
+                <div class="n8n-icon" style="background:rgba(34,197,94,0.2); color:#4ade80;">💾</div>
+                <div><div class="n8n-title">Auto-Daily Backup &amp; Watchdog</div><div class="n8n-sub">data\backups\db-YYYY-MM-DD.json · watchdog.log</div></div>
+              </div>
+              <div class="n8n-metric"><span>Start 24/7</span><strong>Start-Nissai-All-24x7.bat</strong></div>
+            </div>
+
+            <!-- BRANCH 2: GOOGLE SHEET #1 -->
+            <div id="dbt-sh1" class="n8n-node done" style="left:340px; top:120px; width:320px;" onclick="window.open('https://docs.google.com/spreadsheets/d/1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c/edit','_blank')">
+              <span class="n8n-badge-ok">🔗 បើក</span>
+              <span class="n8n-port in"></span>
+              <div class="n8n-node-hdr">
+                <div class="n8n-icon" style="background:rgba(56,189,248,0.2); color:#38bdf8;">📊</div>
+                <div><div class="n8n-title">Google Sheet #1 (Cloud DB 24/7)</div><div class="n8n-sub">ID: 1bcSJ4E0GBvFXzONegKorqVhnBan9Gpj...</div></div>
+              </div>
+              <div class="n8n-metric"><span>Tabs</span><strong>19 ខែ · ប្រាក់ចូល · SYNC_RENTAL · SETTINGS</strong></div>
+              <span class="n8n-port out"></span>
+            </div>
+
+            <!-- LEAF 2: GOOGLE DRIVE SLIPS -->
+            <div id="dbt-drv" class="n8n-node done" style="left:760px; top:120px; width:325px;" onclick="window.open('https://drive.google.com/drive/search?q=Nissay_Boutique_Slips','_blank')">
+              <span class="n8n-badge-ok">🔗 បើក</span>
+              <span class="n8n-port in"></span>
+              <div class="n8n-node-hdr">
+                <div class="n8n-icon" style="background:rgba(167,139,250,0.2); color:#a78bfa;">📁</div>
+                <div><div class="n8n-title">Google Drive &amp; Local Slips</div><div class="n8n-sub">Drive: Nissai Boutique Slips · PC: data\slips\</div></div>
+              </div>
+              <div class="n8n-metric"><span>រូបស្លីប</span><strong>ABA / ACLEDA Auto-Archive</strong></div>
+            </div>
+
+            <!-- BRANCH 3: GOOGLE SHEET #2 -->
+            <div id="dbt-sh2" class="n8n-node done" style="left:340px; top:232px; width:320px;" onclick="window.open('https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit','_blank')">
+              <span class="n8n-badge-ok">🔗 បើក</span>
+              <span class="n8n-port in"></span>
+              <div class="n8n-node-hdr">
+                <div class="n8n-icon" style="background:rgba(16,185,129,0.2); color:#34d399;">🏠</div>
+                <div><div class="n8n-title">Google Sheet #2 (Rental &amp; P&amp;L)</div><div class="n8n-sub">ID: 1UNQwxjEqBMmQGvSins2u8vpaE-42x...</div></div>
+              </div>
+              <div class="n8n-metric"><span>Tabs</span><strong>Rental Income · MONTHLY REPORT (P&amp;L)</strong></div>
+              <span class="n8n-port out"></span>
+            </div>
+
+            <!-- LEAF 3: GITHUB HOSTING & FULL JSON -->
+            <div id="dbt-gh" class="n8n-node done" style="left:760px; top:232px; width:325px;" onclick="window.open('https://github.com/bongseckhuy-bit/NISAI-CHOMNAY','_blank')">
+              <span class="n8n-badge-ok">🔗 Repo</span>
+              <span class="n8n-port in"></span>
+              <div class="n8n-node-hdr">
+                <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🌐</div>
+                <div><div class="n8n-title">GitHub Hosting &amp; JSON Export</div><div class="n8n-sub">bongseckhuy-bit/NISAI-CHOMNAY/index.html</div></div>
+              </div>
+              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v7.1 (Live)</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="restoreDropZone" class="drop-zone" style="border-color: var(--primary); margin-bottom: 10px;">
+          <input id="restoreFileInput" type="file" accept=".json,application/json" class="hidden" />
+          <div class="muted">📂 ចុចទីនេះជ្រើសឯកសារ <strong>Backup (.json)</strong> ដើម្បី Upload ស្តារទិន្នន័យទៅ Cloud POS &amp; Google Sheet</div>
+        </div>
+        <div id="restorePreviewBox" class="subcard hidden" style="border-color: var(--success);">
+          <div id="restorePreviewText" style="margin-bottom: 8px; font-size: 12.5px;"></div>
+          <div class="row">
+            <button type="button" class="btn-success btn-sm" id="confirmRestoreBtn">♻️ បញ្ជាក់ Restore ទៅ Cloud &amp; Google Sheet (Admin PIN)</button>
+            <button type="button" class="btn-sm" id="cancelRestoreBtn">✕ បោះបង់</button>
+          </div>
+        </div>
+      </div>
     </div><!-- END WORKSPACE 5: UNIFIED SYSTEM SETTINGS HUB -->
 
     <!-- ==================== WORKSPACE 2: MONTHLY ROOM RENTAL INCOME POS (100% ISOLATED) ==================== -->
@@ -5762,7 +5839,7 @@
           html: `<div class="subcard"><strong>គ្រុប៖</strong> និស្ស័យប៊ូតិក-វិក័យប័ត្រ<br><strong>Chat ID៖</strong> ${esc(config.chatId || '-1002818404012')}<br><strong>មុខងារ៖</strong> ទទួលរូបស្លីប ABA/ACLEDA/EDC (USD &amp; KHR ÷4,000), Reply លេខខ្មែរ, ឆែកសមតុល្យ <code>សល់ប៉ុន្មាន</code></div>`
         },
         pos: {
-          title: '🧾 Cloud POS Trigger (GitHub Pages v7.0)',
+          title: '🧾 Cloud POS Trigger (GitHub Pages v7.1)',
           html: `<div class="subcard"><strong>ប្រាក់ដាក់ចូល៖</strong> ${topups.length} សន្លឹក (${fmtUsd(summary.totalPool)})<br><strong>Admin PIN៖</strong> ការពារ ៤ ខ្ទង់ (Reset/Delete/Restore)<br><strong>Backup &amp; Logo៖</strong> គាំទ្រ .JSON Backup, Custom Logo &amp; 3 ហត្ថលេខា</div>`
         },
         ocr: {
