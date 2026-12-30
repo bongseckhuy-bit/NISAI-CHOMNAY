@@ -373,6 +373,41 @@
     .sync-wire.flowing::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, var(--primary), #22c55e, transparent); animation: flowPulse 0.9s linear infinite; }
     .sync-wire.done { background: rgba(34,197,94,0.7); }
     @keyframes flowPulse { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    /* ===== V7.2: TOP LIVE DEVICES PILL, RIGHT-SIDE LIVE ALERTS & FULL AUDIT HISTORY DRAWER ===== */
+    .live-dev-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+      border: 1px solid rgba(34,197,94,0.55); background: rgba(34,197,94,0.14); color: #22c55e;
+      transition: all .18s ease;
+    }
+    .live-dev-pill:hover { background: rgba(34,197,94,0.24); transform: translateY(-1px); }
+    .live-dev-pill.multi { border-color: #10b981; background: rgba(16,185,129,0.22); box-shadow: 0 0 0 2px rgba(16,185,129,0.24); }
+    .live-pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,0.75); animation: livePulse 1.6s infinite; flex-shrink: 0; }
+    @keyframes livePulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.7); } 70% { box-shadow: 0 0 0 7px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+    body.theme-ivory .live-dev-pill { color: #15803d; background: rgba(22,163,74,0.12); border-color: #16a34a; }
+    .live-side-alerts {
+      position: fixed; top: 72px; right: 16px; z-index: 115; width: 335px; max-width: calc(100vw - 24px);
+      display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+    }
+    .live-side-alert {
+      pointer-events: auto; background: var(--surface); border: 1.5px solid #22c55e; border-left: 5px solid #22c55e;
+      border-radius: 12px; padding: 10px 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.34);
+      font-size: 12px; animation: slideInRight .28s cubic-bezier(0.22,1,0.36,1); cursor: pointer;
+    }
+    .live-side-alert.danger { border-color: #ef4444; border-left-color: #ef4444; }
+    @keyframes slideInRight { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+    .live-drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); backdrop-filter: blur(2px); z-index: 118; display: flex; justify-content: flex-end; }
+    .live-drawer {
+      width: 450px; max-width: 96vw; height: 100vh; background: var(--surface); border-left: 1.5px solid var(--border);
+      display: flex; flex-direction: column; box-shadow: -12px 0 38px rgba(0,0,0,0.4); animation: slideInRight .24s ease;
+    }
+    .live-drawer-hdr { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .live-drawer-body { flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .audit-item { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); font-size: 12px; display: flex; flex-direction: column; gap: 3px; }
+    .audit-item.ev-delete { border-left: 4px solid #ef4444; background: rgba(239,68,68,0.08); }
+    .audit-item.ev-login { border-left: 4px solid #22c55e; }
+    .audit-item.ev-logout { border-left: 4px solid #f59e0b; }
+    .audit-item.ev-action { border-left: 4px solid #38bdf8; }
     @media print {
       .no-print { display: none !important; }
       .print-only { display: inline !important; }
@@ -392,7 +427,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V7.1</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V7.2</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -472,7 +507,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v7.1</strong> · 🔒 Strict PIN Lock · 🧠 AI Category · 🛠️ Self-Heal Bots · 🌳 n8n DB Tree · 🏠 បន្ទប់ជួល · 📊 P&amp;L
+            Cloud POS Suite <strong>v7.2</strong> · 🟢 Live Devices &amp; Audit · 🔒 Strict PIN · 🧠 AI Category · 🛠️ Self-Heal · 🌳 n8n DB Tree
           </div>
         </div>
       </div>
@@ -485,6 +520,10 @@
           <option value="zh">🇨🇳 中文 (普通话)</option>
           <option value="yue">🇭🇰 廣東話 (粵語)</option>
         </select>
+        <button type="button" class="live-dev-pill" id="liveDevicesTopBtn" title="មើលឧបករណ៍កំពុង Online ផ្ទាល់ និងប្រវត្តិចូល-ចេញ/ចុច/លុប (ទាំង Admin និងបុគ្គលិក)">
+          <span class="live-pulse-dot"></span>
+          <span id="liveDevicesTopText">1 ឧបករណ៍ Online</span>
+        </button>
         <button type="button" class="btn-sm" id="openCmdPaletteBtn" title="ស្វែងរករហ័សទូទាំងប្រព័ន្ធ (Ctrl+K)">🔍 Ctrl+K</button>
         <button type="button" class="btn-sm" id="syncNowBtn">🔄 Refresh</button>
         <button type="button" class="btn-sm btn-primary" id="openBudgetBtn">+ ដាក់ថវិកា</button>
@@ -949,7 +988,7 @@
 
             <!-- NODE 1B: CLOUD POS TRIGGER -->
             <div class="n8n-node done" id="node-pos" data-n8n-node="pos" style="left:10px; top:222px;">
-              <span class="n8n-badge-ok" id="nb-pos">✔ v7.1</span>
+              <span class="n8n-badge-ok" id="nb-pos">✔ v7.2</span>
               <div class="n8n-node-hdr">
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🧾</div>
                 <div><div class="n8n-title">Cloud POS Trigger</div><div class="n8n-sub">GitHub Pages UI</div></div>
@@ -1560,7 +1599,7 @@
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🌐</div>
                 <div><div class="n8n-title">GitHub Hosting &amp; JSON Export</div><div class="n8n-sub">bongseckhuy-bit/NISAI-CHOMNAY/index.html</div></div>
               </div>
-              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v7.1 (Live)</strong></div>
+              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v7.2 (Live)</strong></div>
             </div>
           </div>
         </div>
@@ -2333,6 +2372,39 @@
         </div>
       </div>
     </div><!-- END WORKSPACE 4: AUTHENTIC MASTER N8N FLOW -->
+  </div>
+
+  <!-- RIGHT-SIDE REAL-TIME LIVE DEVICE & ACTION POP-UP ALERTS -->
+  <div id="liveSideAlerts" class="live-side-alerts no-print"></div>
+
+  <!-- RIGHT-SIDE SLIDE-IN LIVE DEVICES & FULL AUDIT HISTORY DRAWER -->
+  <div id="liveMonitorDrawerWrap" class="live-drawer-backdrop hidden no-print">
+    <div class="live-drawer">
+      <div class="live-drawer-hdr">
+        <div>
+          <div style="font-size:14.5px; font-weight:700;">🟢 ឧបករណ៍ Online ផ្ទាល់ &amp; ប្រវត្តិសកម្មភាព</div>
+          <div class="muted" id="liveMonitorSub" style="font-size:11px;">កត់ត្រាគ្រប់ឧបករណ៍ (ទាំង Admin &amp; User) · ម៉ោងចូល-ចេញ · ការចុច · ការលុប</div>
+        </div>
+        <div class="row" style="gap:5px;">
+          <button type="button" class="btn-sm" id="refreshLiveAuditBtn" title="ទាញទិន្នន័យផ្ទាល់ឥឡូវ">🔄</button>
+          <button type="button" class="btn-sm" id="closeLiveDrawerBtn">✕</button>
+        </div>
+      </div>
+      <div style="padding:8px 14px; border-bottom:1px solid var(--border); display:flex; flex-direction:column; gap:7px;">
+        <div class="row" style="gap:5px;">
+          <button type="button" class="btn-sm btn-success" data-audit-tab="devices" style="flex:1;">🟢 ឧបករណ៍ Online (<span id="ldTabDevCnt">1</span>)</button>
+          <button type="button" class="btn-sm" data-audit-tab="history" style="flex:1;">📜 ប្រវត្តិចូល-ចេញ &amp; ចុច/លុប (<span id="ldTabEvtCnt">0</span>)</button>
+        </div>
+        <div id="auditFilterRow" class="row hidden" style="gap:4px;">
+          <button type="button" class="btn-sm btn-primary" data-audit-f="all">📋 ទាំងអស់</button>
+          <button type="button" class="btn-sm" data-audit-f="session">🔓 ចូល-ចេញ</button>
+          <button type="button" class="btn-sm" data-audit-f="delete" style="color:var(--danger);">🗑️ ការលុប</button>
+          <button type="button" class="btn-sm" data-audit-f="action">🖱️ ចុច/កែ</button>
+        </div>
+        <input id="auditSearchInput" type="text" class="hidden" placeholder="🔍 រកឈ្មោះ Admin/User · ម៉ាកទូរស័ព្ទ · កូដឧបករណ៍ · សកម្មភាព..." style="width:100%; font-size:12px;" />
+      </div>
+      <div class="live-drawer-body" id="liveDrawerBody"></div>
+    </div>
   </div>
 
   <!-- GLOBAL COMMAND PALETTE MODAL (CTRL+K ANYWHERE IN POS!) -->
@@ -5574,6 +5646,9 @@
       return !!normalizeUserPerms(u)[permKey];
     }
     function lockPosNow(reasonMsg = '') {
+      if (typeof recordAuditEvent === 'function' && activePosUserMem) {
+        recordAuditEvent('logout', reasonMsg ? '🔒 ចាក់សោស្វ័យប្រវត្តិ (Idle 30 នាទី)' : '🔒 ចាកចេញ / ចាក់សោប្រព័ន្ធ (Logout)', '', true);
+      }
       activePosUserMem = null;
       sessionStorage.removeItem(POS_SESSION_KEY);
       document.body.classList.add('pos-locked');
@@ -5789,6 +5864,10 @@
         const pm = { expense: 'expenseView', rental: 'rentalView', pnl: 'pnlView', master: 'masterMap', settings: 'settings' };
         if (startWs && (!pm[startWs] || userCan(pm[startWs]))) switchWorkspace(startWs);
       }
+      if (typeof recordAuditEvent === 'function') {
+        recordAuditEvent('login', `🔓 Login ចូលប្រព័ន្ធ (${u.role === 'admin' ? '👑 Admin' : '👤 Staff'})`, '', true);
+      }
+      if (typeof pollLiveDevicesAndAudit === 'function') setTimeout(() => pollLiveDevicesAndAudit(true), 600);
       showToast(`🔓 ស្វាគមន៍ ${u.name}! ប្រព័ន្ធ Cloud POS រួចរាល់!`);
     }
     document.getElementById('lockPinInput')?.addEventListener('input', e => {
@@ -5839,7 +5918,7 @@
           html: `<div class="subcard"><strong>គ្រុប៖</strong> និស្ស័យប៊ូតិក-វិក័យប័ត្រ<br><strong>Chat ID៖</strong> ${esc(config.chatId || '-1002818404012')}<br><strong>មុខងារ៖</strong> ទទួលរូបស្លីប ABA/ACLEDA/EDC (USD &amp; KHR ÷4,000), Reply លេខខ្មែរ, ឆែកសមតុល្យ <code>សល់ប៉ុន្មាន</code></div>`
         },
         pos: {
-          title: '🧾 Cloud POS Trigger (GitHub Pages v7.1)',
+          title: '🧾 Cloud POS Trigger (GitHub Pages v7.2)',
           html: `<div class="subcard"><strong>ប្រាក់ដាក់ចូល៖</strong> ${topups.length} សន្លឹក (${fmtUsd(summary.totalPool)})<br><strong>Admin PIN៖</strong> ការពារ ៤ ខ្ទង់ (Reset/Delete/Restore)<br><strong>Backup &amp; Logo៖</strong> គាំទ្រ .JSON Backup, Custom Logo &amp; 3 ហត្ថលេខា</div>`
         },
         ocr: {
@@ -6750,6 +6829,10 @@
       if (ws === 'pnl') { renderPnlWorkspace(); pullCloudRentalAndPnl(true); }
       if (ws === 'master') { renderMasterN8nWorkspace(); if (typeof renderModernHub === 'function') renderModernHub(); pullCloudRentalAndPnl(true); if (typeof refreshLiveBotHealth === 'function') refreshLiveBotHealth(true); }
       if (ws === 'settings') { renderPosUsersUI(); renderBrandingPreviews(); applyCustomBgPrefs(); refreshGeminiKeyUi(); if (typeof syncHubSettingsUI === 'function') syncHubSettingsUI(); }
+      if (typeof recordAuditEvent === 'function' && activePosUserMem) {
+        const wsNames = { master: '⚡ ប្រព័ន្ធ n8n រួម', expense: '🧾 POS ចំណាយ', rental: '🏠 POS បន្ទប់ជួល', pnl: '📊 កាត់កង P&L', settings: '⚙️ ការកំណត់រួម' };
+        recordAuditEvent('action', `📂 បើកផ្ទាំង៖ ${wsNames[ws] || ws}`, ws, false);
+      }
       applyUiLanguage(getUiLang());
       if (typeof syncHubSettingsUI === 'function') syncHubSettingsUI();
     }
@@ -9700,6 +9783,7 @@
         openCmdPaletteModal();
       } else if (e.key === 'Escape') {
         closeCmdPaletteModal();
+        closeLiveMonitorDrawer();
         document.getElementById('imgModal')?.classList.add('hidden');
       }
     });
@@ -9787,6 +9871,354 @@
         btn.disabled = false; btn.textContent = '🛠️ AI ជួសជុល Bot & n8n អូតូ';
       }
     });
+
+    // ===== V7.2: REAL-TIME MULTI-DEVICE PRESENCE (ADMIN & STAFF), SIDE POP-UPS & FULL AUDIT HISTORY =====
+    const DEVICE_ID_KEY = 'nissay_device_id_v1';
+    const AUDIT_CACHE_KEY = 'nissay_audit_cache_v1';
+    function getMyDeviceId() {
+      let id = localStorage.getItem(DEVICE_ID_KEY);
+      if (!id) {
+        id = 'DEV-' + Math.random().toString(36).slice(2, 6).toUpperCase() + '-' + Date.now().toString(36).slice(-3).toUpperCase();
+        localStorage.setItem(DEVICE_ID_KEY, id);
+      }
+      return id;
+    }
+    function detectMyDeviceInfo() {
+      const ua = navigator.userAgent || '';
+      let icon = '💻', brand = 'Computer', os = 'Desktop', browser = 'Browser';
+      if (/iPhone/i.test(ua)) {
+        icon = '📱'; brand = 'Apple iPhone';
+        const m = ua.match(/OS (\d+[_.\d]*)/); os = m ? ('iOS ' + m[1].replace(/_/g, '.')) : 'iOS';
+      } else if (/iPad/i.test(ua)) {
+        icon = '📱'; brand = 'Apple iPad';
+        const m = ua.match(/OS (\d+[_.\d]*)/); os = m ? ('iPadOS ' + m[1].replace(/_/g, '.')) : 'iPadOS';
+      } else if (/Android/i.test(ua)) {
+        icon = '📱';
+        const av = ua.match(/Android\s+([\d\.]+)/i); os = av ? ('Android ' + av[1]) : 'Android';
+        const mod = ua.match(/Android[^;]*;\s*([^;\)]+?)(?:\s+Build\/|\))/i);
+        const rawM = mod ? mod[1].trim() : '';
+        if (/SM-|Samsung/i.test(rawM)) brand = 'Samsung ' + rawM;
+        else if (/CPH|OPPO|P[A-Z]{2}M/i.test(rawM)) brand = 'OPPO ' + rawM;
+        else if (/V\d{4}|vivo/i.test(rawM)) brand = 'Vivo ' + rawM;
+        else if (/Redmi|M\d{4}|Xiaomi|POCO/i.test(rawM)) brand = 'Xiaomi ' + rawM;
+        else if (/Pixel/i.test(rawM)) brand = 'Google ' + rawM;
+        else if (/Huawei|HMA|ELS|NOH/i.test(rawM)) brand = 'Huawei ' + rawM;
+        else brand = rawM ? ('Android (' + rawM + ')') : 'Android Phone';
+      } else if (/Windows NT 10/i.test(ua)) {
+        icon = '💻'; brand = 'Windows 10/11 PC'; os = 'Windows';
+      } else if (/Windows/i.test(ua)) {
+        icon = '💻'; brand = 'Windows PC'; os = 'Windows';
+      } else if (/Macintosh|Mac OS X/i.test(ua)) {
+        icon = '💻'; brand = 'Apple MacBook / Mac'; os = 'macOS';
+      }
+      if (/Edg\//i.test(ua)) browser = 'Edge';
+      else if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua)) browser = 'Chrome';
+      else if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) browser = 'Safari';
+      else if (/Firefox\//i.test(ua)) browser = 'Firefox';
+      const scr = `${window.screen?.width || 0}×${window.screen?.height || 0}`;
+      return { id: getMyDeviceId(), icon, brand, os, browser, screen: scr, label: `${icon} ${brand} (${browser})` };
+    }
+    const MY_DEVICE = detectMyDeviceInfo();
+    let liveDevicesMap = {};
+    let liveAuditEvents = [];
+    let seenRemoteEventIds = new Set();
+    let liveAuditInitialized = false;
+    let liveAuditDrawerTab = 'devices';
+    let liveAuditFilter = 'all';
+    let auditPushQueue = [];
+    let auditPushTimer = null;
+    let currentWsNameForAudit = 'master';
+
+    try {
+      const cached = JSON.parse(localStorage.getItem(AUDIT_CACHE_KEY) || 'null');
+      if (cached && Array.isArray(cached.events)) liveAuditEvents = cached.events.slice(0, 200);
+    } catch {}
+
+    function fmtAuditTime(ts) {
+      const d = new Date(Number(ts) || Date.now());
+      const p = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+    }
+    function fmtRelAgo(ts) {
+      const sec = Math.max(0, Math.round((Date.now() - Number(ts || 0)) / 1000));
+      if (sec < 12) return 'ឥឡូវនេះ';
+      if (sec < 60) return `${sec} វិនាទីមុន`;
+      if (sec < 3600) return `${Math.round(sec / 60)} នាទីមុន`;
+      return `${Math.round(sec / 3600)} ម៉ោងមុន`;
+    }
+
+    function showLiveSidePopAlert(ev) {
+      const stack = document.getElementById('liveSideAlerts');
+      if (!stack || !activePosUserMem) return;
+      const isDel = ev.type === 'delete';
+      const roleTag = ev.role === 'admin' ? '👑 Admin' : '👤 User';
+      const div = document.createElement('div');
+      div.className = 'live-side-alert' + (isDel ? ' danger' : '');
+      div.innerHTML = `
+        <div class="row between" style="margin-bottom:3px;">
+          <strong style="color:${isDel ? '#ef4444' : '#22c55e'};">${isDel ? '🚨 មានការលុបពីឧបករណ៍ផ្សេង!' : '🔔 សកម្មភាពផ្ទាល់ពីឧបករណ៍ផ្សេង'}</strong>
+          <span class="muted" style="font-size:10.5px;">${esc(fmtAuditTime(ev.ts).slice(11))}</span>
+        </div>
+        <div style="font-weight:700;">${esc(ev.deviceLabel)} · <code>${esc(ev.deviceId)}</code></div>
+        <div style="margin-top:2px;">${roleTag} <strong>${esc(ev.userName)}</strong> — ${esc(ev.detail)}</div>`;
+      div.addEventListener('click', () => { div.remove(); openLiveMonitorDrawer('history'); });
+      stack.prepend(div);
+      while (stack.children.length > 4) stack.lastChild.remove();
+      setTimeout(() => { div.style.opacity = '0'; div.style.transition = 'opacity .35s'; setTimeout(() => div.remove(), 380); }, 8500);
+    }
+
+    function renderLiveDevicesTopAndDrawer() {
+      const now = Date.now();
+      const onlineList = Object.values(liveDevicesMap)
+        .filter(d => d && d.online !== false && (now - Number(d.ts || 0)) < 180000)
+        .sort((a, b) => Number(b.ts || 0) - Number(a.ts || 0));
+      const othersOnline = onlineList.filter(d => d.deviceId !== MY_DEVICE.id);
+
+      const topBtn = document.getElementById('liveDevicesTopBtn');
+      const topTxt = document.getElementById('liveDevicesTopText');
+      if (topBtn && topTxt) {
+        topBtn.classList.toggle('multi', othersOnline.length > 0);
+        if (othersOnline.length > 0) {
+          const firstOther = othersOnline[0];
+          const rIcon = firstOther.role === 'admin' ? '👑' : '👤';
+          topTxt.textContent = `${onlineList.length} ឧបករណ៍ Online · ${firstOther.icon || '📱'} ${firstOther.brand || 'Device'} (${rIcon})`;
+        } else {
+          topTxt.textContent = `${Math.max(1, onlineList.length)} ឧបករណ៍ Online`;
+        }
+      }
+      const dcEl = document.getElementById('ldTabDevCnt');
+      const ecEl = document.getElementById('ldTabEvtCnt');
+      if (dcEl) dcEl.textContent = String(Math.max(1, onlineList.length));
+      if (ecEl) ecEl.textContent = String(liveAuditEvents.length);
+
+      const wrap = document.getElementById('liveMonitorDrawerWrap');
+      if (!wrap || wrap.classList.contains('hidden')) return;
+      const body = document.getElementById('liveDrawerBody');
+      if (!body) return;
+
+      document.querySelectorAll('[data-audit-tab]').forEach(b => {
+        const active = b.dataset.auditTab === liveAuditDrawerTab;
+        b.classList.toggle('btn-success', active && liveAuditDrawerTab === 'devices');
+        b.classList.toggle('btn-primary', active && liveAuditDrawerTab === 'history');
+      });
+      document.getElementById('auditFilterRow')?.classList.toggle('hidden', liveAuditDrawerTab !== 'history');
+      document.getElementById('auditSearchInput')?.classList.toggle('hidden', liveAuditDrawerTab !== 'history');
+
+      if (liveAuditDrawerTab === 'devices') {
+        const allKnown = Object.values(liveDevicesMap).sort((a, b) => Number(b.ts || 0) - Number(a.ts || 0));
+        body.innerHTML = allKnown.map(d => {
+          const isMe = d.deviceId === MY_DEVICE.id;
+          const isOn = d.online !== false && (now - Number(d.ts || 0)) < 180000;
+          const roleTag = d.role === 'admin' ? '👑 Admin' : '👤 User';
+          return `<div class="audit-item ${isOn ? 'ev-login' : 'ev-logout'}">
+            <div class="row between">
+              <strong>${esc(d.deviceLabel || (d.icon + ' ' + d.brand))} ${isMe ? '<span class="badge" style="font-size:10px; padding:1px 6px;">ឧបករណ៍នេះ</span>' : '<span class="badge" style="font-size:10px; padding:1px 6px; border-color:#f59e0b; color:#f59e0b;">ឧបករណ៍ផ្សេង</span>'}</strong>
+              <span style="font-weight:700; color:${isOn ? 'var(--success)' : 'var(--muted)'};">${isOn ? '🟢 Online' : '⚪ Offline'}</span>
+            </div>
+            <div>${roleTag} <strong>${esc(d.userName || 'Guest')}</strong> · កូដ៖ <code>${esc(d.deviceId)}</code> · ${esc(d.os || '')} · ${esc(d.screen || '')}</div>
+            <div class="muted" style="font-size:11px;">📍 ចុងក្រោយ៖ <strong>${esc(d.lastAction || d.workspace || '-')}</strong> · ⏱️ ${esc(fmtAuditTime(d.ts))} (${esc(fmtRelAgo(d.ts))})</div>
+          </div>`;
+        }).join('') || '<div class="muted" style="text-align:center; padding:24px;">កំពុងស្កែនឧបករណ៍ដែលកំពុងភ្ជាប់...</div>';
+      } else {
+        const q = (document.getElementById('auditSearchInput')?.value || '').trim().toLowerCase();
+        const filtered = liveAuditEvents.filter(ev => {
+          if (liveAuditFilter === 'session' && !['login','logout','return'].includes(ev.type)) return false;
+          if (liveAuditFilter === 'delete' && ev.type !== 'delete') return false;
+          if (liveAuditFilter === 'action' && !['action','click','save'].includes(ev.type)) return false;
+          if (q && !`${ev.userName} ${ev.deviceLabel} ${ev.deviceId} ${ev.detail} ${fmtAuditTime(ev.ts)}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+        body.innerHTML = filtered.slice(0, 150).map(ev => {
+          const cls = ev.type === 'delete' ? 'ev-delete' : (ev.type === 'login' || ev.type === 'return' ? 'ev-login' : (ev.type === 'logout' ? 'ev-logout' : 'ev-action'));
+          const roleTag = ev.role === 'admin' ? '👑' : '👤';
+          return `<div class="audit-item ${cls}">
+            <div class="row between">
+              <strong>${esc(ev.detail)}</strong>
+              <span class="muted" style="font-size:10.5px; white-space:nowrap;">${esc(fmtAuditTime(ev.ts))}</span>
+            </div>
+            <div class="muted" style="font-size:11px;">${roleTag} <strong>${esc(ev.userName)}</strong> · ${esc(ev.deviceLabel)} · <code>${esc(ev.deviceId)}</code></div>
+          </div>`;
+        }).join('') || '<div class="muted" style="text-align:center; padding:24px;">មិនទាន់មានប្រវត្តិសកម្មភាពក្នុងជម្រើសនេះទេ</div>';
+      }
+    }
+
+    function openLiveMonitorDrawer(tab = 'devices') {
+      liveAuditDrawerTab = tab;
+      document.getElementById('liveMonitorDrawerWrap')?.classList.remove('hidden');
+      renderLiveDevicesTopAndDrawer();
+      pollLiveDevicesAndAudit(true);
+    }
+    function closeLiveMonitorDrawer() {
+      document.getElementById('liveMonitorDrawerWrap')?.classList.add('hidden');
+    }
+
+    async function flushAuditToCloud(isLogout = false) {
+      if (!cloudApiUrl || (!activePosUserMem && !isLogout)) return;
+      const pending = auditPushQueue.splice(0, 20);
+      try {
+        const res = await fetch(`${cloudApiUrl}?month=SYNC_AUDIT_LOG`).then(r => r.json()).catch(() => null);
+        const existingRows = (res && res.ok && Array.isArray(res.rows)) ? res.rows : [];
+        const devById = {};
+        const evById = {};
+        existingRows.forEach(r => {
+          const vNo = String(r.voucherNo || '');
+          if (!r.note) return;
+          try {
+            const obj = JSON.parse(r.note);
+            if (vNo.startsWith('DEV#')) devById[obj.deviceId] = obj;
+            else if (vNo.startsWith('EVT#')) evById[vNo] = obj;
+          } catch {}
+        });
+        const now = Date.now();
+        const me = activePosUserMem || { name: 'Admin', role: 'admin' };
+        devById[MY_DEVICE.id] = {
+          deviceId: MY_DEVICE.id, deviceLabel: MY_DEVICE.label, icon: MY_DEVICE.icon, brand: MY_DEVICE.brand,
+          os: MY_DEVICE.os, browser: MY_DEVICE.browser, screen: MY_DEVICE.screen,
+          userName: me.name, role: me.role, workspace: currentWsNameForAudit,
+          lastAction: pending.length ? pending[pending.length - 1].detail : (devById[MY_DEVICE.id]?.lastAction || '🟢 កំពុងប្រើប្រាស់'),
+          online: !isLogout, ts: now
+        };
+        pending.forEach(ev => { evById[ev.id] = ev; });
+
+        const allEvents = Object.values(evById).sort((a, b) => Number(b.ts || 0) - Number(a.ts || 0)).slice(0, 180);
+        const allDevs = Object.values(devById).sort((a, b) => Number(b.ts || 0) - Number(a.ts || 0)).slice(0, 25);
+
+        const rows = [];
+        allDevs.forEach(d => {
+          rows.push([`DEV#${d.deviceId}`, fmtAuditTime(d.ts), d.deviceId, d.userName || '', d.brand || '', d.online ? 'ONLINE' : 'OFFLINE', 'v7.2', 'SYNC_AUDIT_LOG', JSON.stringify(d), 0, 0, 0, 0, 'audit']);
+        });
+        allEvents.forEach(ev => {
+          rows.push([ev.id, fmtAuditTime(ev.ts), ev.deviceId, ev.userName || '', ev.type || 'action', ev.deviceLabel || '', 'v7.2', 'SYNC_AUDIT_LOG', JSON.stringify(ev), 0, 0, 0, 0, 'audit']);
+        });
+        const bodyStr = JSON.stringify({ action: 'sync_all', monthKey: 'SYNC_AUDIT_LOG', rows });
+        if (isLogout && navigator.sendBeacon) {
+          navigator.sendBeacon(cloudApiUrl, new Blob([bodyStr], { type: 'text/plain;charset=utf-8' }));
+        } else {
+          await fetch(cloudApiUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: bodyStr });
+        }
+        liveDevicesMap = devById;
+        liveAuditEvents = allEvents;
+        try { localStorage.setItem(AUDIT_CACHE_KEY, JSON.stringify({ events: liveAuditEvents.slice(0, 120) })); } catch {}
+        renderLiveDevicesTopAndDrawer();
+      } catch (e) { console.warn('flushAuditToCloud:', e); }
+    }
+
+    function recordAuditEvent(type, detail, ws = '', immediate = false) {
+      if (ws) currentWsNameForAudit = ws;
+      const u = activePosUserMem || { name: 'Guest', role: 'user' };
+      const now = Date.now();
+      const ev = {
+        id: `EVT#${now}-${MY_DEVICE.id.slice(-4)}-${Math.random().toString(36).slice(2, 5)}`,
+        ts: now, type, detail: String(detail || '').slice(0, 140),
+        userName: u.name, role: u.role,
+        deviceId: MY_DEVICE.id, deviceLabel: MY_DEVICE.label, brand: MY_DEVICE.brand, os: MY_DEVICE.os
+      };
+      seenRemoteEventIds.add(ev.id);
+      liveAuditEvents = [ev, ...liveAuditEvents].slice(0, 180);
+      liveDevicesMap[MY_DEVICE.id] = {
+        deviceId: MY_DEVICE.id, deviceLabel: MY_DEVICE.label, icon: MY_DEVICE.icon, brand: MY_DEVICE.brand,
+        os: MY_DEVICE.os, browser: MY_DEVICE.browser, screen: MY_DEVICE.screen,
+        userName: u.name, role: u.role, workspace: currentWsNameForAudit, lastAction: ev.detail, online: type !== 'logout', ts: now
+      };
+      auditPushQueue.push(ev);
+      try { localStorage.setItem(AUDIT_CACHE_KEY, JSON.stringify({ events: liveAuditEvents.slice(0, 120) })); } catch {}
+      renderLiveDevicesTopAndDrawer();
+
+      if (immediate) {
+        if (auditPushTimer) { clearTimeout(auditPushTimer); auditPushTimer = null; }
+        flushAuditToCloud(type === 'logout');
+      } else if (!auditPushTimer) {
+        auditPushTimer = setTimeout(() => { auditPushTimer = null; flushAuditToCloud(false); }, 1800);
+      }
+    }
+    window.recordAuditEvent = recordAuditEvent;
+
+    async function pollLiveDevicesAndAudit(isSilent = true) {
+      if (!cloudApiUrl || !activePosUserMem) return;
+      try {
+        const res = await fetch(`${cloudApiUrl}?month=SYNC_AUDIT_LOG`).then(r => r.json()).catch(() => null);
+        const rows = (res && res.ok && Array.isArray(res.rows)) ? res.rows : [];
+        const devMap = { ...liveDevicesMap };
+        const evs = [];
+        rows.forEach(r => {
+          const vNo = String(r.voucherNo || '');
+          if (!r.note) return;
+          try {
+            const obj = JSON.parse(r.note);
+            if (vNo.startsWith('DEV#')) {
+              if (!devMap[obj.deviceId] || Number(obj.ts || 0) >= Number(devMap[obj.deviceId].ts || 0)) {
+                devMap[obj.deviceId] = obj;
+              }
+            } else if (vNo.startsWith('EVT#')) {
+              evs.push(obj);
+            }
+          } catch {}
+        });
+        evs.sort((a, b) => Number(b.ts || 0) - Number(a.ts || 0));
+        if (liveAuditInitialized) {
+          evs.slice(0, 10).reverse().forEach(ev => {
+            if (!seenRemoteEventIds.has(ev.id) && ev.deviceId !== MY_DEVICE.id && (Date.now() - Number(ev.ts || 0)) < 120000) {
+              showLiveSidePopAlert(ev);
+            }
+          });
+        }
+        evs.forEach(ev => seenRemoteEventIds.add(ev.id));
+        liveAuditInitialized = true;
+        liveDevicesMap = devMap;
+        if (evs.length) liveAuditEvents = evs.slice(0, 180);
+        renderLiveDevicesTopAndDrawer();
+        if (!isSilent) showToast('🟢 បានអាប់ដេតបញ្ជីឧបករណ៍ Online & ប្រវត្តិសកម្មភាពផ្ទាល់!');
+      } catch {}
+    }
+
+    // Automatic global audit capture for meaningful button clicks & deletions across ALL users (including Admin!)
+    document.addEventListener('click', e => {
+      if (!activePosUserMem || document.body.classList.contains('pos-locked')) return;
+      const btn = e.target?.closest?.('button');
+      if (!btn || btn.closest('#liveMonitorDrawerWrap') || btn.id === 'liveDevicesTopBtn') return;
+      const rawTxt = (btn.textContent || btn.title || btn.id || '').replace(/\s+/g, ' ').trim();
+      if (!rawTxt || rawTxt.length < 2) return;
+      if (/^(✕|C|\d)$/.test(rawTxt)) return;
+      const isDel = /🗑|លុប|delete|reset/i.test(rawTxt + ' ' + (btn.id || '') + ' ' + (btn.getAttribute('onclick') || ''));
+      const isImportant = isDel || /save|រក្សាទុក|close|បិទ|ព្រីន|print|sync|ជួសជុល|reclassify|សងកក់|បើកវិញ|អនុញ្ញាត|backup|restore|បន្ថែម|កែ/i.test(rawTxt + ' ' + (btn.id || ''));
+      if (isImportant) {
+        recordAuditEvent(isDel ? 'delete' : 'click', `${isDel ? '🗑️ លុប៖' : '🖱️ ចុច៖'} ${rawTxt.slice(0, 72)}`, '', isDel);
+      }
+    }, true);
+
+    document.addEventListener('visibilitychange', () => {
+      if (!activePosUserMem) return;
+      if (document.hidden) {
+        recordAuditEvent('logout', '⏸️ ចាកចេញពីផ្ទាំង / បិទអេក្រង់បណ្ដោះអាសន្ន', '', true);
+      } else {
+        recordAuditEvent('return', '🔄 បើកចូលប្រព័ន្ធមកវិញ', '', true);
+        pollLiveDevicesAndAudit(true);
+      }
+    });
+    window.addEventListener('beforeunload', () => {
+      if (activePosUserMem) recordAuditEvent('logout', '🚪 បិទទំព័រ Cloud POS (Logout)', '', true);
+    });
+
+    document.getElementById('liveDevicesTopBtn')?.addEventListener('click', () => openLiveMonitorDrawer('devices'));
+    document.getElementById('closeLiveDrawerBtn')?.addEventListener('click', closeLiveMonitorDrawer);
+    document.getElementById('liveMonitorDrawerWrap')?.addEventListener('click', e => { if (e.target.id === 'liveMonitorDrawerWrap') closeLiveMonitorDrawer(); });
+    document.getElementById('refreshLiveAuditBtn')?.addEventListener('click', () => pollLiveDevicesAndAudit(false));
+    document.querySelectorAll('[data-audit-tab]').forEach(b => b.addEventListener('click', () => {
+      liveAuditDrawerTab = b.dataset.auditTab;
+      renderLiveDevicesTopAndDrawer();
+    }));
+    document.querySelectorAll('[data-audit-f]').forEach(b => b.addEventListener('click', () => {
+      liveAuditFilter = b.dataset.auditF;
+      document.querySelectorAll('[data-audit-f]').forEach(x => x.classList.toggle('btn-primary', x === b));
+      renderLiveDevicesTopAndDrawer();
+    }));
+    document.getElementById('auditSearchInput')?.addEventListener('input', renderLiveDevicesTopAndDrawer);
+    setInterval(() => {
+      if (!document.hidden && activePosUserMem) pollLiveDevicesAndAudit(true);
+    }, 10000);
+    setInterval(() => {
+      if (!document.hidden && activePosUserMem) flushAuditToCloud(false);
+    }, 35000);
 
     // Boot (ALWAYS enforce mandatory PIN Lock Screen on EVERY open/device — zero bypass!)
     sessionStorage.removeItem(POS_SESSION_KEY);
