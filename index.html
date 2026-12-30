@@ -392,7 +392,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V6.9</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V7.0</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -472,7 +472,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v6.9</strong> · 🔒 Strict PIN Lock · ☁️ Full Sync · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល (80mm BOQ + QR ដើម) · 📊 P&amp;L
+            Cloud POS Suite <strong>v7.0</strong> · 🔒 Strict PIN Lock · 🧠 AI Category · 🛠️ Self-Heal Bots · 🌳 DB Tree · 🏠 បន្ទប់ជួល · 📊 P&amp;L
           </div>
         </div>
       </div>
@@ -748,7 +748,8 @@
           <h2 style="font-size: 16px;">📑 បញ្ជីវិក្កយបត្រចំណាយលម្អិត (អាចដូរ Category ផ្ទាល់ក្នុងតារាង!)</h2>
           <div class="row">
             <select id="ledgerCatFilter" style="min-width:170px;"><option value="">🏷️ គ្រប់ប្រភេទ (All Categories)</option></select>
-            <input id="searchInput" type="text" placeholder="🔍 ស្វែងរកវិក្កយបត្រ / ឈ្មោះ / Remark..." style="min-width:200px;" />
+            <input id="searchInput" type="text" placeholder="🔍 ស្វែងរកវិក្កយបត្រ / ឈ្មោះ / Remark..." style="min-width:190px;" />
+            <button type="button" class="btn-primary btn-sm" id="aiReclassifyMonthBtn" title="ប្រើ AI វិភាគជួរចំណាយទាំងអស់ក្នុងខែនេះ និងកែ Category ដែលខុសឱ្យត្រឹមត្រូវវិញស្វ័យប្រវត្តិ (មិនប៉ះពាល់ទឹកប្រាក់ ឬថ្ងៃខែឡើយ!)">🧠 AI រៀប Category ខុសអូតូ</button>
             <button type="button" class="btn-sm" id="quickAddCatLedgerBtn">+ Category ថ្មី</button>
             <button type="button" class="btn-sm" id="exportCsvBtn">⬇️ Export CSV</button>
           </div>
@@ -948,7 +949,7 @@
 
             <!-- NODE 1B: CLOUD POS TRIGGER -->
             <div class="n8n-node done" id="node-pos" data-n8n-node="pos" style="left:10px; top:222px;">
-              <span class="n8n-badge-ok" id="nb-pos">✔ v6.9</span>
+              <span class="n8n-badge-ok" id="nb-pos">✔ v7.0</span>
               <div class="n8n-node-hdr">
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🧾</div>
                 <div><div class="n8n-title">Cloud POS Trigger</div><div class="n8n-sub">GitHub Pages UI</div></div>
@@ -1343,15 +1344,55 @@
         </div>
       </div>
 
-      <!-- BACKUP & RESTORE CARD -->
-      <div class="card">
-        <h2 style="font-size: 16px; margin-bottom: 8px;">💾 បម្រុងទុក &amp; ស្តារទិន្នន័យ (Backup &amp; Restore .JSON)</h2>
-        <div class="muted" style="margin-bottom: 12px;">ទាញយកឯកសារ Backup ពេញលេញ (ប្រាក់ដាក់ចូល + វិក្កយបត្រចំណាយ + Category + Logo &amp; ហត្ថលេខា) ទុកក្នុងកុំព្យូទ័រ ហើយអាច Upload ស្តារឡើងវិញបានគ្រប់ពេលបើប្រព័ន្ធមានបញ្ហា។</div>
-        <div class="row" style="margin-bottom: 12px;">
-          <button type="button" class="btn-primary" id="downloadBackupBtn">⬇️ ទាញយក Backup (.JSON)</button>
-          <button type="button" class="btn-sm" id="restoreAutoBackupBtn">♻️ ស្តារ Auto-Backup ចុងក្រោយ</button>
+      <!-- BACKUP, RESTORE & VISUAL DATABASE ARCHITECTURE TREE MAP (LIKE N8N TREE — ROOT TO EVERY STORAGE FILE!) -->
+      <div class="card" id="backupDbTreeCard" style="border-color: rgba(16,185,129,0.55);">
+        <div class="row between" style="margin-bottom:8px;">
+          <div>
+            <h2 style="font-size: 16.5px;">🌳 ប្រព័ន្ធ Backup &amp; ផែនទីដើមឈើ Database (ទីតាំងផ្ទុកទិន្នន័យគ្រប់កន្លែង — ងាយរកពេលបាត់!)</h2>
+            <div class="muted">បង្ហាញពីគល់ដល់ចុង៖ <strong>Local PC Service &amp; Daily Auto-Backups</strong> → <strong>Google Sheet #1 &amp; #2</strong> → <strong>Google Drive Slips</strong> → <strong>GitHub Hosting</strong></div>
+          </div>
+          <div class="row" style="gap:6px;">
+            <button type="button" class="btn-primary btn-sm" id="downloadBackupBtn">⬇️ ទាញយក Backup (.JSON)</button>
+            <button type="button" class="btn-sm" id="restoreAutoBackupBtn">♻️ ស្តារ Auto-Backup</button>
+          </div>
         </div>
-        <div id="autoBackupInfo" class="muted" style="margin-bottom: 12px;">Auto-Backup ក្នុងម៉ាស៊ីន៖ មិនទាន់មាន</div>
+        <div id="autoBackupInfo" class="muted" style="margin-bottom: 10px;">Auto-Backup ក្នុងម៉ាស៊ីន៖ មិនទាន់មាន</div>
+
+        <!-- INTERACTIVE DATABASE TREE DIAGRAM (ROOT -> CLOUD + GOOGLE SHEETS + DRIVE + LOCAL PC) -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:10px; margin-bottom:12px;">
+          <div class="subcard" style="border-left:4px solid #22c55e;">
+            <div style="font-weight:700; margin-bottom:5px;">💻 ១. Local PC Service &amp; Auto-Daily Backup</div>
+            <div style="font-size:12px; display:flex; flex-direction:column; gap:4px;">
+              <div>├─ <strong>ទីតាំងគល់៖</strong> <code>nissay-boutique-pos\</code> <button type="button" class="btn-sm" style="padding:1px 6px; font-size:10.5px;" onclick="copyStoragePath('C:\\Users\\User\\.gemini\\antigravity\\scratch\\nissay-boutique-pos\\','Folder គល់ Local Service')">📋 Copy</button></div>
+              <div>├─ <strong>Database មេ៖</strong> <code>data\db.json</code> <button type="button" class="btn-sm" style="padding:1px 6px; font-size:10.5px;" onclick="copyStoragePath('C:\\Users\\User\\.gemini\\antigravity\\scratch\\nissay-boutique-pos\\data\\db.json','db.json')">📋 Copy</button></div>
+              <div>├─ <strong>Auto-Backup ប្រចាំថ្ងៃ៖</strong> <code>data\backups\db-YYYY-MM-DD.json</code> <button type="button" class="btn-sm" style="padding:1px 6px; font-size:10.5px;" onclick="copyStoragePath('C:\\Users\\User\\.gemini\\antigravity\\scratch\\nissay-boutique-pos\\data\\backups\\','Folder Backup ប្រចាំថ្ងៃ')">📋 Copy</button></div>
+              <div>├─ <strong>រូបស្លីបធនាគារ៖</strong> <code>data\slips\aba_*.jpg</code></div>
+              <div>└─ <strong>Watchdog 24/7 (ចុចបើក Bot ទាំង ៤)៖</strong> <code>Start-Nissai-All-24x7.bat</code> &amp; <code>Nissai-Bot-Watchdog.ps1</code></div>
+            </div>
+          </div>
+
+          <div class="subcard" style="border-left:4px solid #3b82f6;">
+            <div style="font-weight:700; margin-bottom:5px;">📊 ២. Google Sheet #1 (Cloud POS Database 24/7)</div>
+            <div style="font-size:12px; display:flex; flex-direction:column; gap:4px;">
+              <div>├─ <strong>ឈ្មោះផ្ទាំងចំណាយ៖</strong> <code>2025-06</code> ដល់ <code>2026-12</code> (19 ខែ)</div>
+              <div>├─ <strong>ប្រាក់ដាក់ចូល៖</strong> <code>ប្រាក់ដាក់ចូល</code></div>
+              <div>├─ <strong>Sync បន្ទប់ជួល &amp; P&amp;L៖</strong> <code>SYNC_RENTAL</code> · <code>SYNC_PNL</code></div>
+              <div>├─ <strong>Sync ការកំណត់ &amp; Watchdog៖</strong> <code>SYNC_SETTINGS</code> (Logo/QR/Users) · <code>SYNC_BOT_HEALTH</code></div>
+              <div>└─ <a href="https://docs.google.com/spreadsheets/d/1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c/edit" target="_blank" style="color:var(--primary); font-weight:700;">🔗 បើក Google Sheet #1 ផ្ទាល់ →</a></div>
+            </div>
+          </div>
+
+          <div class="subcard" style="border-left:4px solid #f59e0b;">
+            <div style="font-weight:700; margin-bottom:5px;">🏠 ៣. Google Sheet #2 (បន្ទប់ជួល &amp; Monthly P&amp;L)</div>
+            <div style="font-size:12px; display:flex; flex-direction:column; gap:4px;">
+              <div>├─ <strong>ចំណូលបន្ទប់ជួល៖</strong> Tab <code>Rental Income</code> (2-Way Sync ជាមួយ POS)</div>
+              <div>├─ <strong>កាត់កងចំណេញខាត៖</strong> Tab <code>MONTHLY REPORT</code> (P&amp;L 50%/50%)</div>
+              <div>├─ <strong>Google Drive ស្លីប៖</strong> Folder <code>Nissai Boutique Slips</code></div>
+              <div>├─ <strong>GitHub Hosting UI៖</strong> <code>bongseckhuy-bit/NISAI-CHOMNAY/index.html</code></div>
+              <div>└─ <a href="https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit" target="_blank" style="color:var(--primary); font-weight:700;">🔗 បើក Google Sheet #2 ផ្ទាល់ →</a></div>
+            </div>
+          </div>
+        </div>
 
         <div id="restoreDropZone" class="drop-zone" style="border-color: var(--primary); margin-bottom: 10px;">
           <input id="restoreFileInput" type="file" accept=".json,application/json" class="hidden" />
@@ -1666,20 +1707,18 @@
             <div><label class="muted">🅿️ ចំណត (CASH)</label><input id="rentDC" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
             <div><label class="muted">🅿️ ចំណត (ABA)</label><input id="rentDA" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
           </div>
-          <div class="grid-2" style="margin-bottom:8px;">
+          <div class="grid-2 hidden" style="margin-bottom:8px;">
             <div><label class="muted" style="color:var(--warning);">💰 ប្រាក់កក់បន្ទប់ (CASH)</label><input id="rentDepC" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
             <div><label class="muted" style="color:var(--warning);">💰 ប្រាក់កក់បន្ទប់ (ABA)</label><input id="rentDepA" type="text" inputmode="decimal" value="0" style="width:100%; margin-top:4px;" /></div>
           </div>
-          <div class="grid-2" style="margin-bottom:10px;">
-            <div>
-              <label class="muted">ស្ថានភាព</label>
-              <select id="rentStatus" style="width:100%; margin-top:4px;">
-                <option value="មិនទាន់បង់">⏳ មិនទាន់បង់ (ចេញវិក្កយបត្រសិន · មិនទាន់រាប់ចូលចំណូល)</option>
-                <option value="បានបង់រួច">✅ បានបង់រួច (ទទួលលុយហើយ · កត់ចូលចំណូលភ្លាម)</option>
-                <option value="ជំពាក់">⚠️ ជំពាក់ (មិនទាន់រាប់ចូលចំណូល)</option>
-              </select>
-            </div>
-            <div><label class="muted">កំណត់ចំណាំ (Remark)</label><input id="rentRemark" type="text" placeholder="ឧ. ថ្លៃបន្ទប់ $120 + ចំណត $25" style="width:100%; margin-top:4px;" /></div>
+          <div style="margin-bottom:10px;">
+            <select id="rentStatus" class="hidden">
+              <option value="មិនទាន់បង់">⏳ មិនទាន់បង់</option>
+              <option value="បានបង់រួច">✅ បានបង់រួច</option>
+              <option value="ជំពាក់">⚠️ ជំពាក់</option>
+            </select>
+            <label class="muted">📝 កំណត់ចំណាំ (Remark — ជម្រើសបន្ថែម)</label>
+            <input id="rentRemark" type="text" placeholder="ឧ. ថ្លៃបន្ទប់ $120 + ចំណត $25" style="width:100%; margin-top:4px;" />
           </div>
           <div class="subcard row between" style="margin-bottom:10px; gap:8px;">
             <span>💵 CASH៖ <strong id="rentPrevCash" class="num">$0.00</strong> · 🏦 ABA៖ <strong id="rentPrevAba" class="num" style="color:#38bdf8;">$120.00</strong> · 💰 កក់៖ <strong id="rentPrevDep" class="num" style="color:var(--warning);">$0.00</strong></span>
@@ -1689,10 +1728,10 @@
             <button type="button" class="btn-primary" id="rentIssueBillBtn" style="flex:1; min-width:165px; padding:10px; font-weight:700;" title="ដំណាក់កាលទី១៖ Save ទុកធម្មតាសិន (មិនទាន់ Close · មិនទាន់រាប់ចូលចំណូលទេ)">💾 ១. Save ទុកធម្មតា (មិនទាន់ Close)</button>
             <button type="button" class="btn-success" id="rentClosePaidBtn" style="flex:1; min-width:165px; padding:10px; font-weight:700;" title="ដំណាក់កាលទី២៖ Close បង់ប្រាក់ + ចេញវិក្កយបត្រ 80mm ឱ្យអតិថិជន + កត់ចូលចំណូលបន្ទប់ជួលភ្លាម!">✅ ២. Close &amp; ចេញវិក្កយបត្រ 80mm</button>
           </div>
-          <div class="row" style="margin-top:6px; gap:6px;">
-            <button type="button" class="btn-sm" id="rentSaveBtn" style="flex:1;">💾 រក្សាទុកតាមស្ថានភាព</button>
-            <button type="button" class="btn-sm" id="rentSaveAndPrintBtn">🧾 Save &amp; ព្រីន 80mm</button>
-            <button type="button" class="btn-sm" id="rentPrintPreviewBtn" title="មើលវិក្កយបត្រ 80mm មុនរក្សាទុក">👁️ មើល 80mm</button>
+          <div class="row" style="margin-top:6px; gap:6px; justify-content:flex-end;">
+            <button type="button" class="btn-sm hidden" id="rentSaveBtn">💾 រក្សាទុក</button>
+            <button type="button" class="btn-sm hidden" id="rentSaveAndPrintBtn">🧾 Save &amp; ព្រីន 80mm</button>
+            <button type="button" class="btn-sm" id="rentPrintPreviewBtn" title="មើលវិក្កយបត្រ 80mm មុនរក្សាទុក">👁️ មើលគំរូ 80mm (មិនទាន់ Save)</button>
             <button type="button" class="btn-sm hidden" id="rentCancelEditBtn">✕ បោះបង់កែ</button>
           </div>
         </div>
@@ -2027,6 +2066,26 @@
             <button type="button" class="btn-primary btn-sm" id="masterPulseBtn">▶ តេស្ត Flow</button>
             <button type="button" class="btn-danger btn-sm" id="masterSimErrBtn">🧪 តេស្ត Error (ដាច់សរសៃ)</button>
             <button type="button" class="btn-sm" id="masterRefreshBtn">🔄 Sync ផ្ទាល់</button>
+          </div>
+        </div>
+
+        <!-- LIVE AI SELF-HEALING BOT & N8N CONTROL CENTER (REAL REMOTE WATCHDOG SYNC!) -->
+        <div class="subcard" id="botSelfHealCard" style="margin-bottom:10px; border-color:rgba(56,189,248,0.5); padding:10px 12px;">
+          <div class="row between" style="margin-bottom:8px; gap:8px;">
+            <div>
+              <strong style="font-size:13.5px;">🛠️ AI ត្រួតពិនិត្យ &amp; ជួសជុល Bot + n8n ដោយស្វ័យប្រវត្តិ (24/7 Watchdog Self-Heal)</strong>
+              <div id="botSelfHealMeta" class="muted" style="font-size:11.5px;">កំពុងភ្ជាប់ពិនិត្យស្ថានភាព Bot ទាំង ៣ និង 2-Way Sheet Sync...</div>
+            </div>
+            <div class="row" style="gap:6px;">
+              <button type="button" class="btn-sm" id="refreshBotHealthBtn">🔄 ឆែកស្ថានភាព</button>
+              <button type="button" class="btn-primary btn-sm" id="triggerBotSelfHealBtn" title="បញ្ជា AI Watchdog ឱ្យលុប Webhook កកស្ទះ និងចាប់ផ្ដើម Bot ទាំង ៣ + 2-Way Sync ឡើងវិញភ្លាមៗ!">🛠️ AI ជួសជុល Bot &amp; n8n អូតូ</button>
+            </div>
+          </div>
+          <div id="botHealthCardsGrid" class="grid-4" style="gap:8px; font-size:12px;">
+            <div class="subcard" style="padding:7px 9px;"><strong>🧾 @Huybot1_bot</strong><div class="muted">កំពុងពិនិត្យ...</div></div>
+            <div class="subcard" style="padding:7px 9px;"><strong>📊 @NissayFinancePnL_bot</strong><div class="muted">កំពុងពិនិត្យ...</div></div>
+            <div class="subcard" style="padding:7px 9px;"><strong>🏠 @NissaiRental_bot</strong><div class="muted">កំពុងពិនិត្យ...</div></div>
+            <div class="subcard" style="padding:7px 9px;"><strong>🔄 2-Way Sheet #2 Sync</strong><div class="muted">កំពុងពិនិត្យ...</div></div>
           </div>
         </div>
 
@@ -3896,25 +3955,126 @@
       return s;
     }
 
+    // ===== UPGRADED AI WEIGHTED CATEGORY ENGINE + HISTORICAL LEARNING (300+ KHMER/EN/ZH GUESTHOUSE RULES) =====
+    function stripLegacyCatPrefix(text) {
+      return String(text || '').replace(/^(?:ទិញម្ហូបអាហារផ្ទះបាយ|ទិញទំនិញលក់ក្នុងបន្ទប់|ថ្លៃផ្សព្វផ្សាយ\s*និងបោះពុម្ព|ថ្លៃដឹកជញ្ជូនទំនិញ|ថ្លៃសេវាបោកអ៊ុត|ទិញកន្សែង\s*និងគ្រឿងពូក|ទិញសម្ភារៈផ្គត់ផ្គង់បន្ទប់|ចំណាយសំណង់\s*និងកែលម្អអគារ|ថ្លៃជួសជុល\s*និងថែទាំ|ថ្លៃទឹកភ្លើង\s*និងអ៊ីនធឺណិត|ប្រាក់ខែ\s*និងប្រាក់ខ្ចីបុគ្គលិក|បុគ្គលិកខ្ចីប្រាក់ខែ|ទិញទំនិញនាំចូល|សម្ភារៈការិយាល័យ|ថ្លៃពន្ធ\s*និងលិខិតអនុញ្ញាត|សន្តិសុខ\s*និងសុខុមាលភាព|ចំណាយរៀបចំបន្ទប់\s*និងផ្សេងៗ)\s*[:：៖]\s*/u, '').trim();
+    }
+    const AI_CAT_RULES = {
+      food_kitchen:     ['ឆ្នាំងដាំបាយ','ឆ្នាំង','ខ្ទះ','ចង្ក្រាន','កំសៀវ','ចាន','ស្លាបព្រា','គ្រឿងសែន','សែន','ពងទា','ពងមាន់','ស៊ុត','ត្រី','ជ្រូក','មាន់','គោ','ងៀត','បង្គា','មឹក','ស្ពៃ','ត្រកួន','សណ្តែក','សណ្ដែក','ស្វាយ','បន្លែ','សាច់','ផ្សារ','ម្ហូប','ញាុំ','ញ៉ាំ','ហូប','បាយ','គុយទាវ','ប្រហិត','នំ','ប៉័ង','ទឹកដោះគោ','អង្ករ','ប្រេងឆា','ទឹកត្រី','ទឹកស៊ីអ៊ីវ','ស្ករ','អំបិល','ប៊ីចេង','ម្ទេស','ខ្ទឹម','ផ្លែឈើ','ទឹកកក','ហ្គាស','ឆ្លងឆ្នាំ','ជុំគ្នា','គ្រឿងទេស','ផ្ទះបាយ','rice cooker','kitchen','grocery','food','meat','pork','chicken','fish','rice'],
+      drinks_minibar:   ['mini bar','minibar','គ្រឿងលក់','ទឹកសុទ្ធ','ទឹកផឹក','hi-tech','hitech','omachi','មីកំប៉ុង','មី','bacchus','sting','coca','កូកា','pepsi','redbull','គោជល់','carabao','wurkz','វើក','krud','ganzberg','hanuman','angkor','anchor','cambodia','tiger','beer','ស្រាបៀរ','ភេសជ្ជៈ','ទឹកក្រូច','កាហ្វេ','okamoto','durex','sixth sense','001','ស្រោមអនាម័យ','ស្រោមអាណាម័យ','drink','beverage','snack','condom'],
+      marketing_print:  ['រកបុគ្គលិក','រើសបុគ្គលិក','khmer24','tiktok','promote','promot','boost','ប៊ូស','ads','facebook','agoda','booking','trip','expedia','commission','កម្រៃជើងសា','ផ្សព្វផ្សាយ','ទីផ្សារ','marketing','print','ព្រីន','បោះពុម្ព','banner','បដា','ម៉ឺនុយ','ស្លាក','នាមប័ណ្ណ','sticker','poster','flyer','menu','hiring'],
+      delivery:         ['ថ្លៃដឹកជញ្ជូន','ថ្លៃដឹក','ដឹកជញ្ជូន','tl express','vireak','virak','j&t','zto','express','ផ្ញើអីវ៉ាន់','ចាក់សាំង','សាំង','ប្រេងម៉ាស៊ូត','តាក់ស៊ី','កង់បី','delivery','grab','passapp','tada','shipping','freight','fuel','petrol','gasoline','transport'],
+      laundry:          ['បោកអ៊ុត','បោកគក់','បោកកន្សែង','បោកកម្រាល','បោកភួយ','ហាងបោក','cj laundry','laundry','dry clean'],
+      linen_bedding:    ['កន្សែងពោះគោ','កន្សែងជូតមុខ','កន្សែងជូតជើង','កន្សែង','កម្រាលពូក','ពូក','ស្រោមខ្នើយ','ខ្នើយ','ស្រោមភួយ','ភួយ','ស្រោមពូក','វាំងនន','ក្រណាត់','一次性枕套','towel','pillow','linen','bedding','bedsheet','blanket','mattress','curtain'],
+      room_cleaning:    ['សាប៊ូដុសខ្លួន','សាប៊ូកក់សក់','សាប៊ូបោក','សាប៊ូ','ទឹកក្រអូប','downy','comfort','niveau','ក្រាស','ស្និត','ច្រាសដុសធ្មេញ','ច្រាស','ថ្នាំដុសធ្មេញ','ក្រដាសបង្គន់','ក្រដាសជូតមាត់','ក្រដាស','ថូបមូស','ធូបមូស','បាញ់មូស','ថ្នាំមូស','សម្ភារៈបន្ទប់','ស្រោមដៃ','ថង់សំរាម','អំបោស','ឈើជូត','ជូត','ទឹកលាងបង្គន់','ទឹកលាងចាន','ទឹកលាង','ដុសបង្គន់','សម្អាត','សំអាត','草酸','清洁剂','soap','shampoo','detergent','tissue','cleaner','bleach','mop','broom','amenities'],
+      construction:     ['សំណង់','ជាងដែក','ជាងកំបោរ','ស៊ីម៉ង់ត៍','ឥដ្ឋ','ខ្សាច់','ថ្មគ្រួស','ថ្មសំណង់','ក្បឿង','ការ៉ូ','លាបថ្នាំ','ថ្នាំលាប','លាបជញ្ជាំង','កែលម្អ','តុបតែង','រៀបអគារ','ជួសជុលអគារ','ស័ង្កសី','construction','renovation','paint','cement','tile'],
+      maintenance:      ['ជួសជុលម៉ាស៊ីនត្រជាក់','លាងម៉ាស៊ីនត្រជាក់','ម៉ាស៊ីនត្រជាក់','ម៉ាសុីនត្រជាក់','ម៉ាស៊ីនទឹកក្ដៅ','បាញ់ស្ទះបំពង់','បង្គន់ស្ទះ','លេចទឹក','ក្បាលរ៉ូប៊ីណេ','ដំបងភ្លើង','ជួសជុល','ជាង','mep','sokret','អំពូល','ទុយោ','ថែទាំ','ម៉ូទ័រទឹក','ម៉ូទ័រ','ខ្សែភ្លើង','កុងតាក់','ព្រីភ្លើង','សោទ្វារ','កូនសោ','សោរ','ទ្វារ','កង្ហារ','តេឡេ','remote','បំពង់','key for power','plunger','bidet','shower','faucet','water heater','aircon','repair','fix','plumber','bulb','lock'],
+      utilities_it:     ['បង់ថ្លៃភ្លើង','បង់ភ្លើង','ថ្លៃភ្លើង','អគ្គិសនី','electricite','edc','បង់ថ្លៃទឹក','រដ្ឋាករទឹក','ទឹកស្អាត','ppwsa','ថ្លៃសំរាម','សំរាម','អ៊ីនធឺណិត','wifi','wi-fi','router','modem','ezecom','sinet','mekongnet','កាតទូរស័ព្ទ','បញ្ចូលកាត','smart','cellcard','metfone','internet','electric bill','water bill','utility'],
+      staff_payroll:    ['ខ្ចីប្រាក់ខែ','ខ្ចីលុយ','ប្រាក់ខែ','បើកប្រាក់ខែ','បើកលុយ','ប្រាក់ឈ្នួល','ប្រាក់ឧបត្ថម្ភ','ប្រាក់រង្វាន់','ធីប','ថែមម៉ោង','overtime','salary','advance','loan','payroll','bonus','wage'],
+      china_import:     ['មកពីចិន','ពីចិន','ទំនិញចិន','អីវ៉ាន់ចិន','គីឡូចិន','order ចិន','taobao','1688','pinduoduo','alibaba','aliexpress','shein','cargo','china','import'],
+      office_reception: ['កាតបន្ទប់','card room','keycard','ប៊ិច','សៀវភៅកត់','ក្រដាស a4','ក្រដាសព្រីន','ក្រដាសវិក្កយបត្រ','thermal','80mm','ទឹកថ្នាំព្រីន','ទឹកថ្នាំ','ម៉ាស៊ីនព្រីន','សឺមី','ស្កុត','កន្ត្រៃ','reception','stationery','office','printer','ink'],
+      tax_rent_license: ['បង់ពន្ធ','ពន្ធដារ','ពន្ធប៉ាតង់','ពន្ធ','ជួលដី','ជួលផ្ទះ','ជួលទីតាំង','ថ្លៃឈ្នួលដី','អាជ្ញាប័ណ្ណ','សង្កាត់','ខណ្ឌ','ប៉ូលីស','ក្រសួង','ទេសចរណ៍','សេវាធនាគារ','bank fee','tax','patent','land rent','rent','license','permit'],
+      security_medical: ['សន្តិសុខ','កាមេរ៉ា','cctv','បំពង់ពន្លត់','ពន្លត់អគ្គិភ័យ','ថ្នាំពេទ្យ','ឱសថ','មន្ទីរពេទ្យ','ពេទ្យ','អាល់កុល','ម៉ាស់','បង់រុំ','camera','security','medicine','pharmacy','medical','first aid'],
+      furniture_other:  ['គ្រឿងសង្ហារិម','រៀបបន្ទប់','តុ','កៅអី','គ្រែ','ទូទឹកកក','ម៉ាស៊ីនបោកខោអាវ','សាឡុង','ធ្នើរ','កន្ត្រក','ធុងសំរាម','furniture','equipment','fridge','sofa']
+    };
     function autoPickCategoryFromText(text) {
-      const s = String(text || '').toLowerCase();
-      if (/tiktok|facebook|boost|promot|khmer24|រកបុគ្គលិក|ផ្សព្វផ្សាយ|ទីផ្សារ|បោះពុម្ព|print|banner|ស្លាក/.test(s)) return 'marketing_print';
-      if (/ថ្លៃដឹក|ដឹកជញ្ជូន|delivery|grab|passapp|សាំង|ប្រេង|tl\s*express|virak|j&t/.test(s)) return 'delivery';
-      if (/បោក|អ៊ុត|laundry|cj\s*laundry/.test(s)) return 'laundry';
-      if (/mini\s*bar|ទឹកសុទ្ធ|hi-?tech|omachi|ភេសជ្ជ|កូកា|sting|ស្រា|បៀ|កាហ្វេ|okamoto|ស្រោម|001|មី/.test(s)) return 'drinks_minibar';
-      if (/កន្សែង|ភួយ|ពូក|ខ្នើយ|ស្រោមពូក|ក្រណាត់|towel|linen|pillow|bedding/.test(s)) return 'linen_bedding';
-      if (/សំណង់|ជាងដែក|ស៊ីម៉ង់ត៍|ឥដ្ឋ|ខ្សាច់|លាបថ្នាំ|ថ្នាំលាប|កែលម្អ|construction|renovation/.test(s)) return 'construction';
-      if (/ត្រី|សាច់|បន្លែ|ម្ហូប|ផ្សារ|អង្ករ|ប្រេងឆា|គ្រឿងទេស|ហ្គាស|ផ្ទះបាយ|ពងទា|ពងមាន់|ទឹកត្រី/.test(s)) return 'food_kitchen';
-      if (/សាប៊ូ|ក្រដាស|ថ្នាំដុសធ្មេញ|ច្រាស|ក្រាស|អនាម័យ|សំអាត|សម្អាត|ទឹកលាង|អំបោស|ស្រោមដៃ|ធូបមូស/.test(s)) return 'room_cleaning';
-      if (/ជាង|ជួសជុល|ម៉ាស៊ីនត្រជាក់|ម៉ាស៊ីន|ទុយោ|ក្បាលរ៉ូប៊ីណេ|អំពូល|ខ្សែភ្លើង|សោរ|ទ្វារ|mep|sokret|ac/.test(s)) return 'maintenance';
-      if (/ទឹកភ្លើង|អគ្គិសនី|edc|ppwsa|wifi|wi-fi|អ៊ីនធឺណិត|internet|metfone|smart|cellcard/.test(s)) return 'utilities_it';
-      if (/ប្រាក់ខែ|បើកលុយ|ខ្ចី|salary|payroll|បុគ្គលិក|ot|ថែមម៉ោង/.test(s)) return 'staff_payroll';
-      if (/មកពីចិន|ពីចិន|taobao|1688|alibaba|china|import/.test(s)) return 'china_import';
-      if (/កាតបន្ទប់|card\s*room|ប៊ិច|ក្រដាស\s*a4|ទឹកថ្នាំ|reception|stationery|office/.test(s)) return 'office_reception';
-      if (/ពន្ធ|ជួល|អាជ្ញាប័ណ្ណ|សង្កាត់|tax|rent|license|permit/.test(s)) return 'tax_rent_license';
-      if (/សន្តិសុខ|កាមេរ៉ា|cctv|ថ្នាំពេទ្យ|ពេទ្យ|security|medicine/.test(s)) return 'security_medical';
+      const clean = stripLegacyCatPrefix(text);
+      const s = (clean || String(text || '')).toLowerCase();
+      if (!s.trim()) return '';
+      const scores = {};
+      Object.entries(AI_CAT_RULES).forEach(([cid, kws]) => {
+        let sc = 0;
+        for (const kw of kws) {
+          const k = kw.toLowerCase();
+          const hit = (/^[a-z0-9\s&\.\-]+$/.test(k) && k.length <= 4)
+            ? new RegExp('(?<![a-z0-9])' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![a-z0-9])').test(s)
+            : s.includes(k);
+          if (hit) {
+            let w = (k.length >= 8 || k.includes(' ')) ? 7 : (k.length >= 5 ? 4.5 : (k.length >= 3 ? 2.5 : 1.5));
+            if (cid === 'furniture_other') w *= 0.6;
+            sc += w;
+          }
+        }
+        scores[cid] = sc;
+      });
+      // Precision disambiguation boosts
+      if (/មកពីចិន|ពីចិន|ទំនិញចិន|អីវ៉ាន់ចិន|taobao|1688|alibaba/.test(s)) scores.china_import += 12;
+      if (/រកបុគ្គលិក|រើសបុគ្គលិក|khmer24|promot|boost|tiktok|print\s*banner|print\s*sticker/.test(s)) scores.marketing_print += 12;
+      if (/បាញ់ស្ទះ|បំពង់|ម៉ាស៊ីនត្រជាក់|ម៉ាសុីនត្រជាក់|លេចទឹក|រ៉ូប៊ីណេ|ទុយោ|ដំបងភ្លើង|ជាង/.test(s)) scores.maintenance += 10;
+      if (/electricite|edc|ppwsa|រដ្ឋាករទឹក|បង់ថ្លៃភ្លើង|បង់ភ្លើង|បង់ថ្លៃទឹក|wi-?fi|អ៊ីនធឺណិត|router/.test(s)) scores.utilities_it += 14;
+      if (/ទឹកសុទ្ធ|ទឹកផឹក|minibar|mini\s*bar|hi-?tech|omachi|okamoto|ស្រោមអនាម័យ/.test(s)) scores.drinks_minibar += 12;
+      if (/ខ្ចីប្រាក់ខែ|ខ្ចីលុយ|ប្រាក់ខែ|បើកប្រាក់ខែ/.test(s)) scores.staff_payroll += 12;
+      if (/ឆ្នាំងដាំបាយ|ឆ្នាំង|គ្រឿងសែន|ពងទា|ពងមាន់|ទិញម្ហូប|ញាុំ|ញ៉ាំ|សាច់|ត្រី|បន្លែ|ផ្សារ/.test(s)) scores.food_kitchen += 10;
+      if (/សាប៊ូ|ទឹកលាង|អំបោស|ក្រដាសបង្គន់|ធូបមូស|ស្រោមដៃ|niveau/.test(s)) scores.room_cleaning += 10;
+      if (/បោកអ៊ុត|បោកគក់|laundry/.test(s)) scores.laundry += 12;
+      if (/ជួលដី|ជួលទីតាំង|បង់ពន្ធ|ពន្ធដារ|អាជ្ញាប័ណ្ណ/.test(s)) scores.tax_rent_license += 12;
+
+      let bestId = '', bestScore = 0;
+      Object.entries(scores).forEach(([cid, sc]) => { if (sc > bestScore) { bestScore = sc; bestId = cid; } });
+      if (bestScore >= 2) return bestId;
+
+      // Historical Learning Layer from loaded transactions
+      const txs = (appState && Array.isArray(appState.transactions)) ? appState.transactions : [];
+      const toks = s.split(/[\s,\.\-·:;/\(\)]+/).filter(w => w.length >= 3);
+      if (toks.length && txs.length) {
+        const hs = {};
+        txs.forEach(tx => {
+          if (!tx.category || tx.category === 'furniture_other') return;
+          const hay = stripLegacyCatPrefix(`${tx.note || ''} ${tx.bankRemark || ''}`).toLowerCase();
+          const hits = toks.filter(tk => hay.includes(tk)).length;
+          if (hits > 0) hs[tx.category] = (hs[tx.category] || 0) + hits * 2;
+        });
+        let hBest = '', hMax = 0;
+        Object.entries(hs).forEach(([c, v]) => { if (v > hMax) { hMax = v; hBest = c; } });
+        if (hMax >= 4) return hBest;
+      }
       return '';
     }
+    document.getElementById('posNote')?.addEventListener('input', () => {
+      const predicted = autoPickCategoryFromText(document.getElementById('posNote')?.value || '');
+      if (predicted && predicted !== selectedCategory) {
+        selectedCategory = predicted;
+        if (typeof renderCategoryGrid === 'function') renderCategoryGrid();
+      }
+    });
+    document.getElementById('aiReclassifyMonthBtn')?.addEventListener('click', async () => {
+      if (!appState || !Array.isArray(appState.transactions) || !appState.transactions.length) {
+        showToast('មិនមានវិក្កយបត្រក្នុងខែនេះសម្រាប់ AI រៀបចំទេ!'); return;
+      }
+      const toFix = [];
+      appState.transactions.forEach(tx => {
+        const predicted = autoPickCategoryFromText(`${tx.note || ''} ${tx.bankRemark || ''} ${tx.recipientName || ''}`);
+        if (predicted && predicted !== tx.category && predicted !== 'furniture_other') {
+          toFix.push({ tx, newCat: predicted, newLabel: normalizeSheetCategory(predicted, getCatLabel(predicted)) });
+        }
+      });
+      if (!toFix.length) {
+        showToast('✅ AI ពិនិត្យរួចរាល់ — Category គ្រប់វិក្កយបត្រក្នុងខែនេះត្រឹមត្រូវអស់ហើយ!'); return;
+      }
+      const btn = document.getElementById('aiReclassifyMonthBtn');
+      btn.disabled = true; btn.textContent = `🧠 កំពុងជួសជុល ${toFix.length} ជួរ...`;
+      let done = 0;
+      try {
+        for (const item of toFix) {
+          const d = await cloudPost({
+            action: 'editExpense',
+            id: item.tx.id || item.tx.voucherNo,
+            amountUsd: item.tx.amountUsd,
+            category: item.newLabel,
+            fromName: item.tx.fromName || item.tx.sender || '',
+            recipientName: item.tx.recipientName || '',
+            bankName: normalizeSheetBank(item.tx.bankName || 'ABA Bank'),
+            bankRemark: item.tx.bankRemark || '',
+            note: item.tx.note || ''
+          });
+          if (d && d.ok) done++;
+        }
+        await cloudGetState(false);
+        showToast(`🧠 AI បានកែប្រភេទ Category ត្រឹមត្រូវឡើងវិញ ${done}/${toFix.length} វិក្កយបត្រ និង Sync ទៅ Google Sheet ជោគជ័យ!`);
+      } finally {
+        btn.disabled = false; btn.textContent = '🧠 AI រៀប Category ខុសអូតូ';
+      }
+    });
 
     function buildVisualRowsFromOcrData(data) {
       const words = (data && Array.isArray(data.words)) ? data.words.filter(w => w && w.text && w.text.trim() && w.bbox) : [];
@@ -5601,7 +5761,7 @@
           html: `<div class="subcard"><strong>គ្រុប៖</strong> និស្ស័យប៊ូតិក-វិក័យប័ត្រ<br><strong>Chat ID៖</strong> ${esc(config.chatId || '-1002818404012')}<br><strong>មុខងារ៖</strong> ទទួលរូបស្លីប ABA/ACLEDA/EDC (USD &amp; KHR ÷4,000), Reply លេខខ្មែរ, ឆែកសមតុល្យ <code>សល់ប៉ុន្មាន</code></div>`
         },
         pos: {
-          title: '🧾 Cloud POS Trigger (GitHub Pages v6.9)',
+          title: '🧾 Cloud POS Trigger (GitHub Pages v7.0)',
           html: `<div class="subcard"><strong>ប្រាក់ដាក់ចូល៖</strong> ${topups.length} សន្លឹក (${fmtUsd(summary.totalPool)})<br><strong>Admin PIN៖</strong> ការពារ ៤ ខ្ទង់ (Reset/Delete/Restore)<br><strong>Backup &amp; Logo៖</strong> គាំទ្រ .JSON Backup, Custom Logo &amp; 3 ហត្ថលេខា</div>`
         },
         ocr: {
@@ -6510,7 +6670,7 @@
       });
       if (ws === 'rental') { renderRentalWorkspace(); pullCloudRentalAndPnl(true); }
       if (ws === 'pnl') { renderPnlWorkspace(); pullCloudRentalAndPnl(true); }
-      if (ws === 'master') { renderMasterN8nWorkspace(); if (typeof renderModernHub === 'function') renderModernHub(); pullCloudRentalAndPnl(true); }
+      if (ws === 'master') { renderMasterN8nWorkspace(); if (typeof renderModernHub === 'function') renderModernHub(); pullCloudRentalAndPnl(true); if (typeof refreshLiveBotHealth === 'function') refreshLiveBotHealth(true); }
       if (ws === 'settings') { renderPosUsersUI(); renderBrandingPreviews(); applyCustomBgPrefs(); refreshGeminiKeyUi(); if (typeof syncHubSettingsUI === 'function') syncHubSettingsUI(); }
       applyUiLanguage(getUiLang());
       if (typeof syncHubSettingsUI === 'function') syncHubSettingsUI();
@@ -6622,18 +6782,145 @@
     }
     requestAnimationFrame(tickMasterN8nAmbient);
 
-    // Draggable Master n8n nodes (short click opens workspace/link, drag re-routes curved wires live!)
+    // Draggable Master n8n nodes (short click opens Detailed File/Log/Sheet Inspector Modal + 1-Click Open!)
     let mnDidDrag = false;
+    function openMasterNodeDetail(key) {
+      const BASE_LOCAL = 'C:\\\\Users\\\\User\\\\.gemini\\\\antigravity\\\\scratch\\\\nissay-boutique-pos\\\\';
+      const DETAILS = {
+        exp_in: {
+          title: '🧾 POS ចំណាយ & Telegram Bot #1 (@Huybot1_bot)',
+          file: 'telegram-bot.ps1 · parser.ps1 · data\\db.json',
+          path: BASE_LOCAL + 'telegram-bot.ps1',
+          backup: BASE_LOCAL + 'data\\backups\\db-YYYY-MM-DD.json',
+          log: BASE_LOCAL + 'data\\watchdog.log',
+          sheet: 'Google Sheet #1 → 2025-06 .. 2026-12 + ប្រាក់ដាក់ចូល',
+          btnLabel: '🧾 បើកផ្ទាំង POS ចំណាយ →',
+          onOpen: () => switchWorkspace('expense')
+        },
+        exp_ocr: {
+          title: '🧠 Dual-Engine OCR (Tesseract Khmer + WinRT) & Apps Script',
+          file: 'ocr-aba.ps1 · data\\tessdata\\khm.traineddata · google-apps-script\\Code.gs',
+          path: BASE_LOCAL + 'ocr-aba.ps1',
+          backup: BASE_LOCAL + 'data\\slips\\aba_*.jpg',
+          log: BASE_LOCAL + 'data\\watchdog.log',
+          sheet: 'Google Apps Script Cloud API (24/7)',
+          btnLabel: '⚡ មើល Flow ចំណាយ →',
+          onOpen: () => { switchWorkspace('expense'); document.querySelector('[data-tab="workflow"]')?.click(); }
+        },
+        exp_sheet: {
+          title: '📊 Google Sheet #1 (Cloud POS Master DB)',
+          file: 'Spreadsheet ID: 1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c',
+          path: 'https://docs.google.com/spreadsheets/d/1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c/edit',
+          backup: 'Tab: 2025-06..2026-12 · ប្រាក់ដាក់ចូល · SYNC_RENTAL · SYNC_PNL · SYNC_SETTINGS · SYNC_BOT_HEALTH',
+          log: 'Cloud Auto-Sync រៀងរាល់ 30 វិនាទី',
+          sheet: 'Google Sheet #1 (POS Database)',
+          btnLabel: '🔗 បើក Google Sheet #1 ផ្ទាល់ →',
+          onOpen: () => window.open('https://docs.google.com/spreadsheets/d/1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c/edit','_blank')
+        },
+        exp_drive: {
+          title: '📁 Google Drive Auto-Slips Archive',
+          file: 'Folder: Nissai Boutique Slips (រូបស្លីប ABA / ACLEDA)',
+          path: 'https://drive.google.com/drive/search?q=Nissay_Boutique_Slips',
+          backup: BASE_LOCAL + 'data\\slips\\',
+          log: 'Upload ស្វ័យប្រវត្តិពេល Bot/POS ទទួលស្លីប',
+          sheet: 'ភ្ជាប់ Link ក្នុង Column O នៃ Google Sheet #1',
+          btnLabel: '📁 បើក Google Drive ស្លីប →',
+          onOpen: () => window.open('https://drive.google.com/drive/search?q=Nissay_Boutique_Slips','_blank')
+        },
+        rent_in: {
+          title: '🏠 POS បន្ទប់ជួលប្រចាំខែ (Rental Income)',
+          file: 'cloud-github\\index.html (GitHub Pages v7.0)',
+          path: BASE_LOCAL + 'cloud-github\\index.html',
+          backup: 'SYNC_RENTAL (Google Sheet #1) + Rental Income (Google Sheet #2)',
+          log: '2-Way Sync រៀងរាល់ 15 វិនាទី',
+          sheet: 'Tab: SYNC_RENTAL + Rental Income',
+          btnLabel: '🏠 បើកផ្ទាំង POS បន្ទប់ជួល →',
+          onOpen: () => switchWorkspace('rental')
+        },
+        rent_auto: {
+          title: '🏠 Google Sheet #2 (Master Rental & Monthly Report)',
+          file: 'Spreadsheet ID: 1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs',
+          path: 'https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit',
+          backup: 'Tab: Rental Income · MONTHLY REPORT (P&L)',
+          log: 'Synced ដោយ sheet2-sync.ps1',
+          sheet: 'Google Sheet #2 (Master Rental + P&L)',
+          btnLabel: '🔗 បើក Google Sheet #2 ផ្ទាល់ →',
+          onOpen: () => window.open('https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit','_blank')
+        },
+        rent_sheet: {
+          title: '🔄 2-Way Sheet #2 Bridge Engine',
+          file: 'sheet2-sync.ps1 · Nissai-Bot-Watchdog.ps1',
+          path: BASE_LOCAL + 'sheet2-sync.ps1',
+          backup: BASE_LOCAL + 'Start-Nissai-All-24x7.bat',
+          log: BASE_LOCAL + 'data\\watchdog.log',
+          sheet: 'Sync 16-Part Rental + Monthly P&L រវាង Sheet #1 ↔ Sheet #2',
+          btnLabel: '🔄 Sync ទិន្នន័យឥឡូវ →',
+          onOpen: () => pullCloudRentalAndPnl(false)
+        },
+        pnl_calc: {
+          title: '📊 កាត់កងចំណូល-ចំណាយ & ភាគលាភ 50%/50%',
+          file: 'SYNC_PNL · MONTHLY REPORT',
+          path: 'https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit#gid=1168018088',
+          backup: 'Backup ក្នុង .JSON Full Export (Settings)',
+          log: 'គណនាអូតូ 100% តាមខែ',
+          sheet: 'Google Sheet #2 → MONTHLY REPORT',
+          btnLabel: '📊 បើកផ្ទាំងកាត់កង P&L →',
+          onOpen: () => switchWorkspace('pnl')
+        },
+        pnl_tg: {
+          title: '✈️ Telegram Bot #2 (@NissayFinancePnL_bot)',
+          file: 'telegram-finance-bot.ps1 · data\\finance-bot.secret.json',
+          path: BASE_LOCAL + 'telegram-finance-bot.ps1',
+          backup: BASE_LOCAL + 'data\\finance_bot_offset.txt',
+          log: BASE_LOCAL + 'data\\watchdog.log',
+          sheet: 'គ្រុប៖ 汽车旅馆财务 (-4274189670)',
+          btnLabel: '✈️ បើក Telegram Web →',
+          onOpen: () => window.open('https://web.telegram.org/a/','_blank')
+        },
+        rent_tg: {
+          title: '🏠 Telegram Bot #3 (@NissaiRental_bot)',
+          file: 'telegram-rental-bot.ps1 · data\\rental-bot.secret.json',
+          path: BASE_LOCAL + 'telegram-rental-bot.ps1',
+          backup: BASE_LOCAL + 'data\\rental-bot-sent.json',
+          log: BASE_LOCAL + 'data\\watchdog.log',
+          sheet: 'គ្រុប៖ ផ្ទះជួល (-1002773979018)',
+          btnLabel: '🏠 បើកផ្ទាំងបន្ទប់ជួល →',
+          onOpen: () => switchWorkspace('rental')
+        }
+      };
+      const d = DETAILS[key];
+      if (!d) return;
+      document.getElementById('n8nModalTitle').textContent = d.title;
+      document.getElementById('n8nModalBody').innerHTML = `
+        <div class="subcard" style="display:flex; flex-direction:column; gap:6px;">
+          <div><strong>📄 ឯកសារ / ប្រព័ន្ធខាងក្នុង៖</strong> <code>${esc(d.file)}</code></div>
+          <div><strong>📍 ទីតាំងផ្ទុក (Location)៖</strong> <code>${esc(d.path.replace(/\\\\/g, '\\'))}</code></div>
+          <div><strong>💾 ទីតាំង Backup៖</strong> <code>${esc(d.backup.replace(/\\\\/g, '\\'))}</code></div>
+          <div><strong>📜 ឯកសារ Log / តាមដាន៖</strong> <code>${esc(d.log.replace(/\\\\/g, '\\'))}</code></div>
+          <div><strong>📊 Google Sheet / គោលដៅ៖</strong> ${esc(d.sheet)}</div>
+        </div>
+        <div class="row between" style="gap:8px;">
+          <button type="button" class="btn-sm" id="mnCopyLocBtn">📋 Copy ទីតាំង File</button>
+          <button type="button" class="btn-primary btn-sm" id="mnOpenActionBtn">${esc(d.btnLabel)}</button>
+        </div>`;
+      document.getElementById('mnCopyLocBtn')?.addEventListener('click', () => copyStoragePath(d.path.replace(/\\\\/g, '\\'), d.title));
+      document.getElementById('mnOpenActionBtn')?.addEventListener('click', () => {
+        document.getElementById('n8nNodeModal').classList.add('hidden');
+        if (d.onOpen) d.onOpen();
+      });
+      document.getElementById('n8nNodeModal').classList.remove('hidden');
+    }
     const MN_CLICK_ACTIONS = {
-      exp_in: () => switchWorkspace('expense'),
-      exp_ocr: () => { switchWorkspace('expense'); document.querySelector('[data-tab="workflow"]')?.click(); },
-      exp_sheet: () => window.open('https://docs.google.com/spreadsheets/d/1bcSJ4E0GBvFXzONegKorqVhnBan9GpjTBUxAu3C9M5c/edit','_blank'),
-      exp_drive: () => window.open('https://drive.google.com/drive/search?q=Nissay_Boutique_Slips','_blank'),
-      rent_in: () => switchWorkspace('rental'),
-      rent_auto: () => window.open('https://docs.google.com/spreadsheets/d/1UNQwxjEqBMmQGvSins2u8vpaE-42xTJFpT5qM4uBEhs/edit#gid=1131052969','_blank'),
-      rent_sheet: () => pullCloudRentalAndPnl(false),
-      pnl_calc: () => switchWorkspace('pnl'),
-      pnl_tg: () => window.open('https://web.telegram.org/a/','_blank')
+      exp_in: () => openMasterNodeDetail('exp_in'),
+      exp_ocr: () => openMasterNodeDetail('exp_ocr'),
+      exp_sheet: () => openMasterNodeDetail('exp_sheet'),
+      exp_drive: () => openMasterNodeDetail('exp_drive'),
+      rent_in: () => openMasterNodeDetail('rent_in'),
+      rent_auto: () => openMasterNodeDetail('rent_auto'),
+      rent_sheet: () => openMasterNodeDetail('rent_sheet'),
+      pnl_calc: () => openMasterNodeDetail('pnl_calc'),
+      pnl_tg: () => openMasterNodeDetail('pnl_tg'),
+      rent_tg: () => openMasterNodeDetail('rent_tg')
     };
     document.querySelectorAll('#masterN8nBoard [data-mn]').forEach(node => {
       let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
@@ -7146,9 +7433,10 @@
         const rec = monthRecs.find(r => String(r.room || '').trim().toLowerCase() === String(t.room || '').trim().toLowerCase());
         const isPaid = rec && isRentalPaid(rec);
         const isBilled = rec && !isPaid;
-        const badge = isPaid ? '✅' : (isBilled ? '🧾' : '⏳');
+        const badge = isPaid ? '🟢' : (isBilled ? '🟡' : '⚪');
+        const stTxt = isPaid ? 'បង់រួច' : (isBilled ? 'រង់ចាំ' : 'ថ្មី');
         const isSel = curRoom && curRoom === String(t.room || '').trim().toLowerCase();
-        return `<button type="button" class="tenant-chip ${isSel ? 'selected' : ''} ${isPaid ? 'paid-month' : ''}" data-tn-id="${esc(t.id)}" title="${isPaid ? 'បានបង់រួចក្នុងខែ ' + curMk : (isBilled ? 'បានចេញវិក្កយបត្រ រង់ចាំបង់លុយ' : 'មិនទាន់ចេញវិក្កយបត្រខែ ' + curMk)}">${badge} <strong>${esc(t.room)}</strong> · ${esc(t.khmerName || t.latinName)}</button>`;
+        return `<button type="button" class="tenant-chip ${isSel ? 'selected' : ''} ${isPaid ? 'paid-month' : ''}" data-tn-id="${esc(t.id)}" title="${isPaid ? 'បានបង់រួចក្នុងខែ ' + curMk : (isBilled ? 'បានចេញវិក្កយបត្រ រង់ចាំបង់លុយ' : 'មិនទាន់ចេញវិក្កយបត្រខែ ' + curMk)}">${badge} <strong>${esc(t.room)}</strong> · ${esc(t.khmerName || t.latinName)} <span class="muted" style="font-size:10.5px;">($${Number(t.baseRent||0).toFixed(0)} · ${stTxt})</span></button>`;
       }).join('') || '<span class="muted">មិនទាន់មានអ្នកជួល Active — សូមបន្ថែមក្នុងផ្ទាំង «👥 បញ្ជីអ្នកជួល»</span>';
 
       wrap.querySelectorAll('.tenant-chip').forEach(btn => btn.addEventListener('click', () => {
@@ -8689,7 +8977,8 @@
       }).join('');
       document.getElementById('pnlChartWrap').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:640px; height:auto; display:block;">${svgBars}</svg>`;
 
-      document.getElementById('pnlTableTbody').innerHTML = rows.map((r, idx) => {
+      const visiblePnlRows = rows.filter(r => r.effRev > 0 || r.exp > 0 || r.rent > 0 || r.mk <= new Date().toISOString().slice(0, 7));
+      document.getElementById('pnlTableTbody').innerHTML = visiblePnlRows.map((r, idx) => {
         const diffHtml = r.diff !== 0
           ? `<span style="color:${r.diff < 0 ? 'var(--danger)' : 'var(--success)'}; font-weight:700;">${r.diff > 0 ? '+' : ''}${fmtUsd(r.diff)}</span>`
           : '<span class="muted">$0.00</span>';
@@ -9348,6 +9637,74 @@
     });
     document.getElementById('previewChosenHubBtn')?.addEventListener('click', () => {
       switchWorkspace('master');
+    });
+
+    // ===== LIVE AI SELF-HEALING BOT & N8N WATCHDOG CONTROLLER (SYNC_BOT_HEALTH) =====
+    async function refreshLiveBotHealth(isSilent = true) {
+      if (!cloudApiUrl) return;
+      const metaEl = document.getElementById('botSelfHealMeta');
+      const gridEl = document.getElementById('botHealthCardsGrid');
+      try {
+        const res = await fetch(`${cloudApiUrl}?month=SYNC_BOT_HEALTH`).then(r => r.json()).catch(() => null);
+        const rows = (res && res.ok && Array.isArray(res.rows)) ? res.rows : [];
+        const hRow = rows.find(r => String(r.voucherNo || '') === 'BOT_HEALTH');
+        if (!hRow || !hRow.note) {
+          if (metaEl) metaEl.textContent = '⚠️ មិនទាន់ទទួលសញ្ញាពី PC Watchdog ទេ — សូមបើក Start-Nissai-All-24x7.bat លើកុំព្យូទ័រ!';
+          return;
+        }
+        const h = JSON.parse(hRow.note);
+        const ageSec = Math.max(0, Math.round((Date.now() - Number(h.ts || 0)) / 1000));
+        const isFresh = ageSec < 180;
+        if (metaEl) {
+          metaEl.innerHTML = `${isFresh ? '🟢' : '🟡'} Watchdog Heartbeat៖ <strong>${esc(h.updatedAt || '-')}</strong> (${ageSec < 60 ? ageSec + 's មុន' : Math.round(ageSec/60) + ' នាទីមុន'}) · Auto-Heals៖ <strong>${Number(h.totalHeals || 0)} ដង</strong> · ${esc(h.summary || '')}`;
+        }
+        const w = h.workers || {};
+        const defs = [
+          { k: 'bot_expense', icon: '🧾', lbl: '@Huybot1_bot (ចំណាយ)' },
+          { k: 'bot_finance', icon: '📊', lbl: '@NissayFinancePnL_bot (P&L)' },
+          { k: 'bot_rental',  icon: '🏠', lbl: '@NissaiRental_bot (បន្ទប់ជួល)' },
+          { k: 'sheet2_sync', icon: '🔄', lbl: '2-Way Sheet #2 Sync' }
+        ];
+        if (gridEl) {
+          gridEl.innerHTML = defs.map(d => {
+            const st = w[d.k] || {};
+            const ok = !!(st.alive && st.apiOk !== false && isFresh);
+            const col = ok ? 'var(--success)' : (st.alive ? '#f59e0b' : 'var(--danger)');
+            const txt = ok ? '🟢 ONLINE · ដំណើរការល្អ' : (st.alive ? '🟡 ដំណើរការ (Heartbeat យឺត)' : '🔴 OFFLINE (កំពុងជួសជុល)');
+            return `<div class="subcard" style="padding:7px 9px; border-color:${ok ? 'rgba(34,197,94,0.45)' : 'rgba(245,158,11,0.45)'};">
+              <div style="font-weight:700;">${d.icon} ${d.lbl}</div>
+              <div style="color:${col}; font-weight:700; font-size:11.5px; margin-top:2px;">${txt}</div>
+            </div>`;
+          }).join('');
+        }
+        if (!isSilent) showToast('✅ បានផ្ទៀងផ្ទាត់ស្ថានភាព Bot ទាំង ៣ និង 2-Way Sync រួចរាល់!');
+      } catch (e) {
+        if (metaEl) metaEl.textContent = '⚠️ មិនអាចទាញស្ថានភាព Watchdog បានទេ';
+      }
+    }
+    document.getElementById('refreshBotHealthBtn')?.addEventListener('click', () => refreshLiveBotHealth(false));
+    document.getElementById('triggerBotSelfHealBtn')?.addEventListener('click', async () => {
+      if (!cloudApiUrl) return;
+      const btn = document.getElementById('triggerBotSelfHealBtn');
+      const metaEl = document.getElementById('botSelfHealMeta');
+      btn.disabled = true; btn.textContent = '🛠️ កំពុងផ្ញើបញ្ជា AI Self-Heal...';
+      try {
+        const nowMs = Date.now();
+        const iso = new Date().toISOString().slice(0, 19).replace('T', ' ');
+        const rows = [['REPAIR_CMD', iso, 'cloud_pos', String(nowMs), 'restart_all', 'PENDING', 'v7.0', 'SYNC_BOT_HEALTH', JSON.stringify({ action: 'restart_all', ts: nowMs }), 0, 0, 0, 0, 'pos']];
+        await fetch(cloudApiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'sync_all', monthKey: 'SYNC_BOT_HEALTH', rows })
+        });
+        if (metaEl) metaEl.innerHTML = '⏳ <strong>បានផ្ញើបញ្ជា AI Self-Heal ទៅ PC Watchdog រួចរាល់!</strong> កំពុងលុប Webhook កកស្ទះ &amp; ចាប់ផ្ដើម Bot ទាំង ៤ ឡើងវិញ (~15 វិនាទី)...';
+        showToast('🛠️ បានផ្ញើបញ្ជា AI ជួសជុល Bot & n8n អូតូហើយ — កំពុងចាប់ផ្ដើមឡើងវិញ!');
+        setTimeout(() => refreshLiveBotHealth(false), 18000);
+      } catch (e) {
+        showToast('❌ មិនអាចផ្ញើបញ្ជា Self-Heal បានទេ!');
+      } finally {
+        btn.disabled = false; btn.textContent = '🛠️ AI ជួសជុល Bot & n8n អូតូ';
+      }
     });
 
     // Boot (ALWAYS enforce mandatory PIN Lock Screen on EVERY open/device — zero bypass!)
