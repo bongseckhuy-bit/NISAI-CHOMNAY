@@ -5707,7 +5707,8 @@
       document.getElementById('n8nLockOverlay').classList.add('hidden');
       applyActiveUserUI(activePosUserMem);
       if (typeof getHubPrefs === 'function') {
-        const startWs = getHubPrefs().startupWs || 'expense';
+        const rawStartWs = getHubPrefs().startupWs || 'master';
+        const startWs = rawStartWs === 'settings' ? 'master' : rawStartWs;
         const pm = { expense: 'expenseView', rental: 'rentalView', pnl: 'pnlView', master: 'masterMap', settings: 'settings' };
         if (startWs && (!pm[startWs] || userCan(pm[startWs]))) switchWorkspace(startWs);
       }
@@ -9120,9 +9121,12 @@
     function getHubPrefs() {
       try {
         const d = JSON.parse(localStorage.getItem(HUB_STYLE_KEY) || 'null');
-        if (d && typeof d === 'object') return { style: HUB_STYLE_META[d.style] ? d.style : 'n8n', startupWs: d.startupWs || 'expense' };
+        if (d && typeof d === 'object') {
+          const sw = (!d.startupWs || d.startupWs === 'settings') ? 'master' : d.startupWs;
+          return { style: HUB_STYLE_META[d.style] ? d.style : 'n8n', startupWs: sw };
+        }
       } catch {}
-      return { style: 'n8n', startupWs: 'expense' };
+      return { style: 'n8n', startupWs: 'master' };
     }
     function saveHubPrefs(patch, pushToCloud = true) {
       const next = { ...getHubPrefs(), ...patch };
@@ -9135,7 +9139,7 @@
     function syncHubSettingsUI() {
       const p = getHubPrefs();
       const sel = document.getElementById('cfgStartupWorkspace');
-      if (sel) sel.value = p.startupWs || 'expense';
+      if (sel) sel.value = p.startupWs || 'master';
       document.querySelectorAll('[data-hub-style]').forEach(el => {
         el.classList.toggle('active', el.dataset.hubStyle === p.style);
       });
