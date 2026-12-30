@@ -371,7 +371,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V6.7</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V6.8</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -451,7 +451,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v6.7</strong> · 🔒 Strict PIN Lock · ☁️ Full Sync · ✨ 6 Hub Styles · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល (80mm BOQ + QR ដើម + Clean OCR) · 📊 P&amp;L
+            Cloud POS Suite <strong>v6.8</strong> · 🔒 Strict PIN Lock · ☁️ Full Sync · ✨ 6 Hub Styles · 🧾 ចំណាយ · 🏠 បន្ទប់ជួល (80mm BOQ + QR ដើម + Clean OCR) · 📊 P&amp;L
           </div>
         </div>
       </div>
@@ -928,7 +928,7 @@
 
             <!-- NODE 1B: CLOUD POS TRIGGER -->
             <div class="n8n-node done" id="node-pos" data-n8n-node="pos" style="left:10px; top:222px;">
-              <span class="n8n-badge-ok" id="nb-pos">✔ v2.7</span>
+              <span class="n8n-badge-ok" id="nb-pos">✔ v6.8</span>
               <div class="n8n-node-hdr">
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🧾</div>
                 <div><div class="n8n-title">Cloud POS Trigger</div><div class="n8n-sub">GitHub Pages UI</div></div>
@@ -2280,6 +2280,17 @@
         </div>
         <button type="button" class="btn-primary btn-sm" id="saveSigPadBtn">💾 រក្សាទុកហត្ថលេខា</button>
       </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN IMAGE LIGHTBOX MODAL (TENANT ID CARD & SLIP PREVIEW) -->
+  <div id="imgModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)this.classList.add('hidden');">
+    <div class="card modal" style="max-width: 760px; padding: 12px; text-align:center;">
+      <div class="row between" style="margin-bottom: 8px;">
+        <h3 style="font-size: 14.5px;">🖼️ ពិនិត្យរូបភាពលម្អិត (ចុច ESC ឬខាងក្រៅដើម្បីបិទ)</h3>
+        <button type="button" class="btn-sm" onclick="document.getElementById('imgModal').classList.add('hidden');">✕ បិទ</button>
+      </div>
+      <img id="imgModalImg" src="" alt="Preview" style="max-width:100%; max-height:76vh; border-radius:10px; object-fit:contain; border:1px solid var(--border);" />
     </div>
   </div>
 
@@ -5581,7 +5592,7 @@
           html: `<div class="subcard"><strong>គ្រុប៖</strong> និស្ស័យប៊ូតិក-វិក័យប័ត្រ<br><strong>Chat ID៖</strong> ${esc(config.chatId || '-1002818404012')}<br><strong>មុខងារ៖</strong> ទទួលរូបស្លីប ABA/ACLEDA/EDC (USD &amp; KHR ÷4,000), Reply លេខខ្មែរ, ឆែកសមតុល្យ <code>សល់ប៉ុន្មាន</code></div>`
         },
         pos: {
-          title: '🧾 Cloud POS Trigger (GitHub Pages v2.7)',
+          title: '🧾 Cloud POS Trigger (GitHub Pages v6.8)',
           html: `<div class="subcard"><strong>ប្រាក់ដាក់ចូល៖</strong> ${topups.length} សន្លឹក (${fmtUsd(summary.totalPool)})<br><strong>Admin PIN៖</strong> ការពារ ៤ ខ្ទង់ (Reset/Delete/Restore)<br><strong>Backup &amp; Logo៖</strong> គាំទ្រ .JSON Backup, Custom Logo &amp; 3 ហត្ថលេខា</div>`
         },
         ocr: {
@@ -7407,11 +7418,11 @@
         const eSub = (Number(r.eNew) > 0) ? `<div class="muted" style="font-size:10px;">${r.eOld||0}→${r.eNew} (${Math.max(0,Number(r.eNew)-Number(r.eOld||0))}kWh)</div>` : '';
         return `<tr>
           <td><strong style="color:var(--primary);">${r._mSeq}</strong></td>
-          <td><strong>${esc(r.mk)}</strong></td>
-          <td class="muted">${esc(r.date)}</td>
-          <td><strong>${esc(r.room)}</strong></td>
+          <td style="white-space:nowrap;"><strong>${esc(r.mk)}</strong></td>
+          <td class="muted" style="white-space:nowrap;">${esc(r.date)}</td>
+          <td style="white-space:nowrap;"><strong>${esc(r.room)}</strong></td>
           <td><strong>${esc(r.name)}</strong></td>
-          <td class="muted">${esc(r.phone)}</td>
+          <td class="muted" style="white-space:nowrap;">${esc(r.phone)}</td>
           <td class="text-right num">${fmtUsd(wTot)}${wSub}</td>
           <td class="text-right num">${fmtUsd(eTot)}${eSub}</td>
           <td class="text-right num">${fmtUsd(rmTot)}</td>
@@ -7420,7 +7431,7 @@
           <td class="text-right num">${fmtUsd(cash)}</td>
           <td class="text-right num" style="color:#38bdf8;">${fmtUsd(aba)}</td>
           <td class="text-right num" style="color:${paid ? 'var(--success)' : '#f59e0b'}; font-weight:700;">${fmtUsd(tot)}${!paid && tot > 0 ? '<div class="muted" style="font-size:9.5px;">រង់ចាំបង់</div>' : ''}</td>
-          <td style="color:${stCol}; font-weight:700;">${esc(r.status)}</td>
+          <td style="color:${stCol}; font-weight:700; white-space:nowrap;">${esc(r.status)}</td>
           <td class="muted">${esc(r.remark)}</td>
           <td class="text-right" style="white-space:nowrap;">
             ${!paid ? `<button type="button" class="btn-sm btn-success" onclick="markRentalPaid(${r._origIdx}, false)" title="Close វិក្កយបត្រ (ទទួលលុយហើយ) — កត់ចូលចំណូលបន្ទប់ជួល">✅ Close ចូលចំណូល</button>` : `<button type="button" class="btn-sm" onclick="reopenRentalRow(${r._origIdx})" style="color:#f59e0b;" title="បើកវិញជាមិនទាន់បង់ (Undo Close ដើម្បីកែឡើងវិញ)">↩️ បើកវិញ</button>`}
@@ -9310,6 +9321,7 @@
         openCmdPaletteModal();
       } else if (e.key === 'Escape') {
         closeCmdPaletteModal();
+        document.getElementById('imgModal')?.classList.add('hidden');
       }
     });
 
