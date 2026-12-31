@@ -427,7 +427,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V7.8</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V7.9</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -507,7 +507,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v7.8</strong> · 🔒 បិទបញ្ជីរួម (ទាមទារចំណូលលក់ជាក់ស្ដែង) · 📊 តារាងបន្ទប់ Excel-Style · 🧠 Gemini 4 / Helium AI
+            Cloud POS Suite <strong>v7.9</strong> · 🖨️ របាយការណ៍បិទបញ្ជី A4 ផ្លូវការ (Logo + ហត្ថលេខា ៣) · 🔒 បិទបញ្ជីរួម · 📊 តារាងបន្ទប់ Excel-Style
           </div>
         </div>
       </div>
@@ -988,7 +988,7 @@
 
             <!-- NODE 1B: CLOUD POS TRIGGER -->
             <div class="n8n-node done" id="node-pos" data-n8n-node="pos" style="left:10px; top:222px;">
-              <span class="n8n-badge-ok" id="nb-pos">✔ v7.8</span>
+              <span class="n8n-badge-ok" id="nb-pos">✔ v7.9</span>
               <div class="n8n-node-hdr">
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🧾</div>
                 <div><div class="n8n-title">Cloud POS Trigger</div><div class="n8n-sub">GitHub Pages UI</div></div>
@@ -1626,7 +1626,7 @@
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🌐</div>
                 <div><div class="n8n-title">GitHub Hosting &amp; JSON Export</div><div class="n8n-sub">bongseckhuy-bit/NISAI-CHOMNAY/index.html</div></div>
               </div>
-              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v7.8 (Live)</strong></div>
+              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v7.9 (Live)</strong></div>
             </div>
           </div>
         </div>
@@ -1721,6 +1721,7 @@
             <div class="row" style="gap:6px; flex-wrap:wrap;">
               <button type="button" class="btn-sm" id="rmPrevMonthBtn">◀ ខែមុន</button>
               <button type="button" class="btn-sm" id="rmNextMonthBtn">ខែបន្ទាប់ ▶</button>
+              <button type="button" class="btn-sm btn-primary" id="rentPrintA4ReportBtn" title="ព្រីនរបាយការណ៍បិទបញ្ជីបន្ទប់ជួល A4 ផ្លូវការ (មាន Logo + តារាងសរុប + ហត្ថលេខា ៣ កន្លែង)">🖨️ ព្រីន A4 បន្ទប់ជួល</button>
               <button type="button" class="btn-danger btn-sm" id="rentCloseMonthBtn" title="បិទបញ្ជីរួមទាំងអស់ (ចំណូលលក់ + បន្ទប់ជួល + ចំណាយ) — ទាមទារបញ្ចូលចំណូលជាក់ស្ដែង POS សិន!">🔒 បិទបញ្ជីរួមខែនេះ</button>
               <button type="button" class="btn-success btn-sm hidden" id="rentReopenMonthBtn" title="បើកបញ្ជីបន្ទប់ជួលខែនេះឡើងវិញ (ត្រូវការ Admin PIN)">🔓 បើកបញ្ជីវិញ</button>
             </div>
@@ -6283,7 +6284,7 @@
           html: `<div class="subcard"><strong>គ្រុប៖</strong> និស្ស័យប៊ូតិក-វិក័យប័ត្រ<br><strong>Chat ID៖</strong> ${esc(config.chatId || '-1002818404012')}<br><strong>មុខងារ៖</strong> ទទួលរូបស្លីប ABA/ACLEDA/EDC (USD &amp; KHR ÷4,000), Reply លេខខ្មែរ, ឆែកសមតុល្យ <code>សល់ប៉ុន្មាន</code></div>`
         },
         pos: {
-          title: '🧾 Cloud POS Trigger (GitHub Pages v7.8)',
+          title: '🧾 Cloud POS Trigger (GitHub Pages v7.9)',
           html: `<div class="subcard"><strong>ប្រាក់ដាក់ចូល៖</strong> ${topups.length} សន្លឹក (${fmtUsd(summary.totalPool)})<br><strong>Admin PIN៖</strong> ការពារ ៤ ខ្ទង់ (Reset/Delete/Restore)<br><strong>Backup &amp; Logo៖</strong> គាំទ្រ .JSON Backup, Custom Logo &amp; 3 ហត្ថលេខា</div>`
         },
         ocr: {
@@ -10098,16 +10099,162 @@
       await navigator.clipboard.writeText(lines.join('\n'));
       showToast('📋 បាន Copy តារាង P&L + រូបមន្តរួចរាល់ — Ctrl+V ចូល Google Sheet បានភ្លាម!');
     });
+    // ===== V7.9: OFFICIAL BRANDED A4 CLOSING REPORT ENGINE (LOGO + KPI CARDS + TABLE + 3 OFFICIAL SIGNATURES!) =====
+    function openOfficialBrandedA4Window({ title, subtitle, periodBadge, kpisHtml, bodyHtml }) {
+      const b = (typeof getBranding === 'function') ? getBranding() : { logo: '', preparedName: 'អ្នករៀបចំបញ្ជី', reviewedName: 'អ្នកត្រួតពិនិត្យ', approvedName: 'VOEURN SEAKHUY' };
+      const prefs = (typeof getPrintPrefs === 'function') ? getPrintPrefs() : {};
+      const biz = prefs.headerTitle || (appState && appState.config && appState.config.businessName) || 'ផ្ទះសំណាក់ និស្ស័យប៊ូទិក (Nissai Boutique Guesthouse)';
+      const footerNote = prefs.footerNote || 'ផ្ទះសំណាក់ និស្ស័យប៊ូទិក (Nissai Boutique Guesthouse) · របាយការណ៍បិទបញ្ជីគណនេយ្យផ្លូវការ';
+      const logoImg = b.logo ? `<img src="${b.logo}" style="height:56px; max-width:120px; object-fit:contain; border-radius:8px;" />` : '';
+      const sigBlock = (roleTitle, imgSrc, personName) => `
+        <div style="flex:1; text-align:center; padding:8px 6px;">
+          <div style="font-weight:700; font-size:11.5px; color:#1e293b; margin-bottom:4px;">${roleTitle}</div>
+          <div style="height:58px; display:flex; align-items:center; justify-content:center; margin:4px 0;">
+            ${imgSrc ? `<img src="${imgSrc}" style="max-height:54px; max-width:150px; object-fit:contain;" />` : '<div style="height:36px;"></div>'}
+          </div>
+          <div style="border-top:1px solid #64748b; padding-top:4px; font-weight:700; font-size:11.5px; color:#0f172a;">${esc(personName || '')}</div>
+          <div style="font-size:10px; color:#64748b;">កាលបរិច្ឆេទ៖ ${new Date().toISOString().slice(0, 10)}</div>
+        </div>`;
+      const w = window.open('', '_blank', 'width=980,height=780');
+      if (!w) { showToast('⚠️ សូមអនុញ្ញាត Pop-up ដើម្បីព្រីនរបាយការណ៍ A4!'); return; }
+      w.document.write(`<!doctype html><html lang="km"><head><meta charset="utf-8"><title>${esc(title)} — ${esc(biz)}</title>
+        <style>
+          @page { size: A4 portrait; margin: 12mm; }
+          body { font-family:'Kantumruy Pro','Khmer OS Siemreap','Segoe UI',sans-serif; margin:0; padding:18px; color:#0f172a; background:#fff; font-size:11.5px; }
+          .hdr { display:flex; align-items:center; justify-content:space-between; gap:14px; border-bottom:2.5px solid #0f172a; padding-bottom:10px; margin-bottom:12px; }
+          .hdr-left { display:flex; align-items:center; gap:12px; }
+          .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:700; border:1px solid #059669; color:#047857; background:#ecfdf5; }
+          .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px; }
+          .kpi { border:1px solid #cbd5e1; border-radius:8px; padding:8px 10px; background:#f8fafc; }
+          .kpi .lbl { font-size:10.5px; color:#475569; }
+          .kpi .val { font-size:16px; font-weight:800; margin-top:2px; }
+          .kpi .sub { font-size:10px; color:#64748b; margin-top:2px; }
+          table { width:100%; border-collapse:collapse; font-size:11px; margin-top:6px; }
+          th, td { border:1px solid #cbd5e1; padding:5px 7px; }
+          th { background:#1e293b; color:#fff; font-weight:700; text-align:left; }
+          tbody tr:nth-child(even) { background:#f8fafc; }
+          tr.tot td { background:#fef3c7 !important; font-weight:800; border-top:2px solid #0f172a; }
+          .r { text-align:right; font-variant-numeric:tabular-nums; }
+          .sigs { display:flex; justify-content:space-between; gap:14px; margin-top:22px; page-break-inside:avoid; }
+          .ftr { margin-top:14px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:10px; color:#64748b; display:flex; justify-content:space-between; }
+          .no-print { margin-bottom:12px; display:flex; justify-content:flex-end; gap:8px; }
+          @media print { .no-print { display:none !important; } body { padding:0; } }
+        </style></head><body>
+        <div class="no-print">
+          <button onclick="window.print()" style="padding:7px 14px; background:#0284c7; color:#fff; border:none; border-radius:7px; font-weight:700; cursor:pointer;">🖨️ ព្រីន / Save PDF (A4)</button>
+          <button onclick="window.close()" style="padding:7px 12px; background:#e2e8f0; color:#0f172a; border:none; border-radius:7px; font-weight:700; cursor:pointer;">✕ បិទ</button>
+        </div>
+        <div class="hdr">
+          <div class="hdr-left">
+            ${logoImg}
+            <div>
+              <div style="font-size:17px; font-weight:800; color:#0f172a;">${esc(biz)}</div>
+              <div style="font-size:13px; font-weight:700; color:#0369a1; margin-top:2px;">${esc(title)}</div>
+              <div style="font-size:11px; color:#475569;">${esc(subtitle)}</div>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div class="badge">${esc(periodBadge)}</div>
+            <div style="font-size:10.5px; color:#64748b; margin-top:4px;">ថ្ងៃព្រីន៖ ${new Date().toISOString().slice(0, 16).replace('T', ' ')}</div>
+          </div>
+        </div>
+        <div class="kpis">${kpisHtml}</div>
+        ${bodyHtml}
+        <div class="sigs">
+          ${sigBlock('អ្នករៀបចំបញ្ជី (Prepared By)', b.preparedSig, b.preparedName)}
+          ${sigBlock('អ្នកត្រួតពិនិត្យ (Reviewed By)', b.reviewedSig, b.reviewedName)}
+          ${sigBlock('អនុម័តបិទបញ្ជី / ថៅកែ (Approved By)', b.approvedSig, b.approvedName)}
+        </div>
+        <div class="ftr"><span>${esc(footerNote)}</span><span>Nissai Cloud POS Suite v7.9 · A4 Official Statement</span></div>
+        <script>setTimeout(() => window.print(), 350);<\/script>
+      </body></html>`);
+      w.document.close();
+    }
+
+    document.getElementById('rentPrintA4ReportBtn')?.addEventListener('click', () => {
+      const curMk = document.getElementById('rentMonth')?.value || new Date().toISOString().slice(0, 7);
+      const rate = Number((appState && appState.config && appState.config.exchangeRate) || 4000);
+      const all = getRentalRecords();
+      const paidRecs = all.filter(r => r.mk === curMk && isRentalPaid(r))
+        .sort((a, b) => String(a.room || '').localeCompare(String(b.room || ''), undefined, { numeric: true }));
+      const activeCnt = (typeof getTenants === 'function') ? getTenants().filter(t => t.status === 'active').length : paidRecs.length;
+      let sW = 0, sE = 0, sR = 0, sP = 0, sD = 0, sCash = 0, sAba = 0, sTot = 0;
+      const trs = paidRecs.map((r, i) => {
+        const w = Number(r.wC||0)+Number(r.wA||0), e = Number(r.eC||0)+Number(r.eA||0), rm = Number(r.rC||0)+Number(r.rA||0);
+        const pk = Number(r.dC||0)+Number(r.dA||0), dep = Number(r.depC||0)+Number(r.depA||0);
+        const cash = Number(r.wC||0)+Number(r.eC||0)+Number(r.rC||0)+Number(r.dC||0)+Number(r.depC||0);
+        const aba = Number(r.wA||0)+Number(r.eA||0)+Number(r.rA||0)+Number(r.dA||0)+Number(r.depA||0);
+        const tot = cash + aba;
+        sW += w; sE += e; sR += rm; sP += pk; sD += dep; sCash += cash; sAba += aba; sTot += tot;
+        const eM = Number(r.eNew) > 0 ? `<br><span style="font-size:9.5px;color:#64748b;">${r.eOld||0}→${r.eNew}</span>` : '';
+        const wM = Number(r.wNew) > 0 ? `<br><span style="font-size:9.5px;color:#64748b;">${r.wOld||0}→${r.wNew}</span>` : '';
+        return `<tr>
+          <td>${i + 1}</td><td><strong>${esc(r.room)}</strong></td><td>${esc(r.name)}</td>
+          <td class="r">${fmtUsd(e)}${eM}</td><td class="r">${fmtUsd(w)}${wM}</td>
+          <td class="r">${fmtUsd(rm)}</td><td class="r">${fmtUsd(pk)}</td><td class="r">${fmtUsd(dep)}</td>
+          <td class="r">${fmtUsd(cash)}</td><td class="r" style="color:#0369a1;">${fmtUsd(aba)}</td>
+          <td class="r" style="color:#047857;font-weight:700;">${fmtUsd(tot)}</td>
+        </tr>`;
+      }).join('') || `<tr><td colspan="11" style="text-align:center;color:#64748b;padding:14px;">មិនទាន់មានបន្ទប់បង់រួចក្នុងខែ ${esc(curMk)} ទេ</td></tr>`;
+      const pct = Math.min(100, Math.round((paidRecs.length / Math.max(activeCnt, paidRecs.length, 1)) * 100));
+      const kpisHtml = `
+        <div class="kpi"><div class="lbl">💰 ទទួលបានជាក់ស្ដែង</div><div class="val" style="color:#047857;">${fmtUsd(sTot)}</div><div class="sub">≈ ${Math.round(sTot*rate).toLocaleString('en-US')} ៛</div></div>
+        <div class="kpi"><div class="lbl">💵 សាច់ប្រាក់ (CASH)</div><div class="val">${fmtUsd(sCash)}</div><div class="sub">${paidRecs.length} បន្ទប់បង់រួច</div></div>
+        <div class="kpi"><div class="lbl">🏦 ធនាគារ (ABA)</div><div class="val" style="color:#0369a1;">${fmtUsd(sAba)}</div><div class="sub">ប្រាក់កក់៖ ${fmtUsd(sD)}</div></div>
+        <div class="kpi"><div class="lbl">📈 ភាគរយប្រមូលបាន</div><div class="val" style="color:#047857;">${pct}%</div><div class="sub">${paidRecs.length} / ${activeCnt} បន្ទប់ Active</div></div>`;
+      const bodyHtml = `<table>
+        <thead><tr><th>ល.រ</th><th>បន្ទប់</th><th>អតិថិជន</th><th class="r">ភ្លើង</th><th class="r">ទឹក</th><th class="r">បន្ទប់</th><th class="r">ចំណត</th><th class="r">កក់</th><th class="r">CASH</th><th class="r">ABA</th><th class="r">សរុប ($)</th></tr></thead>
+        <tbody>${trs}<tr class="tot">
+          <td colspan="3">សរុបរួមខែ ${esc(curMk)} (${paidRecs.length} បន្ទប់)</td>
+          <td class="r">${fmtUsd(sE)}</td><td class="r">${fmtUsd(sW)}</td><td class="r">${fmtUsd(sR)}</td>
+          <td class="r">${fmtUsd(sP)}</td><td class="r">${fmtUsd(sD)}</td><td class="r">${fmtUsd(sCash)}</td>
+          <td class="r" style="color:#0369a1;">${fmtUsd(sAba)}</td><td class="r" style="color:#047857;">${fmtUsd(sTot)}</td>
+        </tr></tbody></table>`;
+      openOfficialBrandedA4Window({
+        title: `របាយការណ៍បិទបញ្ជីចំណូលបន្ទប់ជួលប្រចាំខែ ${curMk}`,
+        subtitle: 'Rental Income Official Monthly Closing Report (រាប់តែបន្ទប់បង់រួចជាក់ស្ដែង ១០០%)',
+        periodBadge: isRentalMonthClosed(curMk) ? `🔒 បានបិទបញ្ជីខែ ${curMk}` : `📊 ខែ ${curMk} (${pct}%)`,
+        kpisHtml, bodyHtml
+      });
+    });
+
     document.getElementById('pnlPrintBtn')?.addEventListener('click', () => {
       const rows = buildPnlRows();
-      const done = rows.filter(r => r.rev > 0);
-      const sRent = done.reduce((s,r)=>s+r.rent,0), sDaily = done.reduce((s,r)=>s+r.daily,0), sRev = done.reduce((s,r)=>s+r.rev,0), sExp = done.reduce((s,r)=>s+r.exp,0), sNet = done.reduce((s,r)=>s+r.net,0);
-      const biz = (appState && appState.config && appState.config.businessName) || 'ផ្ទះសំណាក់ និស្ស័យប៊ូទិក';
-      const trs = rows.map((r,i)=>`<tr><td>${i+1}</td><td><strong>${esc(r.mk)}</strong></td><td style="text-align:right;">${fmtUsd(r.rent)}</td><td style="text-align:right;">${fmtUsd(r.daily)}</td><td style="text-align:right;color:#065f46;font-weight:700;">${fmtUsd(r.rev)}</td><td style="text-align:right;color:#991b1b;">-${fmtUsd(r.exp)}</td><td style="text-align:right;color:#1e40af;font-weight:700;">${fmtUsd(r.net)}</td><td style="text-align:right;">${r.pct.toFixed(1)}%</td><td>${esc(r.note)}</td></tr>`).join('');
-      const w = window.open('', '_blank', 'width=960,height=720');
-      if (!w) return;
-      w.document.write(`<!doctype html><html lang="km"><head><meta charset="utf-8"><title>MONTHLY REPORT P&L — ${esc(biz)}</title><style>body{font-family:'Kantumruy Pro','Khmer OS Siemreap',sans-serif;padding:20px;color:#0f172a;}table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px;}th,td{border:1px solid #cbd5e1;padding:6px 8px;}th{background:#1e293b;color:#fff;}tr.tot{background:#fef3c7;font-weight:700;}</style></head><body><h2 style="margin:0;">${esc(biz)} — របាយការណ៍កាត់កងចំណូល-ចំណាយ (MONTHLY P&amp;L)</h2><div style="font-size:12px;color:#475569;">ចំណូលលក់សរុប System (រួមបន្ទប់ជួលខែស្រាប់) − ចំណាយសរុប POS (រួមទឹកភ្លើង/ជួលដីស្រាប់)</div><table><thead><tr><th>ល.រ</th><th>ប្រចាំខែ</th><th>បន្ទប់ជួលខែ</th><th>ប្រចាំថ្ងៃសុទ្ធ</th><th>ចំណូល System</th><th>ចំណាយ POS</th><th>ចំណេញសុទ្ធ</th><th>%</th><th>កំណត់ចំណាំ</th></tr></thead><tbody>${trs}<tr class="tot"><td colspan="2">សរុបរួម (${done.length} ខែ)</td><td style="text-align:right;">${fmtUsd(sRent)}</td><td style="text-align:right;">${fmtUsd(sDaily)}</td><td style="text-align:right;">${fmtUsd(sRev)}</td><td style="text-align:right;">-${fmtUsd(sExp)}</td><td style="text-align:right;">${fmtUsd(sNet)}</td><td style="text-align:right;">${(sRev>0?(sNet/sRev*100):0).toFixed(1)}%</td><td></td></tr></tbody></table><script>window.onload=()=>window.print();<\/script></body></html>`);
-      w.document.close();
+      const done = rows.filter(r => r.effRev > 0);
+      const sRent = done.reduce((s,r)=>s+r.rent,0), sDaily = done.reduce((s,r)=>s+r.daily,0);
+      const sRev = done.reduce((s,r)=>s+r.effRev,0), sExp = done.reduce((s,r)=>s+r.exp,0), sNet = done.reduce((s,r)=>s+r.net,0);
+      const pct = sRev > 0 ? (sNet / sRev) * 100 : 0;
+      const half = Math.round((Math.max(0, sNet) / 2) * 100) / 100;
+      const trs = rows.map((r,i)=>`<tr>
+        <td>${i+1}</td><td><strong>${esc(r.mk)}</strong></td>
+        <td class="r">${fmtUsd(r.rent)}</td><td class="r">${fmtUsd(r.daily)}</td>
+        <td class="r" style="color:#047857;font-weight:700;">${fmtUsd(r.effRev)}</td>
+        <td class="r" style="color:#b91c1c;">-${fmtUsd(r.exp)}</td>
+        <td class="r" style="color:#1d4ed8;font-weight:700;">${fmtUsd(r.net)}</td>
+        <td class="r">${r.pct.toFixed(1)}%</td>
+        <td class="r" style="color:#7c3aed;font-weight:700;">${fmtUsd(r.divHalf)}</td>
+        <td>${r.approved ? '🔒 បិទរួច' : '⏳ ព្រាង'} ${r.note ? '· ' + esc(r.note) : ''}</td>
+      </tr>`).join('');
+      const kpisHtml = `
+        <div class="kpi"><div class="lbl">💵 ចំណូលសរុប (លក់ជាក់ស្ដែង)</div><div class="val" style="color:#047857;">${fmtUsd(sRev)}</div><div class="sub">បន្ទប់ជួល ${fmtUsd(sRent)} · ប្រចាំថ្ងៃ ${fmtUsd(sDaily)}</div></div>
+        <div class="kpi"><div class="lbl">📉 ចំណាយសរុប (POS)</div><div class="val" style="color:#b91c1c;">-${fmtUsd(sExp)}</div><div class="sub">${done.length} ខែមានចំណូល</div></div>
+        <div class="kpi"><div class="lbl">💰 ប្រាក់ចំណេញសុទ្ធ (Net Profit)</div><div class="val" style="color:#1d4ed8;">${fmtUsd(sNet)}</div><div class="sub">អត្រាចំណេញ៖ ${pct.toFixed(1)}%</div></div>
+        <div class="kpi"><div class="lbl">🤝 ភាគលាភ 50% / 50%</div><div class="val" style="color:#7c3aed;">${fmtUsd(half)}</div><div class="sub">Ty Samann &amp; Keo Seng ម្នាក់</div></div>`;
+      const bodyHtml = `<table>
+        <thead><tr><th>ល.រ</th><th>ប្រចាំខែ</th><th class="r">បន្ទប់ជួល</th><th class="r">ប្រចាំថ្ងៃសុទ្ធ</th><th class="r">ចំណូលជាក់ស្ដែង</th><th class="r">ចំណាយ POS</th><th class="r">ចំណេញសុទ្ធ</th><th class="r">%</th><th class="r">ភាគលាភ 50%</th><th>ស្ថានភាព / ចំណាំ</th></tr></thead>
+        <tbody>${trs}<tr class="tot">
+          <td colspan="2">សរុបរួម (${done.length} ខែ)</td>
+          <td class="r">${fmtUsd(sRent)}</td><td class="r">${fmtUsd(sDaily)}</td>
+          <td class="r" style="color:#047857;">${fmtUsd(sRev)}</td><td class="r" style="color:#b91c1c;">-${fmtUsd(sExp)}</td>
+          <td class="r" style="color:#1d4ed8;">${fmtUsd(sNet)}</td><td class="r">${pct.toFixed(1)}%</td>
+          <td class="r" style="color:#7c3aed;">${fmtUsd(half)}</td><td>Ty Samann &amp; Keo Seng (50%/50%)</td>
+        </tr></tbody></table>`;
+      openOfficialBrandedA4Window({
+        title: 'របាយការណ៍បិទបញ្ជីកាត់កងចំណូល-ចំណាយ & ភាគលាភ (MONTHLY P&L)',
+        subtitle: 'Official Profit & Loss Closing Statement (ចំណូលលក់ជាក់ស្ដែង POS − ចំណាយ POS = ចំណេញសុទ្ធ & ភាគលាភ 50%/50%)',
+        periodBadge: `🏛️ របាយការណ៍ P&L ផ្លូវការ (${done.length} ខែ)`,
+        kpisHtml, bodyHtml
+      });
     });
 
     // ===== CLOUD POS v6.0: MULTI-STYLE EXECUTIVE HUB ENGINE (N8N | BENTO | STRIPE | ROOM MAP | COMMAND | MIX) =====
