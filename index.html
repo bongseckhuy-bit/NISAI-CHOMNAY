@@ -427,7 +427,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V7.4</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V7.5</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -507,7 +507,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v7.4</strong> · ⚡ Auto Carry-Over កុងទ័រ · 🧠 Gemini 4 / Helium AI · 🛡️ Watchdog v2.0 · 🟢 Live Devices &amp; Audit
+            Cloud POS Suite <strong>v7.5</strong> · ⚡ Live លម្អិតទឹកភ្លើង · 🔒 ID-Locked Close · 🧠 Gemini 4 / Helium AI · 🛡️ Watchdog v2.0
           </div>
         </div>
       </div>
@@ -988,7 +988,7 @@
 
             <!-- NODE 1B: CLOUD POS TRIGGER -->
             <div class="n8n-node done" id="node-pos" data-n8n-node="pos" style="left:10px; top:222px;">
-              <span class="n8n-badge-ok" id="nb-pos">✔ v7.4</span>
+              <span class="n8n-badge-ok" id="nb-pos">✔ v7.5</span>
               <div class="n8n-node-hdr">
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🧾</div>
                 <div><div class="n8n-title">Cloud POS Trigger</div><div class="n8n-sub">GitHub Pages UI</div></div>
@@ -1626,7 +1626,7 @@
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🌐</div>
                 <div><div class="n8n-title">GitHub Hosting &amp; JSON Export</div><div class="n8n-sub">bongseckhuy-bit/NISAI-CHOMNAY/index.html</div></div>
               </div>
-              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v7.4 (Live)</strong></div>
+              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v7.5 (Live)</strong></div>
             </div>
           </div>
         </div>
@@ -1813,6 +1813,16 @@
                   <div><label class="muted" style="font-size:11px;">លេខចុងគ្រា (ថ្មី)</label><input id="rentWaterNew" type="text" inputmode="decimal" autocomplete="off" placeholder="0" style="width:100%; margin-top:2px; padding:5px 8px;" /></div>
                 </div>
                 <div id="rentWaterCalcBadge" class="muted num" style="margin-top:5px; font-size:11.5px; font-weight:600; color:#38bdf8;">ប្រើអស់ 0 m³ × $0.50 = $0.00</div>
+              </div>
+            </div>
+            <!-- V7.5 LIVE DETAILED UTILITY & GRAND TOTAL BREAKDOWN PANEL -->
+            <div id="rentLiveMeterBreakdown" style="margin-top:8px; padding:9px 11px; border-radius:10px; border:1px solid rgba(56,189,248,0.45); background:rgba(15,23,42,0.38); font-size:12px;">
+              <div class="row between" style="margin-bottom:5px;">
+                <strong style="color:#38bdf8; font-size:12px;">🧮 សង្ខេបលម្អិតការគណនាទឹកភ្លើង &amp; ទឹកប្រាក់ត្រូវបង់ផ្ទាល់ (Live Breakdown)</strong>
+                <span id="rentMeterCarryHint" class="muted" style="font-size:11px;">📌 ចុងគ្រា Save ជាប់ Cloud អូតូសម្រាប់ដើមគ្រាខែក្រោយ</span>
+              </div>
+              <div id="rentLiveBreakdownRows" class="num" style="display:flex; flex-direction:column; gap:3px; line-height:1.5;">
+                <div class="muted">សូមជ្រើសបន្ទប់ និងបញ្ចូលលេខដើមគ្រា-ចុងគ្រា ដើម្បីឃើញលម្អិតការគណនាភ្លាមៗ...</div>
               </div>
             </div>
           </div>
@@ -6101,7 +6111,7 @@
           html: `<div class="subcard"><strong>គ្រុប៖</strong> និស្ស័យប៊ូតិក-វិក័យប័ត្រ<br><strong>Chat ID៖</strong> ${esc(config.chatId || '-1002818404012')}<br><strong>មុខងារ៖</strong> ទទួលរូបស្លីប ABA/ACLEDA/EDC (USD &amp; KHR ÷4,000), Reply លេខខ្មែរ, ឆែកសមតុល្យ <code>សល់ប៉ុន្មាន</code></div>`
         },
         pos: {
-          title: '🧾 Cloud POS Trigger (GitHub Pages v7.4)',
+          title: '🧾 Cloud POS Trigger (GitHub Pages v7.5)',
           html: `<div class="subcard"><strong>ប្រាក់ដាក់ចូល៖</strong> ${topups.length} សន្លឹក (${fmtUsd(summary.totalPool)})<br><strong>Admin PIN៖</strong> ការពារ ៤ ខ្ទង់ (Reset/Delete/Restore)<br><strong>Backup &amp; Logo៖</strong> គាំទ្រ .JSON Backup, Custom Logo &amp; 3 ហត្ថលេខា</div>`
         },
         ocr: {
@@ -7588,43 +7598,9 @@
         }
       }
 
-      // 3) When CLOSED (បានបង់រួច), auto-save next month's opening meter record in SYNC_RENTAL (unpaid draft so it NEVER inflates revenue or spams Telegram!)
-      if (isRentalPaid(rec) && nextMk && Array.isArray(list)) {
-        const nextIdx = list.findIndex(x =>
-          String(x.mk || '').trim() === nextMk &&
-          String(x.room || '').trim().toLowerCase() === rmKey
-        );
-        const rates = (typeof getUtilityRates === 'function') ? getUtilityRates() : { elec: 0.30, water: 0.50, channel: 'ABA' };
-        if (nextIdx >= 0) {
-          if (!isRentalPaid(list[nextIdx])) {
-            if (endE > 0) list[nextIdx].eOld = endE;
-            if (endW > 0) list[nextIdx].wOld = endW;
-            if (!list[nextIdx].eRate) list[nextIdx].eRate = Number(rec.eRate) || rates.elec;
-            if (!list[nextIdx].wRate) list[nextIdx].wRate = Number(rec.wRate) || rates.water;
-            if (!list[nextIdx].remark) list[nextIdx].remark = `📌 ដើមគ្រាអូតូពីខែ ${mk}`;
-          }
-        } else {
-          const baseRent = Number(matchedTenant?.baseRent) || (Number(rec.rA || 0) + Number(rec.rC || 0)) || 120;
-          const ch = rates.channel === 'CASH' ? 'CASH' : 'ABA';
-          const nextId = 'RNT-' + nextMk.replace('-', '') + '-' + String(rec.room).replace(/[^A-Za-z0-9]/g, '');
-          list.push({
-            id: nextId,
-            mk: nextMk,
-            date: nextMk + '-01',
-            room: rec.room,
-            name: rec.name || matchedTenant?.khmerName || matchedTenant?.latinName || '',
-            phone: rec.phone || matchedTenant?.phone || '',
-            wC: 0, wA: 0, eC: 0, eA: 0,
-            rC: ch === 'CASH' ? baseRent : 0,
-            rA: ch === 'ABA' ? baseRent : 0,
-            dC: 0, dA: 0, depC: 0, depA: 0,
-            eOld: endE, eNew: 0, eRate: Number(rec.eRate) || rates.elec,
-            wOld: endW, wNew: 0, wRate: Number(rec.wRate) || rates.water,
-            status: 'មិនទាន់បង់',
-            remark: `📌 ដើមគ្រាអូតូពីខែ ${mk}`
-          });
-        }
-      }
+      // 3) NEVER inject fake unpaid future-month bills into SYNC_RENTAL / Open Bills Queue!
+      // Instead, permanent 3-layer carry-over lives cleanly in:
+      //   (1) ROOM_METERS_VAULT (Cloud SYNC_SETTINGS), (2) Tenant Profile (lastElecMeter/lastWaterMeter), and (3) this closed SYNC_RENTAL record itself!
       return { nextMk, endE, endW };
     }
 
@@ -7718,18 +7694,53 @@
           document.getElementById('rentWA').value = '0';
           document.getElementById('rentWC').value = '0';
         } else {
-          if (eNew > 0) {
+          if (eNew > 0 || (eOld > 0 && document.activeElement?.id === 'rentElecNew')) {
             document.getElementById('rentEA').value = ch === 'ABA' ? String(eCost) : '0';
             document.getElementById('rentEC').value = ch === 'CASH' ? String(eCost) : '0';
           }
-          if (wNew > 0) {
+          if (wNew > 0 || (wOld > 0 && document.activeElement?.id === 'rentWaterNew')) {
             document.getElementById('rentWA').value = ch === 'ABA' ? String(wCost) : '0';
             document.getElementById('rentWC').value = ch === 'CASH' ? String(wCost) : '0';
           }
         }
         updateRentFormPreview();
       }
+      renderLiveMeterBreakdownBox({ billUtils, eOld, eNew, eUnits, eRate, eCost, wOld, wNew, wUnits, wRate, wCost, exR });
       return { billUtils, eOld, eNew, eUnits, eRate, eCost, wOld, wNew, wUnits, wRate, wCost };
+    }
+    function renderLiveMeterBreakdownBox(m) {
+      const box = document.getElementById('rentLiveBreakdownRows');
+      if (!box) return;
+      const n = id => Math.abs(parseKhmerNum(document.getElementById(id)?.value));
+      const exR = Number(m?.exR || (appState && appState.config && appState.config.exchangeRate) || 4000);
+      const eCost = m ? m.eCost : (n('rentEC') + n('rentEA'));
+      const wCost = m ? m.wCost : (n('rentWC') + n('rentWA'));
+      const eShow = Math.max(eCost, n('rentEC') + n('rentEA'));
+      const wShow = Math.max(wCost, n('rentWC') + n('rentWA'));
+      const roomAmt = n('rentRC') + n('rentRA');
+      const parkAmt = n('rentDC') + n('rentDA');
+      const depAmt = n('rentDepC') + n('rentDepA');
+      const grand = Math.round((eShow + wShow + roomAmt + parkAmt + depAmt) * 100) / 100;
+      const rmLbl = (document.getElementById('rentRoom')?.value || '').trim();
+      const eLine = m && m.billUtils && m.eNew > 0
+        ? `⚡ <strong>ភ្លើង</strong>៖ ដើមគ្រា <strong>${m.eOld}</strong> → ចុងគ្រា <strong>${m.eNew}</strong> = <strong>${m.eUnits} kWh</strong> × $${m.eRate.toFixed(2)} = <strong style="color:#fbbf24;">${fmtUsd(eShow)}</strong> <span class="muted">(${Math.round(eShow*exR).toLocaleString('en-US')} ៛)</span>`
+        : `⚡ <strong>ភ្លើង</strong>៖ ដើមគ្រា <strong>${m ? m.eOld : 0}</strong> kWh ${m && !m.billUtils ? '(មិនទាន់គិតលុយ)' : '· មិនទាន់វាយចុងគ្រា'} = <strong style="color:#fbbf24;">${fmtUsd(eShow)}</strong>`;
+      const wLine = m && m.billUtils && m.wNew > 0
+        ? `💧 <strong>ទឹក</strong>៖ ដើមគ្រា <strong>${m.wOld}</strong> → ចុងគ្រា <strong>${m.wNew}</strong> = <strong>${m.wUnits} m³</strong> × $${m.wRate.toFixed(2)} = <strong style="color:#38bdf8;">${fmtUsd(wShow)}</strong> <span class="muted">(${Math.round(wShow*exR).toLocaleString('en-US')} ៛)</span>`
+        : `💧 <strong>ទឹក</strong>៖ ដើមគ្រា <strong>${m ? m.wOld : 0}</strong> m³ ${m && !m.billUtils ? '(មិនទាន់គិតលុយ)' : '· មិនទាន់វាយចុងគ្រា'} = <strong style="color:#38bdf8;">${fmtUsd(wShow)}</strong>`;
+      const extras = [
+        `🏠 ថ្លៃបន្ទប់${rmLbl ? ' (' + esc(rmLbl) + ')' : ''}៖ <strong>${fmtUsd(roomAmt)}</strong>`,
+        parkAmt > 0 ? `🅿️ ចំណត៖ <strong>${fmtUsd(parkAmt)}</strong>` : '',
+        depAmt > 0 ? `💰 កក់បន្ទប់៖ <strong style="color:var(--warning);">${fmtUsd(depAmt)}</strong>` : ''
+      ].filter(Boolean).join(' · ');
+      box.innerHTML = `
+        <div>${eLine}</div>
+        <div>${wLine}</div>
+        <div style="border-top:1px dashed rgba(148,163,184,0.3); padding-top:4px; margin-top:2px;">${extras}</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:5px 8px; margin-top:3px; border-radius:7px; background:rgba(34,197,94,0.14); border:1px solid rgba(34,197,94,0.35);">
+          <span>💰 <strong>សរុបរួមត្រូវបង់ (ភ្លើង + ទឹក + បន្ទប់${parkAmt>0?' + ចំណត':''}${depAmt>0?' + កក់':''})</strong></span>
+          <strong style="color:var(--success); font-size:14.5px;">${fmtUsd(grand)} <span style="font-size:11.5px; font-weight:600;">(${Math.round(grand*exR).toLocaleString('en-US')} ៛)</span></strong>
+        </div>`;
     }
     ['utilElecRate','utilWaterRate','rentElecOld','rentElecNew','rentWaterOld','rentWaterNew'].forEach(id => {
       const el = document.getElementById(id);
@@ -8003,6 +8014,18 @@
       document.getElementById('rentPrevTot').textContent = fmtUsd(tot);
       const ptEl = document.getElementById('rentPrevPayToday');
       if (ptEl) ptEl.textContent = depTot > 0 ? `(រួមទាំងលុយកក់ ${fmtUsd(depTot)})` : '';
+      if (typeof renderLiveMeterBreakdownBox === 'function') {
+        const billUtils = document.getElementById('rentBillUtilitiesToggle') ? document.getElementById('rentBillUtilitiesToggle').checked : true;
+        const eRate = Math.max(0, parseKhmerNum(document.getElementById('utilElecRate')?.value));
+        const wRate = Math.max(0, parseKhmerNum(document.getElementById('utilWaterRate')?.value));
+        const eOld = parseKhmerNum(document.getElementById('rentElecOld')?.value);
+        const eNew = billUtils ? parseKhmerNum(document.getElementById('rentElecNew')?.value) : 0;
+        const wOld = parseKhmerNum(document.getElementById('rentWaterOld')?.value);
+        const wNew = billUtils ? parseKhmerNum(document.getElementById('rentWaterNew')?.value) : 0;
+        const eUnits = (billUtils && eNew > eOld) ? Math.round((eNew - eOld) * 100) / 100 : 0;
+        const wUnits = (billUtils && wNew > wOld) ? Math.round((wNew - wOld) * 100) / 100 : 0;
+        renderLiveMeterBreakdownBox({ billUtils, eOld, eNew, eUnits, eRate, eCost: Math.round(eUnits*eRate*100)/100, wOld, wNew, wUnits, wRate, wCost: Math.round(wUnits*wRate*100)/100 });
+      }
     }
     function syncDepositQuickFromFields() {
       const qEl = document.getElementById('rentDepositQuick');
@@ -8256,11 +8279,11 @@
           <td style="color:${stCol}; font-weight:700; white-space:nowrap;">${esc(r.status)}</td>
           <td class="muted">${esc(r.remark)}</td>
           <td class="text-right" style="white-space:nowrap;">
-            ${!paid ? `<button type="button" class="btn-sm btn-success" onclick="markRentalPaid(${r._origIdx}, false)" title="Close វិក្កយបត្រ (ទទួលលុយហើយ) — កត់ចូលចំណូលបន្ទប់ជួល">✅ Close ចូលចំណូល</button>` : `<button type="button" class="btn-sm" onclick="reopenRentalRow(${r._origIdx})" style="color:#f59e0b;" title="បើកវិញជាមិនទាន់បង់ (Undo Close ដើម្បីកែឡើងវិញ)">↩️ បើកវិញ</button>`}
-            ${(paid && secDep > 0) ? `<button type="button" class="btn-sm" onclick="refundRentalDepositAsExpense(${r._origIdx})" style="color:#f97316; border-color:rgba(249,115,22,0.45);" title="សងប្រាក់កក់ ${fmtUsd(secDep)} ឱ្យភ្ញៀវវិញ — កត់ចូល POS ចំណាយស្វ័យប្រវត្តិ!">💸 សងកក់វិញ</button>` : ''}
-            <button type="button" class="btn-sm" onclick="printTenantReceipt(${r._origIdx})" title="ព្រីនវិក្កយបត្រ 80mm Thermal">🖨️ 80mm</button>
-            <button type="button" class="btn-sm" onclick="editRentalRow(${r._origIdx})" title="កែសម្រួល">✏️</button>
-            <button type="button" class="btn-sm" onclick="deleteRentalRow(${r._origIdx})" style="color:var(--danger);" title="លុប">🗑️</button>
+            ${!paid ? `<button type="button" class="btn-sm btn-success" onclick="markRentalPaid('${esc(r.id)}', false)" title="Close វិក្កយបត្របន្ទប់ ${esc(r.room)} — កត់ចូលចំណូលបន្ទប់ជួល">✅ Close ចូលចំណូល</button>` : `<button type="button" class="btn-sm" onclick="reopenRentalRow('${esc(r.id)}')" style="color:#f59e0b;" title="បើកវិញជាមិនទាន់បង់ (Undo Close ដើម្បីកែឡើងវិញ)">↩️ បើកវិញ</button>`}
+            ${(paid && secDep > 0) ? `<button type="button" class="btn-sm" onclick="refundRentalDepositAsExpense('${esc(r.id)}')" style="color:#f97316; border-color:rgba(249,115,22,0.45);" title="សងប្រាក់កក់ ${fmtUsd(secDep)} ឱ្យភ្ញៀវវិញ — កត់ចូល POS ចំណាយស្វ័យប្រវត្តិ!">💸 សងកក់វិញ</button>` : ''}
+            <button type="button" class="btn-sm" onclick="printTenantReceipt('${esc(r.id)}')" title="ព្រីនវិក្កយបត្រ 80mm Thermal">🖨️ 80mm</button>
+            <button type="button" class="btn-sm" onclick="editRentalRow('${esc(r.id)}')" title="កែសម្រួល">✏️</button>
+            <button type="button" class="btn-sm" onclick="deleteRentalRow('${esc(r.id)}')" style="color:var(--danger);" title="លុប">🗑️</button>
           </td>
         </tr>`;
       }).join('') || `<tr><td colspan="17" class="muted" style="text-align:center; padding:16px;">${rentLedgerStatusFilter === 'paid' ? 'មិនទាន់មានបន្ទប់ Close បង់ប្រាក់ក្នុងជម្រើសនេះនៅឡើយទេ' : (rentLedgerStatusFilter === 'unpaid' ? '🎉 គ្មានវិក្កយបត្ររង់ចាំបង់ទេ — បន្ទប់ទាំងអស់បានបិទរួចរាល់!' : 'គ្មានទិន្នន័យ')}</td></tr>`;
@@ -8397,10 +8420,10 @@
           <div class="row between" style="gap:6px;">
             <span class="muted" style="font-size:11px;">${esc(r.status)} ${r.remark ? '· ' + esc(r.remark) : ''}</span>
             <div class="row" style="gap:5px;">
-              <button type="button" class="btn-sm" onclick="printTenantReceipt(${idx})" title="ព្រីនវិក្កយបត្រ 80mm ម្ដងទៀត">🖨️ 80mm</button>
-              <button type="button" class="btn-sm" onclick="editRentalRow(${idx})" title="កែវិក្កយបត្រ">✏️</button>
-              <button type="button" class="btn-sm btn-success" onclick="markRentalPaid(${idx}, false)" title="Close វិក្កយបត្រនេះ — កត់ចូលចំណូលបន្ទប់ជួលភ្លាម">✅ Close ចូលចំណូល</button>
-              <button type="button" class="btn-sm btn-primary" onclick="markRentalPaid(${idx}, true)" title="Close ចូលចំណូល &amp; ព្រីន 80mm (PAID)">✅ Close &amp; ព្រីន</button>
+              <button type="button" class="btn-sm" onclick="printTenantReceipt('${esc(r.id)}')" title="ព្រីនវិក្កយបត្រ 80mm ម្ដងទៀត">🖨️ 80mm</button>
+              <button type="button" class="btn-sm" onclick="editRentalRow('${esc(r.id)}')" title="កែវិក្កយបត្រ">✏️</button>
+              <button type="button" class="btn-sm btn-success" onclick="markRentalPaid('${esc(r.id)}', false)" title="Close វិក្កយបត្របន្ទប់ ${esc(r.room)} — កត់ចូលចំណូលបន្ទប់ជួលភ្លាម">✅ Close ចូលចំណូល</button>
+              <button type="button" class="btn-sm btn-primary" onclick="markRentalPaid('${esc(r.id)}', true)" title="Close បន្ទប់ ${esc(r.room)} &amp; ព្រីន 80mm (PAID)">✅ Close &amp; ព្រីន</button>
             </div>
           </div>
         </div>`;
@@ -8413,10 +8436,20 @@
       if (forcedStatus) obj.status = forcedStatus;
       if (!obj.mk || !obj.name) { showToast('សូមជ្រើសប្រចាំខែ និងជ្រើសឈ្មោះអតិថិជន!'); return; }
       const list = getRentalRecords();
-      const eIdx = parseInt(document.getElementById('rentEditIdx').value, 10);
+      let eIdx = parseInt(document.getElementById('rentEditIdx').value, 10);
+      // Prevent duplicate unpaid bills for the exact same (month, room) when saving or closing!
+      if ((isNaN(eIdx) || eIdx < 0 || eIdx >= list.length) && obj.room) {
+        const sameUnpaidIdx = list.findIndex(x =>
+          String(x.mk || '').trim() === String(obj.mk || '').trim() &&
+          String(x.room || '').trim().toLowerCase() === String(obj.room || '').trim().toLowerCase() &&
+          !isRentalPaid(x)
+        );
+        if (sameUnpaidIdx >= 0) eIdx = sameUnpaidIdx;
+      }
       let savedIdx = -1;
       if (eIdx >= 0 && eIdx < list.length) {
-        list[eIdx] = { ...list[eIdx], ...obj };
+        const origId = list[eIdx].id;
+        list[eIdx] = { ...list[eIdx], ...obj, id: origId || obj.id };
         savedIdx = eIdx;
         document.getElementById('rentEditIdx').value = '-1';
         document.getElementById('rentCancelEditBtn').classList.add('hidden');
@@ -8462,10 +8495,21 @@
       open80mmReceiptWindow(obj);
     });
 
-    window.markRentalPaid = function(idx, printAfter = false) {
+    function resolveRentalIdx(list, idOrIdx) {
+      if (typeof idOrIdx === 'string' && idOrIdx.trim() !== '' && isNaN(Number(idOrIdx))) {
+        return list.findIndex(x => String(x.id || '') === idOrIdx);
+      }
+      const byId = list.findIndex(x => String(x.id || '') === String(idOrIdx));
+      if (byId >= 0) return byId;
+      const n = Number(idOrIdx);
+      return (Number.isInteger(n) && n >= 0 && n < list.length) ? n : -1;
+    }
+
+    window.markRentalPaid = function(idOrIdx, printAfter = false) {
       if (!userCan('rentalAdd')) { showToast('🔒 គណនីនេះមិនមានសិទ្ធិ Close វិក្កយបត្រទេ!'); return; }
       const list = getRentalRecords();
-      const r = list[idx];
+      const idx = resolveRentalIdx(list, idOrIdx);
+      const r = idx >= 0 ? list[idx] : null;
       if (!r) return;
       const tot = Number(r.wC||0)+Number(r.eC||0)+Number(r.rC||0)+Number(r.dC||0)+Number(r.depC||0)+Number(r.wA||0)+Number(r.eA||0)+Number(r.rA||0)+Number(r.dA||0)+Number(r.depA||0);
       r.status = 'បានបង់រួច';
@@ -8473,15 +8517,17 @@
       const co = carryOverRoomMetersOnClose(r, list);
       saveRentalRecords(list);
       const coTxt = (co && co.nextMk && (co.endE > 0 || co.endW > 0))
-        ? ` · 📌 ផ្ទេរចុងគ្រា (ភ្លើង ${co.endE} / ទឹក ${co.endW}) ➔ ដើមគ្រាខែ ${co.nextMk} អូតូ!`
+        ? ` · 📌 រក្សាទុកចុងគ្រា (ភ្លើង ${co.endE} / ទឹក ${co.endW}) ជាដើមគ្រាខែ ${co.nextMk} អូតូ!`
         : '';
       showToast(`✅ បាន Close វិក្កយបត្របន្ទប់ ${r.room} (${r.name}) ${fmtUsd(tot)}${coTxt}`);
       if (printAfter) open80mmReceiptWindow(r);
     };
 
-    window.editRentalRow = function(idx) {
+    window.editRentalRow = function(idOrIdx) {
       if (!userCan('rentalAdd')) { showToast('🔒 គណនីនេះមិនមានសិទ្ធិកែបន្ទប់ជួលទេ!'); return; }
-      const r = getRentalRecords()[idx];
+      const list = getRentalRecords();
+      const idx = resolveRentalIdx(list, idOrIdx);
+      const r = idx >= 0 ? list[idx] : null;
       if (!r) return;
       document.getElementById('rentEditIdx').value = String(idx);
       document.getElementById('rentMonth').value = r.mk;
@@ -8513,9 +8559,10 @@
       document.getElementById('rentCancelEditBtn').classList.add('hidden');
       document.getElementById('rentSaveBtn').textContent = '💾 រក្សាទុកចំណូល';
     });
-    window.reopenRentalRow = function(idx) {
+    window.reopenRentalRow = function(idOrIdx) {
       const list = getRentalRecords();
-      const r = list[idx];
+      const idx = resolveRentalIdx(list, idOrIdx);
+      const r = idx >= 0 ? list[idx] : null;
       if (!r) return;
       requireAdminPin(`↩️ បញ្ចូល Admin PIN ដើម្បីបើកវិក្កយបត្របន្ទប់ ${r.room} (${r.name} · ខែ ${r.mk}) ត្រឡប់ជា «មិនទាន់បង់» វិញ (ដកចេញពីចំណូលសិន ដើម្បីកែឡើងវិញ)៖`, () => {
         r.status = 'មិនទាន់បង់';
@@ -8524,10 +8571,11 @@
       });
     };
 
-    window.refundRentalDepositAsExpense = function(idx) {
+    window.refundRentalDepositAsExpense = function(idOrIdx) {
       if (!userCan('expenseAdd')) { showToast('🔒 គណនីនេះមិនមានសិទ្ធិកត់ចំណាយទេ!'); return; }
       const list = getRentalRecords();
-      const r = list[idx];
+      const idx = resolveRentalIdx(list, idOrIdx);
+      const r = idx >= 0 ? list[idx] : null;
       if (!r) return;
       const secDep = Math.round((Number(r.depC||0) + Number(r.depA||0)) * 100) / 100;
       if (secDep <= 0) { showToast('បន្ទប់នេះមិនមានប្រាក់កក់ត្រូវសងទេ!'); return; }
@@ -8551,13 +8599,16 @@
       });
     };
 
-    window.deleteRentalRow = function(idx) {
+    window.deleteRentalRow = function(idOrIdx) {
       const list = getRentalRecords();
-      const r = list[idx];
+      const idx = resolveRentalIdx(list, idOrIdx);
+      const r = idx >= 0 ? list[idx] : null;
       if (!r) return;
       requireAdminPin(`🔐 បញ្ចូល Admin PIN ដើម្បីលុបបន្ទប់ ${r.room} (${r.name} · ខែ ${r.mk})៖`, () => {
-        list.splice(idx, 1);
-        saveRentalRecords(list);
+        const curList = getRentalRecords();
+        const delIdx = resolveRentalIdx(curList, r.id || idOrIdx);
+        if (delIdx >= 0) curList.splice(delIdx, 1);
+        saveRentalRecords(curList);
         showToast(`🗑️ បានលុបបន្ទប់ ${r.room} (${r.name}) រួចរាល់!`);
       });
     };
@@ -8718,8 +8769,10 @@
       w.document.close();
     }
 
-    window.printTenantReceipt = function(idx) {
-      const r = getRentalRecords()[idx];
+    window.printTenantReceipt = function(idOrIdx) {
+      const list = getRentalRecords();
+      const idx = resolveRentalIdx(list, idOrIdx);
+      const r = idx >= 0 ? list[idx] : null;
       if (!r) return;
       open80mmReceiptWindow(r);
     };
