@@ -427,7 +427,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V7.6</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V7.7</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -507,7 +507,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v7.6</strong> · 📊 តារាងបន្ទប់ជួល Excel-Style · ✅ បង់រួច 1-Click · 🧠 Gemini 4 / Helium AI · 🛡️ Watchdog v2.0
+            Cloud POS Suite <strong>v7.7</strong> · 🔒 បិទបញ្ជីអូតូឆ្លងខែ · 📊 តារាងបន្ទប់ Excel-Style · 🧠 Gemini 4 / Helium AI · 🛡️ Watchdog v2.0
           </div>
         </div>
       </div>
@@ -988,7 +988,7 @@
 
             <!-- NODE 1B: CLOUD POS TRIGGER -->
             <div class="n8n-node done" id="node-pos" data-n8n-node="pos" style="left:10px; top:222px;">
-              <span class="n8n-badge-ok" id="nb-pos">✔ v7.6</span>
+              <span class="n8n-badge-ok" id="nb-pos">✔ v7.7</span>
               <div class="n8n-node-hdr">
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🧾</div>
                 <div><div class="n8n-title">Cloud POS Trigger</div><div class="n8n-sub">GitHub Pages UI</div></div>
@@ -1626,7 +1626,7 @@
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🌐</div>
                 <div><div class="n8n-title">GitHub Hosting &amp; JSON Export</div><div class="n8n-sub">bongseckhuy-bit/NISAI-CHOMNAY/index.html</div></div>
               </div>
-              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v7.6 (Live)</strong></div>
+              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v7.7 (Live)</strong></div>
             </div>
           </div>
         </div>
@@ -1718,9 +1718,11 @@
               <h3 style="font-size:15.5px;">📊 ផ្ទាំង Preview ចំណូលបន្ទប់ជួលប្រចាំខែ៖ <strong id="rmPrevMonthLabel" style="color:var(--primary);">2026-12</strong></h3>
               <span class="badge" style="font-size:11px; color:var(--success); border-color:rgba(34,197,94,0.4);">រាប់តែបន្ទប់ Close បង់រួច ១០០%</span>
             </div>
-            <div class="row" style="gap:6px;">
+            <div class="row" style="gap:6px; flex-wrap:wrap;">
               <button type="button" class="btn-sm" id="rmPrevMonthBtn">◀ ខែមុន</button>
               <button type="button" class="btn-sm" id="rmNextMonthBtn">ខែបន្ទាប់ ▶</button>
+              <button type="button" class="btn-danger btn-sm" id="rentCloseMonthBtn" title="បិទបញ្ជីបន្ទប់ជួលប្រចាំខែនេះ + Lock ទិន្នន័យ + ផ្ទេរដើមគ្រាខែក្រោយអូតូ (បើមិនចុច ប្រព័ន្ធនឹងបិទអូតូពេលឆ្លងខែថ្មី!)">🔒 បិទបញ្ជីខែ</button>
+              <button type="button" class="btn-success btn-sm hidden" id="rentReopenMonthBtn" title="បើកបញ្ជីបន្ទប់ជួលខែនេះឡើងវិញ (ត្រូវការ Admin PIN)">🔓 បើកបញ្ជីវិញ</button>
             </div>
           </div>
           <div class="grid-2" style="margin-bottom:8px;">
@@ -5029,17 +5031,123 @@
     }
     function checkDay1ClosingBanner() {
       const b = document.getElementById('day1CloseBanner');
-      if (!b) return;
-      const now = new Date();
-      if (now.getDate() === 1) {
-        const prevMk = getPrevMonthKey(now.toISOString().slice(0, 7));
-        const lbl = document.getElementById('day1PrevMonthLbl');
-        if (lbl) lbl.textContent = prevMk;
-        b.classList.remove('hidden');
-      } else {
-        b.classList.add('hidden');
+      if (b) b.classList.add('hidden');
+      // V7.7: Run real automatic month-end closing whenever the real calendar crosses into a new month!
+      if (typeof runAutoMonthRolloverCheck === 'function') runAutoMonthRolloverCheck();
+    }
+    const RENTAL_CLOSED_MONTHS_KEY = 'nissay_rental_closed_months_v1';
+    const EXP_AUTO_CLOSED_KEY = 'nissay_exp_auto_closed_v1';
+    function getRentalClosedMonths() {
+      try { return JSON.parse(localStorage.getItem(RENTAL_CLOSED_MONTHS_KEY) || '{}') || {}; } catch { return {}; }
+    }
+    function saveRentalClosedMonths(map) {
+      localStorage.setItem(RENTAL_CLOSED_MONTHS_KEY, JSON.stringify(map || {}));
+      if (typeof markSettingDirty === 'function') markSettingDirty('rentalClosedMonths');
+    }
+    function isRentalMonthClosed(mk) {
+      const m = getRentalClosedMonths();
+      return !!(mk && m[mk] && m[mk].closed);
+    }
+    function closeRentalMonthNow(mk, isAuto = false) {
+      if (!/^\d{4}-\d{2}$/.test(String(mk || ''))) return;
+      const list = getRentalRecords();
+      const mRecs = list.filter(r => r.mk === mk);
+      mRecs.forEach(r => {
+        if (typeof carryOverRoomMetersOnClose === 'function') carryOverRoomMetersOnClose(r, list);
+      });
+      const map = getRentalClosedMonths();
+      map[mk] = {
+        closed: true,
+        auto: !!isAuto,
+        closedAt: new Date().toISOString(),
+        closedBy: isAuto ? 'Auto Month-End AI' : (getActivePosUser()?.name || 'VOEURN SEAKHUY')
+      };
+      saveRentalClosedMonths(map);
+      if (typeof renderRentalWorkspace === 'function') renderRentalWorkspace();
+    }
+    let isAutoMonthRolloverRunning = false;
+    async function runAutoMonthRolloverCheck() {
+      if (isAutoMonthRolloverRunning) return;
+      isAutoMonthRolloverRunning = true;
+      try {
+        const now = new Date();
+        const curMk = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        const prevMk = getPrevMonthKey(curMk);
+        if (!prevMk) return;
+
+        // 1) Auto-close previous Rental Month if it has records and isn't closed yet
+        const rList = getRentalRecords();
+        if (rList.some(r => r.mk === prevMk) && !isRentalMonthClosed(prevMk)) {
+          closeRentalMonthNow(prevMk, true);
+          showToast(`🌙 ឆ្លងខែថ្មី (${curMk}) — ប្រព័ន្ធបានបិទបញ្ជីបន្ទប់ជួលខែ ${prevMk} & ផ្ទេរដើមគ្រាអូតូរួចរាល់!`);
+        }
+
+        // 2) Auto-close previous Expense POS Month in Cloud & roll over remaining balance to curMk!
+        if (cloudApiUrl) {
+          let doneMap = {};
+          try { doneMap = JSON.parse(localStorage.getItem(EXP_AUTO_CLOSED_KEY) || '{}') || {}; } catch {}
+          if (!doneMap[prevMk]) {
+            const st = await fetch(`${cloudApiUrl}?month=${encodeURIComponent(prevMk)}`).then(r => r.json()).catch(() => null);
+            if (st && st.ok) {
+              const isOpen = String(st.status || st.summary?.status || 'open').toLowerCase() !== 'closed';
+              if (isOpen && ((st.rows && st.rows.length > 0) || Number(st.summary?.remaining || 0) > 0)) {
+                const rem = Number(st.summary?.remaining || 0);
+                await fetch(cloudApiUrl, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                  body: JSON.stringify({
+                    action: 'closeMonth',
+                    monthKey: prevMk,
+                    closedBy: 'Auto Month-End AI',
+                    closingNote: `បិទបញ្ជីស្វ័យប្រវត្តិពេលឆ្លងខែថ្មី (${curMk}) · ផ្ទេរសមតុល្យសល់ ${fmtUsd(rem)}`
+                  })
+                }).catch(() => {});
+                if (rem > 0) {
+                  await fetch(cloudApiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                      action: 'setBudget',
+                      monthKey: curMk,
+                      mode: 'set',
+                      amountUsd: Math.round(rem * 100) / 100,
+                      note: `ផ្ទេរសមតុល្យសល់អូតូពីការបិទបញ្ជីខែ ${prevMk}`
+                    })
+                  }).catch(() => {});
+                }
+                showToast(`🌙 ឆ្លងខែថ្មី (${curMk}) — បិទបញ្ជីចំណាយខែ ${prevMk} & ផ្ទេរសល់ ${fmtUsd(rem)} ចូលដើមខែ ${curMk} អូតូ!`);
+              }
+              doneMap[prevMk] = new Date().toISOString();
+              localStorage.setItem(EXP_AUTO_CLOSED_KEY, JSON.stringify(doneMap));
+            }
+          }
+        }
+      } catch (e) {
+        console.warn('runAutoMonthRolloverCheck:', e);
+      } finally {
+        isAutoMonthRolloverRunning = false;
       }
     }
+    setInterval(() => { if (typeof runAutoMonthRolloverCheck === 'function') runAutoMonthRolloverCheck(); }, 60000);
+
+    document.getElementById('rentCloseMonthBtn')?.addEventListener('click', () => {
+      const curMk = document.getElementById('rentMonth')?.value || new Date().toISOString().slice(0, 7);
+      const nextMk = getNextMonthKey(curMk);
+      requireAdminPin(`🔒 បញ្ចូល Admin PIN ដើម្បីបិទបញ្ជីបន្ទប់ជួលខែ ${curMk} និងផ្ទេរលេខកុងទ័រចុងគ្រាទាំងអស់ទៅដើមគ្រាខែ ${nextMk}៖`, () => {
+        closeRentalMonthNow(curMk, false);
+        showToast(`🔒 បានបិទបញ្ជីបន្ទប់ជួលខែ ${curMk} & ផ្ទេរដើមគ្រាទៅខែ ${nextMk} រួចរាល់ ១០០%!`);
+      });
+    });
+    document.getElementById('rentReopenMonthBtn')?.addEventListener('click', () => {
+      const curMk = document.getElementById('rentMonth')?.value || new Date().toISOString().slice(0, 7);
+      requireAdminPin(`🔓 បញ្ចូល Admin PIN ដើម្បីបើកបញ្ជីបន្ទប់ជួលខែ ${curMk} ឡើងវិញ៖`, () => {
+        const map = getRentalClosedMonths();
+        delete map[curMk];
+        saveRentalClosedMonths(map);
+        if (typeof renderRentalWorkspace === 'function') renderRentalWorkspace();
+        showToast(`🔓 បានបើកបញ្ជីបន្ទប់ជួលខែ ${curMk} ឡើងវិញរួចរាល់!`);
+      });
+    });
     document.getElementById('day1JumpCloseBtn')?.addEventListener('click', () => {
       const prevMk = getPrevMonthKey(new Date().toISOString().slice(0, 7));
       switchWorkspace('expense');
@@ -6126,7 +6234,7 @@
           html: `<div class="subcard"><strong>គ្រុប៖</strong> និស្ស័យប៊ូតិក-វិក័យប័ត្រ<br><strong>Chat ID៖</strong> ${esc(config.chatId || '-1002818404012')}<br><strong>មុខងារ៖</strong> ទទួលរូបស្លីប ABA/ACLEDA/EDC (USD &amp; KHR ÷4,000), Reply លេខខ្មែរ, ឆែកសមតុល្យ <code>សល់ប៉ុន្មាន</code></div>`
         },
         pos: {
-          title: '🧾 Cloud POS Trigger (GitHub Pages v7.6)',
+          title: '🧾 Cloud POS Trigger (GitHub Pages v7.7)',
           html: `<div class="subcard"><strong>ប្រាក់ដាក់ចូល៖</strong> ${topups.length} សន្លឹក (${fmtUsd(summary.totalPool)})<br><strong>Admin PIN៖</strong> ការពារ ៤ ខ្ទង់ (Reset/Delete/Restore)<br><strong>Backup &amp; Logo៖</strong> គាំទ្រ .JSON Backup, Custom Logo &amp; 3 ហត្ថលេខា</div>`
         },
         ocr: {
@@ -6770,6 +6878,11 @@
         const gc = getGeminiCfg();
         if (gc && gc.apiKey) addItem('geminiAiCfg', { apiKey: gc.apiKey, model: gc.model, updatedAt: new Date().toISOString() });
       } catch {}
+      // 12. Closed Rental Months Map (manual & auto month-end closing)
+      try {
+        const rcm = getRentalClosedMonths();
+        if (rcm && Object.keys(rcm).length) addItem('rentalClosedMonths', rcm);
+      } catch {}
       return items;
     }
 
@@ -6854,6 +6967,9 @@
           localStorage.setItem(GEMINI_KEY_LS, String(obj.apiKey).trim());
           if (obj.model) localStorage.setItem(GEMINI_MODEL_LS, String(obj.model).trim());
           if (typeof updateGeminiStatusUI === 'function') updateGeminiStatusUI();
+        } else if (key === 'rentalClosedMonths' && typeof obj === 'object') {
+          localStorage.setItem(RENTAL_CLOSED_MONTHS_KEY, JSON.stringify({ ...getRentalClosedMonths(), ...obj }));
+          if (typeof renderRentalWorkspace === 'function') renderRentalWorkspace();
         }
       } catch (e) { console.warn('applyCloudSettingKey:', key, e); }
     }
@@ -7822,8 +7938,12 @@
       const pct = Math.min(100, Math.round((paidRecs.length / denom) * 100));
 
       const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-      setT('rmPrevMonthLabel', `ខែ ${curMk}`);
+      setT('rmPrevMonthLabel', `ខែ ${curMk}${isRentalMonthClosed(curMk) ? ' 🔒 (បានបិទបញ្ជី)' : ''}`);
       setT('rentTableMkLabel', curMk);
+      const rcBtn = document.getElementById('rentCloseMonthBtn');
+      const roBtn = document.getElementById('rentReopenMonthBtn');
+      if (rcBtn) rcBtn.classList.toggle('hidden', isRentalMonthClosed(curMk));
+      if (roBtn) roBtn.classList.toggle('hidden', !isRentalMonthClosed(curMk));
       setT('rmPrevPaidUsd', fmtUsd(paidS.tot));
       setT('rmPrevPaidDetail', `${paidRecs.length} បន្ទប់បង់រួច · 💵 ${fmtUsd(paidS.cash)} · 🏦 ${fmtUsd(paidS.aba)} · ≈ ${Math.round(paidS.tot * rate).toLocaleString('en-US')} ៛`);
       setT('rmPrevPctText', `${pct}%`);
