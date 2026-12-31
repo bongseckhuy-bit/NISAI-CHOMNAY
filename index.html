@@ -428,7 +428,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V8.2</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V8.3</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -508,7 +508,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v8.2</strong> · 📊 ក្រាហ្វិកមានខ្នាត &amp; បរិយាយលម្អិត · 🔍 ឆែក Bot ពិតប្រាកដ 100% · 🧠 Zero-Key Khmer AI · 🖨️ A4 18mm
+            Cloud POS Suite <strong>v8.3</strong> · 🔴 ពណ៌ស្តង់ដារក្រាហ្វិកដូចគ្នា 100% (ខ្ពស់បំផុត = ក្រហម) · 📊 ខ្នាតលម្អិត · 🔍 ឆែក Bot ពិតប្រាកដ
           </div>
         </div>
       </div>
@@ -989,7 +989,7 @@
 
             <!-- NODE 1B: CLOUD POS TRIGGER -->
             <div class="n8n-node done" id="node-pos" data-n8n-node="pos" style="left:10px; top:222px;">
-              <span class="n8n-badge-ok" id="nb-pos">✔ v8.2</span>
+              <span class="n8n-badge-ok" id="nb-pos">✔ v8.3</span>
               <div class="n8n-node-hdr">
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🧾</div>
                 <div><div class="n8n-title">Cloud POS Trigger</div><div class="n8n-sub">GitHub Pages UI</div></div>
@@ -1081,7 +1081,7 @@
             <button type="button" class="btn-sm" id="toggleCustomizePrintBtn">🎛️ កែទម្រង់ Preview / Margin / Header</button>
             <button type="button" class="btn-sm" id="quickAddCatStmtBtn">+ បន្ថែម Category</button>
             <button type="button" class="btn-sm" id="jumpBrandingBtn">🏛️ ដាក់ Logo &amp; ហត្ថលេខា</button>
-            <button type="button" class="btn-primary" onclick="window.print()">🖨️ បោះពុម្ពរបាយការណ៍ (A4)</button>
+            <button type="button" class="btn-primary" onclick="printExpenseStatementPdf()">🖨️ បោះពុម្ពរបាយការណ៍ (A4)</button>
           </div>
         </div>
 
@@ -1611,7 +1611,7 @@
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🌐</div>
                 <div><div class="n8n-title">GitHub Hosting &amp; JSON Export</div><div class="n8n-sub">bongseckhuy-bit/NISAI-CHOMNAY/index.html</div></div>
               </div>
-              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v8.2 (Live)</strong></div>
+              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v8.3 (Live)</strong></div>
             </div>
           </div>
         </div>
@@ -2499,7 +2499,7 @@
       <div class="row between no-print" style="margin-bottom: 10px;">
         <h3>🧾 វិក្កយបត្រផ្លូវការ</h3>
         <div class="row">
-          <button type="button" class="btn-primary btn-sm" onclick="window.print()">🖨️ បោះពុម្ព</button>
+          <button type="button" class="btn-primary btn-sm" onclick="printExpenseStatementPdf()">🖨️ បោះពុម្ព</button>
           <button type="button" class="btn-sm" id="closeVoucherBtn">✕ បិទ</button>
         </div>
       </div>
@@ -3317,7 +3317,17 @@
       if (typeof markSettingDirty === 'function') markSettingDirty('printPrefs');
     }
 
-    // ===== GRAPHIC DATA VISUALIZATION V8.2 (LABELED AXES, PEAK CALLOUTS & INTERACTIVE DETAILS) =====
+    // ===== GRAPHIC DATA VISUALIZATION V8.3 (UNIFIED PEAK RED COLOR + LABELED AXES & DETAILS) =====
+    const PEAK_EXPENSE_COLOR = '#f43f5e';
+    const NON_PEAK_FALLBACK_COLORS = ['#38bdf8', '#f59e0b', '#10b981', '#8b5cf6', '#06b6d4', '#ec4899', '#14b8a6', '#60a5fa', '#eab308', '#84cc16', '#6366f1', '#94a3b8'];
+    function getUnifiedExpenseCatColor(catId, rankIdx) {
+      if (rankIdx === 0) return PEAK_EXPENSE_COLOR; // ALWAYS RED for #1 Highest Expense across ALL charts!
+      const base = CAT_COLORS[catId] || NON_PEAK_FALLBACK_COLORS[rankIdx % NON_PEAK_FALLBACK_COLORS.length];
+      if (base === '#f43f5e' || base === '#fb7185' || base === '#e11d48') {
+        return NON_PEAK_FALLBACK_COLORS[(rankIdx + 2) % NON_PEAK_FALLBACK_COLORS.length];
+      }
+      return base;
+    }
     function encChartAttr(s) {
       return encodeURIComponent(String(s || '')).replace(/'/g, '%27');
     }
@@ -3332,8 +3342,9 @@
         return `<div class="muted" style="padding:20px; text-align:center;">មិនទាន់មានទិន្នន័យចំណាយសម្រាប់ក្រាហ្វិកទេ</div>`;
       }
       let offset = 0;
-      const topCat = catSums[0];
-      const slices = catSums.map((c, idx) => {
+      const unifiedCats = catSums.map((c, idx) => ({ ...c, color: getUnifiedExpenseCatColor(c.id, idx) }));
+      const topCat = unifiedCats[0];
+      const slices = unifiedCats.map((c, idx) => {
         const frac = c.total / totalSpent;
         const dash = frac * circ;
         const cntTxt = c.count ? ` · ${c.count} វិក្កយបត្រ` : '';
@@ -3351,10 +3362,10 @@
         ${slices}
         <text x="${cx}" y="${cy - 8}" text-anchor="middle" fill="${txtSub}" font-size="9.5">ចំណាយសរុប ($)</text>
         <text x="${cx}" y="${cy + 10}" text-anchor="middle" fill="${txtMain}" font-size="14" font-weight="700">${fmtUsd(totalSpent)}</text>
-        <text x="${cx}" y="${cy + 24}" text-anchor="middle" fill="${topCat.color}" font-size="8.5" font-weight="700">🏆 #1 ${esc(topCat.label.slice(0, 14))}</text>
+        <text x="${cx}" y="${cy + 24}" text-anchor="middle" fill="${PEAK_EXPENSE_COLOR}" font-size="8.5" font-weight="700">🏆 #1 ${esc(topCat.label.slice(0, 14))}</text>
       </svg>`;
       const legend = `<div style="flex:1; min-width:230px; display:flex; flex-direction:column; gap:6px; font-size:12px;">
-        ${catSums.slice(0, 8).map((c, idx) => {
+        ${unifiedCats.slice(0, 8).map((c, idx) => {
           const pct = ((c.total / totalSpent) * 100).toFixed(1);
           const isTop = idx === 0;
           const subParts = [];
@@ -3473,8 +3484,9 @@
       const avgLine = avgVal > 0 ? `<line x1="${padL}" y1="${avgY.toFixed(1)}" x2="${W - padR}" y2="${avgY.toFixed(1)}" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="5,4" />
         <text x="${W - padR - 4}" y="${Math.max(padT + 10, avgY - 4).toFixed(1)}" text-anchor="end" fill="#f59e0b" font-size="9" font-weight="700">មធ្យម ${fmtUsd(avgVal)}/ថ្ងៃ</text>` : '';
 
-      const topDaysSummary = Object.keys(byDay).map(Number).filter(d => byDay[d] > 0)
-        .sort((a, b) => byDay[b] - byDay[a]).slice(0, 3)
+      const topDaysRanked = Object.keys(byDay).map(Number).filter(d => byDay[d] > 0)
+        .sort((a, b) => byDay[b] - byDay[a]);
+      const topDaysSummary = topDaysRanked.slice(0, 3)
         .map((d, i) => {
           const top = [...itemsByDay[d]].sort((a, b) => b.amt - a.amt)[0];
           const icon = i === 0 ? '🏆' : (i === 1 ? '🥈' : '🥉');
@@ -3485,12 +3497,46 @@
         ? `<strong>🏆 ថ្ងៃចំណាយខ្ពស់ជាងគេ៖ ថ្ងៃទី ${peakDay}/${esc(mkLabel)}</strong> — សរុប <strong style="color:#f43f5e;">-${fmtUsd(peakVal)}</strong> (${peakItems.length} វិក្កយបត្រ) · មុខទំនិញធំ៖ <strong>${esc(peakTop.note)}</strong> <span class="muted">(${esc(peakTop.cat)} · ${fmtUsd(peakTop.amt)})</span>`
         : `<span class="muted">ដាក់ Mouse ឬចុចលើដុំក្រាហ្វិកថ្ងៃណាមួយ ដើម្បីមើលឈ្មោះមុខទំនិញចំណាយលម្អិត</span>`;
 
-      const footerHtml = `
+      const printKeyTableHtml = (!interactive && topDaysRanked.length) ? `
+        <div style="margin-top:8px;">
+          <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:10px; color:#334155; margin-bottom:5px;">
+            <span><strong style="color:#f43f5e;">■ ពណ៌ក្រហម</strong> = ថ្ងៃចំណាយខ្ពស់បំផុត (#1)</span>
+            <span><strong style="color:#2563eb;">■ ពណ៌ខៀវ</strong> = ថ្ងៃចំណាយធម្មតា</span>
+            <span><strong style="color:#d97706;">┈ បន្ទាត់លឿង</strong> = មធ្យម ${fmtUsd(avgVal)}/ថ្ងៃ</span>
+          </div>
+          <table style="width:100%; border-collapse:collapse; font-size:10px; margin:0;">
+            <thead><tr style="background:#f1f5f9;">
+              <th style="border:1px solid #cbd5e1; padding:3px 6px; width:42px;">ចំណាត់ថ្នាក់</th>
+              <th style="border:1px solid #cbd5e1; padding:3px 6px; width:62px;">ថ្ងៃទី</th>
+              <th style="border:1px solid #cbd5e1; padding:3px 6px;">បរិយាយមុខទំនិញធំបំផុតប្រចាំថ្ងៃ (សម្រាប់អានលើក្រដាស/PDF)</th>
+              <th style="border:1px solid #cbd5e1; padding:3px 6px; width:52px; text-align:center;">វិក្កយបត្រ</th>
+              <th style="border:1px solid #cbd5e1; padding:3px 6px; width:82px; text-align:right;">សរុបថ្ងៃនោះ</th>
+            </tr></thead>
+            <tbody>
+              ${topDaysRanked.slice(0, 6).map((d, idx) => {
+                const sortedItems = [...itemsByDay[d]].sort((a, b) => b.amt - a.amt);
+                const top = sortedItems[0];
+                const extra = sortedItems.length > 1 ? ` <span style="color:#64748b;">(+${sortedItems.length - 1} មុខទៀត)</span>` : '';
+                const isPk = idx === 0;
+                return `<tr style="${isPk ? 'background:#fff1f2; font-weight:700;' : ''}">
+                  <td style="border:1px solid #cbd5e1; padding:3px 6px; text-align:center; color:${isPk ? '#e11d48' : '#334155'};">${isPk ? '🏆 #1' : '#' + (idx + 1)}</td>
+                  <td style="border:1px solid #cbd5e1; padding:3px 6px; color:${isPk ? '#e11d48' : '#0f172a'}; font-weight:700;">ថ្ងៃទី ${d}</td>
+                  <td style="border:1px solid #cbd5e1; padding:3px 6px;">${esc(top ? top.note : '')}${top && top.cat ? ` <span style="color:#475569;">(${esc(top.cat)})</span>` : ''}${extra}</td>
+                  <td style="border:1px solid #cbd5e1; padding:3px 6px; text-align:center;">${sortedItems.length}</td>
+                  <td style="border:1px solid #cbd5e1; padding:3px 6px; text-align:right; color:${isPk ? '#e11d48' : '#0f172a'}; font-weight:700;">${fmtUsd(byDay[d])}</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>` : '';
+
+      const footerHtml = interactive ? `
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:8px;">
           <span style="font-size:11px; color:${txtCol}; font-weight:700;">📌 ថ្ងៃចំណាយធំបំផុត៖</span>
           ${topDaysSummary || `<span style="font-size:11px; color:${txtCol};">មិនទាន់មានចំណាយ</span>`}
         </div>
-        ${interactive ? `<div id="${detailId}" style="margin-top:8px; padding:8px 11px; border-radius:8px; font-size:12px; line-height:1.5; background:${darkMode ? 'rgba(15,23,42,0.65)' : '#f8fafc'}; border:1px solid ${darkMode ? 'rgba(56,189,248,0.28)' : '#cbd5e1'}; color:${txtMain};">${defaultInspectHtml}</div>` : ''}`;
+        <div id="${detailId}" style="margin-top:8px; padding:8px 11px; border-radius:8px; font-size:12px; line-height:1.5; background:${darkMode ? 'rgba(15,23,42,0.65)' : '#f8fafc'}; border:1px solid ${darkMode ? 'rgba(56,189,248,0.28)' : '#cbd5e1'}; color:${txtMain};">${defaultInspectHtml}</div>`
+        : printKeyTableHtml;
 
       return `<svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:560px; height:auto; display:block;">${yLines}${axisTitles}${bars.join('')}${avgLine}${peakCalloutSvg}</svg>${footerHtml}`;
     }
@@ -3543,11 +3589,11 @@
       document.getElementById('analyticsTop5Wrap').innerHTML = top5.length ? top5.map((t, i) => {
         const amt = Math.abs(Number(t.amountUsd) || 0);
         const w = (amt / maxTop) * 100;
-        const col = CAT_COLORS[t.category] || '#94a3b8';
+        const col = i === 0 ? PEAK_EXPENSE_COLOR : (isDarkChart ? '#38bdf8' : '#2563eb');
         return `<div>
           <div class="row between" style="font-size:12.5px; margin-bottom:3px;">
-            <span><strong>#${i + 1}</strong> · ${esc(t.voucherNo)} · <span class="muted">${esc(t.timestamp)}</span> · <strong>${esc(t.note)}</strong> <span class="muted">(${esc(t.categoryLabel || getCatLabel(t.category))})</span></span>
-            <strong class="num" style="color:var(--danger);">-${fmt(amt)}</strong>
+            <span><strong>${i === 0 ? '🏆 #1 (ខ្ពស់ជាងគេ)' : '#' + (i + 1)}</strong> · ${esc(t.voucherNo)} · <span class="muted">${esc(t.timestamp)}</span> · <strong>${esc(t.note)}</strong> <span class="muted">(${esc(t.categoryLabel || getCatLabel(t.category))})</span></span>
+            <strong class="num" style="color:${i === 0 ? PEAK_EXPENSE_COLOR : 'var(--danger)'};">-${fmt(amt)}</strong>
           </div>
           <div class="progress" style="margin-top:0; height:9px;"><div style="width:${w.toFixed(1)}%; background:${col};"></div></div>
         </div>`;
@@ -3620,9 +3666,11 @@
       const totals = appState.categories.map(c => ({
         ...c, sum: transactions.filter(t => t.category === c.id).reduce((a, b) => a + Number(b.amountUsd), 0)
       })).sort((a, b) => b.sum - a.sum);
-      document.getElementById('catBars').innerHTML = totals.map(c => {
+      document.getElementById('catBars').innerHTML = totals.map((c, idx) => {
         const pct = summary.totalSpent > 0 ? (c.sum / summary.totalSpent) * 100 : 0;
-        return `<div><div class="row between" style="font-size:12px; margin-bottom:3px;"><span>${esc(c.label)}</span><span class="muted num">${fmt(c.sum)} (${pct.toFixed(0)}%)</span></div><div class="progress" style="margin-top:0;"><div style="width:${pct}%; background:${CAT_COLORS[c.id] || '#94a3b8'};"></div></div></div>`;
+        const barCol = c.sum > 0 ? getUnifiedExpenseCatColor(c.id, idx) : '#94a3b8';
+        const peakTag = (idx === 0 && c.sum > 0) ? ' <span style="font-size:10px; padding:1px 5px; border-radius:99px; background:#f43f5e; color:#fff; font-weight:700;">🏆 ខ្ពស់ជាងគេ</span>' : '';
+        return `<div><div class="row between" style="font-size:12px; margin-bottom:3px;"><span><span class="dot" style="display:inline-block; width:8px; height:8px; background:${barCol}; margin-right:6px;"></span>${esc(c.label)}${peakTag}</span><span class="muted num">${fmt(c.sum)} (${pct.toFixed(0)}%)</span></div><div class="progress" style="margin-top:0;"><div style="width:${pct}%; background:${barCol};"></div></div></div>`;
       }).join('');
     }
 
@@ -3877,6 +3925,33 @@
 
       const footerBlock = pp.footerNote ? `<div style="margin-top:18px; padding-top:8px; border-top:1px solid #cbd5e1; text-align:center; font-size:11px; color:#64748b;">${esc(pp.footerNote)} · បោះពុម្ពថ្ងៃ ${new Date().toISOString().slice(0, 10)}</div>` : '';
 
+      const defaultAppTitle = 'ផ្ទះសំណាក់ និស្ស័យប៊ូទិក — Cloud POS (GitHub + Google Sheets)';
+      function buildExpensePdfFileName() {
+        const s = (appState && appState.summary) ? appState.summary : null;
+        const mk = (s && s.monthKey) || selectedMonth || new Date().toISOString().slice(0, 7);
+        const spentStr = s ? Number(s.totalSpent || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '0.00';
+        const statusTag = (s && s.closed) ? '_បិទបញ្ជីរួច' : '';
+        return `NISSAI_បិទបញ្ជីចំណាយ_${mk}_ចំណាយសរុប_$${spentStr}${statusTag}`;
+      }
+      window.printExpenseStatementPdf = function() {
+        const prevTitle = document.title;
+        document.title = buildExpensePdfFileName();
+        const restore = () => { document.title = prevTitle || defaultAppTitle; };
+        window.addEventListener('afterprint', restore, { once: true });
+        window.print();
+        setTimeout(restore, 2500);
+      };
+      if (!window.__nissaiBeforePrintBound) {
+        window.__nissaiBeforePrintBound = true;
+        window.addEventListener('beforeprint', () => {
+          window.__nissaiPrevTitle = document.title;
+          document.title = buildExpensePdfFileName();
+        });
+        window.addEventListener('afterprint', () => {
+          if (window.__nissaiPrevTitle) document.title = window.__nissaiPrevTitle;
+        });
+      }
+
       const stmtEl = document.getElementById('printableStatement');
       stmtEl.innerHTML = `
         <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:12px; margin-bottom:14px;">
@@ -4065,14 +4140,16 @@
       })).filter(c => c.total > 0).sort((a, b) => b.total - a.total);
 
       document.getElementById('allTimeDonutWrap').innerHTML = buildDonutChartSvg(catSums, grandTotal, !document.body.classList.contains('theme-ivory'));
-      document.getElementById('allTimeCatBarsWrap').innerHTML = catSums.map(c => {
+      document.getElementById('allTimeCatBarsWrap').innerHTML = catSums.map((c, idx) => {
         const pct = grandTotal > 0 ? (c.total / grandTotal) * 100 : 0;
+        const col = getUnifiedExpenseCatColor(c.id, idx);
+        const peakTag = idx === 0 ? ' <span style="font-size:10px; padding:1px 5px; border-radius:99px; background:#f43f5e; color:#fff; font-weight:700;">🏆 ខ្ពស់ជាងគេ</span>' : '';
         return `<div>
           <div class="row between" style="font-size:12.5px; margin-bottom:3px;">
-            <span><span class="dot" style="display:inline-block; width:8px; height:8px; background:${c.color}; margin-right:6px;"></span>${esc(c.label)}</span>
+            <span><span class="dot" style="display:inline-block; width:8px; height:8px; background:${col}; margin-right:6px;"></span>${esc(c.label)}${peakTag}</span>
             <strong class="num">${fmt(c.total)} <span class="muted">(${pct.toFixed(1)}%)</span></strong>
           </div>
-          <div class="progress" style="margin-top:0; height:8px;"><div style="width:${pct.toFixed(1)}%; background:${c.color};"></div></div>
+          <div class="progress" style="margin-top:0; height:8px;"><div style="width:${pct.toFixed(1)}%; background:${col};"></div></div>
         </div>`;
       }).join('');
 
@@ -4200,7 +4277,9 @@
       const rowsHtml = sorted.map((m, i) => `<tr><td>${i + 1}</td><td><strong>${esc(m.monthKey)}</strong></td><td style="text-align:right;">${m.txCount}</td><td style="text-align:right;">$${m.totalSpent.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td style="text-align:right;">${Math.round(m.totalSpent * rate).toLocaleString('en-US')} ៛</td><td style="text-align:right;">${grand > 0 ? ((m.totalSpent / grand) * 100).toFixed(1) : '0.0'}%</td></tr>`).join('');
       const w = window.open('', '_blank', 'width=900,height=720');
       if (!w) { showToast('សូមអនុញ្ញាត Pop-up ដើម្បីបោះពុម្ព!'); return; }
-      w.document.write(`<!doctype html><html lang="km"><head><meta charset="utf-8"><title>របាយការណ៍ចំណាយសរុបតាំងពីដើម — ${esc(biz)}</title><style>body{font-family:'Khmer OS Siemreap','Kantumruy Pro',sans-serif;padding:20px;color:#0f172a;}h1{margin:0 0 4px;font-size:20px;}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12.5px;}th,td{border:1px solid #cbd5e1;padding:6px 8px;}th{background:#f1f5f9;text-align:left;}tr.tot{background:#fef3c7;font-weight:700;}</style></head><body><h1>${esc(biz)}</h1><div>របាយការណ៍ចំណាយសរុបតាំងពីដើមដល់ឥឡូវ (${esc(sorted[0].monthKey)} → ${esc(sorted[sorted.length-1].monthKey)} · ${sorted.length} ខែ)</div><table><thead><tr><th>#</th><th>ខែ / ឆ្នាំ</th><th style="text-align:right;">វិក្កយបត្រ</th><th style="text-align:right;">ចំណាយ (USD)</th><th style="text-align:right;">ចំណាយ (KHR)</th><th style="text-align:right;">%</th></tr></thead><tbody>${rowsHtml}<tr class="tot"><td colspan="2">សរុបរួមទាំងអស់ (${sorted.length} ខែ)</td><td style="text-align:right;">${txSum}</td><td style="text-align:right;">$${grand.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td style="text-align:right;">${Math.round(grand * rate).toLocaleString('en-US')} ៛</td><td style="text-align:right;">100%</td></tr></tbody></table><script>window.onload=()=>window.print();<\/script></body></html>`);
+      const grandFmt = grand.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+      const allTimePdfTitle = `NISSAI_ចំណាយសរុបទាំងអស់_${sorted[0].monthKey}_ដល់_${sorted[sorted.length-1].monthKey}_សរុប_$${grandFmt}`;
+      w.document.write(`<!doctype html><html lang="km"><head><meta charset="utf-8"><title>${esc(allTimePdfTitle)}</title><style>body{font-family:'Khmer OS Siemreap','Kantumruy Pro',sans-serif;padding:20px;color:#0f172a;}h1{margin:0 0 4px;font-size:20px;}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12.5px;}th,td{border:1px solid #cbd5e1;padding:6px 8px;}th{background:#f1f5f9;text-align:left;}tr.tot{background:#fef3c7;font-weight:700;}</style></head><body><h1>${esc(biz)}</h1><div>របាយការណ៍ចំណាយសរុបតាំងពីដើមដល់ឥឡូវ (${esc(sorted[0].monthKey)} → ${esc(sorted[sorted.length-1].monthKey)} · ${sorted.length} ខែ)</div><table><thead><tr><th>#</th><th>ខែ / ឆ្នាំ</th><th style="text-align:right;">វិក្កយបត្រ</th><th style="text-align:right;">ចំណាយ (USD)</th><th style="text-align:right;">ចំណាយ (KHR)</th><th style="text-align:right;">%</th></tr></thead><tbody>${rowsHtml}<tr class="tot"><td colspan="2">សរុបរួមទាំងអស់ (${sorted.length} ខែ)</td><td style="text-align:right;">${txSum}</td><td style="text-align:right;">$${grandFmt}</td><td style="text-align:right;">${Math.round(grand * rate).toLocaleString('en-US')} ៛</td><td style="text-align:right;">100%</td></tr></tbody></table><script>window.onload=()=>window.print();<\/script></body></html>`);
       w.document.close();
     });
     document.getElementById('syncNowBtn').addEventListener('click', () => cloudGetState());
@@ -6392,7 +6471,7 @@
           html: `<div class="subcard"><strong>គ្រុប៖</strong> និស្ស័យប៊ូតិក-វិក័យប័ត្រ<br><strong>Chat ID៖</strong> ${esc(config.chatId || '-1002818404012')}<br><strong>មុខងារ៖</strong> ទទួលរូបស្លីប ABA/ACLEDA/EDC (USD &amp; KHR ÷4,000), Reply លេខខ្មែរ, ឆែកសមតុល្យ <code>សល់ប៉ុន្មាន</code></div>`
         },
         pos: {
-          title: '🧾 Cloud POS Trigger (GitHub Pages v8.2)',
+          title: '🧾 Cloud POS Trigger (GitHub Pages v8.3)',
           html: `<div class="subcard"><strong>ប្រាក់ដាក់ចូល៖</strong> ${topups.length} សន្លឹក (${fmtUsd(summary.totalPool)})<br><strong>Admin PIN៖</strong> ការពារ ៤ ខ្ទង់ (Reset/Delete/Restore)<br><strong>Backup &amp; Logo៖</strong> គាំទ្រ .JSON Backup, Custom Logo &amp; 3 ហត្ថលេខា</div>`
         },
         ocr: {
@@ -9226,7 +9305,8 @@
       const paid = isRentalPaid(r);
       const w = window.open('', '_blank', 'width=420,height=720');
       if (!w) { showToast('⚠️ សូមអនុញ្ញាត Popup ដើម្បីព្រីនវិក្កយបត្រ 80mm!'); return; }
-      w.document.write(`<!doctype html><html lang="km"><head><meta charset="utf-8"><title>វិក្កយបត្រ 80mm - បន្ទប់ ${esc(r.room)}</title>
+      const slipPdfTitle = `NISSAI_វិក្កយបត្រ80mm_បន្ទប់${r.room || ''}_${r.mk || ''}_សរុប_${fmtUsd(tot)}`;
+      w.document.write(`<!doctype html><html lang="km"><head><meta charset="utf-8"><title>${esc(slipPdfTitle)}</title>
       <style>
         @page { size: 80mm auto; margin: 0; }
         * { box-sizing: border-box; font-family: 'Kantumruy Pro', 'Khmer OS Siemreap', sans-serif; }
@@ -10280,8 +10360,8 @@
       await navigator.clipboard.writeText(lines.join('\n'));
       showToast('📋 បាន Copy តារាង P&L + រូបមន្តរួចរាល់ — Ctrl+V ចូល Google Sheet បានភ្លាម!');
     });
-    // ===== V7.9: OFFICIAL BRANDED A4 CLOSING REPORT ENGINE (LOGO + KPI CARDS + TABLE + 3 OFFICIAL SIGNATURES!) =====
-    function openOfficialBrandedA4Window({ title, subtitle, periodBadge, kpisHtml, bodyHtml }) {
+    // ===== V8.3: OFFICIAL BRANDED A4 CLOSING REPORT ENGINE (LOGO + KPI CARDS + SMART PDF FILENAME + 3 OFFICIAL SIGNATURES!) =====
+    function openOfficialBrandedA4Window({ title, subtitle, periodBadge, kpisHtml, bodyHtml, pdfFileName }) {
       const b = (typeof getBranding === 'function') ? getBranding() : { logo: '', preparedName: 'អ្នករៀបចំបញ្ជី', reviewedName: 'អ្នកត្រួតពិនិត្យ', approvedName: 'VOEURN SEAKHUY' };
       const prefs = (typeof getPrintPrefs === 'function') ? getPrintPrefs() : {};
       const biz = prefs.headerTitle || (appState && appState.config && appState.config.businessName) || 'ផ្ទះសំណាក់ និស្ស័យប៊ូទិក (Nissai Boutique Guesthouse)';
@@ -10298,7 +10378,8 @@
         </div>`;
       const w = window.open('', '_blank', 'width=980,height=780');
       if (!w) { showToast('⚠️ សូមអនុញ្ញាត Pop-up ដើម្បីព្រីនរបាយការណ៍ A4!'); return; }
-      w.document.write(`<!doctype html><html lang="km"><head><meta charset="utf-8"><title>${esc(title)} — ${esc(biz)}</title>
+      const docTitle = pdfFileName || `${title} — ${biz}`;
+      w.document.write(`<!doctype html><html lang="km"><head><meta charset="utf-8"><title>${esc(docTitle)}</title>
         <style>
           @page { size: A4 portrait; margin: 18mm 18mm 18mm 18mm; }
           * { box-sizing: border-box; }
@@ -10354,7 +10435,7 @@
           ${sigBlock('អ្នកត្រួតពិនិត្យ (Reviewed By)', b.reviewedSig, b.reviewedName)}
           ${sigBlock('អនុម័តបិទបញ្ជី / ប្រធានគ្រប់គ្រងទូទៅ (Approved By)', b.approvedSig, b.approvedName)}
         </div>
-        <div class="ftr"><span>${esc(footerNote)}</span><span>Nissai Cloud POS Suite v8.0 · A4 Official Statement (18mm Margin)</span></div>
+        <div class="ftr"><span>${esc(footerNote)}</span><span>Nissai Cloud POS Suite v8.3 · A4 Official Statement (18mm Margin)</span></div>
         </div>
         <script>setTimeout(() => window.print(), 350);<\/script>
       </body></html>`);
@@ -10404,6 +10485,7 @@
         title: `របាយការណ៍បិទបញ្ជីចំណូលបន្ទប់ជួលប្រចាំខែ ${curMk}`,
         subtitle: 'Rental Income Official Monthly Closing Report (រាប់តែបន្ទប់បង់រួចជាក់ស្ដែង ១០០%)',
         periodBadge: isRentalMonthClosed(curMk) ? `🔒 បានបិទបញ្ជីខែ ${curMk}` : `📊 ខែ ${curMk} (${pct}%)`,
+        pdfFileName: `NISSAI_បិទបញ្ជីបន្ទប់ជួល_${curMk}_ចំណូលសរុប_${fmtUsd(sTot)}_${paidRecs.length}បន្ទប់`,
         kpisHtml, bodyHtml
       });
     });
@@ -10443,6 +10525,7 @@
         title: 'របាយការណ៍បិទបញ្ជីកាត់កងចំណូល-ចំណាយ & ភាគលាភ (MONTHLY P&L)',
         subtitle: 'Official Profit & Loss Closing Statement (ចំណូលលក់ជាក់ស្ដែង POS − ចំណាយ POS = ចំណេញសុទ្ធ & ភាគលាភ 50%/50%)',
         periodBadge: `🏛️ របាយការណ៍ P&L ផ្លូវការ (${done.length} ខែ)`,
+        pdfFileName: `NISSAI_របាយការណ៍_PnL_ចំណូល_${fmtUsd(sRev)}_ចំណាយ_${fmtUsd(sExp)}_ចំណេញ_${fmtUsd(sNet)}`,
         kpisHtml, bodyHtml
       });
     });
@@ -10495,6 +10578,7 @@
         title: `របាយការណ៍បិទបញ្ជីរួមទាំងអស់ប្រចាំខែ ${targetMk} (MASTER CLOSING REPORT)`,
         subtitle: 'Consolidated Monthly Financial Statement: Revenue + Rental Income + POS Expenses + Net Profit & 50%/50% Dividends',
         periodBadge: (mPnl.approved || isRentalMonthClosed(targetMk)) ? `🔒 បិទបញ្ជីរួមខែ ${targetMk}` : `🏛️ របាយការណ៍រួមខែ ${targetMk}`,
+        pdfFileName: `NISSAI_បិទបញ្ជីរួម_${targetMk}_ចំណូល_${fmtUsd(mPnl.effRev)}_ចំណាយ_${fmtUsd(mPnl.exp)}_ចំណេញ_${fmtUsd(mPnl.net)}`,
         kpisHtml, bodyHtml
       });
     });
