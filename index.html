@@ -408,10 +408,11 @@
     .audit-item.ev-login { border-left: 4px solid #22c55e; }
     .audit-item.ev-logout { border-left: 4px solid #f59e0b; }
     .audit-item.ev-action { border-left: 4px solid #38bdf8; }
+    @page { size: A4 portrait; margin: 18mm 18mm 18mm 18mm; }
     @media print {
       .no-print { display: none !important; }
       .print-only { display: inline !important; }
-      body { background: #fff !important; color: #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { background: #fff !important; color: #000 !important; padding: 4mm 5mm !important; margin: 0 auto !important; max-width: 174mm !important; box-sizing: border-box !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .card, .subcard { border: 1px solid #ccc !important; background: #fff !important; color: #000 !important; box-shadow: none !important; }
       .voucher-sheet table { border: 1px solid #94a3b8 !important; }
       .voucher-sheet thead th { background: #f1f5f9 !important; border: 1px solid #94a3b8 !important; }
@@ -427,7 +428,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V7.9</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V8.0</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -507,7 +508,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v7.9</strong> · 🖨️ របាយការណ៍បិទបញ្ជី A4 ផ្លូវការ (Logo + ហត្ថលេខា ៣) · 🔒 បិទបញ្ជីរួម · 📊 តារាងបន្ទប់ Excel-Style
+            Cloud POS Suite <strong>v8.0</strong> · 🖨️ A4 Margin 18mm ស្អាត + Master A4 រួមទាំងអស់ · 🔒 បិទបញ្ជីរួម · 📊 តារាងបន្ទប់ Excel-Style
           </div>
         </div>
       </div>
@@ -988,7 +989,7 @@
 
             <!-- NODE 1B: CLOUD POS TRIGGER -->
             <div class="n8n-node done" id="node-pos" data-n8n-node="pos" style="left:10px; top:222px;">
-              <span class="n8n-badge-ok" id="nb-pos">✔ v7.9</span>
+              <span class="n8n-badge-ok" id="nb-pos">✔ v8.0</span>
               <div class="n8n-node-hdr">
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🧾</div>
                 <div><div class="n8n-title">Cloud POS Trigger</div><div class="n8n-sub">GitHub Pages UI</div></div>
@@ -1486,7 +1487,7 @@
 
           <div class="subcard">
             <div class="row between" style="margin-bottom:6px;">
-              <strong>✍️ ហត្ថលេខាទី ៣ — អនុម័តបិទបញ្ជី / ថៅកែ (Approved By)</strong>
+              <strong>✍️ ហត្ថលេខាទី ៣ — អនុម័តបិទបញ្ជី / ប្រធានគ្រប់គ្រងទូទៅ (Approved By)</strong>
               <div class="row">
                 <input id="sigApprovedFile" type="file" accept="image/*" class="hidden" />
                 <button type="button" class="btn-sm" data-sig-draw="approved">✍️ ស៊ីញេផ្ទាល់</button>
@@ -1495,7 +1496,7 @@
               </div>
             </div>
             <div class="row" style="gap:10px;">
-              <input id="sigApprovedName" type="text" placeholder="ឈ្មោះម្ចាស់អាជីវកម្ម (VOEURN SEAKHUY)" style="flex:1;" />
+              <input id="sigApprovedName" type="text" placeholder="VOEURN SEAKHUY (ប្រធានគ្រប់គ្រងទូទៅ)" style="flex:1;" />
               <img id="sigApprovedPreview" class="hidden" style="height:42px; max-width:130px; background:#fff; border-radius:6px; padding:2px; object-fit:contain;" />
             </div>
           </div>
@@ -1626,7 +1627,7 @@
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🌐</div>
                 <div><div class="n8n-title">GitHub Hosting &amp; JSON Export</div><div class="n8n-sub">bongseckhuy-bit/NISAI-CHOMNAY/index.html</div></div>
               </div>
-              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v7.9 (Live)</strong></div>
+              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v8.0 (Live)</strong></div>
             </div>
           </div>
         </div>
@@ -2136,6 +2137,7 @@
             <button type="button" class="btn-sm" id="pnlSyncPosExpBtn">🔄 ទាញចំណាយថ្មីពី POS</button>
             <button type="button" class="btn-sm" id="pnlCopyTsvBtn">📋 Copy ដាក់ Sheet</button>
             <button type="button" class="btn-primary" id="pnlPrintBtn">🖨️ បោះពុម្ព P&amp;L (A4)</button>
+            <button type="button" class="btn-success" id="pnlPrintMasterBtn" title="ព្រីនរបាយការណ៍បិទបញ្ជីរួមទាំងអស់ (P&L + បន្ទប់ជួល + ចំណាយ + Logo + ហត្ថលេខា ៣) ក្នុងឯកសារ A4 តែមួយ">🏛️ ព្រីនបិទបញ្ជីរួមទាំងអស់ (Master A4)</button>
           </div>
         </div>
       </div>
@@ -2714,10 +2716,10 @@
           reviewedSig: raw.reviewedSig || '',
           reviewedName: raw.reviewedName || 'អ្នកត្រួតពិនិត្យ',
           approvedSig: raw.approvedSig || '',
-          approvedName: raw.approvedName || 'VOEURN SEAKHUY'
+          approvedName: (!raw.approvedName || raw.approvedName.trim() === 'VOEURN SEAKHUY') ? 'VOEURN SEAKHUY (ប្រធានគ្រប់គ្រងទូទៅ)' : raw.approvedName
         };
       } catch {
-        return { logo: '', paymentQr: '', paymentQrCaption: '📲 ស្កែន QR ដើម្បីបង់ប្រាក់ (ABA / KHQR)', preparedSig: '', preparedName: 'អ្នករៀបចំបញ្ជី', reviewedSig: '', reviewedName: 'អ្នកត្រួតពិនិត្យ', approvedSig: '', approvedName: 'VOEURN SEAKHUY' };
+        return { logo: '', paymentQr: '', paymentQrCaption: '📲 ស្កែន QR ដើម្បីបង់ប្រាក់ (ABA / KHQR)', preparedSig: '', preparedName: 'អ្នករៀបចំបញ្ជី', reviewedSig: '', reviewedName: 'អ្នកត្រួតពិនិត្យ', approvedSig: '', approvedName: 'VOEURN SEAKHUY (ប្រធានគ្រប់គ្រងទូទៅ)' };
       }
     }
     function setBranding(b, pushToCloud = true) {
@@ -3280,7 +3282,7 @@
           headerTitle: p.headerTitle || '',
           headerSub: p.headerSub || '',
           footerNote: p.footerNote || 'ផ្ទះសំណាក់ និស្ស័យប៊ូទិក · របាយការណ៍គណនេយ្យផ្លូវការ (Cloud POS)',
-          marginMm: String(p.marginMm || '12'),
+          marginMm: String(p.marginMm || '18'),
           fontSizePx: String(p.fontSizePx || '11.5'),
           gridStyle: p.gridStyle || 'soft',
           showCharts: p.showCharts !== false,
@@ -3708,7 +3710,7 @@
           <div class="sig-grid">
             ${sigBoxHtml('អ្នកចំណាយ', '', tx.fromName || 'ហត្ថលេខា')}
             ${sigBoxHtml('គណនេយ្យករ', b.preparedSig, b.preparedName || 'ហត្ថលេខា')}
-            ${sigBoxHtml('អនុម័តដោយ (ថៅកែ)', b.approvedSig, b.approvedName || 'VOEURN SEAKHUY')}
+            ${sigBoxHtml('អនុម័តដោយ (ប្រធានគ្រប់គ្រងទូទៅ)', b.approvedSig, b.approvedName || 'VOEURN SEAKHUY (ប្រធានគ្រប់គ្រងទូទៅ)')}
           </div>`;
         document.getElementById('voucherModal').classList.remove('hidden');
       }));
@@ -3778,7 +3780,7 @@
         <div class="sig-grid">
           ${sigBoxHtml('អ្នករៀបចំបញ្ជី', b.preparedSig, b.preparedName || 'ហត្ថលេខា & កាលបរិច្ឆេទ')}
           ${sigBoxHtml('អ្នកត្រួតពិនិត្យ', b.reviewedSig, b.reviewedName || 'ហត្ថលេខា & កាលបរិច្ឆេទ')}
-          ${sigBoxHtml('អនុម័តបិទបញ្ជី', b.approvedSig, summary.closedBy || b.approvedName || 'VOEURN SEAKHUY')}
+          ${sigBoxHtml('អនុម័តបិទបញ្ជី (ប្រធានគ្រប់គ្រងទូទៅ)', b.approvedSig, (summary.closedBy && summary.closedBy !== 'VOEURN SEAKHUY') ? summary.closedBy : (b.approvedName || 'VOEURN SEAKHUY (ប្រធានគ្រប់គ្រងទូទៅ)'))}
         </div>` : '';
 
       const footerBlock = pp.footerNote ? `<div style="margin-top:18px; padding-top:8px; border-top:1px solid #cbd5e1; text-align:center; font-size:11px; color:#64748b;">${esc(pp.footerNote)} · បោះពុម្ពថ្ងៃ ${new Date().toISOString().slice(0, 10)}</div>` : '';
@@ -5646,7 +5648,7 @@
       const b = getBranding();
       b.preparedName = document.getElementById('sigPreparedName').value.trim() || 'អ្នករៀបចំបញ្ជី';
       b.reviewedName = document.getElementById('sigReviewedName').value.trim() || 'អ្នកត្រួតពិនិត្យ';
-      b.approvedName = document.getElementById('sigApprovedName').value.trim() || 'VOEURN SEAKHUY';
+      b.approvedName = document.getElementById('sigApprovedName').value.trim() || 'VOEURN SEAKHUY (ប្រធានគ្រប់គ្រងទូទៅ)';
       setBranding(b);
       showToast('💾 បានរក្សាទុកឈ្មោះអ្នកចុះហត្ថលេខាជោគជ័យ!');
     });
@@ -5702,7 +5704,7 @@
     sigCanvas.addEventListener('touchmove', moveSigDraw, { passive: false });
     sigCanvas.addEventListener('touchend', endSigDraw);
 
-    const SIG_TITLES = { prepared: 'អ្នករៀបចំបញ្ជី', reviewed: 'អ្នកត្រួតពិនិត្យ', approved: 'អនុម័តបិទបញ្ជី / ថៅកែ' };
+    const SIG_TITLES = { prepared: 'អ្នករៀបចំបញ្ជី', reviewed: 'អ្នកត្រួតពិនិត្យ', approved: 'អនុម័តបិទបញ្ជី / ប្រធានគ្រប់គ្រងទូទៅ' };
     document.querySelectorAll('[data-sig-draw]').forEach(btn => btn.addEventListener('click', () => {
       activeSigRole = btn.dataset.sigDraw;
       document.getElementById('sigPadTitle').textContent = SIG_TITLES[activeSigRole] || '';
@@ -6284,7 +6286,7 @@
           html: `<div class="subcard"><strong>គ្រុប៖</strong> និស្ស័យប៊ូតិក-វិក័យប័ត្រ<br><strong>Chat ID៖</strong> ${esc(config.chatId || '-1002818404012')}<br><strong>មុខងារ៖</strong> ទទួលរូបស្លីប ABA/ACLEDA/EDC (USD &amp; KHR ÷4,000), Reply លេខខ្មែរ, ឆែកសមតុល្យ <code>សល់ប៉ុន្មាន</code></div>`
         },
         pos: {
-          title: '🧾 Cloud POS Trigger (GitHub Pages v7.9)',
+          title: '🧾 Cloud POS Trigger (GitHub Pages v8.0)',
           html: `<div class="subcard"><strong>ប្រាក់ដាក់ចូល៖</strong> ${topups.length} សន្លឹក (${fmtUsd(summary.totalPool)})<br><strong>Admin PIN៖</strong> ការពារ ៤ ខ្ទង់ (Reset/Delete/Restore)<br><strong>Backup &amp; Logo៖</strong> គាំទ្រ .JSON Backup, Custom Logo &amp; 3 ហត្ថលេខា</div>`
         },
         ocr: {
@@ -10119,43 +10121,51 @@
       if (!w) { showToast('⚠️ សូមអនុញ្ញាត Pop-up ដើម្បីព្រីនរបាយការណ៍ A4!'); return; }
       w.document.write(`<!doctype html><html lang="km"><head><meta charset="utf-8"><title>${esc(title)} — ${esc(biz)}</title>
         <style>
-          @page { size: A4 portrait; margin: 12mm; }
-          body { font-family:'Kantumruy Pro','Khmer OS Siemreap','Segoe UI',sans-serif; margin:0; padding:18px; color:#0f172a; background:#fff; font-size:11.5px; }
-          .hdr { display:flex; align-items:center; justify-content:space-between; gap:14px; border-bottom:2.5px solid #0f172a; padding-bottom:10px; margin-bottom:12px; }
+          @page { size: A4 portrait; margin: 18mm 18mm 18mm 18mm; }
+          * { box-sizing: border-box; }
+          body { font-family:'Kantumruy Pro','Khmer OS Siemreap','Segoe UI',sans-serif; margin:0; padding:22px 26px; color:#0f172a; background:#f1f5f9; font-size:11px; }
+          .a4-frame { max-width: 174mm; margin: 0 auto; background: #fff; padding: 14mm 12mm; border-radius: 8px; box-shadow: 0 4px 20px rgba(15,23,42,0.08); }
+          .hdr { display:flex; align-items:center; justify-content:space-between; gap:14px; border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:12px; }
           .hdr-left { display:flex; align-items:center; gap:12px; }
-          .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:700; border:1px solid #059669; color:#047857; background:#ecfdf5; }
+          .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:10.5px; font-weight:700; border:1px solid #059669; color:#047857; background:#ecfdf5; }
           .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px; }
-          .kpi { border:1px solid #cbd5e1; border-radius:8px; padding:8px 10px; background:#f8fafc; }
-          .kpi .lbl { font-size:10.5px; color:#475569; }
-          .kpi .val { font-size:16px; font-weight:800; margin-top:2px; }
-          .kpi .sub { font-size:10px; color:#64748b; margin-top:2px; }
-          table { width:100%; border-collapse:collapse; font-size:11px; margin-top:6px; }
-          th, td { border:1px solid #cbd5e1; padding:5px 7px; }
+          .kpi { border:1px solid #cbd5e1; border-radius:8px; padding:8px 9px; background:#f8fafc; }
+          .kpi .lbl { font-size:10px; color:#475569; }
+          .kpi .val { font-size:15px; font-weight:800; margin-top:2px; }
+          .kpi .sub { font-size:9.5px; color:#64748b; margin-top:2px; }
+          .sec-title { font-size:12.5px; font-weight:800; color:#0f172a; margin:14px 0 6px; padding-left:8px; border-left:3.5px solid #0284c7; }
+          table { width:100%; border-collapse:collapse; font-size:10.5px; margin-top:5px; }
+          th, td { border:1px solid #cbd5e1; padding:4.5px 6px; }
           th { background:#1e293b; color:#fff; font-weight:700; text-align:left; }
           tbody tr:nth-child(even) { background:#f8fafc; }
           tr.tot td { background:#fef3c7 !important; font-weight:800; border-top:2px solid #0f172a; }
           .r { text-align:right; font-variant-numeric:tabular-nums; }
           .sigs { display:flex; justify-content:space-between; gap:14px; margin-top:22px; page-break-inside:avoid; }
-          .ftr { margin-top:14px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:10px; color:#64748b; display:flex; justify-content:space-between; }
-          .no-print { margin-bottom:12px; display:flex; justify-content:flex-end; gap:8px; }
-          @media print { .no-print { display:none !important; } body { padding:0; } }
+          .ftr { margin-top:14px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:9.5px; color:#64748b; display:flex; justify-content:space-between; }
+          .no-print { max-width:174mm; margin:0 auto 12px; display:flex; justify-content:flex-end; gap:8px; }
+          @media print {
+            .no-print { display:none !important; }
+            body { background:#fff !important; padding:0 !important; margin:0 !important; }
+            .a4-frame { max-width:100% !important; margin:0 !important; padding:3mm 4mm !important; border-radius:0 !important; box-shadow:none !important; }
+          }
         </style></head><body>
         <div class="no-print">
           <button onclick="window.print()" style="padding:7px 14px; background:#0284c7; color:#fff; border:none; border-radius:7px; font-weight:700; cursor:pointer;">🖨️ ព្រីន / Save PDF (A4)</button>
           <button onclick="window.close()" style="padding:7px 12px; background:#e2e8f0; color:#0f172a; border:none; border-radius:7px; font-weight:700; cursor:pointer;">✕ បិទ</button>
         </div>
+        <div class="a4-frame">
         <div class="hdr">
           <div class="hdr-left">
             ${logoImg}
             <div>
-              <div style="font-size:17px; font-weight:800; color:#0f172a;">${esc(biz)}</div>
-              <div style="font-size:13px; font-weight:700; color:#0369a1; margin-top:2px;">${esc(title)}</div>
-              <div style="font-size:11px; color:#475569;">${esc(subtitle)}</div>
+              <div style="font-size:16px; font-weight:800; color:#0f172a;">${esc(biz)}</div>
+              <div style="font-size:12.5px; font-weight:700; color:#0369a1; margin-top:2px;">${esc(title)}</div>
+              <div style="font-size:10.5px; color:#475569;">${esc(subtitle)}</div>
             </div>
           </div>
           <div style="text-align:right;">
             <div class="badge">${esc(periodBadge)}</div>
-            <div style="font-size:10.5px; color:#64748b; margin-top:4px;">ថ្ងៃព្រីន៖ ${new Date().toISOString().slice(0, 16).replace('T', ' ')}</div>
+            <div style="font-size:10px; color:#64748b; margin-top:4px;">ថ្ងៃព្រីន៖ ${new Date().toISOString().slice(0, 16).replace('T', ' ')}</div>
           </div>
         </div>
         <div class="kpis">${kpisHtml}</div>
@@ -10163,9 +10173,10 @@
         <div class="sigs">
           ${sigBlock('អ្នករៀបចំបញ្ជី (Prepared By)', b.preparedSig, b.preparedName)}
           ${sigBlock('អ្នកត្រួតពិនិត្យ (Reviewed By)', b.reviewedSig, b.reviewedName)}
-          ${sigBlock('អនុម័តបិទបញ្ជី / ថៅកែ (Approved By)', b.approvedSig, b.approvedName)}
+          ${sigBlock('អនុម័តបិទបញ្ជី / ប្រធានគ្រប់គ្រងទូទៅ (Approved By)', b.approvedSig, b.approvedName)}
         </div>
-        <div class="ftr"><span>${esc(footerNote)}</span><span>Nissai Cloud POS Suite v7.9 · A4 Official Statement</span></div>
+        <div class="ftr"><span>${esc(footerNote)}</span><span>Nissai Cloud POS Suite v8.0 · A4 Official Statement (18mm Margin)</span></div>
+        </div>
         <script>setTimeout(() => window.print(), 350);<\/script>
       </body></html>`);
       w.document.close();
@@ -10253,6 +10264,58 @@
         title: 'របាយការណ៍បិទបញ្ជីកាត់កងចំណូល-ចំណាយ & ភាគលាភ (MONTHLY P&L)',
         subtitle: 'Official Profit & Loss Closing Statement (ចំណូលលក់ជាក់ស្ដែង POS − ចំណាយ POS = ចំណេញសុទ្ធ & ភាគលាភ 50%/50%)',
         periodBadge: `🏛️ របាយការណ៍ P&L ផ្លូវការ (${done.length} ខែ)`,
+        kpisHtml, bodyHtml
+      });
+    });
+
+    // V8.0: UNIFIED FULL MASTER CLOSING REPORT A4 (P&L + RENTAL BREAKDOWN + EXPENSE SUMMARY IN ONE EXECUTIVE A4!)
+    document.getElementById('pnlPrintMasterBtn')?.addEventListener('click', () => {
+      const targetMk = (document.getElementById('pnlSetMonth')?.value || document.getElementById('rentMonth')?.value || selectedMonth || new Date().toISOString().slice(0, 7)).trim();
+      const rows = buildPnlRows();
+      const mPnl = rows.find(r => r.mk === targetMk) || { mk: targetMk, rent: 0, daily: 0, effRev: 0, exp: getPosExpenseForMonth(targetMk), net: 0, pct: 0, divHalf: 0, approved: false };
+      const paidRentals = getRentalRecords().filter(r => r.mk === targetMk && isRentalPaid(r))
+        .sort((a, b) => String(a.room || '').localeCompare(String(b.room || ''), undefined, { numeric: true }));
+      let rTot = 0, rCash = 0, rAba = 0;
+      const rentTrs = paidRentals.map((r, i) => {
+        const cash = Number(r.wC||0)+Number(r.eC||0)+Number(r.rC||0)+Number(r.dC||0)+Number(r.depC||0);
+        const aba = Number(r.wA||0)+Number(r.eA||0)+Number(r.rA||0)+Number(r.dA||0)+Number(r.depA||0);
+        const t = cash + aba; rTot += t; rCash += cash; rAba += aba;
+        return `<tr><td>${i+1}</td><td><strong>${esc(r.room)}</strong></td><td>${esc(r.name)}</td><td class="r">${fmtUsd(Number(r.eC||0)+Number(r.eA||0))}</td><td class="r">${fmtUsd(Number(r.wC||0)+Number(r.wA||0))}</td><td class="r">${fmtUsd(Number(r.rC||0)+Number(r.rA||0))}</td><td class="r">${fmtUsd(cash)}</td><td class="r" style="color:#0369a1;">${fmtUsd(aba)}</td><td class="r" style="color:#047857;font-weight:700;">${fmtUsd(t)}</td></tr>`;
+      }).join('') || `<tr><td colspan="9" style="text-align:center;color:#64748b;padding:10px;">មិនទាន់មានបន្ទប់បង់រួចក្នុងខែ ${esc(targetMk)}</td></tr>`;
+
+      const expTxs = (appState && selectedMonth === targetMk && Array.isArray(appState.transactions)) ? appState.transactions : [];
+      const byCat = {};
+      expTxs.forEach(tx => {
+        const lbl = getCatLabel(tx.category || 'furniture_other');
+        byCat[lbl] = (byCat[lbl] || 0) + Number(tx.amountUsd || 0);
+      });
+      const catEntries = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+      const expCatTrs = catEntries.map(([lbl, amt], i) => `<tr><td>${i+1}</td><td>${esc(lbl)}</td><td class="r" style="color:#b91c1c;font-weight:700;">-${fmtUsd(amt)}</td></tr>`).join('')
+        || `<tr><td colspan="3" style="text-align:center;color:#64748b;padding:8px;">ចំណាយសរុបខែ ${esc(targetMk)}៖ -${fmtUsd(mPnl.exp)}</td></tr>`;
+
+      const kpisHtml = `
+        <div class="kpi"><div class="lbl">💵 ចំណូលលក់ជាក់ស្ដែង (${esc(targetMk)})</div><div class="val" style="color:#047857;">${fmtUsd(mPnl.effRev)}</div><div class="sub">បន្ទប់ជួល ${fmtUsd(rTot)} · ប្រចាំថ្ងៃ ${fmtUsd(mPnl.daily)}</div></div>
+        <div class="kpi"><div class="lbl">📉 ចំណាយសរុប POS</div><div class="val" style="color:#b91c1c;">-${fmtUsd(mPnl.exp)}</div><div class="sub">${expTxs.length || catEntries.length} មុខចំណាយ</div></div>
+        <div class="kpi"><div class="lbl">💰 ចំណេញសុទ្ធ (Net Profit)</div><div class="val" style="color:#1d4ed8;">${fmtUsd(mPnl.net)}</div><div class="sub">អត្រាចំណេញ៖ ${mPnl.pct.toFixed(1)}%</div></div>
+        <div class="kpi"><div class="lbl">🤝 ភាគលាភ 50% / 50%</div><div class="val" style="color:#7c3aed;">${fmtUsd(mPnl.divHalf)}</div><div class="sub">Ty Samann &amp; Keo Seng ម្នាក់</div></div>`;
+
+      const bodyHtml = `
+        <div class="sec-title">១. តារាងសង្ខេបកាត់កងចំណូល-ចំណាយ &amp; ភាគលាភប្រចាំខែ ${esc(targetMk)}</div>
+        <table><thead><tr><th>ប្រចាំខែ</th><th class="r">បន្ទប់ជួលខែ</th><th class="r">ប្រចាំថ្ងៃសុទ្ធ</th><th class="r">ចំណូលលក់ជាក់ស្ដែង</th><th class="r">ចំណាយ POS</th><th class="r">ចំណេញសុទ្ធ</th><th class="r">%</th><th class="r">ភាគលាភ 50% ម្នាក់</th></tr></thead>
+        <tbody><tr class="tot"><td>${esc(targetMk)}</td><td class="r">${fmtUsd(rTot)}</td><td class="r">${fmtUsd(mPnl.daily)}</td><td class="r" style="color:#047857;">${fmtUsd(mPnl.effRev)}</td><td class="r" style="color:#b91c1c;">-${fmtUsd(mPnl.exp)}</td><td class="r" style="color:#1d4ed8;">${fmtUsd(mPnl.net)}</td><td class="r">${mPnl.pct.toFixed(1)}%</td><td class="r" style="color:#7c3aed;">${fmtUsd(mPnl.divHalf)}</td></tr></tbody></table>
+
+        <div class="sec-title">២. តារាងលម្អិតចំណូលបន្ទប់ជួលបង់រួច (${paidRentals.length} បន្ទប់ · ខែ ${esc(targetMk)})</div>
+        <table><thead><tr><th>ល.រ</th><th>បន្ទប់</th><th>អតិថិជន</th><th class="r">ភ្លើង</th><th class="r">ទឹក</th><th class="r">បន្ទប់</th><th class="r">CASH</th><th class="r">ABA</th><th class="r">សរុប ($)</th></tr></thead>
+        <tbody>${rentTrs}<tr class="tot"><td colspan="6">សរុបបន្ទប់ជួលបង់រួច (${paidRentals.length} បន្ទប់)</td><td class="r">${fmtUsd(rCash)}</td><td class="r" style="color:#0369a1;">${fmtUsd(rAba)}</td><td class="r" style="color:#047857;">${fmtUsd(rTot)}</td></tr></tbody></table>
+
+        <div class="sec-title">៣. សង្ខេបចំណាយ POS តាមប្រភេទ (ខែ ${esc(targetMk)})</div>
+        <table><thead><tr><th style="width:45px;">ល.រ</th><th>ប្រភេទចំណាយ (Category)</th><th class="r" style="width:130px;">ទឹកប្រាក់ ($)</th></tr></thead>
+        <tbody>${expCatTrs}<tr class="tot"><td colspan="2">សរុបចំណាយ POS ខែ ${esc(targetMk)}</td><td class="r" style="color:#b91c1c;">-${fmtUsd(mPnl.exp)}</td></tr></tbody></table>`;
+
+      openOfficialBrandedA4Window({
+        title: `របាយការណ៍បិទបញ្ជីរួមទាំងអស់ប្រចាំខែ ${targetMk} (MASTER CLOSING REPORT)`,
+        subtitle: 'Consolidated Monthly Financial Statement: Revenue + Rental Income + POS Expenses + Net Profit & 50%/50% Dividends',
+        periodBadge: (mPnl.approved || isRentalMonthClosed(targetMk)) ? `🔒 បិទបញ្ជីរួមខែ ${targetMk}` : `🏛️ របាយការណ៍រួមខែ ${targetMk}`,
         kpisHtml, bodyHtml
       });
     });
