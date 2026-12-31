@@ -428,7 +428,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V8.3</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V8.4</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -508,7 +508,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v8.3</strong> · 🔴 ពណ៌ស្តង់ដារក្រាហ្វិកដូចគ្នា 100% (ខ្ពស់បំផុត = ក្រហម) · 📊 ខ្នាតលម្អិត · 🔍 ឆែក Bot ពិតប្រាកដ
+            Cloud POS Suite <strong>v8.4</strong> · 🖨️ ម៉ាស៊ីនព្រីន In-Page 100% (គ្មានព្រីនទទេ) · 🔴 ពណ៌ក្រាហ្វិកស្តង់ដារ · 🔍 ឆែក Bot ពិតប្រាកដ
           </div>
         </div>
       </div>
@@ -678,7 +678,7 @@
     </nav>
 
     <!-- TAB 1: CLOUD POS ENTRY -->
-    <section id="tab-pos" class="tab-panel grid-2 no-print">
+    <section id="tab-pos" class="tab-panel grid-2">
       <div class="card">
         <div class="row between" style="margin-bottom: 10px;">
           <h2 style="font-size: 16px;">🧾 កត់ត្រាចំណាយថ្មី (Sync ទៅ Google Sheet ភ្លាមៗ)</h2>
@@ -767,7 +767,7 @@
     </section>
 
     <!-- TAB 2: LEDGER -->
-    <section id="tab-ledger" class="tab-panel hidden no-print" style="display:flex; flex-direction:column; gap:14px;">
+    <section id="tab-ledger" class="tab-panel hidden" style="display:flex; flex-direction:column; gap:14px;">
       <div class="card">
         <div class="row between" style="margin-bottom: 10px;">
           <h2 style="font-size: 16px;">💵 តារាងវិក្កយបត្រទទួលប្រាក់ចូល (Deposits / Top-Ups)</h2>
@@ -806,7 +806,7 @@
     </section>
 
     <!-- TAB 3A: GRAPHIC DATA ANALYTICS -->
-    <section id="tab-analytics" class="tab-panel hidden no-print" style="display:flex; flex-direction:column; gap:14px;">
+    <section id="tab-analytics" class="tab-panel hidden" style="display:flex; flex-direction:column; gap:14px;">
       <div class="grid-2">
         <div class="card">
           <div class="row between" style="margin-bottom: 10px;">
@@ -840,7 +840,7 @@
     </section>
 
     <!-- TAB 3A-2: ALL-TIME CUMULATIVE EXPENSE SUMMARY -->
-    <section id="tab-alltime" class="tab-panel hidden no-print" style="display:flex; flex-direction:column; gap:14px;">
+    <section id="tab-alltime" class="tab-panel hidden" style="display:flex; flex-direction:column; gap:14px;">
       <div class="card">
         <div class="row between" style="margin-bottom: 8px;">
           <div>
@@ -989,7 +989,7 @@
 
             <!-- NODE 1B: CLOUD POS TRIGGER -->
             <div class="n8n-node done" id="node-pos" data-n8n-node="pos" style="left:10px; top:222px;">
-              <span class="n8n-badge-ok" id="nb-pos">✔ v8.3</span>
+              <span class="n8n-badge-ok" id="nb-pos">✔ v8.4</span>
               <div class="n8n-node-hdr">
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🧾</div>
                 <div><div class="n8n-title">Cloud POS Trigger</div><div class="n8n-sub">GitHub Pages UI</div></div>
@@ -1611,7 +1611,7 @@
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🌐</div>
                 <div><div class="n8n-title">GitHub Hosting &amp; JSON Export</div><div class="n8n-sub">bongseckhuy-bit/NISAI-CHOMNAY/index.html</div></div>
               </div>
-              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v8.3 (Live)</strong></div>
+              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v8.4 (Live)</strong></div>
             </div>
           </div>
         </div>
@@ -1631,7 +1631,7 @@
     </div><!-- END WORKSPACE 5: UNIFIED SYSTEM SETTINGS HUB -->
 
     <!-- ==================== WORKSPACE 2: MONTHLY ROOM RENTAL INCOME POS (100% ISOLATED) ==================== -->
-    <div id="ws-rental" class="hidden no-print" style="display:flex; flex-direction:column; gap:12px;">
+    <div id="ws-rental" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
       <div class="card" style="border-color: var(--success);">
         <div class="row between">
           <div>
@@ -2109,7 +2109,7 @@
     </div><!-- END WORKSPACE 2: RENTAL INCOME POS -->
 
     <!-- ==================== WORKSPACE 3: MONTHLY P&L RECONCILIATION (100% CLEAN & SEPARATE) ==================== -->
-    <div id="ws-pnl" class="hidden no-print" style="display:flex; flex-direction:column; gap:12px;">
+    <div id="ws-pnl" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
       <div class="card" style="border-color: #0ea5e9;">
         <div class="row between">
           <div>
@@ -2490,6 +2490,29 @@
       </div>
       <div style="margin-bottom: 12px;"><label class="muted">បរិយាយស្តង់ដារ</label><input id="editNote" type="text" style="width:100%; margin-top:4px;" /></div>
       <button type="button" class="btn-primary" id="saveEditBtn" style="width:100%;">💾 រក្សាទុកការកែសម្រួល</button>
+    </div>
+  </div>
+
+  <!-- UNIVERSAL BULLETPROOF IN-PAGE PRINT PREVIEW & IFRAME PRINT ENGINE (V8.4 — NEVER BLANK, ZERO POPUP BLOCKER!) -->
+  <div id="universalPrintModal" class="modal-backdrop hidden no-print" style="z-index:260; padding:12px; align-items:center; justify-content:center;">
+    <div class="card" style="width:96vw; max-width:1040px; height:92vh; display:flex; flex-direction:column; padding:12px; gap:10px; background:var(--surface);">
+      <div class="row between" style="flex-wrap:wrap; gap:8px; border-bottom:1px solid var(--border); padding-bottom:8px;">
+        <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+          <span style="font-size:18px;">🖨️</span>
+          <div style="min-width:0;">
+            <div id="universalPrintTitle" style="font-weight:700; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">មើលមុនព្រីន (Print Preview)</div>
+            <div id="universalPrintPdfHint" class="muted" style="font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">ឈ្មោះឯកសារ Save PDF អូតូ</div>
+          </div>
+        </div>
+        <div class="row" style="gap:6px;">
+          <button type="button" class="btn-primary btn-sm" id="universalPrintNowBtn">🖨️ ព្រីន / Save PDF ឥឡូវនេះ</button>
+          <button type="button" class="btn-sm" id="universalPrintPopoutBtn" title="បើកក្នុងផ្ទាំង Browser ថ្មី">↗️ បើក Tab ថ្មី</button>
+          <button type="button" class="btn-sm btn-danger" id="universalPrintCloseBtn">✕ បិទ</button>
+        </div>
+      </div>
+      <div style="flex:1; min-height:0; background:#e2e8f0; border-radius:8px; overflow:hidden; display:flex; justify-content:center;">
+        <iframe id="universalPrintIframe" style="width:100%; height:100%; border:0; background:#fff;"></iframe>
+      </div>
     </div>
   </div>
 
@@ -3877,6 +3900,142 @@
       }));
     }
 
+    const DEFAULT_APP_TITLE = 'ផ្ទះសំណាក់ និស្ស័យប៊ូទិក — Cloud POS (GitHub + Google Sheets)';
+    function buildExpensePdfFileName() {
+      const s = (appState && appState.summary) ? appState.summary : null;
+      const mk = (s && s.monthKey) || selectedMonth || new Date().toISOString().slice(0, 7);
+      const spentStr = s ? Number(s.totalSpent || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '0.00';
+      const statusTag = (s && (s.closed || s.status === 'closed')) ? '_បិទបញ្ជីរួច' : '';
+      return `NISSAI_បិទបញ្ជីចំណាយ_${mk}_ចំណាយសរុប_$${spentStr}${statusTag}`;
+    }
+
+    // ===== V8.4: BULLETPROOF UNIVERSAL IN-PAGE PRINT PREVIEW & IFRAME PRINT ENGINE (TOP-LEVEL!) =====
+    window.__nissaiLastPrintHtml = '';
+    window.__nissaiLastPrintTitle = DEFAULT_APP_TITLE;
+    window.openUniversalPrintModal = function({ html, pdfTitle, heading, autoPrint = true, is80mm = false }) {
+      const modal = document.getElementById('universalPrintModal');
+      const frame = document.getElementById('universalPrintIframe');
+      const titleEl = document.getElementById('universalPrintTitle');
+      const hintEl = document.getElementById('universalPrintPdfHint');
+      if (!modal || !frame) { window.print(); return; }
+      const cleanPdfTitle = (pdfTitle || DEFAULT_APP_TITLE).replace(/[\\/:*?"<>|]/g, '_');
+      window.__nissaiLastPrintHtml = html;
+      window.__nissaiLastPrintTitle = cleanPdfTitle;
+      if (titleEl) titleEl.textContent = heading || cleanPdfTitle;
+      if (hintEl) hintEl.textContent = `📄 ឈ្មោះ Save PDF៖ ${cleanPdfTitle}.pdf`;
+      frame.style.maxWidth = is80mm ? '430px' : '100%';
+      modal.classList.remove('hidden');
+
+      const triggerIframePrint = () => {
+        try {
+          const win = frame.contentWindow;
+          const doc = frame.contentDocument || (win && win.document);
+          if (!win || !doc) return;
+          const prevParentTitle = document.title;
+          document.title = cleanPdfTitle;
+          doc.title = cleanPdfTitle;
+          const restoreTitle = () => { document.title = prevParentTitle || DEFAULT_APP_TITLE; };
+          win.addEventListener('afterprint', restoreTitle, { once: true });
+          const imgs = Array.from(doc.images || []).filter(img => !img.complete);
+          const runPrint = () => {
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+              try { win.focus(); win.print(); } catch (e) { window.print(); }
+              setTimeout(restoreTitle, 3000);
+            }));
+          };
+          if (imgs.length) {
+            Promise.race([
+              Promise.all(imgs.map(img => new Promise(r => { img.onload = r; img.onerror = r; }))),
+              new Promise(r => setTimeout(r, 900))
+            ]).then(runPrint);
+          } else {
+            setTimeout(runPrint, 180);
+          }
+        } catch (e) {
+          window.print();
+        }
+      };
+
+      if (!window.__nissaiUniversalPrintBound) {
+        window.__nissaiUniversalPrintBound = true;
+        document.getElementById('universalPrintCloseBtn')?.addEventListener('click', () => {
+          document.getElementById('universalPrintModal')?.classList.add('hidden');
+        });
+        document.getElementById('universalPrintNowBtn')?.addEventListener('click', () => {
+          const f = document.getElementById('universalPrintIframe');
+          if (!f || !f.contentWindow) return;
+          const prevT = document.title;
+          document.title = window.__nissaiLastPrintTitle || DEFAULT_APP_TITLE;
+          try { f.contentDocument.title = document.title; } catch {}
+          f.contentWindow.addEventListener('afterprint', () => { document.title = prevT || DEFAULT_APP_TITLE; }, { once: true });
+          f.contentWindow.focus();
+          f.contentWindow.print();
+          setTimeout(() => { document.title = prevT || DEFAULT_APP_TITLE; }, 3000);
+        });
+        document.getElementById('universalPrintPopoutBtn')?.addEventListener('click', () => {
+          const w = window.open('', '_blank', 'width=980,height=780');
+          if (!w) { showToast('⚠️ Browser បានបិទ Pop-up — សូមចុចប៊ូតុង 🖨️ ព្រីន ផ្ទាល់នៅទីនេះបាន ១០០%!'); return; }
+          w.document.open();
+          w.document.write(window.__nissaiLastPrintHtml || '');
+          w.document.close();
+        });
+      }
+
+      frame.onload = () => { if (autoPrint) triggerIframePrint(); };
+      frame.srcdoc = html;
+    };
+
+    window.printExpenseStatementPdf = function() {
+      const vModal = document.getElementById('voucherModal');
+      const isVoucherOpen = vModal && !vModal.classList.contains('hidden');
+      const srcEl = isVoucherOpen ? document.getElementById('voucherModalContent') : document.getElementById('printableStatement');
+      const contentHtml = (srcEl && srcEl.innerHTML.trim()) ? srcEl.innerHTML : '';
+      if (!contentHtml) { showToast('⚠️ មិនទាន់មានទិន្នន័យសម្រាប់ព្រីនទេ — សូមរង់ចាំទាញទិន្នន័យរួចសិន!'); return; }
+      const pdfTitle = isVoucherOpen ? `NISSAI_វិក្កយបត្រ_${selectedMonth || ''}` : buildExpensePdfFileName();
+      const ppCur = getPrintPrefs();
+      const marginMm = Math.max(12, Math.min(24, Number(ppCur.marginMm) || 18));
+      const fontPx = Number(ppCur.fontSizePx) || 11.5;
+      const fullHtml = `<!doctype html><html lang="km"><head><meta charset="utf-8"><title>${esc(pdfTitle)}</title>
+        <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+        <style>
+          @page { size: A4 portrait; margin: ${marginMm}mm; }
+          * { box-sizing: border-box; }
+          body { font-family:'Kantumruy Pro','Khmer OS Siemreap','Segoe UI',sans-serif; margin:0; padding:16px; background:#f1f5f9; color:#0f172a; font-size:${fontPx}px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+          .sheet-wrap { max-width:176mm; margin:0 auto; background:#fff; padding:12mm 10mm; border-radius:8px; box-shadow:0 4px 18px rgba(15,23,42,0.08); }
+          .no-print, select.cat-inline-select { display:none !important; }
+          .print-only { display:inline !important; }
+          table { width:100%; border-collapse:collapse; font-size:${fontPx}px; margin-bottom:12px; }
+          th, td { border:1px solid #cbd5e1; padding:5px 7px; vertical-align:top; color:#0f172a; }
+          thead th { background:#f1f5f9; font-weight:700; text-align:left; }
+          tbody tr:nth-child(even) { background:#f8fafc; }
+          .text-right, .num { text-align:right; font-variant-numeric:tabular-nums; }
+          .sig-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:24px; page-break-inside:avoid; }
+          .sig-box { text-align:center; padding-top:8px; }
+          .sig-box img { max-height:56px; max-width:150px; object-fit:contain; display:block; margin:4px auto; }
+          @media print {
+            body { background:#fff !important; padding:0 !important; }
+            .sheet-wrap { max-width:100% !important; margin:0 !important; padding:2mm 3mm !important; border-radius:0 !important; box-shadow:none !important; }
+          }
+        </style></head><body><div class="sheet-wrap">${contentHtml}</div></body></html>`;
+      openUniversalPrintModal({
+        html: fullHtml,
+        pdfTitle,
+        heading: isVoucherOpen ? '🧾 វិក្កយបត្រផ្លូវការ (A4)' : `🖨️ របាយការណ៍បិទបញ្ជីចំណាយ (${selectedMonth})`,
+        autoPrint: true,
+        is80mm: false
+      });
+    };
+    if (!window.__nissaiBeforePrintBound) {
+      window.__nissaiBeforePrintBound = true;
+      window.addEventListener('beforeprint', () => {
+        window.__nissaiPrevTitle = document.title;
+        document.title = buildExpensePdfFileName();
+      });
+      window.addEventListener('afterprint', () => {
+        if (window.__nissaiPrevTitle) document.title = window.__nissaiPrevTitle;
+      });
+    }
+
     function renderStatement(config, summary, transactions, topups) {
       let run = summary.totalPool;
       const rows = transactions.map(t => { run -= Number(t.amountUsd); return { ...t, balAfter: run }; });
@@ -3924,33 +4083,6 @@
         </div>` : '';
 
       const footerBlock = pp.footerNote ? `<div style="margin-top:18px; padding-top:8px; border-top:1px solid #cbd5e1; text-align:center; font-size:11px; color:#64748b;">${esc(pp.footerNote)} · បោះពុម្ពថ្ងៃ ${new Date().toISOString().slice(0, 10)}</div>` : '';
-
-      const defaultAppTitle = 'ផ្ទះសំណាក់ និស្ស័យប៊ូទិក — Cloud POS (GitHub + Google Sheets)';
-      function buildExpensePdfFileName() {
-        const s = (appState && appState.summary) ? appState.summary : null;
-        const mk = (s && s.monthKey) || selectedMonth || new Date().toISOString().slice(0, 7);
-        const spentStr = s ? Number(s.totalSpent || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '0.00';
-        const statusTag = (s && s.closed) ? '_បិទបញ្ជីរួច' : '';
-        return `NISSAI_បិទបញ្ជីចំណាយ_${mk}_ចំណាយសរុប_$${spentStr}${statusTag}`;
-      }
-      window.printExpenseStatementPdf = function() {
-        const prevTitle = document.title;
-        document.title = buildExpensePdfFileName();
-        const restore = () => { document.title = prevTitle || defaultAppTitle; };
-        window.addEventListener('afterprint', restore, { once: true });
-        window.print();
-        setTimeout(restore, 2500);
-      };
-      if (!window.__nissaiBeforePrintBound) {
-        window.__nissaiBeforePrintBound = true;
-        window.addEventListener('beforeprint', () => {
-          window.__nissaiPrevTitle = document.title;
-          document.title = buildExpensePdfFileName();
-        });
-        window.addEventListener('afterprint', () => {
-          if (window.__nissaiPrevTitle) document.title = window.__nissaiPrevTitle;
-        });
-      }
 
       const stmtEl = document.getElementById('printableStatement');
       stmtEl.innerHTML = `
@@ -4275,12 +4407,10 @@
       const grand = sorted.reduce((s, m) => s + m.totalSpent, 0);
       const txSum = sorted.reduce((s, m) => s + m.txCount, 0);
       const rowsHtml = sorted.map((m, i) => `<tr><td>${i + 1}</td><td><strong>${esc(m.monthKey)}</strong></td><td style="text-align:right;">${m.txCount}</td><td style="text-align:right;">$${m.totalSpent.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td style="text-align:right;">${Math.round(m.totalSpent * rate).toLocaleString('en-US')} ៛</td><td style="text-align:right;">${grand > 0 ? ((m.totalSpent / grand) * 100).toFixed(1) : '0.0'}%</td></tr>`).join('');
-      const w = window.open('', '_blank', 'width=900,height=720');
-      if (!w) { showToast('សូមអនុញ្ញាត Pop-up ដើម្បីបោះពុម្ព!'); return; }
       const grandFmt = grand.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
       const allTimePdfTitle = `NISSAI_ចំណាយសរុបទាំងអស់_${sorted[0].monthKey}_ដល់_${sorted[sorted.length-1].monthKey}_សរុប_$${grandFmt}`;
-      w.document.write(`<!doctype html><html lang="km"><head><meta charset="utf-8"><title>${esc(allTimePdfTitle)}</title><style>body{font-family:'Khmer OS Siemreap','Kantumruy Pro',sans-serif;padding:20px;color:#0f172a;}h1{margin:0 0 4px;font-size:20px;}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12.5px;}th,td{border:1px solid #cbd5e1;padding:6px 8px;}th{background:#f1f5f9;text-align:left;}tr.tot{background:#fef3c7;font-weight:700;}</style></head><body><h1>${esc(biz)}</h1><div>របាយការណ៍ចំណាយសរុបតាំងពីដើមដល់ឥឡូវ (${esc(sorted[0].monthKey)} → ${esc(sorted[sorted.length-1].monthKey)} · ${sorted.length} ខែ)</div><table><thead><tr><th>#</th><th>ខែ / ឆ្នាំ</th><th style="text-align:right;">វិក្កយបត្រ</th><th style="text-align:right;">ចំណាយ (USD)</th><th style="text-align:right;">ចំណាយ (KHR)</th><th style="text-align:right;">%</th></tr></thead><tbody>${rowsHtml}<tr class="tot"><td colspan="2">សរុបរួមទាំងអស់ (${sorted.length} ខែ)</td><td style="text-align:right;">${txSum}</td><td style="text-align:right;">$${grandFmt}</td><td style="text-align:right;">${Math.round(grand * rate).toLocaleString('en-US')} ៛</td><td style="text-align:right;">100%</td></tr></tbody></table><script>window.onload=()=>window.print();<\/script></body></html>`);
-      w.document.close();
+      const allTimeHtml = `<!doctype html><html lang="km"><head><meta charset="utf-8"><title>${esc(allTimePdfTitle)}</title><style>@page{size:A4 portrait;margin:18mm;}body{font-family:'Kantumruy Pro','Khmer OS Siemreap',sans-serif;padding:20px;color:#0f172a;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;}h1{margin:0 0 4px;font-size:20px;}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12.5px;}th,td{border:1px solid #cbd5e1;padding:6px 8px;}th{background:#f1f5f9;text-align:left;}tr.tot{background:#fef3c7;font-weight:700;}</style></head><body><h1>${esc(biz)}</h1><div>របាយការណ៍ចំណាយសរុបតាំងពីដើមដល់ឥឡូវ (${esc(sorted[0].monthKey)} → ${esc(sorted[sorted.length-1].monthKey)} · ${sorted.length} ខែ)</div><table><thead><tr><th>#</th><th>ខែ / ឆ្នាំ</th><th style="text-align:right;">វិក្កយបត្រ</th><th style="text-align:right;">ចំណាយ (USD)</th><th style="text-align:right;">ចំណាយ (KHR)</th><th style="text-align:right;">%</th></tr></thead><tbody>${rowsHtml}<tr class="tot"><td colspan="2">សរុបរួមទាំងអស់ (${sorted.length} ខែ)</td><td style="text-align:right;">${txSum}</td><td style="text-align:right;">$${grandFmt}</td><td style="text-align:right;">${Math.round(grand * rate).toLocaleString('en-US')} ៛</td><td style="text-align:right;">100%</td></tr></tbody></table></body></html>`;
+      openUniversalPrintModal({ html: allTimeHtml, pdfTitle: allTimePdfTitle, heading: `🖨️ របាយការណ៍ចំណាយសរុបទាំងអស់ (${sorted.length} ខែ)`, autoPrint: true, is80mm: false });
     });
     document.getElementById('syncNowBtn').addEventListener('click', () => cloudGetState());
     document.getElementById('curToggleBtn').addEventListener('click', () => {
@@ -6471,7 +6601,7 @@
           html: `<div class="subcard"><strong>គ្រុប៖</strong> និស្ស័យប៊ូតិក-វិក័យប័ត្រ<br><strong>Chat ID៖</strong> ${esc(config.chatId || '-1002818404012')}<br><strong>មុខងារ៖</strong> ទទួលរូបស្លីប ABA/ACLEDA/EDC (USD &amp; KHR ÷4,000), Reply លេខខ្មែរ, ឆែកសមតុល្យ <code>សល់ប៉ុន្មាន</code></div>`
         },
         pos: {
-          title: '🧾 Cloud POS Trigger (GitHub Pages v8.3)',
+          title: '🧾 Cloud POS Trigger (GitHub Pages v8.4)',
           html: `<div class="subcard"><strong>ប្រាក់ដាក់ចូល៖</strong> ${topups.length} សន្លឹក (${fmtUsd(summary.totalPool)})<br><strong>Admin PIN៖</strong> ការពារ ៤ ខ្ទង់ (Reset/Delete/Restore)<br><strong>Backup &amp; Logo៖</strong> គាំទ្រ .JSON Backup, Custom Logo &amp; 3 ហត្ថលេខា</div>`
         },
         ocr: {
@@ -9303,17 +9433,12 @@
         ? `<div class="sub">ដើមគ្រា: <strong>${wOldVal}</strong> → ចុងគ្រា: <strong>${wNewVal}</strong> · សល់: <strong>${wUnits} m³</strong> × $${wRate.toFixed(2)}</div>`
         : `<div class="sub">ដើមគ្រា: <strong>${wOldVal} m³</strong> · ចុងគ្រា: <strong>—</strong> ($${wRate.toFixed(2)}/m³)</div>`;
       const paid = isRentalPaid(r);
-      const w = window.open('', '_blank', 'width=420,height=720');
-      if (!w) { showToast('⚠️ សូមអនុញ្ញាត Popup ដើម្បីព្រីនវិក្កយបត្រ 80mm!'); return; }
       const slipPdfTitle = `NISSAI_វិក្កយបត្រ80mm_បន្ទប់${r.room || ''}_${r.mk || ''}_សរុប_${fmtUsd(tot)}`;
-      w.document.write(`<!doctype html><html lang="km"><head><meta charset="utf-8"><title>${esc(slipPdfTitle)}</title>
+      const slipHtml = `<!doctype html><html lang="km"><head><meta charset="utf-8"><title>${esc(slipPdfTitle)}</title>
       <style>
         @page { size: 80mm auto; margin: 0; }
         * { box-sizing: border-box; font-family: 'Kantumruy Pro', 'Khmer OS Siemreap', sans-serif; }
-        body { margin: 0; padding: 8px; background: #f1f5f9; color: #000; display: flex; flex-direction: column; align-items: center; }
-        .toolbar { width: 76mm; display: flex; gap: 6px; margin-bottom: 8px; }
-        .toolbar button { flex: 1; padding: 7px 8px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #fff; font-weight: 700; cursor: pointer; font-size: 12px; }
-        .toolbar button.sec { background: #fff; color: #0f172a; }
+        body { margin: 0; padding: 10px; background: #f1f5f9; color: #000; display: flex; flex-direction: column; align-items: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .slip { width: 72mm; background: #fff; padding: 4mm 3mm; color: #000; font-size: 11.5px; line-height: 1.45; box-shadow: 0 4px 16px rgba(0,0,0,0.14); }
         .center { text-align: center; }
         .logo { max-height: 60px; max-width: 60mm; object-fit: contain; display: block; margin: 0 auto 5px; }
@@ -9339,15 +9464,10 @@
         .grand { font-size: 14px; font-weight: 800; }
         .st-box { margin-top: 6px; padding: 4px; border: 1.5px solid #000; text-align: center; font-weight: 800; font-size: 12px; }
         @media print {
-          body { background: #fff; padding: 0; display: block; }
-          .toolbar { display: none !important; }
-          .slip { width: 72mm; margin: 0 auto; padding: 2mm; box-shadow: none; }
+          body { background: #fff !important; padding: 0 !important; display: block !important; }
+          .slip { width: 72mm; margin: 0 auto; padding: 2mm; box-shadow: none !important; }
         }
       </style></head><body>
-      <div class="toolbar">
-        <button onclick="window.print()">🖨️ ព្រីន 80mm Thermal</button>
-        <button class="sec" onclick="window.close()">✕ បិទ</button>
-      </div>
       <div class="slip">
         <div class="center">
           ${brand.logo ? `<img class="logo" src="${brand.logo}" alt="Logo" />` : ''}
@@ -9411,9 +9531,14 @@
         <div class="dash"></div>
         <div class="center sub">សូមអរគុណដែលបានស្នាក់នៅជាមួយ<br><strong>${esc(biz)}</strong></div>
       </div>
-      <script>window.onload=()=>setTimeout(()=>window.print(), 250);<\/script>
-      </body></html>`);
-      w.document.close();
+      </body></html>`;
+      openUniversalPrintModal({
+        html: slipHtml,
+        pdfTitle: slipPdfTitle,
+        heading: `🧾 វិក្កយបត្រ 80mm — បន្ទប់ ${r.room || '-'} (${r.mk || ''})`,
+        autoPrint: false,
+        is80mm: true
+      });
     }
 
     window.printTenantReceipt = function(idOrIdx) {
@@ -10376,15 +10501,13 @@
           <div style="border-top:1px solid #64748b; padding-top:4px; font-weight:700; font-size:11.5px; color:#0f172a;">${esc(personName || '')}</div>
           <div style="font-size:10px; color:#64748b;">កាលបរិច្ឆេទ៖ ${new Date().toISOString().slice(0, 10)}</div>
         </div>`;
-      const w = window.open('', '_blank', 'width=980,height=780');
-      if (!w) { showToast('⚠️ សូមអនុញ្ញាត Pop-up ដើម្បីព្រីនរបាយការណ៍ A4!'); return; }
       const docTitle = pdfFileName || `${title} — ${biz}`;
-      w.document.write(`<!doctype html><html lang="km"><head><meta charset="utf-8"><title>${esc(docTitle)}</title>
+      const a4Html = `<!doctype html><html lang="km"><head><meta charset="utf-8"><title>${esc(docTitle)}</title>
         <style>
           @page { size: A4 portrait; margin: 18mm 18mm 18mm 18mm; }
           * { box-sizing: border-box; }
-          body { font-family:'Kantumruy Pro','Khmer OS Siemreap','Segoe UI',sans-serif; margin:0; padding:22px 26px; color:#0f172a; background:#f1f5f9; font-size:11px; }
-          .a4-frame { max-width: 174mm; margin: 0 auto; background: #fff; padding: 14mm 12mm; border-radius: 8px; box-shadow: 0 4px 20px rgba(15,23,42,0.08); }
+          body { font-family:'Kantumruy Pro','Khmer OS Siemreap','Segoe UI',sans-serif; margin:0; padding:18px 20px; color:#0f172a; background:#f1f5f9; font-size:11px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+          .a4-frame { max-width: 174mm; margin: 0 auto; background: #fff; padding: 12mm 10mm; border-radius: 8px; box-shadow: 0 4px 20px rgba(15,23,42,0.08); }
           .hdr { display:flex; align-items:center; justify-content:space-between; gap:14px; border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:12px; }
           .hdr-left { display:flex; align-items:center; gap:12px; }
           .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:10.5px; font-weight:700; border:1px solid #059669; color:#047857; background:#ecfdf5; }
@@ -10402,17 +10525,11 @@
           .r { text-align:right; font-variant-numeric:tabular-nums; }
           .sigs { display:flex; justify-content:space-between; gap:14px; margin-top:22px; page-break-inside:avoid; }
           .ftr { margin-top:14px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:9.5px; color:#64748b; display:flex; justify-content:space-between; }
-          .no-print { max-width:174mm; margin:0 auto 12px; display:flex; justify-content:flex-end; gap:8px; }
           @media print {
-            .no-print { display:none !important; }
             body { background:#fff !important; padding:0 !important; margin:0 !important; }
             .a4-frame { max-width:100% !important; margin:0 !important; padding:3mm 4mm !important; border-radius:0 !important; box-shadow:none !important; }
           }
         </style></head><body>
-        <div class="no-print">
-          <button onclick="window.print()" style="padding:7px 14px; background:#0284c7; color:#fff; border:none; border-radius:7px; font-weight:700; cursor:pointer;">🖨️ ព្រីន / Save PDF (A4)</button>
-          <button onclick="window.close()" style="padding:7px 12px; background:#e2e8f0; color:#0f172a; border:none; border-radius:7px; font-weight:700; cursor:pointer;">✕ បិទ</button>
-        </div>
         <div class="a4-frame">
         <div class="hdr">
           <div class="hdr-left">
@@ -10435,11 +10552,10 @@
           ${sigBlock('អ្នកត្រួតពិនិត្យ (Reviewed By)', b.reviewedSig, b.reviewedName)}
           ${sigBlock('អនុម័តបិទបញ្ជី / ប្រធានគ្រប់គ្រងទូទៅ (Approved By)', b.approvedSig, b.approvedName)}
         </div>
-        <div class="ftr"><span>${esc(footerNote)}</span><span>Nissai Cloud POS Suite v8.3 · A4 Official Statement (18mm Margin)</span></div>
+        <div class="ftr"><span>${esc(footerNote)}</span><span>Nissai Cloud POS Suite v8.4 · A4 Official Statement (18mm Margin)</span></div>
         </div>
-        <script>setTimeout(() => window.print(), 350);<\/script>
-      </body></html>`);
-      w.document.close();
+      </body></html>`;
+      openUniversalPrintModal({ html: a4Html, pdfTitle: docTitle, heading: `🖨️ ${title}`, autoPrint: true, is80mm: false });
     }
 
     document.getElementById('rentPrintA4ReportBtn')?.addEventListener('click', () => {
