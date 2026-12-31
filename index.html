@@ -428,7 +428,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V8.0</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V8.2</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -508,7 +508,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v8.0</strong> · 🖨️ A4 Margin 18mm ស្អាត + Master A4 រួមទាំងអស់ · 🔒 បិទបញ្ជីរួម · 📊 តារាងបន្ទប់ Excel-Style
+            Cloud POS Suite <strong>v8.2</strong> · 📊 ក្រាហ្វិកមានខ្នាត &amp; បរិយាយលម្អិត · 🔍 ឆែក Bot ពិតប្រាកដ 100% · 🧠 Zero-Key Khmer AI · 🖨️ A4 18mm
           </div>
         </div>
       </div>
@@ -989,7 +989,7 @@
 
             <!-- NODE 1B: CLOUD POS TRIGGER -->
             <div class="n8n-node done" id="node-pos" data-n8n-node="pos" style="left:10px; top:222px;">
-              <span class="n8n-badge-ok" id="nb-pos">✔ v8.0</span>
+              <span class="n8n-badge-ok" id="nb-pos">✔ v8.2</span>
               <div class="n8n-node-hdr">
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🧾</div>
                 <div><div class="n8n-title">Cloud POS Trigger</div><div class="n8n-sub">GitHub Pages UI</div></div>
@@ -1255,31 +1255,15 @@
               <a href="https://web.telegram.org/a/#-4274189670" target="_blank" style="text-decoration:none;"><button type="button" class="btn-sm">📊 បើកគ្រុប «汽车旅馆财务»</button></a>
             </div>
           </div>
-          <!-- V7.3 FRONTIER GEMINI AI CATEGORY ENGINE SETTINGS -->
-          <div class="subcard" id="geminiAiSettingsCard" style="margin-top:4px; border-color: rgba(139,92,246,0.55); background: rgba(139,92,246,0.06);">
+          <!-- V8.1 ZERO-KEY BUILT-IN KHMER SMART AI ENGINE (NO API KEY NEEDED!) -->
+          <div class="subcard" id="geminiAiSettingsCard" style="margin-top:4px; border-color: rgba(16,185,129,0.55); background: rgba(16,185,129,0.06);">
             <div class="row between" style="margin-bottom:6px; gap:8px;">
-              <strong style="font-size:13px;">🧠 ម៉ាស៊ីន AI ចាត់ប្រភេទចំណាយកម្រិតកំពូល (Google Gemini 4 / Helium AI)</strong>
-              <span class="badge" id="geminiAiStatusBadge" style="font-size:11px; color:#7c3aed; border-color:rgba(139,92,246,0.5);">⚡ Hybrid AI Ready</span>
+              <strong style="font-size:13px;">🧠 ម៉ាស៊ីន AI ចាត់ប្រភេទចំណាយស្វ័យប្រវត្តិ (Zero-Key Smart Khmer AI · ដើរអូតូ ១០០%)</strong>
+              <span class="badge" id="geminiAiStatusBadge" style="font-size:11px; color:var(--success); border-color:rgba(34,197,94,0.5);">🟢 Zero-Key AI LIVE (មិនបាច់ប្រើ Key)</span>
             </div>
-            <div class="muted" style="font-size:11.5px; margin-bottom:8px;">ប្រើម៉ូដែល Google Gemini ជំនាន់ចុងក្រោយបំផុត (<strong>Gemini Helium / Gemini 4 Neon / Gemini 4 Carbon</strong> — ជំនាន់ថ្មីលើស Gemini 2.5 Pro) ដើម្បីអាន និងយល់ន័យពាក្យខ្មែរ-អង់គ្លេស-ចិនគ្រប់ប្រភេទ (ឧ. <code>ទិញបង្កងថែម +2kilo</code>) ដោយស្វ័យប្រវត្តិទាំងក្នុង <strong>Cloud POS</strong> និង <strong>Telegram Bot</strong>!</div>
-            <div class="grid-2" style="gap:8px; margin-bottom:8px;">
-              <div>
-                <label class="muted">ជ្រើសរើសម៉ូដែល Gemini AI</label>
-                <select id="cfgGeminiModel" style="width:100%; margin-top:4px;">
-                  <option value="gemini-helium">⚡ Gemini Helium (លឿន &amp; ឆ្លាតជំនាន់ថ្មី — ជំនួស 2.5 Pro)</option>
-                  <option value="gemini-4-neon">🚀 Gemini 4 Neon (កម្រិត Pro ជំនាន់ទី ៤)</option>
-                  <option value="gemini-4-carbon">👑 Gemini 4 Carbon (កម្រិតកំពូលបំផុត)</option>
-                </select>
-              </div>
-              <div>
-                <label class="muted">Google Gemini API Key (រក្សាទុកសុវត្ថិភាព &amp; Sync ទៅ Bot)</label>
-                <input id="cfgGeminiApiKey" type="password" style="width:100%; margin-top:4px;" placeholder="AIzaSy... (បិទភ្ជាប់ Key ពី Google AI Studio)" />
-              </div>
-            </div>
+            <div class="muted" style="font-size:11.5px; margin-bottom:8px;">ប្រព័ន្ធ AI ចាត់ប្រភេទចំណាយខ្មែរ-អង់គ្លេស-ចិន (៥០០+ ក្បួន + រៀនពីប្រវត្តិចំណាយពិត) ដំណើរការ <strong>0ms ដោយផ្ទាល់លើទាំង Cloud POS និង Telegram Bot</strong> — <strong>មិនចាំបាច់បញ្ចូល API Key</strong> និងគ្មានបញ្ហា Timeout ឬគាំង Bot ទៀតឡើយ!</div>
             <div class="row" style="gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn-primary btn-sm" id="saveGeminiAiBtn">💾 រក្សាទុក &amp; Sync ទៅ Bot</button>
-              <button type="button" class="btn-sm" id="testGeminiAiBtn">🧪 តេស្ត AI (ទិញបង្កងថែម +2kilo)</button>
-              <a href="https://aistudio.google.com/apikey" target="_blank" style="text-decoration:none;"><button type="button" class="btn-sm">🔑 យក API Key (AI Studio)</button></a>
+              <button type="button" class="btn-sm btn-success" id="testGeminiAiBtn">🧪 តេស្ត AI (ទិញបង្កងថែម +2kilo &amp; ទិញមី2យួ)</button>
             </div>
           </div>
           <div class="subcard" style="margin-top:4px; border-color: rgba(16,185,129,0.45);">
@@ -1627,7 +1611,7 @@
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🌐</div>
                 <div><div class="n8n-title">GitHub Hosting &amp; JSON Export</div><div class="n8n-sub">bongseckhuy-bit/NISAI-CHOMNAY/index.html</div></div>
               </div>
-              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v8.0 (Live)</strong></div>
+              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v8.2 (Live)</strong></div>
             </div>
           </div>
         </div>
@@ -3333,95 +3317,197 @@
       if (typeof markSettingDirty === 'function') markSettingDirty('printPrefs');
     }
 
-    // ===== GRAPHIC DATA VISUALIZATION (PURE SVG CHARTS — FAST & A4 PRINT-READY) =====
+    // ===== GRAPHIC DATA VISUALIZATION V8.2 (LABELED AXES, PEAK CALLOUTS & INTERACTIVE DETAILS) =====
+    function encChartAttr(s) {
+      return encodeURIComponent(String(s || '')).replace(/'/g, '%27');
+    }
+    window.showChartInspectDetail = function(targetId, html) {
+      const el = document.getElementById(targetId);
+      if (el) el.innerHTML = html;
+    };
+
     function buildDonutChartSvg(catSums, totalSpent, darkMode = true) {
-      const size = 186, r = 64, cx = 93, cy = 93, circ = 2 * Math.PI * r;
+      const size = 192, r = 64, cx = 96, cy = 96, circ = 2 * Math.PI * r;
       if (!catSums.length || totalSpent <= 0) {
         return `<div class="muted" style="padding:20px; text-align:center;">មិនទាន់មានទិន្នន័យចំណាយសម្រាប់ក្រាហ្វិកទេ</div>`;
       }
       let offset = 0;
-      const slices = catSums.map(c => {
+      const topCat = catSums[0];
+      const slices = catSums.map((c, idx) => {
         const frac = c.total / totalSpent;
         const dash = frac * circ;
-        const seg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c.color}" stroke-width="26" stroke-dasharray="${dash.toFixed(2)} ${(circ - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"><title>${esc(c.label)}: ${fmtUsd(c.total)} (${(frac*100).toFixed(1)}%)</title></circle>`;
+        const cntTxt = c.count ? ` · ${c.count} វិក្កយបត្រ` : '';
+        const topTxt = c.topItem ? ` · ធំបំផុត៖ ${c.topItem}` : '';
+        const seg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c.color}" stroke-width="${idx === 0 ? 29 : 25}" stroke-dasharray="${dash.toFixed(2)} ${(circ - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"><title>${esc(c.label)}: ${fmtUsd(c.total)} (${(frac*100).toFixed(1)}%${cntTxt}${topTxt})</title></circle>`;
         offset += dash;
         return seg;
       }).join('');
       const txtMain = darkMode ? '#f8fafc' : '#0f172a';
       const txtSub = darkMode ? '#94a3b8' : '#475569';
+      const rowBg = darkMode ? 'rgba(15,23,42,0.5)' : '#f8fafc';
+      const rowBorder = darkMode ? 'rgba(148,163,184,0.16)' : '#e2e8f0';
       const svg = `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="flex-shrink:0;">
-        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${darkMode ? 'rgba(148,163,184,0.16)' : '#e2e8f0'}" stroke-width="26" />
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${darkMode ? 'rgba(148,163,184,0.16)' : '#e2e8f0'}" stroke-width="25" />
         ${slices}
-        <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="${txtSub}" font-size="10">ចំណាយសរុប</text>
-        <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="${txtMain}" font-size="14" font-weight="700">${fmtUsd(totalSpent)}</text>
+        <text x="${cx}" y="${cy - 8}" text-anchor="middle" fill="${txtSub}" font-size="9.5">ចំណាយសរុប ($)</text>
+        <text x="${cx}" y="${cy + 10}" text-anchor="middle" fill="${txtMain}" font-size="14" font-weight="700">${fmtUsd(totalSpent)}</text>
+        <text x="${cx}" y="${cy + 24}" text-anchor="middle" fill="${topCat.color}" font-size="8.5" font-weight="700">🏆 #1 ${esc(topCat.label.slice(0, 14))}</text>
       </svg>`;
-      const legend = `<div style="flex:1; min-width:200px; display:flex; flex-direction:column; gap:5px; font-size:12px;">
-        ${catSums.slice(0, 8).map(c => {
+      const legend = `<div style="flex:1; min-width:230px; display:flex; flex-direction:column; gap:6px; font-size:12px;">
+        ${catSums.slice(0, 8).map((c, idx) => {
           const pct = ((c.total / totalSpent) * 100).toFixed(1);
-          return `<div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-            <span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; border-radius:3px; background:${c.color}; display:inline-block; flex-shrink:0;"></span><span style="color:${txtMain};">${esc(c.label)}</span></span>
-            <span class="num" style="color:${txtSub}; white-space:nowrap;"><strong>${fmtUsd(c.total)}</strong> (${pct}%)</span>
+          const isTop = idx === 0;
+          const subParts = [];
+          if (c.count) subParts.push(`${c.count} វិក្កយបត្រ`);
+          if (c.topItem) subParts.push(`ធំបំផុត៖ ${c.topItem}`);
+          return `<div style="padding:5px 8px; border-radius:7px; background:${isTop ? (darkMode ? 'rgba(244,63,94,0.12)' : 'rgba(225,29,72,0.06)') : rowBg}; border:1px solid ${isTop ? 'rgba(244,63,94,0.35)' : rowBorder};">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <span style="display:flex; align-items:center; gap:6px; font-weight:${isTop ? '700' : '600'};">
+                <span style="width:10px; height:10px; border-radius:3px; background:${c.color}; display:inline-block; flex-shrink:0;"></span>
+                <span style="color:${txtMain};">${esc(c.label)}</span>
+                ${isTop ? `<span style="font-size:10px; padding:1px 5px; border-radius:99px; background:#f43f5e; color:#fff; font-weight:700;">🏆 ខ្ពស់ជាងគេ</span>` : ''}
+              </span>
+              <span class="num" style="color:${txtMain}; white-space:nowrap;"><strong>${fmtUsd(c.total)}</strong> <span style="color:${txtSub};">(${pct}%)</span></span>
+            </div>
+            ${subParts.length ? `<div style="font-size:10.5px; color:${txtSub}; margin-top:2px; padding-left:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(subParts.join(' · '))}</div>` : ''}
           </div>`;
         }).join('')}
       </div>`;
       return svg + legend;
     }
 
-    function buildDailyBarChartSvg(transactions, daysInMonth, darkMode = true) {
+    function buildDailyBarChartSvg(transactions, daysInMonth, darkMode = true, interactive = true) {
       const byDay = {};
-      for (let d = 1; d <= daysInMonth; d++) byDay[d] = 0;
+      const itemsByDay = {};
+      for (let d = 1; d <= daysInMonth; d++) { byDay[d] = 0; itemsByDay[d] = []; }
       (transactions || []).forEach(t => {
         const m = String(t.timestamp || '').match(/^\d{4}-\d{2}-(\d{2})/);
         const day = m ? parseInt(m[1], 10) : (Number(t.day) || 1);
-        if (day >= 1 && day <= daysInMonth) byDay[day] += Math.abs(Number(t.amountUsd) || 0);
+        if (day >= 1 && day <= daysInMonth) {
+          const amt = Math.abs(Number(t.amountUsd) || 0);
+          byDay[day] += amt;
+          itemsByDay[day].push({
+            amt,
+            note: String(t.note || 'ចំណាយទូទៅ').trim(),
+            cat: String(t.categoryLabel || getCatLabel(t.category) || '').trim(),
+            voucher: String(t.voucherNo || '')
+          });
+        }
       });
       const vals = Object.values(byDay);
       const maxVal = Math.max(...vals, 10);
       const activeDays = vals.filter(v => v > 0);
       const avgVal = activeDays.length ? (activeDays.reduce((a, b) => a + b, 0) / activeDays.length) : 0;
-      const W = 740, H = 185, padL = 44, padR = 12, padT = 22, padB = 26;
+      let peakDay = 0, peakVal = 0;
+      for (let d = 1; d <= daysInMonth; d++) {
+        if (byDay[d] > peakVal) { peakVal = byDay[d]; peakDay = d; }
+      }
+      const peakItems = peakDay ? [...itemsByDay[peakDay]].sort((a, b) => b.amt - a.amt) : [];
+      const peakTop = peakItems[0] || null;
+      const mkLabel = (appState && appState.summary && appState.summary.monthKey) ? appState.summary.monthKey : selectedMonth;
+      const detailId = interactive ? 'dailyChartInspectBox' : '';
+
+      const W = 780, H = 242, padL = 62, padR = 16, padT = 36, padB = 46;
       const chartW = W - padL - padR, chartH = H - padT - padB;
       const slot = chartW / daysInMonth;
-      const barW = Math.max(8, slot - 5);
+      const barW = Math.max(9, slot - 5);
       const gridCol = darkMode ? 'rgba(148,163,184,0.18)' : '#e2e8f0';
+      const axisCol = darkMode ? 'rgba(148,163,184,0.45)' : '#94a3b8';
       const txtCol = darkMode ? '#94a3b8' : '#475569';
+      const txtMain = darkMode ? '#f8fafc' : '#0f172a';
       const barCol = darkMode ? '#38bdf8' : '#2563eb';
       const peakCol = '#f43f5e';
       const yLines = [0, 0.25, 0.5, 0.75, 1].map(f => {
         const y = padT + chartH * (1 - f);
         const lbl = '$' + Math.round(maxVal * f).toLocaleString('en-US');
-        return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${gridCol}" stroke-dasharray="3,3" />
-                <text x="${padL - 6}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="${txtCol}" font-size="9.5">${lbl}</text>`;
+        return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${f === 0 ? axisCol : gridCol}" stroke-dasharray="${f === 0 ? '' : '3,3'}" stroke-width="${f === 0 ? '1.3' : '1'}" />
+                <text x="${padL - 7}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="${txtCol}" font-size="9.5" font-weight="${f === 0 || f === 1 ? '700' : '400'}">${lbl}</text>`;
       }).join('');
+      const axisTitles = `
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + chartH}" stroke="${axisCol}" stroke-width="1.2" />
+        <text x="12" y="${(padT + chartH / 2).toFixed(1)}" text-anchor="middle" fill="${txtCol}" font-size="9.5" font-weight="700" transform="rotate(-90 12 ${(padT + chartH / 2).toFixed(1)})">ទឹកប្រាក់ ($ USD)</text>
+        <text x="${(padL + chartW / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="${txtCol}" font-size="10" font-weight="700">📅 ជួរដេក (ខ្នាតថ្ងៃ)៖ ថ្ងៃទី ១ ដល់ ថ្ងៃទី ${daysInMonth} ក្នុងខែ ${esc(mkLabel)}${interactive ? ' · ចុច ឬដាក់ Mouse លើដុំក្រាហ្វិកដើម្បីមើលមុខទំនិញលម្អិត' : ''}</text>`;
+
       const bars = [];
+      let peakCalloutSvg = '';
       for (let d = 1; d <= daysInMonth; d++) {
         const v = byDay[d] || 0;
         const h = maxVal > 0 ? (v / maxVal) * chartH : 0;
         const x = padL + (d - 1) * slot + (slot - barW) / 2;
         const y = padT + chartH - h;
-        const fill = (v > 0 && v === maxVal) ? peakCol : barCol;
+        const isPeak = v > 0 && d === peakDay;
+        const fill = isPeak ? peakCol : barCol;
+        const dayItems = [...itemsByDay[d]].sort((a, b) => b.amt - a.amt);
+        const topItem = dayItems[0];
         if (v > 0) {
-          bars.push(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(2, h).toFixed(1)}" rx="3" fill="${fill}"><title>ថ្ងៃទី ${d}: ${fmtUsd(v)}</title></rect>`);
-          if (v >= maxVal * 0.22 || v >= 100) {
-            bars.push(`<text x="${(x + barW / 2).toFixed(1)}" y="${Math.max(11, y - 4).toFixed(1)}" text-anchor="middle" fill="${darkMode ? '#f8fafc' : '#0f172a'}" font-size="8.5" font-weight="600">$${v >= 100 ? Math.round(v) : v.toFixed(0)}</text>`);
+          const tipLines = dayItems.slice(0, 5).map(it => `• ${it.note} (${it.cat}): ${fmtUsd(it.amt)}`).join('&#10;');
+          const detailHtml = `<strong>📅 ថ្ងៃទី ${d}/${esc(mkLabel)}</strong> — សរុប <strong style="color:#f43f5e;">-${fmtUsd(v)}</strong> (${dayItems.length} វិក្កយបត្រ)៖ ` +
+            dayItems.slice(0, 4).map(it => `<span style="display:inline-block; margin-right:8px;">• <strong>${esc(it.note)}</strong> <span class="muted">(${esc(it.cat)})</span> <strong class="num">${fmtUsd(it.amt)}</strong></span>`).join('') +
+            (dayItems.length > 4 ? ` <span class="muted">+${dayItems.length - 4} មុខទៀត</span>` : '');
+          const hoverAttr = interactive ? ` style="cursor:pointer;" onmouseenter="showChartInspectDetail('${detailId}', decodeURIComponent('${encChartAttr(detailHtml)}'))" onclick="showChartInspectDetail('${detailId}', decodeURIComponent('${encChartAttr(detailHtml)}'))"` : '';
+          bars.push(`<g${hoverAttr}>
+            <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(3, h).toFixed(1)}" rx="3" fill="${fill}" stroke="${isPeak ? '#fda4af' : 'none'}" stroke-width="${isPeak ? '1.2' : '0'}">
+              <title>ថ្ងៃទី ${d} (${mkLabel}) — សរុប ${fmtUsd(v)} (${dayItems.length} វិក្កយបត្រ)&#10;${esc(tipLines)}</title>
+            </rect>`);
+          if (v >= maxVal * 0.16 || v >= 80 || isPeak) {
+            const valLbl = '$' + (v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(0));
+            bars.push(`<text x="${(x + barW / 2).toFixed(1)}" y="${Math.max(26, y - 5).toFixed(1)}" text-anchor="middle" fill="${isPeak ? '#f43f5e' : txtMain}" font-size="${isPeak ? '9.5' : '8.5'}" font-weight="700">${valLbl}</text>`);
+          }
+          bars.push(`</g>`);
+          if (isPeak && topItem) {
+            const shortNote = topItem.note.length > 26 ? topItem.note.slice(0, 26) + '…' : topItem.note;
+            const callText = `🏆 ខ្ពស់បំផុត ថ្ងៃទី ${d} · ${fmtUsd(v)} · ${shortNote}`;
+            const boxW = Math.min(340, Math.max(195, callText.length * 6.2));
+            const cxBar = x + barW / 2;
+            const bx = Math.max(padL + 4, Math.min(W - padR - boxW - 2, cxBar - boxW / 2));
+            peakCalloutSvg = `
+              <rect x="${bx.toFixed(1)}" y="4" width="${boxW.toFixed(1)}" height="19" rx="9" fill="${darkMode ? 'rgba(244,63,94,0.22)' : '#ffe4e6'}" stroke="#f43f5e" stroke-width="1" />
+              <text x="${(bx + boxW / 2).toFixed(1)}" y="16.5" text-anchor="middle" fill="${darkMode ? '#fecdd3' : '#be123c'}" font-size="9.5" font-weight="700">${esc(callText)}</text>`;
           }
         }
-        if (d === 1 || d % 2 === 0 || d === daysInMonth) {
-          bars.push(`<text x="${(x + barW / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="${txtCol}" font-size="9">${d}</text>`);
+        if (d === 1 || d % 2 === 0 || d === daysInMonth || isPeak) {
+          bars.push(`<text x="${(x + barW / 2).toFixed(1)}" y="${padT + chartH + 14}" text-anchor="middle" fill="${isPeak ? '#f43f5e' : txtCol}" font-size="9" font-weight="${isPeak ? '700' : '400'}">${d}</text>`);
         }
       }
       const avgY = padT + chartH * (1 - (avgVal / maxVal));
-      const avgLine = avgVal > 0 ? `<line x1="${padL}" y1="${avgY.toFixed(1)}" x2="${W - padR}" y2="${avgY.toFixed(1)}" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="5,4" />` : '';
-      return `<svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:540px; height:auto; display:block;">${yLines}${bars.join('')}${avgLine}</svg>`;
+      const avgLine = avgVal > 0 ? `<line x1="${padL}" y1="${avgY.toFixed(1)}" x2="${W - padR}" y2="${avgY.toFixed(1)}" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="5,4" />
+        <text x="${W - padR - 4}" y="${Math.max(padT + 10, avgY - 4).toFixed(1)}" text-anchor="end" fill="#f59e0b" font-size="9" font-weight="700">មធ្យម ${fmtUsd(avgVal)}/ថ្ងៃ</text>` : '';
+
+      const topDaysSummary = Object.keys(byDay).map(Number).filter(d => byDay[d] > 0)
+        .sort((a, b) => byDay[b] - byDay[a]).slice(0, 3)
+        .map((d, i) => {
+          const top = [...itemsByDay[d]].sort((a, b) => b.amt - a.amt)[0];
+          const icon = i === 0 ? '🏆' : (i === 1 ? '🥈' : '🥉');
+          return `<span style="display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:99px; background:${i === 0 ? (darkMode ? 'rgba(244,63,94,0.16)' : '#ffe4e6') : (darkMode ? 'rgba(56,189,248,0.12)' : '#eff6ff')}; border:1px solid ${i === 0 ? 'rgba(244,63,94,0.4)' : (darkMode ? 'rgba(56,189,248,0.3)' : '#bfdbfe')}; font-size:11px; color:${txtMain};">${icon} <strong>ថ្ងៃទី ${d}</strong> (${fmtUsd(byDay[d])})៖ ${esc(top ? top.note : '')}${top && top.cat ? ` <span style="color:${txtCol};">[${esc(top.cat)}]</span>` : ''}</span>`;
+        }).join(' ');
+
+      const defaultInspectHtml = peakDay && peakTop
+        ? `<strong>🏆 ថ្ងៃចំណាយខ្ពស់ជាងគេ៖ ថ្ងៃទី ${peakDay}/${esc(mkLabel)}</strong> — សរុប <strong style="color:#f43f5e;">-${fmtUsd(peakVal)}</strong> (${peakItems.length} វិក្កយបត្រ) · មុខទំនិញធំ៖ <strong>${esc(peakTop.note)}</strong> <span class="muted">(${esc(peakTop.cat)} · ${fmtUsd(peakTop.amt)})</span>`
+        : `<span class="muted">ដាក់ Mouse ឬចុចលើដុំក្រាហ្វិកថ្ងៃណាមួយ ដើម្បីមើលឈ្មោះមុខទំនិញចំណាយលម្អិត</span>`;
+
+      const footerHtml = `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:8px;">
+          <span style="font-size:11px; color:${txtCol}; font-weight:700;">📌 ថ្ងៃចំណាយធំបំផុត៖</span>
+          ${topDaysSummary || `<span style="font-size:11px; color:${txtCol};">មិនទាន់មានចំណាយ</span>`}
+        </div>
+        ${interactive ? `<div id="${detailId}" style="margin-top:8px; padding:8px 11px; border-radius:8px; font-size:12px; line-height:1.5; background:${darkMode ? 'rgba(15,23,42,0.65)' : '#f8fafc'}; border:1px solid ${darkMode ? 'rgba(56,189,248,0.28)' : '#cbd5e1'}; color:${txtMain};">${defaultInspectHtml}</div>` : ''}`;
+
+      return `<svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:560px; height:auto; display:block;">${yLines}${axisTitles}${bars.join('')}${avgLine}${peakCalloutSvg}</svg>${footerHtml}`;
     }
 
     function renderAnalytics(summary, transactions, topups) {
       const donutEl = document.getElementById('analyticsDonutWrap');
       if (!donutEl || !appState) return;
-      const catSums = appState.categories.map(c => ({
-        id: c.id, label: c.label, color: CAT_COLORS[c.id] || '#94a3b8',
-        total: transactions.filter(t => t.category === c.id).reduce((s, t) => s + Math.abs(Number(t.amountUsd) || 0), 0)
-      })).filter(x => x.total > 0).sort((a, b) => b.total - a.total);
+      const catSums = appState.categories.map(c => {
+        const list = transactions.filter(t => t.category === c.id);
+        const topTx = [...list].sort((a, b) => Math.abs(Number(b.amountUsd) || 0) - Math.abs(Number(a.amountUsd) || 0))[0];
+        return {
+          id: c.id, label: c.label, color: CAT_COLORS[c.id] || '#94a3b8',
+          count: list.length,
+          topItem: topTx ? `${topTx.note} (${fmtUsd(Math.abs(Number(topTx.amountUsd) || 0))})` : '',
+          total: list.reduce((s, t) => s + Math.abs(Number(t.amountUsd) || 0), 0)
+        };
+      }).filter(x => x.total > 0).sort((a, b) => b.total - a.total);
 
       const isDarkChart = !document.body.classList.contains('theme-ivory');
       document.getElementById('chartCatTotalBadge').textContent = fmt(summary.totalSpent);
@@ -3450,7 +3536,7 @@
         </div>`;
 
       document.getElementById('chartDailyAvgNote').textContent = `មធ្យម ${fmt(summary.dailyBurn)}/ថ្ងៃ · ពណ៌ក្រហម = ថ្ងៃចំណាយខ្ពស់បំផុត`;
-      document.getElementById('analyticsDailyWrap').innerHTML = buildDailyBarChartSvg(transactions, summary.daysInMonth || 31, isDarkChart);
+      document.getElementById('analyticsDailyWrap').innerHTML = buildDailyBarChartSvg(transactions, summary.daysInMonth || 31, isDarkChart, true);
 
       const top5 = [...transactions].sort((a, b) => Math.abs(Number(b.amountUsd) || 0) - Math.abs(Number(a.amountUsd) || 0)).slice(0, 5);
       const maxTop = top5.length ? Math.abs(Number(top5[0].amountUsd) || 1) : 1;
@@ -3746,12 +3832,18 @@
     function renderStatement(config, summary, transactions, topups) {
       let run = summary.totalPool;
       const rows = transactions.map(t => { run -= Number(t.amountUsd); return { ...t, balAfter: run }; });
-      const catSums = appState.categories.map(c => ({
-        id: c.id,
-        label: c.label,
-        color: CAT_COLORS[c.id] || '#94a3b8',
-        total: transactions.filter(t => t.category === c.id).reduce((s, t) => s + Number(t.amountUsd), 0)
-      })).filter(x => x.total > 0).sort((a, b) => b.total - a.total);
+      const catSums = appState.categories.map(c => {
+        const list = transactions.filter(t => t.category === c.id);
+        const topTx = [...list].sort((a, b) => Math.abs(Number(b.amountUsd) || 0) - Math.abs(Number(a.amountUsd) || 0))[0];
+        return {
+          id: c.id,
+          label: c.label,
+          color: CAT_COLORS[c.id] || '#94a3b8',
+          count: list.length,
+          topItem: topTx ? `${topTx.note} (${fmtUsd(Math.abs(Number(topTx.amountUsd) || 0))})` : '',
+          total: list.reduce((s, t) => s + Number(t.amountUsd), 0)
+        };
+      }).filter(x => x.total > 0).sort((a, b) => b.total - a.total);
       const b = getBranding();
       const pp = getPrintPrefs();
       applyPrintPrefsUI(pp);
@@ -3766,7 +3858,7 @@
             ${buildDonutChartSvg(catSums, summary.totalSpent, false)}
           </div>
           <div style="border-top:1px dashed #cbd5e1; padding-top:8px;">
-            ${buildDailyBarChartSvg(transactions, summary.daysInMonth || 31, false)}
+            ${buildDailyBarChartSvg(transactions, summary.daysInMonth || 31, false, false)}
           </div>
         </div>` : '';
 
@@ -3854,18 +3946,29 @@
 
     function buildMonthlyTrendSvg(monthRows) {
       if (!monthRows.length) return '<div class="muted" style="padding:18px; text-align:center;">មិនទាន់មានទិន្នន័យ</div>';
-      const W = Math.max(760, monthRows.length * 48 + 90), H = 225, padL = 62, padR = 20, padT = 24, padB = 40;
+      const darkMode = !document.body.classList.contains('theme-ivory');
+      const W = Math.max(780, monthRows.length * 54 + 100), H = 262, padL = 68, padR = 20, padT = 38, padB = 50;
       const chartW = W - padL - padR, chartH = H - padT - padB;
       const maxVal = Math.max(...monthRows.map(m => m.totalSpent), 100);
       const avgVal = monthRows.reduce((s, m) => s + m.totalSpent, 0) / monthRows.length;
       const slot = chartW / monthRows.length;
-      const barW = Math.max(16, Math.min(34, slot * 0.66));
+      const barW = Math.max(18, Math.min(36, slot * 0.64));
+      const gridCol = darkMode ? 'rgba(148,163,184,0.2)' : '#e2e8f0';
+      const axisCol = darkMode ? 'rgba(148,163,184,0.45)' : '#94a3b8';
+      const txtCol = darkMode ? '#94a3b8' : '#475569';
+      const txtMain = darkMode ? '#f8fafc' : '#0f172a';
       const yLines = [0, 0.25, 0.5, 0.75, 1].map(f => {
         const y = padT + chartH * (1 - f);
         const lbl = '$' + Math.round(maxVal * f).toLocaleString('en-US');
-        return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.22)" stroke-dasharray="3,3" />
-                <text x="${padL - 7}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="10">${lbl}</text>`;
+        return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${f === 0 ? axisCol : gridCol}" stroke-dasharray="${f === 0 ? '' : '3,3'}" stroke-width="${f === 0 ? '1.3' : '1'}" />
+                <text x="${padL - 8}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="${txtCol}" font-size="9.5" font-weight="${f === 0 || f === 1 ? '700' : '400'}">${lbl}</text>`;
       }).join('');
+      const axisTitles = `
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + chartH}" stroke="${axisCol}" stroke-width="1.2" />
+        <text x="14" y="${(padT + chartH / 2).toFixed(1)}" text-anchor="middle" fill="${txtCol}" font-size="9.5" font-weight="700" transform="rotate(-90 14 ${(padT + chartH / 2).toFixed(1)})">ចំណាយសរុប ($ USD)</text>
+        <text x="${(padL + chartW / 2).toFixed(1)}" y="${H - 7}" text-anchor="middle" fill="${txtCol}" font-size="10" font-weight="700">📅 ជួរដេក (ខ្នាតខែ/ឆ្នាំ)៖ YY-MM · ចុចលើដុំក្រាហ្វិកដើម្បីបើកបញ្ជីខែនោះ</text>`;
+
+      let peakCallout = '', peakRow = null, peakTopCat = '';
       const bars = monthRows.map((m, idx) => {
         const v = m.totalSpent;
         const h = maxVal > 0 ? (v / maxVal) * chartH : 0;
@@ -3873,21 +3976,43 @@
         const y = padT + chartH - h;
         const isPeak = v > 0 && v === maxVal;
         const isCur = m.monthKey === selectedMonth;
-        const fill = isPeak ? '#f43f5e' : (isCur ? '#22c55e' : '#38bdf8');
+        const fill = isPeak ? '#f43f5e' : (isCur ? '#10b981' : (darkMode ? '#38bdf8' : '#2563eb'));
         const shortLbl = m.monthKey.slice(2);
+        const catEntries = Object.entries(m.byCategory || {}).sort((a, b) => b[1] - a[1]);
+        const topCatLbl = catEntries.length ? `${getCatLabel(catEntries[0][0])} (${fmtUsd(catEntries[0][1])})` : 'ចំណាយទូទៅ';
+        if (isPeak) {
+          peakRow = m; peakTopCat = topCatLbl;
+          const callTxt = `🏆 ខែខ្ពស់បំផុត៖ ${m.monthKey} · ${fmtUsd(v)} · ធំបំផុត៖ ${catEntries.length ? getCatLabel(catEntries[0][0]) : ''}`;
+          const boxW = Math.min(360, Math.max(210, callTxt.length * 6.2));
+          const bx = Math.max(padL + 4, Math.min(W - padR - boxW - 2, x + barW / 2 - boxW / 2));
+          peakCallout = `<rect x="${bx.toFixed(1)}" y="4" width="${boxW.toFixed(1)}" height="20" rx="9" fill="${darkMode ? 'rgba(244,63,94,0.22)' : '#ffe4e6'}" stroke="#f43f5e" stroke-width="1" />
+            <text x="${(bx + boxW / 2).toFixed(1)}" y="17" text-anchor="middle" fill="${darkMode ? '#fecdd3' : '#be123c'}" font-size="9.5" font-weight="700">${esc(callTxt)}</text>`;
+        }
+        const detailHtml = `<strong>📅 ខែ ${esc(m.monthKey)}</strong> — ចំណាយសរុប <strong style="color:#f43f5e;">-${fmtUsd(v)}</strong> (${m.txCount} វិក្កយបត្រ) · 🏆 ប្រភេទខ្ពស់ជាងគេ៖ <strong>${esc(topCatLbl)}</strong>`;
         return `
-          <g style="cursor:pointer;" onclick="jumpToMonthLedger('${esc(m.monthKey)}')">
+          <g style="cursor:pointer;" onmouseenter="showChartInspectDetail('allTimeChartInspectBox', decodeURIComponent('${encChartAttr(detailHtml)}'))" onclick="jumpToMonthLedger('${esc(m.monthKey)}')">
             <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(3, h).toFixed(1)}" rx="4" fill="${fill}">
-              <title>ខែ ${esc(m.monthKey)}: ${fmtUsd(v)} (${m.txCount} វិក្កយបត្រ)</title>
+              <title>ខែ ${esc(m.monthKey)}: ${fmtUsd(v)} (${m.txCount} វិក្កយបត្រ)&#10;ប្រភេទធំបំផុត៖ ${esc(topCatLbl)}</title>
             </rect>
-            <text x="${(x + barW / 2).toFixed(1)}" y="${Math.max(12, y - 5).toFixed(1)}" text-anchor="middle" fill="#e2e8f0" font-size="9" font-weight="600">$${v >= 1000 ? (v / 1000).toFixed(1) + 'k' : Math.round(v)}</text>
-            <text x="${(x + barW / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="#94a3b8" font-size="9.5">${esc(shortLbl)}</text>
+            <text x="${(x + barW / 2).toFixed(1)}" y="${Math.max(28, y - 5).toFixed(1)}" text-anchor="middle" fill="${isPeak ? '#f43f5e' : txtMain}" font-size="9" font-weight="700">$${v >= 1000 ? (v / 1000).toFixed(1) + 'k' : Math.round(v)}</text>
+            <text x="${(x + barW / 2).toFixed(1)}" y="${padT + chartH + 14}" text-anchor="middle" fill="${isPeak ? '#f43f5e' : txtCol}" font-size="9.5" font-weight="${isPeak || isCur ? '700' : '400'}">${esc(shortLbl)}</text>
+            <text x="${(x + barW / 2).toFixed(1)}" y="${padT + chartH + 26}" text-anchor="middle" fill="${txtCol}" font-size="8">${m.txCount}ស</text>
           </g>`;
       }).join('');
       const avgY = padT + chartH * (1 - (avgVal / maxVal));
       const avgLine = `<line x1="${padL}" y1="${avgY.toFixed(1)}" x2="${W - padR}" y2="${avgY.toFixed(1)}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5,4" />
-                       <text x="${W - padR - 4}" y="${Math.max(14, avgY - 4).toFixed(1)}" text-anchor="end" fill="#fbbf24" font-size="9.5" font-weight="600">មធ្យម ${fmtUsd(avgVal)}/ខែ</text>`;
-      return `<svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:640px; height:auto; display:block;">${yLines}${bars}${avgLine}</svg>`;
+                       <text x="${W - padR - 4}" y="${Math.max(padT + 10, avgY - 4).toFixed(1)}" text-anchor="end" fill="#f59e0b" font-size="9.5" font-weight="700">មធ្យម ${fmtUsd(avgVal)}/ខែ</text>`;
+      const legendHtml = `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:6px; font-size:11.5px; color:${txtCol};">
+          <span><strong style="color:#f43f5e;">■</strong> ខែចំណាយខ្ពស់បំផុត</span>
+          <span><strong style="color:#10b981;">■</strong> ខែកំពុងមើល (${esc(selectedMonth)})</span>
+          <span><strong style="color:${darkMode ? '#38bdf8' : '#2563eb'};">■</strong> ខែផ្សេងទៀត (ស = វិក្កយបត្រ)</span>
+          <span><strong style="color:#f59e0b;">┈</strong> មធ្យម ${fmtUsd(avgVal)}/ខែ</span>
+        </div>
+        <div id="allTimeChartInspectBox" style="margin-top:7px; padding:8px 11px; border-radius:8px; font-size:12px; background:${darkMode ? 'rgba(15,23,42,0.65)' : '#f8fafc'}; border:1px solid ${darkMode ? 'rgba(56,189,248,0.28)' : '#cbd5e1'}; color:${txtMain};">
+          ${peakRow ? `<strong>🏆 ខែចំណាយខ្ពស់ជាងគេ៖ ${esc(peakRow.monthKey)}</strong> — សរុប <strong style="color:#f43f5e;">-${fmtUsd(peakRow.totalSpent)}</strong> (${peakRow.txCount} វិក្កយបត្រ) · ប្រភេទធំបំផុត៖ <strong>${esc(peakTopCat)}</strong>` : 'ដាក់ Mouse លើដុំក្រាហ្វិកខែនីមួយៗ ដើម្បីមើលប្រភេទចំណាយធំបំផុត'}
+        </div>`;
+      return `<svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:640px; height:auto; display:block;">${yLines}${axisTitles}${bars}${avgLine}${peakCallout}</svg>${legendHtml}`;
     }
 
     window.jumpToMonthLedger = function(mk) {
@@ -3939,7 +4064,7 @@
         total: Number(total.toFixed(2))
       })).filter(c => c.total > 0).sort((a, b) => b.total - a.total);
 
-      document.getElementById('allTimeDonutWrap').innerHTML = buildDonutChartSvg(catSums, grandTotal, true);
+      document.getElementById('allTimeDonutWrap').innerHTML = buildDonutChartSvg(catSums, grandTotal, !document.body.classList.contains('theme-ivory'));
       document.getElementById('allTimeCatBarsWrap').innerHTML = catSums.map(c => {
         const pct = grandTotal > 0 ? (c.total / grandTotal) * 100 : 0;
         return `<div>
@@ -4214,7 +4339,7 @@
       if (/រកបុគ្គលិក|រើសបុគ្គលិក|khmer24|promot|boost|tiktok|print\s*banner|print\s*sticker/.test(s)) scores.marketing_print += 12;
       if (/បាញ់ស្ទះ|បំពង់|ម៉ាស៊ីនត្រជាក់|ម៉ាសុីនត្រជាក់|លេចទឹក|រ៉ូប៊ីណេ|ទុយោ|ដំបងភ្លើង|ជាង/.test(s)) scores.maintenance += 10;
       if (/electricite|edc|ppwsa|រដ្ឋាករទឹក|បង់ថ្លៃភ្លើង|បង់ភ្លើង|បង់ថ្លៃទឹក|wi-?fi|អ៊ីនធឺណិត|router/.test(s)) scores.utilities_it += 14;
-      if (/ទឹកសុទ្ធ|ទឹកផឹក|minibar|mini\s*bar|hi-?tech|omachi|okamoto|ស្រោមអនាម័យ/.test(s)) scores.drinks_minibar += 12;
+      if (/ទឹកសុទ្ធ|ទឹកផឹក|minibar|mini\s*bar|hi-?tech|omachi|okamoto|ស្រោមអនាម័យ|ទិញមី|មីកំប៉ុង|មី\s*\d|មីយួ|មី\s*យួ|ស្រាបៀរ|ភេសជ្ជៈ|កាហ្វេ/.test(s)) scores.drinks_minibar += 12;
       if (/ខ្ចីប្រាក់ខែ|ខ្ចីលុយ|ប្រាក់ខែ|បើកប្រាក់ខែ/.test(s)) scores.staff_payroll += 12;
       if (/ឆ្នាំងដាំបាយ|ឆ្នាំង|គ្រឿងសែន|ពងទា|ពងមាន់|ទិញម្ហូប|ញាុំ|ញ៉ាំ|សាច់|ត្រី|បន្លែ|ផ្សារ|បង្កង|បង្គង|បង្គា|ក្តាម|ក្ដាម|មឹក|ខ្យង|ងាវ|គ្រឿងសមុទ្រ|ស៊ុប|ប្រហុក|ផ្លែឈើ/.test(s)) scores.food_kitchen += 12;
       if (/(?:\+?\d+\s*(?:kilo|kg|គីឡូ|ខាំ))/.test(s) && !/ចិន|cargo|express|ដឹក|បោក|laundry|ស៊ីម៉ង់ត៍|ដែក|ខ្សាច់/.test(s)) scores.food_kitchen += 9;
@@ -4247,21 +4372,14 @@
     const GEMINI_KEY_LS = 'nissay_gemini_api_key_v1';
     const GEMINI_MODEL_LS = 'nissay_gemini_model_v1';
     function getGeminiCfg() {
-      const apiKey = (localStorage.getItem(GEMINI_KEY_LS) || '').trim();
-      let model = (localStorage.getItem(GEMINI_MODEL_LS) || 'gemini-helium').trim();
-      if (/^gemini-(1\.5|2\.0|2\.5)/.test(model)) model = 'gemini-helium';
-      return { apiKey, model };
+      // V8.1: 100% Zero-Key Built-In Khmer AI Mode (zero external API key dependency!)
+      return { apiKey: '', model: 'zero-key-khmer-ai' };
     }
     function updateGeminiStatusUI() {
-      const cfg = getGeminiCfg();
-      const sel = document.getElementById('cfgGeminiModel');
-      const inp = document.getElementById('cfgGeminiApiKey');
       const badge = document.getElementById('geminiAiStatusBadge');
-      if (sel) sel.value = cfg.model;
-      if (inp && !inp.value && cfg.apiKey) inp.placeholder = '✅ បានភ្ជាប់ API Key រួចរាល់ (វាយថ្មីបើចង់ប្ដូរ)';
       if (badge) {
-        badge.textContent = cfg.apiKey ? `🟢 ${cfg.model} LIVE` : '⚡ Offline Semantic AI (បញ្ចូល Key ដើម្បីបើក Gemini 4)';
-        badge.style.color = cfg.apiKey ? 'var(--success)' : '#7c3aed';
+        badge.textContent = '🟢 Zero-Key AI LIVE (មិនបាច់ប្រើ Key)';
+        badge.style.color = 'var(--success)';
       }
     }
     function extractGeminiText(resp) {
@@ -4338,22 +4456,10 @@
       if (document.getElementById('cfgGeminiApiKey')) document.getElementById('cfgGeminiApiKey').value = '';
       showToast(`🧠 បានរក្សាទុក & Sync ម៉ូដែល ${model} ទៅ Cloud POS និង Telegram Bot រួចរាល់!`);
     });
-    document.getElementById('testGeminiAiBtn')?.addEventListener('click', async () => {
-      const sample = 'ទិញបង្កងថែម +2kilo';
-      const cfg = getGeminiCfg();
-      if (cfg.apiKey) {
-        try {
-          showToast(`🧠 កំពុងតេស្តជាមួយ ${cfg.model}...`);
-          const r = await classifyExpenseWithGemini([{ text: sample }]);
-          const cid = r && r[0] ? r[0].category_id : '';
-          showToast(cid ? `✅ ${cfg.model} វិភាគ «${sample}» => ${getCatLabel(cid)}!` : '⚠️ មិនទទួលបានលទ្ធផល');
-          return;
-        } catch (e) {
-          showToast(`⚠️ Gemini API Error (${e.message}) — ប្រើ Offline Semantic AI ជំនួស`);
-        }
-      }
-      const offCat = autoPickCategoryFromText(sample);
-      showToast(`✅ Offline Semantic AI វិភាគ «${sample}» => ${getCatLabel(offCat || 'furniture_other')}! (បញ្ចូល Gemini API Key ដើម្បីបើក ${cfg.model})`);
+    document.getElementById('testGeminiAiBtn')?.addEventListener('click', () => {
+      const c1 = autoPickCategoryFromText('ទិញបង្កងថែម +2kilo');
+      const c2 = autoPickCategoryFromText('ទិញមី2យួ');
+      showToast(`✅ Zero-Key AI (0ms)៖ «ទិញបង្កងថែម +2kilo» → ${getCatLabel(c1 || 'furniture_other')} · «ទិញមី2យួ» → ${getCatLabel(c2 || 'furniture_other')}!`);
     });
     updateGeminiStatusUI();
     let posGeminiTimer = null;
@@ -6286,7 +6392,7 @@
           html: `<div class="subcard"><strong>គ្រុប៖</strong> និស្ស័យប៊ូតិក-វិក័យប័ត្រ<br><strong>Chat ID៖</strong> ${esc(config.chatId || '-1002818404012')}<br><strong>មុខងារ៖</strong> ទទួលរូបស្លីប ABA/ACLEDA/EDC (USD &amp; KHR ÷4,000), Reply លេខខ្មែរ, ឆែកសមតុល្យ <code>សល់ប៉ុន្មាន</code></div>`
         },
         pos: {
-          title: '🧾 Cloud POS Trigger (GitHub Pages v8.0)',
+          title: '🧾 Cloud POS Trigger (GitHub Pages v8.2)',
           html: `<div class="subcard"><strong>ប្រាក់ដាក់ចូល៖</strong> ${topups.length} សន្លឹក (${fmtUsd(summary.totalPool)})<br><strong>Admin PIN៖</strong> ការពារ ៤ ខ្ទង់ (Reset/Delete/Restore)<br><strong>Backup &amp; Logo៖</strong> គាំទ្រ .JSON Backup, Custom Logo &amp; 3 ហត្ថលេខា</div>`
         },
         ocr: {
@@ -8622,18 +8728,53 @@
       setK('rentKpiSelMonth', `${pctKpi}%`);
       setK('rentKpiSelLabel', isAllScope ? `បង់រួច ${kPaid} បន្ទប់សរុប` : `បង់រួច ${kPaid} / ${activeCntKpi} បន្ទប់ Active`);
 
-      // Rental Chart SVG (Light & Dark Mode aware)
+      // Rental Chart SVG V8.2 (Full Y/X Axis Units, Peak Callout, Room Count & Live Inspector)
       const isLightChart = document.body.classList.contains('theme-ivory');
       const maxV = Math.max(...months.map(m => byM[m].tot), 100);
-      const W = Math.max(520, months.length * 42 + 60), H = 200, pL = 50, pB = 34, pT = 20, cH = H - pT - pB;
-      const slot = (W - pL - 12) / Math.max(1, months.length), bw = Math.max(14, Math.min(28, slot * 0.65));
-      const bars = months.map((m, i) => {
-        const v = byM[m].tot, h = (v / maxV) * cH, x = pL + i * slot + (slot - bw) / 2, y = pT + cH - h;
-        return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(2, h).toFixed(1)}" rx="3" fill="${isLightChart ? '#059669' : '#10b981'}"><title>ខែ ${m}: ${fmtUsd(v)}</title></rect>
-                <text x="${(x + bw / 2).toFixed(1)}" y="${Math.max(12, y - 4).toFixed(1)}" text-anchor="middle" fill="${isLightChart ? '#1c1917' : '#e2e8f0'}" font-size="8.5" font-weight="600">$${Math.round(v)}</text>
-                <text x="${(x + bw / 2).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="${isLightChart ? '#57534e' : '#94a3b8'}" font-size="9">${m.slice(2)}</text>`;
+      const W = Math.max(580, months.length * 52 + 86), H = 248, pL = 62, pR = 16, pB = 48, pT = 36, cH = H - pT - pB;
+      const slot = (W - pL - pR) / Math.max(1, months.length), bw = Math.max(16, Math.min(32, slot * 0.62));
+      const rGridCol = isLightChart ? '#e2e8f0' : 'rgba(148,163,184,0.2)';
+      const rAxisCol = isLightChart ? '#94a3b8' : 'rgba(148,163,184,0.45)';
+      const rTxtCol = isLightChart ? '#57534e' : '#94a3b8';
+      const rTxtMain = isLightChart ? '#1c1917' : '#f8fafc';
+      const rYGrid = [0, 0.25, 0.5, 0.75, 1].map(f => {
+        const y = pT + cH * (1 - f);
+        return `<line x1="${pL}" y1="${y.toFixed(1)}" x2="${W - pR}" y2="${y.toFixed(1)}" stroke="${f === 0 ? rAxisCol : rGridCol}" stroke-dasharray="${f === 0 ? '' : '3,3'}" stroke-width="${f === 0 ? '1.3' : '1'}" />
+                <text x="${pL - 7}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="${rTxtCol}" font-size="9.5" font-weight="${f === 0 || f === 1 ? '700' : '400'}">$${Math.round(maxV * f).toLocaleString('en-US')}</text>`;
       }).join('');
-      document.getElementById('rentChartWrap').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:500px; height:auto; display:block;">${bars}</svg>`;
+      const rAxes = `
+        <line x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + cH}" stroke="${rAxisCol}" stroke-width="1.2" />
+        <text x="14" y="${(pT + cH / 2).toFixed(1)}" text-anchor="middle" fill="${rTxtCol}" font-size="9.5" font-weight="700" transform="rotate(-90 14 ${(pT + cH / 2).toFixed(1)})">ចំណូលបន្ទប់ ($ USD)</text>
+        <text x="${(pL + (W - pL - pR) / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="${rTxtCol}" font-size="10" font-weight="700">📅 ជួរដេក (ខ្នាតខែ/ឆ្នាំ)៖ ខែជួល YY-MM · ចុច ឬដាក់ Mouse ដើម្បីមើលបន្ទប់លម្អិត</text>`;
+      let rentPeakCallout = '', rentPeakMk = '';
+      const bars = months.map((m, i) => {
+        const d = byM[m];
+        const v = d.tot, h = (v / maxV) * cH, x = pL + i * slot + (slot - bw) / 2, y = pT + cH - h;
+        const isPeak = v > 0 && v === maxV;
+        const mRooms = list.filter(r => r.mk === m && isRentalPaid(r)).map(r => r.room).filter(Boolean);
+        const fill = isPeak ? '#059669' : (isLightChart ? '#10b981' : '#34d399');
+        if (isPeak) {
+          rentPeakMk = m;
+          const pTxt = `🏆 ខែចំណូលខ្ពស់បំផុត៖ ${m} · ${fmtUsd(v)} (${d.paid} បន្ទប់)`;
+          const boxW = Math.min(320, Math.max(190, pTxt.length * 6.2));
+          const bx = Math.max(pL + 4, Math.min(W - pR - boxW - 2, x + bw / 2 - boxW / 2));
+          rentPeakCallout = `<rect x="${bx.toFixed(1)}" y="4" width="${boxW.toFixed(1)}" height="20" rx="9" fill="${isLightChart ? '#d1fae5' : 'rgba(16,185,129,0.22)'}" stroke="#10b981" stroke-width="1" />
+            <text x="${(bx + boxW / 2).toFixed(1)}" y="17" text-anchor="middle" fill="${isLightChart ? '#065f46' : '#a7f3d0'}" font-size="9.5" font-weight="700">${esc(pTxt)}</text>`;
+        }
+        const detailHtml = `<strong>🏠 ចំណូលបន្ទប់ជួល ខែ ${esc(m)}</strong> — សរុប <strong style="color:#10b981;">${fmtUsd(v)}</strong> (${d.paid} បន្ទប់បង់រួច) · 💵 CASH: <strong>${fmtUsd(d.cash)}</strong> · 🏦 ABA: <strong>${fmtUsd(d.aba)}</strong>${mRooms.length ? ` · 🚪 បន្ទប់៖ ${esc(mRooms.join(', '))}` : ''}`;
+        return `<g style="cursor:pointer;" onmouseenter="showChartInspectDetail('rentChartInspectBox', decodeURIComponent('${encChartAttr(detailHtml)}'))" onclick="showChartInspectDetail('rentChartInspectBox', decodeURIComponent('${encChartAttr(detailHtml)}'))">
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(3, h).toFixed(1)}" rx="3" fill="${fill}" stroke="${isPeak ? '#6ee7b7' : 'none'}" stroke-width="${isPeak ? '1.3' : '0'}"><title>ខែ ${m}: ${fmtUsd(v)} (${d.paid} បន្ទប់ · CASH ${fmtUsd(d.cash)} · ABA ${fmtUsd(d.aba)})</title></rect>
+          <text x="${(x + bw / 2).toFixed(1)}" y="${Math.max(28, y - 4).toFixed(1)}" text-anchor="middle" fill="${isPeak ? '#059669' : rTxtMain}" font-size="9" font-weight="700">$${Math.round(v).toLocaleString('en-US')}</text>
+          <text x="${(x + bw / 2).toFixed(1)}" y="${pT + cH + 14}" text-anchor="middle" fill="${isPeak ? '#059669' : rTxtCol}" font-size="9.5" font-weight="${isPeak ? '700' : '400'}">${m.slice(2)}</text>
+          <text x="${(x + bw / 2).toFixed(1)}" y="${pT + cH + 26}" text-anchor="middle" fill="${rTxtCol}" font-size="8">${d.paid}ប</text>
+        </g>`;
+      }).join('');
+      const pkD = rentPeakMk ? byM[rentPeakMk] : null;
+      document.getElementById('rentChartWrap').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:520px; height:auto; display:block;">${rYGrid}${rAxes}${bars}${rentPeakCallout}</svg>
+        <div id="rentChartInspectBox" style="margin-top:8px; padding:8px 11px; border-radius:8px; font-size:12px; background:${isLightChart ? '#f8fafc' : 'rgba(15,23,42,0.65)'}; border:1px solid ${isLightChart ? '#cbd5e1' : 'rgba(16,185,129,0.3)'}; color:${rTxtMain};">
+          ${pkD ? `<strong>🏆 ខែចំណូលខ្ពស់ជាងគេ៖ ${esc(rentPeakMk)}</strong> — សរុប <strong style="color:#10b981;">${fmtUsd(pkD.tot)}</strong> (${pkD.paid} បន្ទប់) · 💵 CASH: <strong>${fmtUsd(pkD.cash)}</strong> · 🏦 ABA: <strong>${fmtUsd(pkD.aba)}</strong>` : 'ដាក់ Mouse ឬចុចលើដុំក្រាហ្វិកខែណាមួយ ដើម្បីមើល CASH / ABA និងបន្ទប់លម្អិត'}
+        </div>`;
 
       // Rental Ledger: Strictly separate Closed/Paid Revenue History ('paid' default!) from Unpaid drafts!
       const q = (document.getElementById('rentSearchInput')?.value || '').trim().toLowerCase();
@@ -9965,18 +10106,56 @@
       document.getElementById('pnlKpiMonthCnt').textContent = `${completed.filter(x=>x.approved).length}/${completed.length} ខែបានអនុញ្ញាត`;
 
       const chartRows = rows.filter(r => r.effRev > 0 || r.exp > 0);
+      const isDarkPnl = !document.body.classList.contains('theme-ivory');
       const maxVal = Math.max(...chartRows.map(r => Math.max(r.effRev, r.exp)), 1000);
-      const W = Math.max(760, chartRows.length * 52 + 70), H = 220, pL = 56, pB = 34, pT = 20, cH = H - pT - pB;
-      const slot = (W - pL - 16) / Math.max(1, chartRows.length), bw = Math.max(8, Math.min(13, slot * 0.25));
+      const W = Math.max(780, chartRows.length * 60 + 84), H = 264, pL = 66, pR = 16, pB = 46, pT = 38, cH = H - pT - pB;
+      const slot = (W - pL - pR) / Math.max(1, chartRows.length), bw = Math.max(9, Math.min(15, slot * 0.25));
+      const pGridCol = isDarkPnl ? 'rgba(148,163,184,0.2)' : '#e2e8f0';
+      const pAxisCol = isDarkPnl ? 'rgba(148,163,184,0.45)' : '#94a3b8';
+      const pTxtCol = isDarkPnl ? '#94a3b8' : '#475569';
+      const pTxtMain = isDarkPnl ? '#f8fafc' : '#0f172a';
+      const pYGrid = [0, 0.25, 0.5, 0.75, 1].map(f => {
+        const y = pT + cH * (1 - f);
+        return `<line x1="${pL}" y1="${y.toFixed(1)}" x2="${W - pR}" y2="${y.toFixed(1)}" stroke="${f === 0 ? pAxisCol : pGridCol}" stroke-dasharray="${f === 0 ? '' : '3,3'}" stroke-width="${f === 0 ? '1.3' : '1'}" />
+                <text x="${pL - 7}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="${pTxtCol}" font-size="9.5" font-weight="${f === 0 || f === 1 ? '700' : '400'}">$${Math.round(maxVal * f).toLocaleString('en-US')}</text>`;
+      }).join('');
+      const pAxes = `
+        <line x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + cH}" stroke="${pAxisCol}" stroke-width="1.2" />
+        <text x="14" y="${(pT + cH / 2).toFixed(1)}" text-anchor="middle" fill="${pTxtCol}" font-size="9.5" font-weight="700" transform="rotate(-90 14 ${(pT + cH / 2).toFixed(1)})">ទឹកប្រាក់ ($ USD)</text>
+        <text x="${(pL + (W - pL - pR) / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="${pTxtCol}" font-size="10" font-weight="700">📅 ជួរដេក (ខ្នាតខែ/ឆ្នាំ)៖ YY-MM · 🟢 ចំណូល · 🔴 ចំណាយ POS · 🔵 ចំណេញសុទ្ធ</text>`;
+      const bestNetRow = [...chartRows].sort((a, b) => b.net - a.net)[0] || null;
+      let pnlPeakSvg = '';
       const svgBars = chartRows.map((r, i) => {
         const x0 = pL + i * slot + (slot - bw * 3 - 4) / 2;
         const hR = (r.effRev / maxVal) * cH, hE = (r.exp / maxVal) * cH, hN = (Math.max(0, r.net) / maxVal) * cH;
-        return `<rect x="${x0.toFixed(1)}" y="${(pT+cH-hR).toFixed(1)}" width="${bw}" height="${Math.max(2,hR).toFixed(1)}" rx="2" fill="#10b981"><title>${r.mk} ចំណូល: ${fmtUsd(r.effRev)}</title></rect>
-                <rect x="${(x0+bw+2).toFixed(1)}" y="${(pT+cH-hE).toFixed(1)}" width="${bw}" height="${Math.max(2,hE).toFixed(1)}" rx="2" fill="#f43f5e"><title>${r.mk} ចំណាយ POS: ${fmtUsd(r.exp)}</title></rect>
-                <rect x="${(x0+bw*2+4).toFixed(1)}" y="${(pT+cH-hN).toFixed(1)}" width="${bw}" height="${Math.max(2,hN).toFixed(1)}" rx="2" fill="#38bdf8"><title>${r.mk} ចំណេញសុទ្ធ: ${fmtUsd(r.net)}</title></rect>
-                <text x="${(x0+bw*1.5+2).toFixed(1)}" y="${H-10}" text-anchor="middle" fill="#94a3b8" font-size="9">${r.mk.slice(2)}</text>`;
+        const isBestNet = bestNetRow && r.mk === bestNetRow.mk && r.net > 0;
+        const fmtK = v => v >= 1000 ? '$' + (v / 1000).toFixed(1) + 'k' : '$' + Math.round(v);
+        if (isBestNet) {
+          const pTxt = `🏆 ខែចំណេញខ្ពស់បំផុត៖ ${r.mk} · ចំណេញ ${fmtUsd(r.net)} (${r.pct.toFixed(1)}%)`;
+          const boxW = Math.min(340, Math.max(210, pTxt.length * 6.2));
+          const bx = Math.max(pL + 4, Math.min(W - pR - boxW - 2, x0 + bw * 1.5 - boxW / 2));
+          pnlPeakSvg = `<rect x="${bx.toFixed(1)}" y="4" width="${boxW.toFixed(1)}" height="20" rx="9" fill="${isDarkPnl ? 'rgba(56,189,248,0.2)' : '#e0f2fe'}" stroke="#38bdf8" stroke-width="1" />
+            <text x="${(bx + boxW / 2).toFixed(1)}" y="17" text-anchor="middle" fill="${isDarkPnl ? '#bae6fd' : '#0369a1'}" font-size="9.5" font-weight="700">${esc(pTxt)}</text>`;
+        }
+        const detailHtml = `<strong>📊 លទ្ធផលអាជីវកម្ម ខែ ${esc(r.mk)}</strong> · 🟢 ចំណូល៖ <strong style="color:#10b981;">${fmtUsd(r.effRev)}</strong> (បន្ទប់ជួល ${fmtUsd(r.rent)}) · 🔴 ចំណាយ POS៖ <strong style="color:#f43f5e;">-${fmtUsd(r.exp)}</strong> · 🔵 ចំណេញសុទ្ធ៖ <strong style="color:#38bdf8;">${fmtUsd(r.net)} (${r.pct.toFixed(1)}%)</strong> · 🤝 ភាគលាភ 50%៖ <strong>${fmtUsd(r.divHalf)}</strong>`;
+        return `<g style="cursor:pointer;" onmouseenter="showChartInspectDetail('pnlChartInspectBox', decodeURIComponent('${encChartAttr(detailHtml)}'))" onclick="showChartInspectDetail('pnlChartInspectBox', decodeURIComponent('${encChartAttr(detailHtml)}'))">
+          <rect x="${x0.toFixed(1)}" y="${(pT+cH-hR).toFixed(1)}" width="${bw}" height="${Math.max(2,hR).toFixed(1)}" rx="2" fill="#10b981"><title>${r.mk} 🟢 ចំណូល: ${fmtUsd(r.effRev)}</title></rect>
+          <rect x="${(x0+bw+2).toFixed(1)}" y="${(pT+cH-hE).toFixed(1)}" width="${bw}" height="${Math.max(2,hE).toFixed(1)}" rx="2" fill="#f43f5e"><title>${r.mk} 🔴 ចំណាយ POS: ${fmtUsd(r.exp)}</title></rect>
+          <rect x="${(x0+bw*2+4).toFixed(1)}" y="${(pT+cH-hN).toFixed(1)}" width="${bw}" height="${Math.max(2,hN).toFixed(1)}" rx="2" fill="#38bdf8"><title>${r.mk} 🔵 ចំណេញសុទ្ធ: ${fmtUsd(r.net)} (${r.pct.toFixed(1)}%)</title></rect>
+          ${r.effRev > 0 ? `<text x="${(x0+bw*1.5+2).toFixed(1)}" y="${Math.max(28, pT+cH-Math.max(hR,hE)-4).toFixed(1)}" text-anchor="middle" fill="${pTxtMain}" font-size="8.5" font-weight="700">${fmtK(r.effRev)}</text>` : ''}
+          <text x="${(x0+bw*1.5+2).toFixed(1)}" y="${pT+cH+15}" text-anchor="middle" fill="${isBestNet ? '#38bdf8' : pTxtCol}" font-size="9.5" font-weight="${isBestNet ? '700' : '400'}">${r.mk.slice(2)}</text>
+        </g>`;
       }).join('');
-      document.getElementById('pnlChartWrap').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:640px; height:auto; display:block;">${svgBars}</svg>`;
+      document.getElementById('pnlChartWrap').innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; gap:14px; font-size:12px; margin-bottom:6px; color:${pTxtMain};">
+          <span><strong style="color:#10b981;">■</strong> ចំណូលលក់ជាក់ស្ដែង ($ USD)</span>
+          <span><strong style="color:#f43f5e;">■</strong> ចំណាយ POS ($ USD)</span>
+          <span><strong style="color:#38bdf8;">■</strong> ចំណេញសុទ្ធ ($ USD)</span>
+        </div>
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:640px; height:auto; display:block;">${pYGrid}${pAxes}${svgBars}${pnlPeakSvg}</svg>
+        <div id="pnlChartInspectBox" style="margin-top:8px; padding:8px 11px; border-radius:8px; font-size:12px; background:${isDarkPnl ? 'rgba(15,23,42,0.65)' : '#f8fafc'}; border:1px solid ${isDarkPnl ? 'rgba(56,189,248,0.28)' : '#cbd5e1'}; color:${pTxtMain};">
+          ${bestNetRow ? `<strong>🏆 ខែចំណេញខ្ពស់ជាងគេ៖ ${esc(bestNetRow.mk)}</strong> · 🟢 ចំណូល <strong>${fmtUsd(bestNetRow.effRev)}</strong> · 🔴 ចំណាយ <strong>-${fmtUsd(bestNetRow.exp)}</strong> · 🔵 ចំណេញសុទ្ធ <strong style="color:#38bdf8;">${fmtUsd(bestNetRow.net)} (${bestNetRow.pct.toFixed(1)}%)</strong> · 🤝 ភាគលាភ 50%៖ <strong>${fmtUsd(bestNetRow.divHalf)}</strong>` : 'ដាក់ Mouse ឬចុចលើខែណាមួយ ដើម្បីមើលចំណូល-ចំណាយ-ចំណេញលម្អិត'}
+        </div>`;
 
       const visiblePnlRows = rows.filter(r => r.effRev > 0 || r.exp > 0 || r.rent > 0 || r.mk <= new Date().toISOString().slice(0, 7));
       document.getElementById('pnlTableTbody').innerHTML = visiblePnlRows.map((r, idx) => {
@@ -10858,53 +11037,93 @@
       switchWorkspace('master');
     });
 
-    // ===== LIVE AI SELF-HEALING BOT & N8N WATCHDOG CONTROLLER (SYNC_BOT_HEALTH) =====
+    // ===== V8.1: 100% HONEST REAL-TIME BOT & PC WATCHDOG HEALTH MONITOR (NEVER FAKES GREEN!) =====
+    let lastKnownBotHealthRow = null;
     async function refreshLiveBotHealth(isSilent = true) {
       if (!cloudApiUrl) return;
+      const cardEl = document.getElementById('botSelfHealCard');
       const metaEl = document.getElementById('botSelfHealMeta');
       const gridEl = document.getElementById('botHealthCardsGrid');
+      const defs = [
+        { k: 'bot_expense', icon: '🧾', lbl: '@Huybot1_bot (ចំណាយ)' },
+        { k: 'bot_finance', icon: '📊', lbl: '@NissayFinancePnL_bot (P&L)' },
+        { k: 'bot_rental',  icon: '🏠', lbl: '@NissaiRental_bot (បន្ទប់ជួល)' },
+        { k: 'sheet2_sync', icon: '🔄', lbl: '2-Way Sheet #2 Sync' }
+      ];
+      const renderAllOffline = (reasonTitle, detailSub) => {
+        if (cardEl) cardEl.style.borderColor = 'rgba(239,68,68,0.85)';
+        if (metaEl) metaEl.innerHTML = `<span style="color:var(--danger); font-weight:700;">🔴 ${reasonTitle}</span> — ${detailSub}`;
+        if (gridEl) {
+          gridEl.innerHTML = defs.map(d => `<div class="subcard" style="padding:7px 9px; border-color:rgba(239,68,68,0.75); background:rgba(239,68,68,0.08);">
+            <div style="font-weight:700;">${d.icon} ${d.lbl}</div>
+            <div style="color:var(--danger); font-weight:800; font-size:11.5px; margin-top:2px;">🔴 OFFLINE · ឈប់ដំណើរការ!</div>
+            <div class="muted" style="font-size:10.5px; margin-top:2px;">⚠️ កុំព្យូទ័រ PC បិទ/Sleep ឬ Watchdog ដាច់</div>
+          </div>`).join('');
+        }
+        if (!isSilent) showToast(`🔴 រកឃើញបញ្ហាពិត៖ ${reasonTitle}!`);
+      };
       try {
-        const res = await fetch(`${cloudApiUrl}?month=SYNC_BOT_HEALTH`).then(r => r.json()).catch(() => null);
+        const res = await fetch(`${cloudApiUrl}?month=SYNC_BOT_HEALTH&_t=${Date.now()}`).then(r => r.json()).catch(() => null);
         const rows = (res && res.ok && Array.isArray(res.rows)) ? res.rows : [];
         const hRow = rows.find(r => String(r.voucherNo || '') === 'BOT_HEALTH');
+        const cmdRow = rows.find(r => String(r.voucherNo || '') === 'REPAIR_CMD');
+        if (hRow && hRow.note) lastKnownBotHealthRow = hRow;
         if (!hRow || !hRow.note) {
-          if (metaEl) metaEl.textContent = '⚠️ មិនទាន់ទទួលសញ្ញាពី PC Watchdog ទេ — សូមបើក Start-Nissai-All-24x7.bat លើកុំព្យូទ័រ!';
+          const pendCmd = cmdRow ? ` (កំពុងរង់ចាំ PC ទទួលបញ្ជា Repair តាំងពី ${esc(cmdRow.timestamp || '-')})` : '';
+          renderAllOffline('BOT ទាំង ៤ កំពុង OFFLINE ឬ PC មិនទាន់ផ្ញើជីពចរ', `មិនទទួលបានសញ្ញាពីកុំព្យូទ័រ PC ទេ${pendCmd} — សូមពិនិត្យថា PC មិនបាន Sleep/Shutdown!`);
           return;
         }
         const h = JSON.parse(hRow.note);
         const ageSec = Math.max(0, Math.round((Date.now() - Number(h.ts || 0)) / 1000));
-        const isFresh = ageSec < 180;
-        if (metaEl) {
-          metaEl.innerHTML = `${isFresh ? '🟢' : '🟡'} Watchdog Heartbeat៖ <strong>${esc(h.updatedAt || '-')}</strong> (${ageSec < 60 ? ageSec + 's មុន' : Math.round(ageSec/60) + ' នាទីមុន'}) · Auto-Heals៖ <strong>${Number(h.totalHeals || 0)} ដង</strong> · ${esc(h.summary || '')}`;
+        const ageLabel = ageSec < 60 ? `${ageSec}s មុន` : (ageSec < 3600 ? `${Math.round(ageSec / 60)} នាទីមុន` : `${(ageSec / 3600).toFixed(1)} ម៉ោងមុន`);
+        // STRICT REAL-TIME CHECK: Watchdog pushes every 30s — if heartbeat is > 100s old, PC is genuinely OFFLINE/SLEEPING!
+        const isPcAlive = ageSec <= 100;
+        if (!isPcAlive) {
+          renderAllOffline(
+            `PC WATCHDOG ដាច់ការតភ្ជាប់អស់ ${ageLabel} ហើយ!`,
+            `សញ្ញាចុងក្រោយ៖ <strong>${esc(h.updatedAt || '-')}</strong> · កុំព្យូទ័រ Windows បានបិទ/Sleep ឬអស់អ៊ីនធឺណិត (Bot លើម៉ាស៊ីនមិនដើរទេពេល PC បិទ!)`
+          );
+          return;
         }
+
         const w = h.workers || {};
-        const defs = [
-          { k: 'bot_expense', icon: '🧾', lbl: '@Huybot1_bot (ចំណាយ)' },
-          { k: 'bot_finance', icon: '📊', lbl: '@NissayFinancePnL_bot (P&L)' },
-          { k: 'bot_rental',  icon: '🏠', lbl: '@NissaiRental_bot (បន្ទប់ជួល)' },
-          { k: 'sheet2_sync', icon: '🔄', lbl: '2-Way Sheet #2 Sync' }
-        ];
+        let offlineCnt = 0, stuckCnt = 0;
         if (gridEl) {
           gridEl.innerHTML = defs.map(d => {
             const st = w[d.k] || {};
             const hb = (typeof st.hbAgeSec === 'number' && st.hbAgeSec >= 0) ? st.hbAgeSec : null;
             const pend = Number(st.pending || 0);
-            const hbOk = (hb === null || hb <= 150);
-            const ok = !!(st.alive && st.apiOk !== false && isFresh && hbOk);
-            const col = ok ? 'var(--success)' : (st.alive ? '#f59e0b' : 'var(--danger)');
-            const txt = ok ? '🟢 ONLINE · ដំណើរការល្អ' : (st.alive ? '🟡 ដំណើរការ (កំពុងតាមដាន AI)' : '🔴 OFFLINE (AI កំពុងដាស់អូតូ)');
+            const hbOk = (hb === null || hb <= 120);
+            const isUp = !!(st.alive && st.apiOk !== false && hbOk);
+            const hasBacklog = (d.k !== 'sheet2_sync' && pend >= 2);
+            if (!isUp) offlineCnt++;
+            if (hasBacklog) stuckCnt++;
+            const col = !isUp ? 'var(--danger)' : (hasBacklog ? '#f59e0b' : 'var(--success)');
+            const bdCol = !isUp ? 'rgba(239,68,68,0.75)' : (hasBacklog ? 'rgba(245,158,11,0.65)' : 'rgba(34,197,94,0.45)');
+            const txt = !isUp
+              ? '🔴 OFFLINE · មានបញ្ហា/គាំង!'
+              : (hasBacklog ? `🟡 កំពុងកកសារ (${pend} សារមិនទាន់អាន!)` : '🟢 ONLINE · ដំណើរការពិត ១០០%');
             const hbTxt = hb !== null ? `💓 ជីពចរ ${hb < 60 ? hb + 's' : Math.round(hb/60) + 'm'} មុន` : '💓 ជីពចរសកម្ម';
             const qTxt = d.k !== 'sheet2_sync' ? ` · 📬 ${pend} រង់ចាំ` : ' · 🔁 2-Way Live';
-            return `<div class="subcard" style="padding:7px 9px; border-color:${ok ? 'rgba(34,197,94,0.45)' : 'rgba(245,158,11,0.45)'};">
+            return `<div class="subcard" style="padding:7px 9px; border-color:${bdCol}; ${!isUp?'background:rgba(239,68,68,0.08);':''}">
               <div style="font-weight:700;">${d.icon} ${d.lbl}</div>
               <div style="color:${col}; font-weight:700; font-size:11.5px; margin-top:2px;">${txt}</div>
               <div class="muted" style="font-size:10.5px; margin-top:2px;">${hbTxt}${qTxt}</div>
             </div>`;
           }).join('');
         }
-        if (!isSilent) showToast('✅ បានផ្ទៀងផ្ទាត់ស្ថានភាព Bot ទាំង ៣ និង 2-Way Sync រួចរាល់!');
+        if (cardEl) cardEl.style.borderColor = offlineCnt > 0 ? 'rgba(239,68,68,0.85)' : (stuckCnt > 0 ? 'rgba(245,158,11,0.7)' : 'rgba(34,197,94,0.55)');
+        if (metaEl) {
+          const headBadge = offlineCnt > 0
+            ? `<span style="color:var(--danger); font-weight:700;">🔴 រកឃើញ Bot ដាច់ ${offlineCnt} គ្រឿង!</span>`
+            : (stuckCnt > 0 ? `<span style="color:#f59e0b; font-weight:700;">🟡 មានសាររង់ចាំកំពុងអាន</span>` : `<span style="color:var(--success); font-weight:700;">🟢 ដំណើរការពិតទាំង ៤</span>`);
+          metaEl.innerHTML = `${headBadge} · Watchdog ជីពចរ៖ <strong>${esc(h.updatedAt || '-')}</strong> (${ageLabel}) · Auto-Heals៖ <strong>${Number(h.totalHeals || 0)} ដង</strong>`;
+        }
+        if (!isSilent) {
+          showToast(offlineCnt > 0 ? `🔴 រកឃើញ Bot ដាច់ ${offlineCnt} គ្រឿង!` : `✅ ផ្ទៀងផ្ទាត់ពិត៖ Bot ទាំង ៣ + 2-Way Sync កំពុង ONLINE (ជីពចរ ${ageLabel})!`);
+        }
       } catch (e) {
-        if (metaEl) metaEl.textContent = '⚠️ មិនអាចទាញស្ថានភាព Watchdog បានទេ';
+        renderAllOffline('មិនអាចភ្ជាប់ពិនិត្យ Cloud Watchdog បានទេ', String(e && e.message || 'Network Error'));
       }
     }
     document.getElementById('refreshBotHealthBtn')?.addEventListener('click', () => refreshLiveBotHealth(false));
@@ -10916,14 +11135,18 @@
       try {
         const nowMs = Date.now();
         const iso = new Date().toISOString().slice(0, 19).replace('T', ' ');
-        const rows = [['REPAIR_CMD', iso, 'cloud_pos', String(nowMs), 'restart_all', 'PENDING', 'v7.3', 'SYNC_BOT_HEALTH', JSON.stringify({ action: 'restart_all', ts: nowMs }), 0, 0, 0, 0, 'pos']];
+        const rows = [['REPAIR_CMD', iso, 'cloud_pos', String(nowMs), 'restart_all', 'PENDING', 'v8.1', 'SYNC_BOT_HEALTH', JSON.stringify({ action: 'restart_all', ts: nowMs }), 0, 0, 0, 0, 'pos']];
+        // Preserve previous BOT_HEALTH row so clicking Check NEVER sees an empty blank state!
+        if (lastKnownBotHealthRow && lastKnownBotHealthRow.note) {
+          rows.push(['BOT_HEALTH', String(lastKnownBotHealthRow.timestamp || iso), 'watchdog', String(lastKnownBotHealthRow.fromName || '0'), String(lastKnownBotHealthRow.recipientName || '0'), 'OK', 'v8.1', 'SYNC_BOT_HEALTH', String(lastKnownBotHealthRow.note), 0, 0, 0, 0, 'watchdog']);
+        }
         await fetch(cloudApiUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action: 'sync_all', monthKey: 'SYNC_BOT_HEALTH', rows })
         });
-        if (metaEl) metaEl.innerHTML = '⏳ <strong>បានផ្ញើបញ្ជា AI Self-Heal ទៅ PC Watchdog រួចរាល់!</strong> កំពុងលុប Webhook កកស្ទះ &amp; ចាប់ផ្ដើម Bot ទាំង ៤ ឡើងវិញ (~15 វិនាទី)...';
-        showToast('🛠️ បានផ្ញើបញ្ជា AI ជួសជុល Bot & n8n អូតូហើយ — កំពុងចាប់ផ្ដើមឡើងវិញ!');
+        if (metaEl) metaEl.innerHTML = '⏳ <strong>បានផ្ញើបញ្ជា AI Self-Heal ទៅ PC Watchdog រួចរាល់!</strong> កំពុងផ្ទៀងផ្ទាត់ថា PC ទទួលបញ្ជាឬអត់ (~18 វិនាទី)...';
+        showToast('🛠️ បានផ្ញើបញ្ជាជួសជុលទៅ PC ហើយ — នឹងផ្ទៀងផ្ទាត់ពិតក្នុង 18 វិនាទី!');
         setTimeout(() => refreshLiveBotHealth(false), 18000);
       } catch (e) {
         showToast('❌ មិនអាចផ្ញើបញ្ជា Self-Heal បានទេ!');
