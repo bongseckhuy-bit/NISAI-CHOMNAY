@@ -408,11 +408,14 @@
     .audit-item.ev-login { border-left: 4px solid #22c55e; }
     .audit-item.ev-logout { border-left: 4px solid #f59e0b; }
     .audit-item.ev-action { border-left: 4px solid #38bdf8; }
-    @page { size: A4 portrait; margin: 18mm 18mm 18mm 18mm; }
+    @page { size: A4 portrait; margin: 8mm 8mm 8mm 8mm; }
     @media print {
       .no-print { display: none !important; }
       .print-only { display: inline !important; }
-      body { background: #fff !important; color: #000 !important; padding: 4mm 5mm !important; margin: 0 auto !important; max-width: 174mm !important; box-sizing: border-box !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; margin: 0 !important; max-width: 100% !important; width: 100% !important; box-sizing: border-box !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      svg { max-width: 100% !important; min-width: 0 !important; height: auto !important; }
+      thead { display: table-header-group; }
+      tr { page-break-inside: avoid; break-inside: avoid; }
       .card, .subcard { border: 1px solid #ccc !important; background: #fff !important; color: #000 !important; box-shadow: none !important; }
       .voucher-sheet table { border: 1px solid #94a3b8 !important; }
       .voucher-sheet thead th { background: #f1f5f9 !important; border: 1px solid #94a3b8 !important; }
@@ -428,7 +431,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V8.4</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V8.5</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -508,7 +511,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v8.4</strong> · 🖨️ ម៉ាស៊ីនព្រីន In-Page 100% (គ្មានព្រីនទទេ) · 🔴 ពណ៌ក្រាហ្វិកស្តង់ដារ · 🔍 ឆែក Bot ពិតប្រាកដ
+            Cloud POS Suite <strong>v8.5</strong> · 🖨️ A4 Margin 8mm ស្អាតដូច POS (ដាក់លុយចូលក្រោមក្រាហ្វិក) · 🔴 ពណ៌ស្តង់ដារ · 🔍 ឆែក Bot ពិតប្រាកដ
           </div>
         </div>
       </div>
@@ -989,7 +992,7 @@
 
             <!-- NODE 1B: CLOUD POS TRIGGER -->
             <div class="n8n-node done" id="node-pos" data-n8n-node="pos" style="left:10px; top:222px;">
-              <span class="n8n-badge-ok" id="nb-pos">✔ v8.4</span>
+              <span class="n8n-badge-ok" id="nb-pos">✔ v8.5</span>
               <div class="n8n-node-hdr">
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🧾</div>
                 <div><div class="n8n-title">Cloud POS Trigger</div><div class="n8n-sub">GitHub Pages UI</div></div>
@@ -1106,10 +1109,10 @@
             <div>
               <label class="muted">Margin ក្រដាស A4</label>
               <select id="printMargin" style="width:100%; margin-top:3px;">
-                <option value="8">តូច (8mm — ដាក់បានច្រើន)</option>
-                <option value="12" selected>ស្តង់ដារ (12mm — ស្អាត)</option>
-                <option value="18">ធំមធ្យម (18mm)</option>
-                <option value="24">ធំទូលាយ (24mm)</option>
+                <option value="6">តូចណាស់ (6mm — ពេញក្រដាស)</option>
+                <option value="8" selected>ស្តង់ដារស្អាតដូច POS (8mm)</option>
+                <option value="12">មធ្យម (12mm)</option>
+                <option value="15">ធំបន្តិច (15mm)</option>
               </select>
             </div>
             <div>
@@ -1611,7 +1614,7 @@
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🌐</div>
                 <div><div class="n8n-title">GitHub Hosting &amp; JSON Export</div><div class="n8n-sub">bongseckhuy-bit/NISAI-CHOMNAY/index.html</div></div>
               </div>
-              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v8.4 (Live)</strong></div>
+              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v8.5 (Live)</strong></div>
             </div>
           </div>
         </div>
@@ -3281,23 +3284,24 @@
     }
 
     // ===== PRINT PREVIEW CUSTOMIZATION =====
-    const PRINT_PREFS_KEY = 'nissay_print_prefs_v1';
+    const PRINT_PREFS_KEY = 'nissay_print_prefs_v2';
     function getPrintPrefs() {
       try {
-        const p = JSON.parse(localStorage.getItem(PRINT_PREFS_KEY) || '{}');
+        const rawV2 = localStorage.getItem(PRINT_PREFS_KEY);
+        const p = JSON.parse(rawV2 || localStorage.getItem('nissay_print_prefs_v1') || '{}');
         return {
           headerTitle: p.headerTitle || '',
           headerSub: p.headerSub || '',
           footerNote: p.footerNote || 'ផ្ទះសំណាក់ និស្ស័យប៊ូទិក · របាយការណ៍គណនេយ្យផ្លូវការ (Cloud POS)',
-          marginMm: String(p.marginMm || '18'),
-          fontSizePx: String(p.fontSizePx || '11.5'),
+          marginMm: rawV2 ? String(p.marginMm || '8') : '8',
+          fontSizePx: String(p.fontSizePx || '11'),
           gridStyle: p.gridStyle || 'soft',
           showCharts: p.showCharts !== false,
           showDeposits: p.showDeposits !== false,
           showSigs: p.showSigs !== false
         };
       } catch {
-        return { headerTitle: '', headerSub: '', footerNote: 'ផ្ទះសំណាក់ និស្ស័យប៊ូទិក · របាយការណ៍គណនេយ្យផ្លូវការ (Cloud POS)', marginMm: '12', fontSizePx: '11.5', gridStyle: 'soft', showCharts: true, showDeposits: true, showSigs: true };
+        return { headerTitle: '', headerSub: '', footerNote: 'ផ្ទះសំណាក់ និស្ស័យប៊ូទិក · របាយការណ៍គណនេយ្យផ្លូវការ (Cloud POS)', marginMm: '8', fontSizePx: '11', gridStyle: 'soft', showCharts: true, showDeposits: true, showSigs: true };
       }
     }
     function applyPrintPrefsUI(p) {
@@ -3993,28 +3997,33 @@
       if (!contentHtml) { showToast('⚠️ មិនទាន់មានទិន្នន័យសម្រាប់ព្រីនទេ — សូមរង់ចាំទាញទិន្នន័យរួចសិន!'); return; }
       const pdfTitle = isVoucherOpen ? `NISSAI_វិក្កយបត្រ_${selectedMonth || ''}` : buildExpensePdfFileName();
       const ppCur = getPrintPrefs();
-      const marginMm = Math.max(12, Math.min(24, Number(ppCur.marginMm) || 18));
-      const fontPx = Number(ppCur.fontSizePx) || 11.5;
+      const marginMm = Math.max(6, Math.min(15, Number(ppCur.marginMm) || 8));
+      const fontPx = Number(ppCur.fontSizePx) || 10.8;
       const fullHtml = `<!doctype html><html lang="km"><head><meta charset="utf-8"><title>${esc(pdfTitle)}</title>
         <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet">
         <style>
           @page { size: A4 portrait; margin: ${marginMm}mm; }
           * { box-sizing: border-box; }
-          body { font-family:'Kantumruy Pro','Khmer OS Siemreap','Segoe UI',sans-serif; margin:0; padding:16px; background:#f1f5f9; color:#0f172a; font-size:${fontPx}px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-          .sheet-wrap { max-width:176mm; margin:0 auto; background:#fff; padding:12mm 10mm; border-radius:8px; box-shadow:0 4px 18px rgba(15,23,42,0.08); }
+          body { font-family:'Kantumruy Pro','Khmer OS Siemreap','Segoe UI',sans-serif; margin:0; padding:10px; background:#f1f5f9; color:#0f172a; font-size:${fontPx}px; line-height:1.4; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+          .sheet-wrap { max-width:194mm; width:100%; margin:0 auto; background:#fff; padding:6mm 6mm; border-radius:6px; box-shadow:0 4px 16px rgba(15,23,42,0.08); }
           .no-print, select.cat-inline-select { display:none !important; }
           .print-only { display:inline !important; }
-          table { width:100%; border-collapse:collapse; font-size:${fontPx}px; margin-bottom:12px; }
-          th, td { border:1px solid #cbd5e1; padding:5px 7px; vertical-align:top; color:#0f172a; }
-          thead th { background:#f1f5f9; font-weight:700; text-align:left; }
+          svg { max-width:100% !important; min-width:0 !important; height:auto !important; }
+          h3 { margin:10px 0 5px; font-size:12.5px; color:#0f172a; }
+          table { width:100%; border-collapse:collapse; font-size:${Math.max(9.8, fontPx - 0.5)}px; margin-bottom:10px; table-layout:auto; }
+          thead { display:table-header-group; }
+          tr { page-break-inside:avoid; break-inside:avoid; }
+          th, td { border:1px solid #cbd5e1; padding:4px 5px; vertical-align:top; color:#0f172a; word-break:break-word; }
+          thead th { background:#f1f5f9; font-weight:700; text-align:left; white-space:nowrap; }
           tbody tr:nth-child(even) { background:#f8fafc; }
-          .text-right, .num { text-align:right; font-variant-numeric:tabular-nums; }
-          .sig-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:24px; page-break-inside:avoid; }
-          .sig-box { text-align:center; padding-top:8px; }
-          .sig-box img { max-height:56px; max-width:150px; object-fit:contain; display:block; margin:4px auto; }
+          .text-right, .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+          .nowrap { white-space:nowrap; }
+          .sig-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px; page-break-inside:avoid; break-inside:avoid; }
+          .sig-box { text-align:center; padding-top:6px; }
+          .sig-box img { max-height:54px; max-width:145px; object-fit:contain; display:block; margin:4px auto; }
           @media print {
-            body { background:#fff !important; padding:0 !important; }
-            .sheet-wrap { max-width:100% !important; margin:0 !important; padding:2mm 3mm !important; border-radius:0 !important; box-shadow:none !important; }
+            body { background:#fff !important; padding:0 !important; margin:0 !important; }
+            .sheet-wrap { max-width:100% !important; width:100% !important; margin:0 !important; padding:0 !important; border-radius:0 !important; box-shadow:none !important; }
           }
         </style></head><body><div class="sheet-wrap">${contentHtml}</div></body></html>`;
       openUniversalPrintModal({
@@ -4070,9 +4079,9 @@
         </div>` : '';
 
       const depBlock = pp.showDeposits ? `
-        <h3 style="font-size:13px; margin-bottom:6px;">២. វិក្កយបត្រទទួលប្រាក់ចូល</h3>
-        <table style="margin-bottom:14px;"><thead><tr><th>លេខ</th><th>កាលបរិច្ឆេទ</th><th>ទទួលពី</th><th>បរិយាយ</th><th class="text-right">ទឹកប្រាក់ចូល</th></tr></thead><tbody>
-          ${topups.length ? topups.map(tp => `<tr><td>${esc(tp.receiptNo)}</td><td>${esc(tp.timestamp)}</td><td>${esc(tp.sender)}</td><td>${esc(tp.note)}</td><td class="text-right num" style="color:#16a34a; font-weight:700;">+${fmtUsd(tp.amountUsd)}</td></tr>`).join('') : '<tr><td colspan="5" style="text-align:center;">គ្មានប្រាក់ដាក់ចូលបន្ថែម</td></tr>'}
+        <h3 style="font-size:13px; margin-bottom:6px;">១. វិក្កយបត្រទទួលប្រាក់ចូល (ដាក់លុយចូល / Top-Ups)</h3>
+        <table style="margin-bottom:12px;"><thead><tr><th class="nowrap">លេខ</th><th class="nowrap">កាលបរិច្ឆេទ</th><th>ទទួលពី</th><th>បរិយាយ</th><th class="text-right">ទឹកប្រាក់ចូល</th></tr></thead><tbody>
+          ${topups.length ? topups.map(tp => `<tr><td class="nowrap">${esc(tp.receiptNo)}</td><td class="nowrap">${esc(tp.timestamp)}</td><td>${esc(tp.sender)}</td><td>${esc(tp.note)}</td><td class="text-right num" style="color:#16a34a; font-weight:700;">+${fmtUsd(tp.amountUsd)}</td></tr>`).join('') : '<tr><td colspan="5" style="text-align:center;">គ្មានប្រាក់ដាក់ចូលបន្ថែម</td></tr>'}
         </tbody></table>` : '';
 
       const sigBlock = pp.showSigs ? `
@@ -4099,17 +4108,17 @@
           <div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px;"><div style="font-size:11px; color:#475569;">ឯកសារសរុប</div><div style="font-size:16px; font-weight:700;">${topups.length} ទទួល · ${summary.txCount} ចំណាយ</div></div>
         </div>
         ${chartsBlock}
-        <h3 style="font-size:13px; margin-bottom:6px;">១. សង្ខេបចំណាយតាមប្រភេទ</h3>
-        <table style="margin-bottom:14px;"><thead><tr><th>ប្រភេទចំណាយ</th><th class="text-right">USD</th><th class="text-right">KHR</th><th class="text-right">ភាគរយ</th></tr></thead><tbody>
+        ${depBlock}
+        <h3 style="font-size:13px; margin-bottom:6px;">${pp.showDeposits ? '២' : '១'}. សង្ខេបចំណាយតាមប្រភេទ</h3>
+        <table style="margin-bottom:12px;"><thead><tr><th>ប្រភេទចំណាយ</th><th class="text-right">USD</th><th class="text-right">KHR</th><th class="text-right">ភាគរយ</th></tr></thead><tbody>
           ${catSums.length ? catSums.map(c => {
             const pct = summary.totalSpent > 0 ? ((c.total / summary.totalSpent) * 100).toFixed(1) + '%' : '0.0%';
             return `<tr><td>${esc(c.label)}</td><td class="text-right num">${fmtUsd(c.total)}</td><td class="text-right num">${fmtKhr(c.total)}</td><td class="text-right num">${pct}</td></tr>`;
           }).join('') : '<tr><td colspan="4" style="text-align:center;">គ្មានចំណាយ</td></tr>'}
         </tbody></table>
-        ${depBlock}
-        <h3 style="font-size:13px; margin-bottom:6px;">${pp.showDeposits ? '៣' : '២'}. វិក្កយបត្រចំណាយលម្អិត (បរិយាយនៅមុខ Category · អាចដូរ Category ផ្ទាល់មុន Print!)</h3>
-        <table><thead><tr><th>លេខ</th><th>កាលបរិច្ឆេទ</th><th>អ្នកផ្ញើ → អ្នកទទួល</th><th>បរិយាយ</th><th>ប្រភេទចំណាយ (Category)</th><th class="text-right">ចំណាយ</th><th class="text-right">សល់</th></tr></thead><tbody>
-          ${rows.length ? rows.map(t => `<tr><td>${esc(t.voucherNo)}</td><td>${esc(t.timestamp)}</td><td>${esc(t.fromName)}${t.recipientName ? ' → ' + esc(t.recipientName) : ''}</td><td>${esc(t.note)}</td><td><select class="cat-inline-select no-print" data-stmt-cat="${esc(t.id)}">${catOptionsFor(t.category)}</select><strong class="print-only">${esc(t.categoryLabel || getCatLabel(t.category))}</strong></td><td class="text-right num">-${fmtUsd(t.amountUsd)}</td><td class="text-right num">${fmtUsd(t.balAfter)}</td></tr>`).join('') : '<tr><td colspan="7" style="text-align:center;">គ្មានប្រតិបត្តិការ</td></tr>'}
+        <h3 style="font-size:13px; margin-bottom:6px;">${pp.showDeposits ? '៣' : '២'}. វិក្កយបត្រចំណាយលម្អិត</h3>
+        <table><thead><tr><th class="nowrap">លេខ</th><th class="nowrap">កាលបរិច្ឆេទ</th><th>អ្នកផ្ញើ → អ្នកទទួល</th><th>បរិយាយ</th><th>ប្រភេទចំណាយ</th><th class="text-right">ចំណាយ</th><th class="text-right">សល់</th></tr></thead><tbody>
+          ${rows.length ? rows.map(t => `<tr><td class="nowrap">${esc(t.voucherNo)}</td><td class="nowrap">${esc(t.timestamp)}</td><td>${esc(t.fromName)}${t.recipientName ? ' → ' + esc(t.recipientName) : ''}</td><td>${esc(t.note)}</td><td><select class="cat-inline-select no-print" data-stmt-cat="${esc(t.id)}">${catOptionsFor(t.category)}</select><strong class="print-only">${esc(t.categoryLabel || getCatLabel(t.category))}</strong></td><td class="text-right num">-${fmtUsd(t.amountUsd)}</td><td class="text-right num">${fmtUsd(t.balAfter)}</td></tr>`).join('') : '<tr><td colspan="7" style="text-align:center;">គ្មានប្រតិបត្តិការ</td></tr>'}
         </tbody></table>
         ${sigBlock}
         ${footerBlock}`;
@@ -4409,7 +4418,7 @@
       const rowsHtml = sorted.map((m, i) => `<tr><td>${i + 1}</td><td><strong>${esc(m.monthKey)}</strong></td><td style="text-align:right;">${m.txCount}</td><td style="text-align:right;">$${m.totalSpent.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td style="text-align:right;">${Math.round(m.totalSpent * rate).toLocaleString('en-US')} ៛</td><td style="text-align:right;">${grand > 0 ? ((m.totalSpent / grand) * 100).toFixed(1) : '0.0'}%</td></tr>`).join('');
       const grandFmt = grand.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
       const allTimePdfTitle = `NISSAI_ចំណាយសរុបទាំងអស់_${sorted[0].monthKey}_ដល់_${sorted[sorted.length-1].monthKey}_សរុប_$${grandFmt}`;
-      const allTimeHtml = `<!doctype html><html lang="km"><head><meta charset="utf-8"><title>${esc(allTimePdfTitle)}</title><style>@page{size:A4 portrait;margin:18mm;}body{font-family:'Kantumruy Pro','Khmer OS Siemreap',sans-serif;padding:20px;color:#0f172a;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;}h1{margin:0 0 4px;font-size:20px;}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12.5px;}th,td{border:1px solid #cbd5e1;padding:6px 8px;}th{background:#f1f5f9;text-align:left;}tr.tot{background:#fef3c7;font-weight:700;}</style></head><body><h1>${esc(biz)}</h1><div>របាយការណ៍ចំណាយសរុបតាំងពីដើមដល់ឥឡូវ (${esc(sorted[0].monthKey)} → ${esc(sorted[sorted.length-1].monthKey)} · ${sorted.length} ខែ)</div><table><thead><tr><th>#</th><th>ខែ / ឆ្នាំ</th><th style="text-align:right;">វិក្កយបត្រ</th><th style="text-align:right;">ចំណាយ (USD)</th><th style="text-align:right;">ចំណាយ (KHR)</th><th style="text-align:right;">%</th></tr></thead><tbody>${rowsHtml}<tr class="tot"><td colspan="2">សរុបរួមទាំងអស់ (${sorted.length} ខែ)</td><td style="text-align:right;">${txSum}</td><td style="text-align:right;">$${grandFmt}</td><td style="text-align:right;">${Math.round(grand * rate).toLocaleString('en-US')} ៛</td><td style="text-align:right;">100%</td></tr></tbody></table></body></html>`;
+      const allTimeHtml = `<!doctype html><html lang="km"><head><meta charset="utf-8"><title>${esc(allTimePdfTitle)}</title><style>@page{size:A4 portrait;margin:8mm;}body{font-family:'Kantumruy Pro','Khmer OS Siemreap',sans-serif;padding:8px;color:#0f172a;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;}h1{margin:0 0 4px;font-size:18px;}table{width:100%;border-collapse:collapse;margin-top:10px;font-size:11.5px;}thead{display:table-header-group;}tr{page-break-inside:avoid;}th,td{border:1px solid #cbd5e1;padding:5px 7px;}th{background:#f1f5f9;text-align:left;}tr.tot{background:#fef3c7;font-weight:700;}@media print{body{padding:0;}}</style></head><body><h1>${esc(biz)}</h1><div>របាយការណ៍ចំណាយសរុបតាំងពីដើមដល់ឥឡូវ (${esc(sorted[0].monthKey)} → ${esc(sorted[sorted.length-1].monthKey)} · ${sorted.length} ខែ)</div><table><thead><tr><th>#</th><th>ខែ / ឆ្នាំ</th><th style="text-align:right;">វិក្កយបត្រ</th><th style="text-align:right;">ចំណាយ (USD)</th><th style="text-align:right;">ចំណាយ (KHR)</th><th style="text-align:right;">%</th></tr></thead><tbody>${rowsHtml}<tr class="tot"><td colspan="2">សរុបរួមទាំងអស់ (${sorted.length} ខែ)</td><td style="text-align:right;">${txSum}</td><td style="text-align:right;">$${grandFmt}</td><td style="text-align:right;">${Math.round(grand * rate).toLocaleString('en-US')} ៛</td><td style="text-align:right;">100%</td></tr></tbody></table></body></html>`;
       openUniversalPrintModal({ html: allTimeHtml, pdfTitle: allTimePdfTitle, heading: `🖨️ របាយការណ៍ចំណាយសរុបទាំងអស់ (${sorted.length} ខែ)`, autoPrint: true, is80mm: false });
     });
     document.getElementById('syncNowBtn').addEventListener('click', () => cloudGetState());
@@ -6601,7 +6610,7 @@
           html: `<div class="subcard"><strong>គ្រុប៖</strong> និស្ស័យប៊ូតិក-វិក័យប័ត្រ<br><strong>Chat ID៖</strong> ${esc(config.chatId || '-1002818404012')}<br><strong>មុខងារ៖</strong> ទទួលរូបស្លីប ABA/ACLEDA/EDC (USD &amp; KHR ÷4,000), Reply លេខខ្មែរ, ឆែកសមតុល្យ <code>សល់ប៉ុន្មាន</code></div>`
         },
         pos: {
-          title: '🧾 Cloud POS Trigger (GitHub Pages v8.4)',
+          title: '🧾 Cloud POS Trigger (GitHub Pages v8.5)',
           html: `<div class="subcard"><strong>ប្រាក់ដាក់ចូល៖</strong> ${topups.length} សន្លឹក (${fmtUsd(summary.totalPool)})<br><strong>Admin PIN៖</strong> ការពារ ៤ ខ្ទង់ (Reset/Delete/Restore)<br><strong>Backup &amp; Logo៖</strong> គាំទ្រ .JSON Backup, Custom Logo &amp; 3 ហត្ថលេខា</div>`
         },
         ocr: {
@@ -10504,30 +10513,32 @@
       const docTitle = pdfFileName || `${title} — ${biz}`;
       const a4Html = `<!doctype html><html lang="km"><head><meta charset="utf-8"><title>${esc(docTitle)}</title>
         <style>
-          @page { size: A4 portrait; margin: 18mm 18mm 18mm 18mm; }
+          @page { size: A4 portrait; margin: 8mm 8mm 8mm 8mm; }
           * { box-sizing: border-box; }
-          body { font-family:'Kantumruy Pro','Khmer OS Siemreap','Segoe UI',sans-serif; margin:0; padding:18px 20px; color:#0f172a; background:#f1f5f9; font-size:11px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-          .a4-frame { max-width: 174mm; margin: 0 auto; background: #fff; padding: 12mm 10mm; border-radius: 8px; box-shadow: 0 4px 20px rgba(15,23,42,0.08); }
-          .hdr { display:flex; align-items:center; justify-content:space-between; gap:14px; border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:12px; }
-          .hdr-left { display:flex; align-items:center; gap:12px; }
-          .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:10.5px; font-weight:700; border:1px solid #059669; color:#047857; background:#ecfdf5; }
-          .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px; }
-          .kpi { border:1px solid #cbd5e1; border-radius:8px; padding:8px 9px; background:#f8fafc; }
-          .kpi .lbl { font-size:10px; color:#475569; }
-          .kpi .val { font-size:15px; font-weight:800; margin-top:2px; }
-          .kpi .sub { font-size:9.5px; color:#64748b; margin-top:2px; }
-          .sec-title { font-size:12.5px; font-weight:800; color:#0f172a; margin:14px 0 6px; padding-left:8px; border-left:3.5px solid #0284c7; }
-          table { width:100%; border-collapse:collapse; font-size:10.5px; margin-top:5px; }
-          th, td { border:1px solid #cbd5e1; padding:4.5px 6px; }
-          th { background:#1e293b; color:#fff; font-weight:700; text-align:left; }
+          body { font-family:'Kantumruy Pro','Khmer OS Siemreap','Segoe UI',sans-serif; margin:0; padding:10px; color:#0f172a; background:#f1f5f9; font-size:10.5px; line-height:1.38; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+          .a4-frame { max-width: 194mm; width: 100%; margin: 0 auto; background: #fff; padding: 6mm 6mm; border-radius: 6px; box-shadow: 0 4px 16px rgba(15,23,42,0.08); }
+          .hdr { display:flex; align-items:center; justify-content:space-between; gap:12px; border-bottom:2px solid #0f172a; padding-bottom:8px; margin-bottom:10px; }
+          .hdr-left { display:flex; align-items:center; gap:10px; }
+          .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:10px; font-weight:700; border:1px solid #059669; color:#047857; background:#ecfdf5; white-space:nowrap; }
+          .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:10px; }
+          .kpi { border:1px solid #cbd5e1; border-radius:7px; padding:7px 8px; background:#f8fafc; }
+          .kpi .lbl { font-size:9.8px; color:#475569; }
+          .kpi .val { font-size:14.5px; font-weight:800; margin-top:2px; }
+          .kpi .sub { font-size:9.2px; color:#64748b; margin-top:2px; }
+          .sec-title { font-size:12px; font-weight:800; color:#0f172a; margin:12px 0 5px; padding-left:8px; border-left:3.5px solid #0284c7; }
+          table { width:100%; border-collapse:collapse; font-size:10px; margin-top:4px; table-layout:auto; }
+          thead { display:table-header-group; }
+          tr { page-break-inside:avoid; break-inside:avoid; }
+          th, td { border:1px solid #cbd5e1; padding:4px 5px; vertical-align:middle; }
+          th { background:#1e293b; color:#fff; font-weight:700; text-align:left; white-space:nowrap; }
           tbody tr:nth-child(even) { background:#f8fafc; }
           tr.tot td { background:#fef3c7 !important; font-weight:800; border-top:2px solid #0f172a; }
-          .r { text-align:right; font-variant-numeric:tabular-nums; }
-          .sigs { display:flex; justify-content:space-between; gap:14px; margin-top:22px; page-break-inside:avoid; }
-          .ftr { margin-top:14px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:9.5px; color:#64748b; display:flex; justify-content:space-between; }
+          .r { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+          .sigs { display:flex; justify-content:space-between; gap:12px; margin-top:18px; page-break-inside:avoid; break-inside:avoid; }
+          .ftr { margin-top:12px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:9.2px; color:#64748b; display:flex; justify-content:space-between; }
           @media print {
             body { background:#fff !important; padding:0 !important; margin:0 !important; }
-            .a4-frame { max-width:100% !important; margin:0 !important; padding:3mm 4mm !important; border-radius:0 !important; box-shadow:none !important; }
+            .a4-frame { max-width:100% !important; width:100% !important; margin:0 !important; padding:0 !important; border-radius:0 !important; box-shadow:none !important; }
           }
         </style></head><body>
         <div class="a4-frame">
@@ -10552,7 +10563,7 @@
           ${sigBlock('អ្នកត្រួតពិនិត្យ (Reviewed By)', b.reviewedSig, b.reviewedName)}
           ${sigBlock('អនុម័តបិទបញ្ជី / ប្រធានគ្រប់គ្រងទូទៅ (Approved By)', b.approvedSig, b.approvedName)}
         </div>
-        <div class="ftr"><span>${esc(footerNote)}</span><span>Nissai Cloud POS Suite v8.4 · A4 Official Statement (18mm Margin)</span></div>
+        <div class="ftr"><span>${esc(footerNote)}</span><span>Nissai Cloud POS Suite v8.5 · A4 Official Statement (8mm Clean Margin)</span></div>
         </div>
       </body></html>`;
       openUniversalPrintModal({ html: a4Html, pdfTitle: docTitle, heading: `🖨️ ${title}`, autoPrint: true, is80mm: false });
