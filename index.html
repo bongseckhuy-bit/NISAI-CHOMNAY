@@ -427,7 +427,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V7.3</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V7.4</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -507,7 +507,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v7.3</strong> · 🛡️ AI Watchdog v2.0 (OS 24/7) · 🟢 Live Devices &amp; Audit · 🔒 Strict PIN · 🧠 AI Category · 🌳 n8n DB Tree
+            Cloud POS Suite <strong>v7.4</strong> · ⚡ Auto Carry-Over កុងទ័រ · 🧠 Gemini 4 / Helium AI · 🛡️ Watchdog v2.0 · 🟢 Live Devices &amp; Audit
           </div>
         </div>
       </div>
@@ -988,7 +988,7 @@
 
             <!-- NODE 1B: CLOUD POS TRIGGER -->
             <div class="n8n-node done" id="node-pos" data-n8n-node="pos" style="left:10px; top:222px;">
-              <span class="n8n-badge-ok" id="nb-pos">✔ v7.3</span>
+              <span class="n8n-badge-ok" id="nb-pos">✔ v7.4</span>
               <div class="n8n-node-hdr">
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🧾</div>
                 <div><div class="n8n-title">Cloud POS Trigger</div><div class="n8n-sub">GitHub Pages UI</div></div>
@@ -1626,7 +1626,7 @@
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🌐</div>
                 <div><div class="n8n-title">GitHub Hosting &amp; JSON Export</div><div class="n8n-sub">bongseckhuy-bit/NISAI-CHOMNAY/index.html</div></div>
               </div>
-              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v7.3 (Live)</strong></div>
+              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v7.4 (Live)</strong></div>
             </div>
           </div>
         </div>
@@ -4302,9 +4302,8 @@
       if (apiKey) localStorage.setItem(GEMINI_KEY_LS, apiKey);
       updateGeminiStatusUI();
       if (cloudApiUrl && apiKey) {
-        const iso = new Date().toISOString().slice(0, 19).replace('T', ' ');
-        const rows = [['GEMINI_AI_CFG', iso, 'pos_settings', model, 'ACTIVE', 'OK', 'v7.3', 'SYNC_SETTINGS', JSON.stringify({ apiKey, model, updatedAt: iso }), 0, 0, 0, 0, 'pos']];
-        await fetch(cloudApiUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'sync_all', monthKey: 'SYNC_SETTINGS', rows }) }).catch(() => {});
+        if (typeof markSettingDirty === 'function') markSettingDirty('geminiAiCfg');
+        if (typeof pushAllCloudSettings === 'function') await pushAllCloudSettings(true);
       }
       if (document.getElementById('cfgGeminiApiKey')) document.getElementById('cfgGeminiApiKey').value = '';
       showToast(`🧠 បានរក្សាទុក & Sync ម៉ូដែល ${model} ទៅ Cloud POS និង Telegram Bot រួចរាល់!`);
@@ -6102,7 +6101,7 @@
           html: `<div class="subcard"><strong>គ្រុប៖</strong> និស្ស័យប៊ូតិក-វិក័យប័ត្រ<br><strong>Chat ID៖</strong> ${esc(config.chatId || '-1002818404012')}<br><strong>មុខងារ៖</strong> ទទួលរូបស្លីប ABA/ACLEDA/EDC (USD &amp; KHR ÷4,000), Reply លេខខ្មែរ, ឆែកសមតុល្យ <code>សល់ប៉ុន្មាន</code></div>`
         },
         pos: {
-          title: '🧾 Cloud POS Trigger (GitHub Pages v7.3)',
+          title: '🧾 Cloud POS Trigger (GitHub Pages v7.4)',
           html: `<div class="subcard"><strong>ប្រាក់ដាក់ចូល៖</strong> ${topups.length} សន្លឹក (${fmtUsd(summary.totalPool)})<br><strong>Admin PIN៖</strong> ការពារ ៤ ខ្ទង់ (Reset/Delete/Restore)<br><strong>Backup &amp; Logo៖</strong> គាំទ្រ .JSON Backup, Custom Logo &amp; 3 ហត្ថលេខា</div>`
         },
         ocr: {
@@ -6736,6 +6735,16 @@
         const rawP = localStorage.getItem(PRINT_PREFS_KEY);
         if (rawP) addItem('printPrefs', JSON.parse(rawP));
       } catch {}
+      // 10. Permanent Room Meters Carry-Over Vault (ចុងគ្រា -> ដើមគ្រាខែក្រោយ Save ជាប់ Cloud!)
+      try {
+        const mv = getRoomMetersVault();
+        if (mv && Object.keys(mv).length) addItem('roomMetersVault', mv);
+      } catch {}
+      // 11. Gemini Frontier AI Config (synced cleanly to Cloud & Telegram Bot!)
+      try {
+        const gc = getGeminiCfg();
+        if (gc && gc.apiKey) addItem('geminiAiCfg', { apiKey: gc.apiKey, model: gc.model, updatedAt: new Date().toISOString() });
+      } catch {}
       return items;
     }
 
@@ -6813,6 +6822,13 @@
         } else if (key === 'printPrefs') {
           localStorage.setItem(PRINT_PREFS_KEY, JSON.stringify(obj));
           if (typeof applyPrintPrefsUI === 'function') applyPrintPrefsUI(obj);
+        } else if (key === 'roomMetersVault' && typeof obj === 'object') {
+          const merged = { ...getRoomMetersVault(), ...obj };
+          localStorage.setItem(ROOM_METERS_VAULT_KEY, JSON.stringify(merged));
+        } else if (key === 'geminiAiCfg' && obj.apiKey) {
+          localStorage.setItem(GEMINI_KEY_LS, String(obj.apiKey).trim());
+          if (obj.model) localStorage.setItem(GEMINI_MODEL_LS, String(obj.model).trim());
+          if (typeof updateGeminiStatusUI === 'function') updateGeminiStatusUI();
         }
       } catch (e) { console.warn('applyCloudSettingKey:', key, e); }
     }
@@ -7513,21 +7529,151 @@
       utilRatesInitialized = true;
       recalcUtilityMeters(false);
     }
-    function getLastMeterReadings(room, name) {
+    // ===== V7.4: PERMANENT ROOM METERS CARRY-OVER VAULT (ចុងគ្រា ➔ ដើមគ្រាខែក្រោយ អូតូ & Save ជាប់ Cloud!) =====
+    const ROOM_METERS_VAULT_KEY = 'nissay_room_meters_vault_v1';
+    function getRoomMetersVault() {
+      try { return JSON.parse(localStorage.getItem(ROOM_METERS_VAULT_KEY) || '{}') || {}; } catch { return {}; }
+    }
+    function saveRoomMetersVault(vault) {
+      localStorage.setItem(ROOM_METERS_VAULT_KEY, JSON.stringify(vault || {}));
+      if (typeof markSettingDirty === 'function') markSettingDirty('roomMetersVault');
+    }
+    function carryOverRoomMetersOnClose(rec, list) {
+      if (!rec || !rec.room) return null;
+      const rmKey = String(rec.room || '').trim().toLowerCase();
+      const mk = String(rec.mk || '').trim();
+      const nextMk = (typeof getNextMonthKey === 'function' && /^\d{4}-\d{2}$/.test(mk)) ? getNextMonthKey(mk) : '';
+      const endE = Number(rec.eNew) > 0 ? Number(rec.eNew) : (Number(rec.eOld) > 0 ? Number(rec.eOld) : 0);
+      const endW = Number(rec.wNew) > 0 ? Number(rec.wNew) : (Number(rec.wOld) > 0 ? Number(rec.wOld) : 0);
+      if (endE <= 0 && endW <= 0) return null;
+
+      // 1) Save permanently into Cloud-Synced Room Meters Vault
+      const vault = getRoomMetersVault();
+      if (!vault[rmKey]) vault[rmKey] = { room: rec.room, byMonth: {} };
+      if (!vault[rmKey].byMonth) vault[rmKey].byMonth = {};
+      vault[rmKey].room = rec.room;
+      vault[rmKey].name = rec.name || vault[rmKey].name || '';
+      if (mk) {
+        vault[rmKey].byMonth[mk] = {
+          eOld: Number(rec.eOld || 0), eNew: Number(rec.eNew || 0),
+          wOld: Number(rec.wOld || 0), wNew: Number(rec.wNew || 0),
+          closed: isRentalPaid(rec)
+        };
+      }
+      if (isRentalPaid(rec) || !vault[rmKey].lastClosedMk || mk >= vault[rmKey].lastClosedMk) {
+        if (endE > 0) vault[rmKey].lastElec = endE;
+        if (endW > 0) vault[rmKey].lastWater = endW;
+        if (mk) vault[rmKey].lastClosedMk = mk;
+        if (nextMk) vault[rmKey].nextMk = nextMk;
+      }
+      if (isRentalPaid(rec) && nextMk) {
+        vault[rmKey].byMonth[nextMk] = {
+          ...(vault[rmKey].byMonth[nextMk] || {}),
+          eOld: endE > 0 ? endE : Number(vault[rmKey].byMonth[nextMk]?.eOld || 0),
+          wOld: endW > 0 ? endW : Number(vault[rmKey].byMonth[nextMk]?.wOld || 0),
+          carriedFrom: mk
+        };
+      }
+      saveRoomMetersVault(vault);
+
+      // 2) Update Tenant profile lastElecMeter / lastWaterMeter permanently
+      let matchedTenant = null;
+      if (typeof getTenants === 'function') {
+        const tenants = getTenants();
+        matchedTenant = tenants.find(t => String(t.room || '').trim().toLowerCase() === rmKey);
+        if (matchedTenant) {
+          if (endE > 0) matchedTenant.lastElecMeter = endE;
+          if (endW > 0) matchedTenant.lastWaterMeter = endW;
+          saveTenants(tenants);
+        }
+      }
+
+      // 3) When CLOSED (បានបង់រួច), auto-save next month's opening meter record in SYNC_RENTAL (unpaid draft so it NEVER inflates revenue or spams Telegram!)
+      if (isRentalPaid(rec) && nextMk && Array.isArray(list)) {
+        const nextIdx = list.findIndex(x =>
+          String(x.mk || '').trim() === nextMk &&
+          String(x.room || '').trim().toLowerCase() === rmKey
+        );
+        const rates = (typeof getUtilityRates === 'function') ? getUtilityRates() : { elec: 0.30, water: 0.50, channel: 'ABA' };
+        if (nextIdx >= 0) {
+          if (!isRentalPaid(list[nextIdx])) {
+            if (endE > 0) list[nextIdx].eOld = endE;
+            if (endW > 0) list[nextIdx].wOld = endW;
+            if (!list[nextIdx].eRate) list[nextIdx].eRate = Number(rec.eRate) || rates.elec;
+            if (!list[nextIdx].wRate) list[nextIdx].wRate = Number(rec.wRate) || rates.water;
+            if (!list[nextIdx].remark) list[nextIdx].remark = `📌 ដើមគ្រាអូតូពីខែ ${mk}`;
+          }
+        } else {
+          const baseRent = Number(matchedTenant?.baseRent) || (Number(rec.rA || 0) + Number(rec.rC || 0)) || 120;
+          const ch = rates.channel === 'CASH' ? 'CASH' : 'ABA';
+          const nextId = 'RNT-' + nextMk.replace('-', '') + '-' + String(rec.room).replace(/[^A-Za-z0-9]/g, '');
+          list.push({
+            id: nextId,
+            mk: nextMk,
+            date: nextMk + '-01',
+            room: rec.room,
+            name: rec.name || matchedTenant?.khmerName || matchedTenant?.latinName || '',
+            phone: rec.phone || matchedTenant?.phone || '',
+            wC: 0, wA: 0, eC: 0, eA: 0,
+            rC: ch === 'CASH' ? baseRent : 0,
+            rA: ch === 'ABA' ? baseRent : 0,
+            dC: 0, dA: 0, depC: 0, depA: 0,
+            eOld: endE, eNew: 0, eRate: Number(rec.eRate) || rates.elec,
+            wOld: endW, wNew: 0, wRate: Number(rec.wRate) || rates.water,
+            status: 'មិនទាន់បង់',
+            remark: `📌 ដើមគ្រាអូតូពីខែ ${mk}`
+          });
+        }
+      }
+      return { nextMk, endE, endW };
+    }
+
+    function getLastMeterReadings(room, name, targetMk = '') {
       const rm = String(room || '').trim().toLowerCase();
       const nm = String(name || '').trim().toLowerCase();
-      const hist = [...getRentalRecords()].reverse().find(r =>
-        ((rm && String(r.room || '').trim().toLowerCase() === rm) || (nm && String(r.name || '').trim().toLowerCase() === nm)) &&
+      const mkTarget = String(targetMk || document.getElementById('rentMonth')?.value || '').trim();
+      const allRecs = getRentalRecords();
+      const isMatch = r => ((rm && String(r.room || '').trim().toLowerCase() === rm) || (!rm && nm && String(r.name || '').trim().toLowerCase() === nm));
+
+      // 1) If target month ALREADY has a saved record for this room with eOld/wOld, use it first!
+      if (mkTarget) {
+        const curRec = allRecs.find(r => isMatch(r) && String(r.mk || '').trim() === mkTarget && (Number(r.eOld) > 0 || Number(r.wOld) > 0));
+        if (curRec) {
+          return { eOld: Number(curRec.eOld || 0), wOld: Number(curRec.wOld || 0), source: `saved:${mkTarget}` };
+        }
+      }
+
+      // 2) Check permanent Cloud-synced Room Meters Vault for exact targetMk carry-over!
+      const vault = getRoomMetersVault();
+      const vRoom = rm ? vault[rm] : null;
+      if (vRoom && mkTarget && vRoom.byMonth && vRoom.byMonth[mkTarget] && (Number(vRoom.byMonth[mkTarget].eOld) > 0 || Number(vRoom.byMonth[mkTarget].wOld) > 0)) {
+        return {
+          eOld: Number(vRoom.byMonth[mkTarget].eOld || 0),
+          wOld: Number(vRoom.byMonth[mkTarget].wOld || 0),
+          source: `vault:${vRoom.byMonth[mkTarget].carriedFrom || mkTarget}`
+        };
+      }
+
+      // 3) Chronologically search previous months strictly BEFORE targetMk (sorted by mk DESC, preferring Paid/Closed with eNew/wNew!)
+      const prevRecs = allRecs.filter(r =>
+        isMatch(r) &&
+        (!mkTarget || !r.mk || String(r.mk) < mkTarget) &&
         (Number(r.eNew) > 0 || Number(r.wNew) > 0 || Number(r.eOld) > 0 || Number(r.wOld) > 0)
-      );
+      ).sort((a, b) => {
+        const mkCmp = String(b.mk || '').localeCompare(String(a.mk || ''));
+        if (mkCmp !== 0) return mkCmp;
+        const pDiff = (isRentalPaid(b) ? 1 : 0) - (isRentalPaid(a) ? 1 : 0);
+        if (pDiff !== 0) return pDiff;
+        return ((Number(b.eNew) > 0 ? 1 : 0) + (Number(b.wNew) > 0 ? 1 : 0)) - ((Number(a.eNew) > 0 ? 1 : 0) + (Number(a.wNew) > 0 ? 1 : 0));
+      });
+      const hist = prevRecs[0] || null;
       const tn = (typeof getTenants === 'function' ? getTenants() : []).find(t =>
         (rm && String(t.room || '').trim().toLowerCase() === rm) ||
         (nm && (String(t.khmerName || '').trim().toLowerCase() === nm || String(t.latinName || '').trim().toLowerCase() === nm))
       );
-      return {
-        eOld: Number(hist?.eNew) || Number(hist?.eOld) || Number(tn?.lastElecMeter) || 0,
-        wOld: Number(hist?.wNew) || Number(hist?.wOld) || Number(tn?.lastWaterMeter) || 0
-      };
+      const eOld = Number(hist?.eNew) || Number(hist?.eOld) || Number(vRoom?.lastElec) || Number(tn?.lastElecMeter) || 0;
+      const wOld = Number(hist?.wNew) || Number(hist?.wOld) || Number(vRoom?.lastWater) || Number(tn?.lastWaterMeter) || 0;
+      return { eOld, wOld, source: hist ? `prev:${hist.mk}` : (vRoom ? 'vault:last' : 'tenant') };
     }
     function recalcUtilityMeters(applyToAmounts = true) {
       const billUtils = document.getElementById('rentBillUtilitiesToggle') ? document.getElementById('rentBillUtilitiesToggle').checked : true;
@@ -7735,6 +7881,34 @@
 
     function selectTenantForRentalForm(tn, silent = false) {
       if (!tn) return;
+      const curMk = document.getElementById('rentMonth')?.value || new Date().toISOString().slice(0, 7);
+      const rmKey = String(tn.room || '').trim().toLowerCase();
+      const allRecs = getRentalRecords();
+      // If an unpaid carry-over/pending bill ALREADY exists for this room in the selected month, load it for direct edit (prevents duplicates & keeps saved opening meters locked!)
+      const existingUnpaidIdx = allRecs.findIndex(r =>
+        String(r.mk || '').trim() === curMk &&
+        String(r.room || '').trim().toLowerCase() === rmKey &&
+        !isRentalPaid(r)
+      );
+      if (existingUnpaidIdx >= 0 && typeof window.editRentalRow === 'function') {
+        window.editRentalRow(existingUnpaidIdx);
+        const ex = allRecs[existingUnpaidIdx];
+        const sel = document.getElementById('rentQuickTenantSelect');
+        if (sel) sel.value = tn.id;
+        document.querySelectorAll('.tenant-chip').forEach(c => c.classList.toggle('selected', c.dataset.tnId === tn.id));
+        if (!silent) {
+          showToast(`📌 បន្ទប់ ${tn.room} (${curMk}) — ទាញលេខដើមគ្រាដែល Save ទុកអូតូ (ភ្លើង ${ex.eOld || 0} / ទឹក ${ex.wOld || 0}) រួចរាល់! គ្រាន់តែបញ្ចូលចុងគ្រា!`);
+        }
+        return;
+      }
+
+      // Reset edit index for a clean new month bill
+      const editIdxEl = document.getElementById('rentEditIdx');
+      if (editIdxEl) editIdxEl.value = '-1';
+      document.getElementById('rentCancelEditBtn')?.classList.add('hidden');
+      const saveBtn = document.getElementById('rentSaveBtn');
+      if (saveBtn) saveBtn.textContent = '💾 រក្សាទុកតាមស្ថានភាពខាងលើ';
+
       const ch = document.getElementById('utilPayChannel')?.value || 'ABA';
       document.getElementById('rentRoom').value = tn.room || '';
       document.getElementById('rentName').value = tn.khmerName || tn.latinName || '';
@@ -7743,7 +7917,7 @@
       document.getElementById('rentRA').value = ch === 'ABA' ? String(base) : '0';
       document.getElementById('rentRC').value = ch === 'CASH' ? String(base) : '0';
       if (tn.note && !document.getElementById('rentRemark').value) document.getElementById('rentRemark').value = tn.note;
-      const lastM = getLastMeterReadings(tn.room, tn.khmerName || tn.latinName);
+      const lastM = getLastMeterReadings(tn.room, tn.khmerName || tn.latinName, curMk);
       document.getElementById('rentElecOld').value = lastM.eOld ? String(lastM.eOld) : '';
       document.getElementById('rentElecNew').value = '';
       document.getElementById('rentWaterOld').value = lastM.wOld ? String(lastM.wOld) : '';
@@ -7754,7 +7928,7 @@
       recalcUtilityMeters(false);
       updateRentFormPreview();
       if (!silent) {
-        const meterHint = (lastM.eOld || lastM.wOld) ? ` · កុងទ័រចាស់ ភ្លើង ${lastM.eOld} / ទឹក ${lastM.wOld}` : '';
+        const meterHint = (lastM.eOld || lastM.wOld) ? ` · 📌 ដើមគ្រាអូតូ ភ្លើង ${lastM.eOld} / ទឹក ${lastM.wOld}` : '';
         showToast(`🏠 បន្ទប់ ${tn.room} (${tn.khmerName || tn.latinName}) — ថ្លៃបន្ទប់ ${fmtUsd(base)}${meterHint}`);
       }
     }
@@ -7799,6 +7973,12 @@
     document.getElementById('rentMonth')?.addEventListener('change', () => {
       renderActiveTenantQuickPicker();
       renderActiveMonthRevenuePreview();
+      // Auto-refresh opening meters for the currently typed room when switching month!
+      const curRm = (document.getElementById('rentRoom')?.value || '').trim().toLowerCase();
+      if (curRm && typeof getTenants === 'function') {
+        const tn = getTenants().find(t => t.status === 'active' && String(t.room || '').trim().toLowerCase() === curRm);
+        if (tn) selectTenantForRentalForm(tn, true);
+      }
     });
 
     // Typing Room Number auto-populates Tenant Name, Phone, Base Rent & Previous Meter Readings!
@@ -8252,17 +8432,10 @@
           : `🧾 បានចេញវិក្កយបត្របន្ទប់ ${obj.room} (${obj.name}) ដាក់ក្នុងតារាងរង់ចាំ Close (មិនទាន់រាប់ចូលចំណូលទេ)!`;
         showToast(msg);
       }
-      // Record latest meter readings (including initial starting meter eOld/wOld for new check-ins!) onto Tenant profile!
-      const saveE = obj.eNew > 0 ? obj.eNew : (obj.eOld > 0 ? obj.eOld : 0);
-      const saveW = obj.wNew > 0 ? obj.wNew : (obj.wOld > 0 ? obj.wOld : 0);
-      if ((saveE > 0 || saveW > 0) && typeof getTenants === 'function') {
-        const tenants = getTenants();
-        const tn = tenants.find(t => String(t.room || '').trim().toLowerCase() === String(obj.room || '').trim().toLowerCase());
-        if (tn) {
-          if (saveE > 0) tn.lastElecMeter = saveE;
-          if (saveW > 0) tn.lastWaterMeter = saveW;
-          saveTenants(tenants);
-        }
+      // V7.4: Permanent 3-Layer Meter Carry-Over (Vault + Tenant Profile + Auto Next-Month Opening Meter Record in SYNC_RENTAL!)
+      const co = carryOverRoomMetersOnClose(obj, list);
+      if (isRentalPaid(obj) && co && co.nextMk && (co.endE > 0 || co.endW > 0)) {
+        showToast(`✅ បាន Close បន្ទប់ ${obj.room} (${obj.name}) · 📌 ផ្ទេរចុងគ្រា (ភ្លើង ${co.endE} / ទឹក ${co.endW}) ➔ ដើមគ្រាខែ ${co.nextMk} & Save ជាប់ Cloud អូតូ!`);
       }
       saveRentalRecords(list);
       if (openPrintAfter && savedIdx >= 0) open80mmReceiptWindow(list[savedIdx]);
@@ -8297,8 +8470,12 @@
       const tot = Number(r.wC||0)+Number(r.eC||0)+Number(r.rC||0)+Number(r.dC||0)+Number(r.depC||0)+Number(r.wA||0)+Number(r.eA||0)+Number(r.rA||0)+Number(r.dA||0)+Number(r.depA||0);
       r.status = 'បានបង់រួច';
       r.date = new Date().toISOString().slice(0, 10);
+      const co = carryOverRoomMetersOnClose(r, list);
       saveRentalRecords(list);
-      showToast(`✅ បាន Close វិក្កយបត្របន្ទប់ ${r.room} (${r.name}) ${fmtUsd(tot)} — បញ្ចូលទៅចំណូលបន្ទប់ជួល & P&L រួចរាល់!`);
+      const coTxt = (co && co.nextMk && (co.endE > 0 || co.endW > 0))
+        ? ` · 📌 ផ្ទេរចុងគ្រា (ភ្លើង ${co.endE} / ទឹក ${co.endW}) ➔ ដើមគ្រាខែ ${co.nextMk} អូតូ!`
+        : '';
+      showToast(`✅ បាន Close វិក្កយបត្របន្ទប់ ${r.room} (${r.name}) ${fmtUsd(tot)}${coTxt}`);
       if (printAfter) open80mmReceiptWindow(r);
     };
 
