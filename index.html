@@ -427,7 +427,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V7.7</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V7.8</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -507,7 +507,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v7.7</strong> · 🔒 បិទបញ្ជីអូតូឆ្លងខែ · 📊 តារាងបន្ទប់ Excel-Style · 🧠 Gemini 4 / Helium AI · 🛡️ Watchdog v2.0
+            Cloud POS Suite <strong>v7.8</strong> · 🔒 បិទបញ្ជីរួម (ទាមទារចំណូលលក់ជាក់ស្ដែង) · 📊 តារាងបន្ទប់ Excel-Style · 🧠 Gemini 4 / Helium AI
           </div>
         </div>
       </div>
@@ -542,8 +542,8 @@
     <!-- DAY-1 MONTH-END CLOSING REMINDER (Auto-shows on the 1st of a new month) -->
     <div id="day1CloseBanner" class="card hidden no-print" style="margin-bottom:10px; border-color:#f59e0b; background:rgba(120,53,15,0.28); padding:10px 14px;">
       <div class="row between">
-        <div style="font-size:12.5px;">📅 <strong>ថ្ងៃទី ១ ដើមខែថ្មី!</strong> សូមបិទបញ្ជីខែចាស់ (<span id="day1PrevMonthLbl"></span>) ដោយវាយលេខកូដ PIN ដើម្បីផ្ទេរសមតុល្យសល់ចូលខែថ្មីដោយស្វ័យប្រវត្តិ។</div>
-        <button type="button" class="btn-primary btn-sm" id="day1JumpCloseBtn">🔒 ទៅបិទបញ្ជី &amp; ផ្ទេរលុយសល់</button>
+        <div style="font-size:12.5px;">⏳ <strong>ឆ្លងខែថ្មីហើយ!</strong> បញ្ជីរួមខែ <strong id="day1PrevMonthLbl"></strong> មិនទាន់បិទទេ — សូមបញ្ចូល <strong>«ចំណូលជាក់ស្ដែងពី POS លក់ពិតប្រាកដ»</strong> ជាមុនសិន ដើម្បីឱ្យប្រព័ន្ធបិទបញ្ជីរួម (ចំណូល + ចំណាយ + បន្ទប់ជួល) ដោយស្វ័យប្រវត្តិ!</div>
+        <button type="button" class="btn-primary btn-sm" id="day1JumpCloseBtn">📊 ទៅបញ្ចូលចំណូលជាក់ស្ដែង (P&amp;L)</button>
       </div>
     </div>
 
@@ -988,7 +988,7 @@
 
             <!-- NODE 1B: CLOUD POS TRIGGER -->
             <div class="n8n-node done" id="node-pos" data-n8n-node="pos" style="left:10px; top:222px;">
-              <span class="n8n-badge-ok" id="nb-pos">✔ v7.7</span>
+              <span class="n8n-badge-ok" id="nb-pos">✔ v7.8</span>
               <div class="n8n-node-hdr">
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🧾</div>
                 <div><div class="n8n-title">Cloud POS Trigger</div><div class="n8n-sub">GitHub Pages UI</div></div>
@@ -1626,7 +1626,7 @@
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🌐</div>
                 <div><div class="n8n-title">GitHub Hosting &amp; JSON Export</div><div class="n8n-sub">bongseckhuy-bit/NISAI-CHOMNAY/index.html</div></div>
               </div>
-              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v7.7 (Live)</strong></div>
+              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v7.8 (Live)</strong></div>
             </div>
           </div>
         </div>
@@ -1721,7 +1721,7 @@
             <div class="row" style="gap:6px; flex-wrap:wrap;">
               <button type="button" class="btn-sm" id="rmPrevMonthBtn">◀ ខែមុន</button>
               <button type="button" class="btn-sm" id="rmNextMonthBtn">ខែបន្ទាប់ ▶</button>
-              <button type="button" class="btn-danger btn-sm" id="rentCloseMonthBtn" title="បិទបញ្ជីបន្ទប់ជួលប្រចាំខែនេះ + Lock ទិន្នន័យ + ផ្ទេរដើមគ្រាខែក្រោយអូតូ (បើមិនចុច ប្រព័ន្ធនឹងបិទអូតូពេលឆ្លងខែថ្មី!)">🔒 បិទបញ្ជីខែ</button>
+              <button type="button" class="btn-danger btn-sm" id="rentCloseMonthBtn" title="បិទបញ្ជីរួមទាំងអស់ (ចំណូលលក់ + បន្ទប់ជួល + ចំណាយ) — ទាមទារបញ្ចូលចំណូលជាក់ស្ដែង POS សិន!">🔒 បិទបញ្ជីរួមខែនេះ</button>
               <button type="button" class="btn-success btn-sm hidden" id="rentReopenMonthBtn" title="បើកបញ្ជីបន្ទប់ជួលខែនេះឡើងវិញ (ត្រូវការ Admin PIN)">🔓 បើកបញ្ជីវិញ</button>
             </div>
           </div>
@@ -2182,7 +2182,7 @@
           <div class="muted" style="font-size:12px;">🤝 ការចែកភាគលាភស្វ័យប្រវត្តិ (50%/50%)៖ <strong>Ty Samann</strong> &amp; <strong>Keo Seng</strong> · Bot គ្រុប៖ <code>@NissayFinancePnL_bot</code> (<code>汽车旅馆财务</code>)</div>
           <div class="row">
             <button type="button" class="btn-sm" id="pnlSaveRevBtn">💾 រក្សាទុកព្រាង (រង់ចាំអនុញ្ញាត)</button>
-            <button type="button" class="btn-success" id="pnlApproveRevBtn" style="padding:9px 14px; font-weight:700;">✅ អនុញ្ញាតកាត់កង &amp; ចែកភាគលាភ (PIN)</button>
+            <button type="button" class="btn-success" id="pnlApproveRevBtn" style="padding:9px 14px; font-weight:700;">✅ អនុម័តកាត់កង &amp; បិទបញ្ជីរួម (PIN)</button>
           </div>
         </div>
       </div>
@@ -5065,6 +5065,86 @@
       saveRentalClosedMonths(map);
       if (typeof renderRentalWorkspace === 'function') renderRentalWorkspace();
     }
+    // ===== V7.8: MASTER UNIFIED MONTH-END CLOSE (CLOSES EXPENSE + RENTAL + P&L TOGETHER — REQUIRES ACTUAL POS SALES FIRST!) =====
+    function getActualPosSalesForMonth(mk) {
+      if (typeof getPnlRevenues !== 'function') return { actual: 0, rev: 0, hasSales: false };
+      const p = getPnlRevenues()[mk] || {};
+      const actual = Number(p.actual || 0);
+      const rev = Number(p.rev || 0);
+      return { actual, rev, eff: actual > 0 ? actual : rev, hasSales: (actual > 0 || rev > 0) };
+    }
+    function jumpToEnterActualSales(mk) {
+      switchWorkspace('pnl');
+      const mEl = document.getElementById('pnlSetMonth');
+      if (mEl && mk) mEl.value = mk;
+      if (typeof renderPnlWorkspace === 'function') renderPnlWorkspace();
+      setTimeout(() => {
+        const aEl = document.getElementById('pnlSetActual');
+        if (aEl) { aEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); aEl.focus(); }
+      }, 120);
+    }
+    async function executeMasterUnifiedClose(mk, isAuto = false, closedByInput = '', closingNoteInput = '') {
+      const sales = getActualPosSalesForMonth(mk);
+      if (!sales.hasSales) {
+        if (!isAuto) {
+          showToast(`⚠️ មិនទាន់អាចបិទបញ្ជីរួមខែ ${mk} បានទេ! សូមបញ្ចូល «ចំណូលលក់ជាក់ស្ដែង (POS)» ក្នុងផ្ទាំង P&L ជាមុនសិន!`);
+          jumpToEnterActualSales(mk);
+        }
+        return { ok: false, reason: 'missing_actual_sales' };
+      }
+      const nextMk = getNextMonthKey(mk);
+      const who = closedByInput || (isAuto ? 'Auto Month-End AI' : (getActivePosUser()?.name || 'VOEURN SEAKHUY'));
+
+      // 1) Close Rental Month + Carry over all room closing meters to nextMk permanently
+      closeRentalMonthNow(mk, isAuto);
+
+      // 2) Approve & Lock Monthly P&L (with verified Actual POS Sales!)
+      if (typeof getPnlRevenues === 'function' && typeof savePnlRevenues === 'function') {
+        const pMap = getPnlRevenues();
+        if (!pMap[mk]) pMap[mk] = { rev: sales.eff, actual: sales.actual, note: '' };
+        pMap[mk].approved = true;
+        pMap[mk].closed = true;
+        savePnlRevenues(pMap);
+      }
+
+      // 3) Close Expense POS Month in Cloud & Roll Over Remaining Balance to nextMk
+      let rolledRem = 0;
+      if (cloudApiUrl) {
+        const st = await fetch(`${cloudApiUrl}?month=${encodeURIComponent(mk)}`).then(r => r.json()).catch(() => null);
+        const rem = Number((st && st.summary && st.summary.remaining) || (appState && selectedMonth === mk && appState.summary ? appState.summary.remaining : 0) || 0);
+        rolledRem = rem;
+        const noteTxt = closingNoteInput || `បិទបញ្ជីរួម (ចំណូលលក់ ${fmtUsd(sales.eff)} + បន្ទប់ជួល + ចំណាយ) · ផ្ទេរសល់ ${fmtUsd(rem)} ទៅខែ ${nextMk}`;
+        await fetch(cloudApiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'closeMonth', monthKey: mk, closedBy: who, closingNote: noteTxt })
+        }).catch(() => {});
+        if (nextMk && rem > 0) {
+          await fetch(cloudApiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'setBudget',
+              monthKey: nextMk,
+              mode: 'set',
+              amountUsd: Math.round(rem * 100) / 100,
+              note: `ផ្ទេរសមតុល្យសល់អូតូពីការបិទបញ្ជីរួមខែ ${mk}`
+            })
+          }).catch(() => {});
+        }
+      }
+      let doneMap = {};
+      try { doneMap = JSON.parse(localStorage.getItem(EXP_AUTO_CLOSED_KEY) || '{}') || {}; } catch {}
+      doneMap[mk] = new Date().toISOString();
+      localStorage.setItem(EXP_AUTO_CLOSED_KEY, JSON.stringify(doneMap));
+      const banner = document.getElementById('day1CloseBanner');
+      if (banner) banner.classList.add('hidden');
+      if (typeof cloudGetState === 'function') await cloudGetState();
+      if (typeof renderRentalWorkspace === 'function') renderRentalWorkspace();
+      if (typeof renderPnlWorkspace === 'function') renderPnlWorkspace();
+      return { ok: true, rem: rolledRem, sales: sales.eff, nextMk };
+    }
+
     let isAutoMonthRolloverRunning = false;
     async function runAutoMonthRolloverCheck() {
       if (isAutoMonthRolloverRunning) return;
@@ -5075,52 +5155,29 @@
         const prevMk = getPrevMonthKey(curMk);
         if (!prevMk) return;
 
-        // 1) Auto-close previous Rental Month if it has records and isn't closed yet
-        const rList = getRentalRecords();
-        if (rList.some(r => r.mk === prevMk) && !isRentalMonthClosed(prevMk)) {
-          closeRentalMonthNow(prevMk, true);
-          showToast(`🌙 ឆ្លងខែថ្មី (${curMk}) — ប្រព័ន្ធបានបិទបញ្ជីបន្ទប់ជួលខែ ${prevMk} & ផ្ទេរដើមគ្រាអូតូរួចរាល់!`);
+        let doneMap = {};
+        try { doneMap = JSON.parse(localStorage.getItem(EXP_AUTO_CLOSED_KEY) || '{}') || {}; } catch {}
+        if (doneMap[prevMk] && isRentalMonthClosed(prevMk)) {
+          document.getElementById('day1CloseBanner')?.classList.add('hidden');
+          return;
         }
 
-        // 2) Auto-close previous Expense POS Month in Cloud & roll over remaining balance to curMk!
-        if (cloudApiUrl) {
-          let doneMap = {};
-          try { doneMap = JSON.parse(localStorage.getItem(EXP_AUTO_CLOSED_KEY) || '{}') || {}; } catch {}
-          if (!doneMap[prevMk]) {
-            const st = await fetch(`${cloudApiUrl}?month=${encodeURIComponent(prevMk)}`).then(r => r.json()).catch(() => null);
-            if (st && st.ok) {
-              const isOpen = String(st.status || st.summary?.status || 'open').toLowerCase() !== 'closed';
-              if (isOpen && ((st.rows && st.rows.length > 0) || Number(st.summary?.remaining || 0) > 0)) {
-                const rem = Number(st.summary?.remaining || 0);
-                await fetch(cloudApiUrl, {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                  body: JSON.stringify({
-                    action: 'closeMonth',
-                    monthKey: prevMk,
-                    closedBy: 'Auto Month-End AI',
-                    closingNote: `បិទបញ្ជីស្វ័យប្រវត្តិពេលឆ្លងខែថ្មី (${curMk}) · ផ្ទេរសមតុល្យសល់ ${fmtUsd(rem)}`
-                  })
-                }).catch(() => {});
-                if (rem > 0) {
-                  await fetch(cloudApiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                      action: 'setBudget',
-                      monthKey: curMk,
-                      mode: 'set',
-                      amountUsd: Math.round(rem * 100) / 100,
-                      note: `ផ្ទេរសមតុល្យសល់អូតូពីការបិទបញ្ជីខែ ${prevMk}`
-                    })
-                  }).catch(() => {});
-                }
-                showToast(`🌙 ឆ្លងខែថ្មី (${curMk}) — បិទបញ្ជីចំណាយខែ ${prevMk} & ផ្ទេរសល់ ${fmtUsd(rem)} ចូលដើមខែ ${curMk} អូតូ!`);
-              }
-              doneMap[prevMk] = new Date().toISOString();
-              localStorage.setItem(EXP_AUTO_CLOSED_KEY, JSON.stringify(doneMap));
-            }
-          }
+        // Strict Accounting Rule: ONLY auto-close prevMk (Expense + Rental + P&L) AFTER Actual POS Sales Revenue is recorded!
+        const sales = getActualPosSalesForMonth(prevMk);
+        if (!sales.hasSales) {
+          // Do NOT prematurely close! Carry over meters silently so new month works, and show clear reminder banner to enter Actual POS Sales!
+          const rList = getRentalRecords();
+          rList.filter(r => r.mk === prevMk).forEach(r => { if (typeof carryOverRoomMetersOnClose === 'function') carryOverRoomMetersOnClose(r, rList); });
+          const b = document.getElementById('day1CloseBanner');
+          const lbl = document.getElementById('day1PrevMonthLbl');
+          if (lbl) lbl.textContent = prevMk;
+          if (b && now.getDate() <= 7) b.classList.remove('hidden');
+          return;
+        }
+
+        const res = await executeMasterUnifiedClose(prevMk, true);
+        if (res && res.ok) {
+          showToast(`🌙 ឆ្លងខែថ្មី (${curMk}) — បិទបញ្ជីរួមខែ ${prevMk} (ចំណូលលក់ ${fmtUsd(res.sales)} + បន្ទប់ជួល + ចំណាយ) & ផ្ទេរសល់ ${fmtUsd(res.rem)} អូតូ!`);
         }
       } catch (e) {
         console.warn('runAutoMonthRolloverCheck:', e);
@@ -5132,10 +5189,18 @@
 
     document.getElementById('rentCloseMonthBtn')?.addEventListener('click', () => {
       const curMk = document.getElementById('rentMonth')?.value || new Date().toISOString().slice(0, 7);
+      const sales = getActualPosSalesForMonth(curMk);
+      if (!sales.hasSales) {
+        showToast(`⚠️ មិនទាន់អាចបិទបញ្ជីរួមខែ ${curMk} បានទេ! សូមបញ្ចូល «ចំណូលលក់ជាក់ស្ដែង (POS)» ក្នុងផ្ទាំង P&L ជាមុនសិន!`);
+        jumpToEnterActualSales(curMk);
+        return;
+      }
       const nextMk = getNextMonthKey(curMk);
-      requireAdminPin(`🔒 បញ្ចូល Admin PIN ដើម្បីបិទបញ្ជីបន្ទប់ជួលខែ ${curMk} និងផ្ទេរលេខកុងទ័រចុងគ្រាទាំងអស់ទៅដើមគ្រាខែ ${nextMk}៖`, () => {
-        closeRentalMonthNow(curMk, false);
-        showToast(`🔒 បានបិទបញ្ជីបន្ទប់ជួលខែ ${curMk} & ផ្ទេរដើមគ្រាទៅខែ ${nextMk} រួចរាល់ ១០០%!`);
+      requireAdminPin(`🔒 បញ្ចូល Admin PIN ដើម្បីបិទបញ្ជីរួមខែ ${curMk} ទាំងអស់ (ចំណូលលក់ ${fmtUsd(sales.eff)} + បន្ទប់ជួល + ចំណាយ) និងផ្ទេរចូលខែ ${nextMk}៖`, async () => {
+        const res = await executeMasterUnifiedClose(curMk, false);
+        if (res && res.ok) {
+          showToast(`🔒 បានបិទបញ្ជីរួមខែ ${curMk} ទាំងអស់ (ចំណូល + ចំណាយ + បន្ទប់ជួល) & ផ្ទេរចូលខែ ${nextMk} ជោគជ័យ ១០០%!`);
+        }
       });
     });
     document.getElementById('rentReopenMonthBtn')?.addEventListener('click', () => {
@@ -5150,41 +5215,25 @@
     });
     document.getElementById('day1JumpCloseBtn')?.addEventListener('click', () => {
       const prevMk = getPrevMonthKey(new Date().toISOString().slice(0, 7));
-      switchWorkspace('expense');
-      if (prevMk) { selectedMonth = prevMk; cloudGetState(); }
-      document.querySelector('[data-tab="statement"]')?.click();
+      jumpToEnterActualSales(prevMk);
     });
 
     document.getElementById('closeMonthBtn').addEventListener('click', () => {
+      const sales = getActualPosSalesForMonth(selectedMonth);
+      if (!sales.hasSales) {
+        showToast(`⚠️ មិនទាន់អាចបិទបញ្ជីរួមខែ ${selectedMonth} បានទេ! សូមបញ្ចូល «ចំណូលលក់ជាក់ស្ដែង (POS)» ក្នុងផ្ទាំង P&L ជាមុនសិន!`);
+        jumpToEnterActualSales(selectedMonth);
+        return;
+      }
       const rem = Number((appState && appState.summary && appState.summary.remaining) || 0);
       const nextMk = getNextMonthKey(selectedMonth);
-      const msg = `🔒 បញ្ចូលលេខកូដ PIN ៤ ខ្ទង់ ដើម្បីបិទបញ្ជីខែ ${selectedMonth} និងផ្ទេរសមតុល្យសល់ ${fmtUsd(rem)} ចូលជាសមតុល្យដើមខែ ${nextMk} ដោយស្វ័យប្រវត្តិ៖`;
+      const msg = `🔒 បញ្ចូលលេខកូដ PIN ៤ ខ្ទង់ ដើម្បីបិទបញ្ជីរួមខែ ${selectedMonth} ទាំងអស់ (ចំណូលលក់ ${fmtUsd(sales.eff)} + បន្ទប់ជួល + ចំណាយ) និងផ្ទេរសល់ ${fmtUsd(rem)} ចូលដើមខែ ${nextMk}៖`;
       requireAdminPin(msg, async () => {
         const closedBy = document.getElementById('closeByInput').value.trim() || 'VOEURN SEAKHUY';
-        const closingNote = document.getElementById('closeNoteInput').value.trim() || `បិទបញ្ជីថ្ងៃទី ១ · ផ្ទេរសមតុល្យសល់ ${fmtUsd(rem)} ទៅខែ ${nextMk}`;
-        const d = await cloudPost({ action: 'closeMonth', closedBy, closingNote });
-        if (d.ok) {
-          if (nextMk) {
-            const rollRes = await fetch(cloudApiUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({
-                action: 'setBudget',
-                monthKey: nextMk,
-                mode: 'set',
-                amountUsd: Math.max(0, Math.round(rem * 100) / 100),
-                note: `ផ្ទេរសមតុល្យសល់ស្វ័យប្រវត្តិពីការបិទបញ្ជីខែ ${selectedMonth}`
-              })
-            }).then(r => r.json()).catch(() => ({ ok: false }));
-            if (rollRes && rollRes.ok) {
-              showToast(`🔒 បានបិទបញ្ជីខែ ${selectedMonth} និងផ្ទេរសមតុល្យសល់ ${fmtUsd(rem)} ចូលដើមខែ ${nextMk} រួចរាល់ ១០០%!`);
-            } else {
-              showToast(`🔒 បានបិទបញ្ជីខែ ${selectedMonth} រួចរាល់! (សូមពិនិត្យសមតុល្យដើមខែ ${nextMk})`);
-            }
-          } else {
-            showToast('🔒 បានបិទបញ្ជីប្រចាំខែរួចរាល់!');
-          }
-          await cloudGetState();
+        const closingNote = document.getElementById('closeNoteInput').value.trim() || '';
+        const res = await executeMasterUnifiedClose(selectedMonth, false, closedBy, closingNote);
+        if (res && res.ok) {
+          showToast(`🔒 បានបិទបញ្ជីរួមខែ ${selectedMonth} ទាំងអស់ (ចំណូល + ចំណាយ + បន្ទប់ជួល) & ផ្ទេរសល់ ${fmtUsd(res.rem)} ចូលខែ ${nextMk} ជោគជ័យ ១០០%!`);
         }
       });
     });
@@ -6234,7 +6283,7 @@
           html: `<div class="subcard"><strong>គ្រុប៖</strong> និស្ស័យប៊ូតិក-វិក័យប័ត្រ<br><strong>Chat ID៖</strong> ${esc(config.chatId || '-1002818404012')}<br><strong>មុខងារ៖</strong> ទទួលរូបស្លីប ABA/ACLEDA/EDC (USD &amp; KHR ÷4,000), Reply លេខខ្មែរ, ឆែកសមតុល្យ <code>សល់ប៉ុន្មាន</code></div>`
         },
         pos: {
-          title: '🧾 Cloud POS Trigger (GitHub Pages v7.7)',
+          title: '🧾 Cloud POS Trigger (GitHub Pages v7.8)',
           html: `<div class="subcard"><strong>ប្រាក់ដាក់ចូល៖</strong> ${topups.length} សន្លឹក (${fmtUsd(summary.totalPool)})<br><strong>Admin PIN៖</strong> ការពារ ៤ ខ្ទង់ (Reset/Delete/Restore)<br><strong>Backup &amp; Logo៖</strong> គាំទ្រ .JSON Backup, Custom Logo &amp; 3 ហត្ថលេខា</div>`
         },
         ocr: {
@@ -10019,11 +10068,18 @@
       const note = document.getElementById('pnlSetNote').value.trim();
       if (!mk || (rev <= 0 && actual <= 0)) { showToast('សូមជ្រើសខែ និងបញ្ចូលចំណូល System ឬលុយជាក់ស្ដែង!'); return; }
       const eff = actual > 0 ? actual : rev;
-      requireAdminPin(`🔐 បញ្ចូល Admin PIN ដើម្បីអនុញ្ញាតកាត់កងខែ ${mk} (ចំណូល ${fmtUsd(eff)}) និងគណនាភាគលាភ៖`, () => {
+      requireAdminPin(`🔐 បញ្ចូល Admin PIN ដើម្បីអនុញ្ញាតកាត់កង & បិទបញ្ជីរួមខែ ${mk} (ចំណូលលក់ជាក់ស្ដែង ${fmtUsd(eff)} + បន្ទប់ជួល + ចំណាយ) និងគណនាភាគលាភ៖`, async () => {
         const map = getPnlRevenues();
-        map[mk] = { rev: rev || actual, actual, approved: true, note };
+        map[mk] = { rev: rev || actual, actual, approved: true, closed: true, note };
         savePnlRevenues(map);
-        showToast(`✅ បានអនុញ្ញាតកាត់កងខែ ${mk} និងគណនាភាគលាភ 50%/50% រួចរាល់ ១០០%!`);
+        if (typeof executeMasterUnifiedClose === 'function') {
+          const res = await executeMasterUnifiedClose(mk, false);
+          if (res && res.ok) {
+            showToast(`🔒 អនុម័តកាត់កង & បិទបញ្ជីរួមខែ ${mk} ជោគជ័យ ១០០%! (ចំណូល ${fmtUsd(eff)} · ផ្ទេរសល់ ${fmtUsd(res.rem)} ➔ ខែ ${res.nextMk})`);
+            return;
+          }
+        }
+        showToast(`✅ បានអនុម័តកាត់កង & បិទបញ្ជីខែ ${mk} (${fmtUsd(eff)}) រួចរាល់!`);
       });
     });
     document.getElementById('pnlSyncPosExpBtn')?.addEventListener('click', async () => {
