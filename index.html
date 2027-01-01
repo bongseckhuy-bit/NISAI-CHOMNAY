@@ -431,7 +431,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V8.6</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V8.7</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -511,7 +511,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v8.6</strong> · 📊 P&amp;L Sync 2-Way ឥតបាត់ខែ 12 · 🖨️ A4 Margin 8mm · 🔴 ពណ៌ស្តង់ដារ · 🔍 ឆែក Bot ពិតប្រាកដ
+            Cloud POS Suite <strong>v8.7</strong> · 💰 ប្រាក់ដាក់ចូលបូកសល់ដើមខែអូតូ + ការពារប្រវត្តិគ្រប់ខែ · 📊 P&amp;L 2-Way · 🖨️ A4 8mm
           </div>
         </div>
       </div>
@@ -992,7 +992,7 @@
 
             <!-- NODE 1B: CLOUD POS TRIGGER -->
             <div class="n8n-node done" id="node-pos" data-n8n-node="pos" style="left:10px; top:222px;">
-              <span class="n8n-badge-ok" id="nb-pos">✔ v8.6</span>
+              <span class="n8n-badge-ok" id="nb-pos">✔ v8.7</span>
               <div class="n8n-node-hdr">
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🧾</div>
                 <div><div class="n8n-title">Cloud POS Trigger</div><div class="n8n-sub">GitHub Pages UI</div></div>
@@ -1614,7 +1614,7 @@
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🌐</div>
                 <div><div class="n8n-title">GitHub Hosting &amp; JSON Export</div><div class="n8n-sub">bongseckhuy-bit/NISAI-CHOMNAY/index.html</div></div>
               </div>
-              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v8.6 (Live)</strong></div>
+              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v8.7 (Live)</strong></div>
             </div>
           </div>
         </div>
@@ -3070,7 +3070,9 @@
           normalizeSheetBank(tp.bankName), tp.abaRef || '', u, Math.round(u * rate), tp.note || '', tp.slipUrl || ''
         ];
       });
-      const res = await cloudPost({ action: 'sync_all', startingBalance: Number(startingBalance) || 0, rows: expRows, topups: topupRows });
+      // CRITICAL (v8.7): NEVER pass `topups` into `sync_all` — Code.gs sync_all clears ALL months in 'ប្រាក់ដាក់ចូល'!
+      // Deposits are safely appended per-month via `addDeposit`, and saved per-month in `monthMeta`.
+      const res = await cloudPost({ action: 'sync_all', startingBalance: Number(startingBalance) || 0, rows: expRows });
       if (res && !res.ok && res.error) {
         showToast('⚠️ Sync Google Sheet មានបញ្ហា៖ ' + res.error);
       }
@@ -5250,24 +5252,38 @@
         const note = document.getElementById('budgetNote').value.trim() || (mode === 'set' ? 'កំណត់ថវិកាដើមខែ' : 'ដាក់ថវិកាបន្ថែម');
         const customDate = document.getElementById('budgetDate').value.trim();
         const curDeps = JSON.parse(JSON.stringify((appState && appState.topups) || []));
-        const curStart = Number((appState && appState.summary && appState.summary.startingBalance) || 0);
+        let curStart = Number((appState && appState.summary && appState.summary.startingBalance) || 0);
+        // Auto-carryover guard (v8.7): if startingBalance of a new month is still $0, preserve any positive remaining balance from previous month before issuing Telegram Deposit Receipt!
+        if (mode !== 'set' && curStart <= 0 && curDeps.length === 0 && /^\d{4}-\d{2}$/.test(selectedMonth)) {
+          try {
+            const [yy, mm] = selectedMonth.split('-').map(Number);
+            const prevDt = new Date(yy, mm - 2, 1);
+            const prevMk = `${prevDt.getFullYear()}-${String(prevDt.getMonth() + 1).padStart(2, '0')}`;
+            const prevSt = await fetch(`${cloudApiUrl}?month=${encodeURIComponent(prevMk)}`).then(r => r.json()).catch(() => null);
+            const prevRem = Number((prevSt && prevSt.summary && prevSt.summary.remaining) || 0);
+            if (prevRem > 0) {
+              curStart = Math.round(prevRem * 100) / 100;
+              await cloudPost({ action: 'setBudget', mode: 'set', amountUsd: curStart, note: `ផ្ទេរលុយសល់អូតូពីខែ ${prevMk}` });
+            }
+          } catch {}
+        }
 
         if (mode === 'set') {
           await cloudPost({ action: 'addDeposit', mode: 'set', amountUsd, sender, bankName, abaRef, note });
           await syncDepositsToSheetAndCloud(curDeps, amountUsd, false);
         } else {
-          // 1. Trigger Apps Script addDeposit (uploads Drive slip + sends Telegram Deposit Receipt!)
+          // 1. Trigger Apps Script addDeposit (uploads Drive slip + sends Telegram Deposit Receipt with startingBalance + new deposit!)
+          const now = new Date();
+          const ts = customDate || `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
           const d = await cloudPost({
-            action: 'addDeposit', mode: 'topup', amountUsd, sender, bankName, abaRef, note, slipBase64: pendingDepSlipBase64
+            action: 'addDeposit', mode: 'topup', timestamp: ts, amountUsd, sender, bankName, abaRef, note, slipBase64: pendingDepSlipBase64
           });
-          // 2. Append to existing deposits (cumulative: $150 + $2,000 + $3,000...) & sync 9 cols A..I to Google Sheet!
+          // 2. Append to existing deposits & update monthMeta (WITHOUT clearing other months' deposits in Google Sheet!)
           const ym = selectedMonth.replace('-', '');
           let maxSeq = 0;
           const re = new RegExp('^DEP-' + ym + '-(\\d+)$');
           curDeps.forEach(x => { const m = String(x.receiptNo || x.id || '').match(re); if (m) maxSeq = Math.max(maxSeq, Number(m[1]) || 0); });
-          const receiptNo = 'DEP-' + ym + '-' + String(maxSeq + 1).padStart(3, '0');
-          const now = new Date();
-          const ts = customDate || `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+          const receiptNo = (d && d.receiptNo) || ('DEP-' + ym + '-' + String(maxSeq + 1).padStart(3, '0'));
           curDeps.push({
             id: receiptNo, receiptNo, timestamp: ts, monthKey: selectedMonth,
             sender, recipient, bankName, abaRef, note, amountUsd, slipUrl: (d && d.slipUrl) || ''
@@ -6610,7 +6626,7 @@
           html: `<div class="subcard"><strong>គ្រុប៖</strong> និស្ស័យប៊ូតិក-វិក័យប័ត្រ<br><strong>Chat ID៖</strong> ${esc(config.chatId || '-1002818404012')}<br><strong>មុខងារ៖</strong> ទទួលរូបស្លីប ABA/ACLEDA/EDC (USD &amp; KHR ÷4,000), Reply លេខខ្មែរ, ឆែកសមតុល្យ <code>សល់ប៉ុន្មាន</code></div>`
         },
         pos: {
-          title: '🧾 Cloud POS Trigger (GitHub Pages v8.6)',
+          title: '🧾 Cloud POS Trigger (GitHub Pages v8.7)',
           html: `<div class="subcard"><strong>ប្រាក់ដាក់ចូល៖</strong> ${topups.length} សន្លឹក (${fmtUsd(summary.totalPool)})<br><strong>Admin PIN៖</strong> ការពារ ៤ ខ្ទង់ (Reset/Delete/Restore)<br><strong>Backup &amp; Logo៖</strong> គាំទ្រ .JSON Backup, Custom Logo &amp; 3 ហត្ថលេខា</div>`
         },
         ocr: {
@@ -10573,7 +10589,7 @@
           ${sigBlock('អ្នកត្រួតពិនិត្យ (Reviewed By)', b.reviewedSig, b.reviewedName)}
           ${sigBlock('អនុម័តបិទបញ្ជី / ប្រធានគ្រប់គ្រងទូទៅ (Approved By)', b.approvedSig, b.approvedName)}
         </div>
-        <div class="ftr"><span>${esc(footerNote)}</span><span>Nissai Cloud POS Suite v8.6 · A4 Official Statement (8mm Clean Margin)</span></div>
+        <div class="ftr"><span>${esc(footerNote)}</span><span>Nissai Cloud POS Suite v8.7 · A4 Official Statement (8mm Clean Margin)</span></div>
         </div>
       </body></html>`;
       openUniversalPrintModal({ html: a4Html, pdfTitle: docTitle, heading: `🖨️ ${title}`, autoPrint: true, is80mm: false });
