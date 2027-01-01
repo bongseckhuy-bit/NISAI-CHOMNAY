@@ -431,7 +431,7 @@
   <div id="n8nLockOverlay" class="n8n-lock-overlay no-print">
     <div class="n8n-lock-card">
       <div style="text-align:center;">
-        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V8.5</div>
+        <div style="font-size:11.5px; color:#0284c7; font-weight:700; letter-spacing:1px; margin-bottom:4px;">⚡ N8N AUTOMATION POS SUITE · V8.6</div>
         <h2 style="font-size:20px; color:#f8fafc;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</h2>
         <div class="muted" style="margin-top:3px;">ជ្រើសរើសគណនី និងបញ្ចូលលេខកូដសម្ងាត់ ៤ ខ្ទង់ ដើម្បីចូលប្រព័ន្ធ</div>
         <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
@@ -511,7 +511,7 @@
             <span class="badge" id="cloudStatusBadge"><span class="dot" id="cloudDot" style="background: var(--warning);"></span><span id="cloudStatusText">រង់ចាំភ្ជាប់ Cloud</span></span>
           </div>
           <div class="muted" style="margin-top: 4px;">
-            Cloud POS Suite <strong>v8.5</strong> · 🖨️ A4 Margin 8mm ស្អាតដូច POS (ដាក់លុយចូលក្រោមក្រាហ្វិក) · 🔴 ពណ៌ស្តង់ដារ · 🔍 ឆែក Bot ពិតប្រាកដ
+            Cloud POS Suite <strong>v8.6</strong> · 📊 P&amp;L Sync 2-Way ឥតបាត់ខែ 12 · 🖨️ A4 Margin 8mm · 🔴 ពណ៌ស្តង់ដារ · 🔍 ឆែក Bot ពិតប្រាកដ
           </div>
         </div>
       </div>
@@ -992,7 +992,7 @@
 
             <!-- NODE 1B: CLOUD POS TRIGGER -->
             <div class="n8n-node done" id="node-pos" data-n8n-node="pos" style="left:10px; top:222px;">
-              <span class="n8n-badge-ok" id="nb-pos">✔ v8.5</span>
+              <span class="n8n-badge-ok" id="nb-pos">✔ v8.6</span>
               <div class="n8n-node-hdr">
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🧾</div>
                 <div><div class="n8n-title">Cloud POS Trigger</div><div class="n8n-sub">GitHub Pages UI</div></div>
@@ -1614,7 +1614,7 @@
                 <div class="n8n-icon" style="background:rgba(212,175,55,0.2); color:#facc15;">🌐</div>
                 <div><div class="n8n-title">GitHub Hosting &amp; JSON Export</div><div class="n8n-sub">bongseckhuy-bit/NISAI-CHOMNAY/index.html</div></div>
               </div>
-              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v8.5 (Live)</strong></div>
+              <div class="n8n-metric"><span>Version</span><strong>Cloud POS Suite v8.6 (Live)</strong></div>
             </div>
           </div>
         </div>
@@ -6610,7 +6610,7 @@
           html: `<div class="subcard"><strong>គ្រុប៖</strong> និស្ស័យប៊ូតិក-វិក័យប័ត្រ<br><strong>Chat ID៖</strong> ${esc(config.chatId || '-1002818404012')}<br><strong>មុខងារ៖</strong> ទទួលរូបស្លីប ABA/ACLEDA/EDC (USD &amp; KHR ÷4,000), Reply លេខខ្មែរ, ឆែកសមតុល្យ <code>សល់ប៉ុន្មាន</code></div>`
         },
         pos: {
-          title: '🧾 Cloud POS Trigger (GitHub Pages v8.5)',
+          title: '🧾 Cloud POS Trigger (GitHub Pages v8.6)',
           html: `<div class="subcard"><strong>ប្រាក់ដាក់ចូល៖</strong> ${topups.length} សន្លឹក (${fmtUsd(summary.totalPool)})<br><strong>Admin PIN៖</strong> ការពារ ៤ ខ្ទង់ (Reset/Delete/Restore)<br><strong>Backup &amp; Logo៖</strong> គាំទ្រ .JSON Backup, Custom Logo &amp; 3 ហត្ថលេខា</div>`
         },
         ocr: {
@@ -6905,7 +6905,7 @@
       '2025-06':1293.34,'2025-07':7996.24,'2025-08':10312.69,'2025-09':11243.26,'2025-10':10858.76,
       '2025-11':11031.04,'2025-12':11017.70,'2026-01':14864.79,'2026-02':10696.14,'2026-03':16260.64,
       '2026-04':12611.27,'2026-05':11489.61,'2026-06':11828.45,'2026-07':12799.95,'2026-08':9878.13,
-      '2026-09':10024.20,'2026-10':11026.11,'2026-11':10135.15,'2026-12':6691.37
+      '2026-09':10024.20,'2026-10':11026.11,'2026-11':10135.15,'2026-12':10314.70
     };
     const DEFAULT_PNL_REVENUES = {
       '2025-07':{rev:19482.75,note:'ចំណាយសរុប POS (រួមទឹកភ្លើង/ដីស្រាប់)'},
@@ -6914,7 +6914,7 @@
       '2026-01':{rev:20399.00,note:'កែបំបាត់ការបូកបន្ទប់ជួលស្ទួន'},'2026-02':{rev:19550.00,note:''},'2026-03':{rev:21831.25,note:''},
       '2026-04':{rev:15600.00,note:''},'2026-05':{rev:19300.00,note:'កែបំបាត់ជួរ $350 ខែ 06'},'2026-06':{rev:17378.00,note:''},
       '2026-07':{rev:17620.00,note:''},'2026-08':{rev:16485.00,note:''},'2026-09':{rev:16760.45,note:''},
-      '2026-10':{rev:17527.25,note:''},'2026-11':{rev:14939.00,note:''},'2026-12':{rev:0,note:'កំពុងដំណើរការ (Set ចំណូលចុងខែ)'}
+      '2026-10':{rev:17527.25,note:''},'2026-11':{rev:14939.00,note:''},'2026-12':{rev:16765.00,actual:16765.00,approved:true,note:'បានកាត់កង & បិទបញ្ជីខែ 2026-12'}
     };
     const SEED_RENTAL_ROWS = [
       ['2025-07','2025-06-30','219','ម៉ន ធារ៉ា','096-957-7036',0,0,0,0,125,25,0,0,'បានបង់រួច',''],
@@ -7119,15 +7119,19 @@
       } catch (e) { console.warn('pushCloudRentals:', e); }
     }
 
+    let lastLocalPnlSaveAt = 0;
     async function pushCloudPnl(revMap) {
       if (!cloudApiUrl) return;
       try {
+        lastLocalPnlSaveAt = Date.now();
         const rentMap = aggregateRentalsByMonth(getRentalRecords());
         const keys = [...new Set([...Object.keys(DEFAULT_POS_EXPENSES), ...Object.keys(rentMap), ...Object.keys(revMap)])].filter(m => m >= '2025-07').sort();
         const rows = keys.map(mk => {
           const rent = rentMap[mk] ? rentMap[mk].tot : 0;
-          const revObj = revMap[mk] || { rev: 0, note: '' };
-          const rev = Number(revObj.rev || 0);
+          const revObj = revMap[mk] || { rev: 0, actual: 0, approved: false, note: '' };
+          const rawRev = Number(revObj.rev || 0);
+          const actualVal = Number(revObj.actual || 0);
+          const rev = actualVal > 0 ? actualVal : rawRev;
           const exp = getPosExpenseForMonth(mk);
           const net = rev > 0 ? Math.round((rev - exp) * 100) / 100 : 0;
           const pct = rev > 0 ? ((net / rev) * 100).toFixed(1) : '0.0';
@@ -7434,7 +7438,8 @@
             changed = true;
           }
         }
-        if (pRes && pRes.ok && Array.isArray(pRes.rows) && pRes.rows.length > 0) {
+        const withinLocalPnlCooldown = (Date.now() - lastLocalPnlSaveAt) < 60000;
+        if (!withinLocalPnlCooldown && pRes && pRes.ok && Array.isArray(pRes.rows) && pRes.rows.length > 0) {
           const curRev = getPnlRevenues();
           let revHits = 0;
           pRes.rows.forEach(row => {
@@ -7443,7 +7448,12 @@
             const revVal = Number(row.amountUsd || 0);
             const expVal = Number(row.recipientName || 0);
             const prev = curRev[mk] || {};
-            curRev[mk] = { ...prev, rev: revVal, note: String(row.note || prev.note || '').trim() };
+            const mergedRev = revVal > 0 ? revVal : Number(prev.rev || 0);
+            const mergedActual = Number(prev.actual || 0) > 0 ? Number(prev.actual) : (revVal > 0 && mk >= '2026-12' ? revVal : 0);
+            const mergedNote = String(row.note || prev.note || '').trim();
+            const isClosedNote = /បិទបញ្ជី|អនុម័ត|កាត់កង/.test(mergedNote);
+            const mergedApproved = prev.approved !== undefined ? !!prev.approved : (mergedRev > 0 && (mk <= '2026-11' || isClosedNote));
+            curRev[mk] = { ...prev, rev: mergedRev, actual: mergedActual, approved: mergedApproved, note: mergedNote };
             if (expVal > 0) DEFAULT_POS_EXPENSES[mk] = expVal;
             revHits++;
           });
@@ -7543,7 +7553,7 @@
         }
       });
       if (ws === 'rental') { renderRentalWorkspace(); pullCloudRentalAndPnl(true); }
-      if (ws === 'pnl') { renderPnlWorkspace(); pullCloudRentalAndPnl(true); }
+      if (ws === 'pnl') { renderPnlWorkspace(); pullCloudRentalAndPnl(true); if (!allTimeDataCache && typeof loadAllTimeSummary === 'function') loadAllTimeSummary(false); }
       if (ws === 'master') { renderMasterN8nWorkspace(); if (typeof renderModernHub === 'function') renderModernHub(); pullCloudRentalAndPnl(true); if (typeof refreshLiveBotHealth === 'function') refreshLiveBotHealth(true); }
       if (ws === 'settings') { renderPosUsersUI(); renderBrandingPreviews(); applyCustomBgPrefs(); refreshGeminiKeyUi(); if (typeof syncHubSettingsUI === 'function') syncHubSettingsUI(); }
       if (typeof recordAuditEvent === 'function' && activePosUserMem) {
@@ -10290,7 +10300,7 @@
         const actual = Number(revObj.actual || 0);
         const effRev = actual > 0 ? actual : rev;
         const diff = (actual > 0 && rev > 0) ? Math.round((actual - rev) * 100) / 100 : 0;
-        const approved = revObj.approved !== undefined ? !!revObj.approved : (rev > 0 && mk <= '2026-11');
+        const approved = revObj.approved !== undefined ? !!revObj.approved : (effRev > 0 && (mk <= '2026-12' || /បិទបញ្ជី|អនុម័ត|កាត់កង/.test(revObj.note || '')));
         const exp = getPosExpenseForMonth(mk);
         const daily = effRev > 0 ? (effRev - rent) : 0;
         const net = effRev > 0 ? (effRev - exp) : 0;
@@ -10356,7 +10366,7 @@
           <rect x="${x0.toFixed(1)}" y="${(pT+cH-hR).toFixed(1)}" width="${bw}" height="${Math.max(2,hR).toFixed(1)}" rx="2" fill="#10b981"><title>${r.mk} 🟢 ចំណូល: ${fmtUsd(r.effRev)}</title></rect>
           <rect x="${(x0+bw+2).toFixed(1)}" y="${(pT+cH-hE).toFixed(1)}" width="${bw}" height="${Math.max(2,hE).toFixed(1)}" rx="2" fill="#f43f5e"><title>${r.mk} 🔴 ចំណាយ POS: ${fmtUsd(r.exp)}</title></rect>
           <rect x="${(x0+bw*2+4).toFixed(1)}" y="${(pT+cH-hN).toFixed(1)}" width="${bw}" height="${Math.max(2,hN).toFixed(1)}" rx="2" fill="#38bdf8"><title>${r.mk} 🔵 ចំណេញសុទ្ធ: ${fmtUsd(r.net)} (${r.pct.toFixed(1)}%)</title></rect>
-          ${r.effRev > 0 ? `<text x="${(x0+bw*1.5+2).toFixed(1)}" y="${Math.max(28, pT+cH-Math.max(hR,hE)-4).toFixed(1)}" text-anchor="middle" fill="${pTxtMain}" font-size="8.5" font-weight="700">${fmtK(r.effRev)}</text>` : ''}
+          ${(r.effRev > 0 || r.exp > 0) ? `<text x="${(x0+bw*1.5+2).toFixed(1)}" y="${Math.max(28, pT+cH-Math.max(hR,hE)-4).toFixed(1)}" text-anchor="middle" fill="${r.effRev > 0 ? pTxtMain : '#f43f5e'}" font-size="8.5" font-weight="700">${r.effRev > 0 ? fmtK(r.effRev) : '-' + fmtK(r.exp)}</text>` : ''}
           <text x="${(x0+bw*1.5+2).toFixed(1)}" y="${pT+cH+15}" text-anchor="middle" fill="${isBestNet ? '#38bdf8' : pTxtCol}" font-size="9.5" font-weight="${isBestNet ? '700' : '400'}">${r.mk.slice(2)}</text>
         </g>`;
       }).join('');
@@ -10563,7 +10573,7 @@
           ${sigBlock('អ្នកត្រួតពិនិត្យ (Reviewed By)', b.reviewedSig, b.reviewedName)}
           ${sigBlock('អនុម័តបិទបញ្ជី / ប្រធានគ្រប់គ្រងទូទៅ (Approved By)', b.approvedSig, b.approvedName)}
         </div>
-        <div class="ftr"><span>${esc(footerNote)}</span><span>Nissai Cloud POS Suite v8.5 · A4 Official Statement (8mm Clean Margin)</span></div>
+        <div class="ftr"><span>${esc(footerNote)}</span><span>Nissai Cloud POS Suite v8.6 · A4 Official Statement (8mm Clean Margin)</span></div>
         </div>
       </body></html>`;
       openUniversalPrintModal({ html: a4Html, pdfTitle: docTitle, heading: `🖨️ ${title}`, autoPrint: true, is80mm: false });
